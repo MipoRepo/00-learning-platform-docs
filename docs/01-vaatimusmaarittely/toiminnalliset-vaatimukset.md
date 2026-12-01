@@ -1,0 +1,32 @@
+# Toiminnalliset vaatimukset (*Functional Requirements*)
+
+Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joita käyttäjä voi järjestelmässä tehdä. Vaatimukset on priorisoitu **MoSCoW-menetelmällä** (*Must have* = pakollinen MVP:ssä, *Should have* = tärkeä, *Could have* = Versio 2.0/3.0).
+
+---
+
+## 1. Versio 1.0 (MVP) – Ydintoiminnot
+
+| Tunniste | Vaatimus | Kuvaus | Prioriteetti |
+| :--- | :--- | :--- | :--- |
+| **FR-01** | **Kolmiportainen sisältöhierarkia** | Järjestelmä tukee rakennetta: **Kurssi** (päänäkymä) → **Opinto-osamoduuli** (ylävalikon pääaiheet) → **Oppitunti** (vasemman sivupalkin alasivut). | Must have |
+| **FR-02** | **Kurssin yleisnäkymä ja tilan yhteenveto** | Kurssin etusivu näyttää yhteenvedon sisällöstä, kaikki moduulit sekä selkeän tilan suoritetuista ja suorittamattomista osioista. | Must have |
+| **FR-03** | **Lohkopohjainen sisällön renderöinti** | Sovellus muuntaa rakenteiset JSON-oppitunnit HTML-näkymäksi, tukien otsikoita, tekstiä, koodia, taulukoita, kuvia ja videoita tarkasti oikeissa kohdissa. | Must have |
+| **FR-04** | **Oppitunnin kuittaaminen tehdyksi** | Käyttäjä voi merkitä yksittäisen oppitunnin suoritetuksi (*Completed*) tai perua suorituksen (*Undo*) yhdellä klikkauksella. | Must have |
+| **FR-05** | **Edistymismittarit (Progress Tracking)** | Käyttöliittymä näyttää visuaaliset edistymispalkit ja prosenttiluvut sekä **yksittäisen moduulin** että **koko kurssikokonaisuuden** osalta. | Must have |
+| **FR-06** | **Automaattinen kurssien tunnistus (Plugin-malli)** | Kun sisältöhakemistoon lisätään uusi standardoidun rakenteen mukainen kurssikansio, sovellus tunnistaa ja lataa sen ilman sovelluskoodin muokkaamista. | Must have |
+| **FR-07** | **Tekoälyavusteinen sisällön alustus (*AI-Ready*)** | Kurssipakettien rakenne on määritelty yksiselitteisellä skeemalla, jotta tekoälyagentit (kuten Claude Code) voivat generoida uusia opetusmoduuleja ja käännöksiä suoraan alustan hakemistoon. | Should have |
+| **FR-08** | **Kielivalinta ja sisällön lokalisointi (`FI / EN`)** | Käyttäjä voi vaihtaa käyttöliittymän kieltä sekä valita kurssin opetuskielen (esim. Suomi vs. Englanti) kurssipaketissa tarjolla olevien kieliversioiden välillä. | Must have |
+| **FR-09** | **Vaalea ja tumma tila (*Light / Dark Mode*)** | Oletuksena on vaalea tila, ja yläpalkin kytkimellä voi vaihtaa tummaan tilaan. | Must have |
+
+---
+
+## 2. Versio 2.0 ja 3.0 – Jatkokehitysvaatimukset
+
+| Tunniste | Vaatimus | Kuvaus | Versio |
+| :--- | :--- | :--- | :--- |
+| **FR-10** | **Interaktiiviset harjoitukset ja visailut** | Oppitunteihin voidaan liittää automaattisesti tarkastettavia aukkotäydennys- ja monivalintatehtäviä sekä sanastokorttien kääntöharjoituksia. | Versio 2.0 |
+| **FR-11** | **Opiskeluajastin (Pomodoro / 90 min rytmi)** | Sisäänrakennettu ajastin, joka tukee 45–120 minuutin opiskelusessioita ja muistuttaa tauosta puolivälissä. | Versio 2.0 |
+| **FR-12** | **Oppituntikohtaiset muistiinpanot** | Käyttäjä voi kirjoittaa ja tallentaa omia muistiinpanoja jokaisen oppitunnin yhteyteen. | Versio 2.0 |
+| **FR-13** | **Valinnainen tekoälyavustaja (Opt-in)** | Mahdollisuus kytkeä oma API-avain niin, että peruskäyttö toimii täysin ilman API-kustannuksia. | Versio 2.0 |
+| **FR-14** | **Käyttäjätilit ja pilvisynkronointi** | Rekisteröityminen, kirjautuminen ja opiskeludatan synkronointi pilvitietokantaan useiden laitteiden välillä. | Versio 3.0 |
+

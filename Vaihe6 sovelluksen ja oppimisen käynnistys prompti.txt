@@ -1,0 +1,11 @@
+Aloitetaan Vaihe 6: Varsinaisen sovelluksen kehitys (`00-learning-platform-app`).
+
+Suunnitteludokumentaatio (Vaiheet 0–5) on valmis ja lukittu `00-learning-platform-docs`-repositoriossa.
+
+Noudatetaan tässä säikeessä tiukasti projektisuunnitelman sääntöjä (`docs/02-projektisuunnitelma/index.md`):
+1. Kaksivaiheinen malli (Zero to Hero): Ensin teoria + tallennettava luento (`*-luento.md`) -> keskustelu -> tarkastuspiste (`jatka`), ja vasta sitten koodi kopioitavina lohkoina -> tarkastuspiste (`valmis`).
+2. Curriculum Sync: Valvo Osaamismatriisia (`docs/06-opiskelu-ja-luennot/index.md`) ja anna aina päivitetty `mkdocs.yml`-navigaatio, kun uusi luento lisätään.
+3. Traceability Check: Tarkasta jokaisella tarkastuspisteellä, vaativatko muutokset päivityksiä aiempiin dokumentteihin.
+4. Tech Stack & Säännöt: Next.js + React + TypeScript + Tailwind CSS (Frontend), Python FastAPI + Pydantic (Backend), lohkopohjainen JSON-sisältö (`FI/EN` + Light/Dark Mode), Git + GitHub heti alusta alkaen ja `pytest` MVP-vaiheessa. Ei tiedostoja ylikirjoittavia bash-komentoja.
+
+Aloitetaan ensimmäisestä opiskeluosiosta: **1.1 Git, GitHub & Terminaali (`01-git-ja-terminali-luento.md`)**.

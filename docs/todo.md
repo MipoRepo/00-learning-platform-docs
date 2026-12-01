@@ -1,0 +1,150 @@
+# Projektin tehtävälista ja edistymisen seuranta (`TODO`)
+
+Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). Kuittaa valmiit osiot vaihtamalla `- [ ]` merkintä muotoon `- [x]` ja kirjaa omat huomiosi suoraan kunkin vaiheen muistiinpanokenttään.
+
+---
+
+## Vaihe 0: Dokumentaatioympäristö ja projektin aloitus
+
+- [x] `valmisteluohje.md` – Hakemistorakenne, `mkdocs.yml` ja Python `venv` -ympäristön pystytys
+- [x] `docs/index.md` – Projektin etusivu ja ylätason vaihetaulukko
+- [x] `docs/todo.md` – Yksityiskohtainen tehtävälista ja muistiinpanopohja
+- [x] `README.md` – Repositorion tekninen käynnistysohje
+- [ ] Git-repositorion alustus (`git init`) ja ensimmäinen commit
+
+!!! note "Muistiinpanot – Vaihe 0"
+    *Kirjaa tähän omat huomiot (esim. ympäristön asennukseen tai työtapaan liittyvät asiat):*
+    
+    - 
+
+---
+
+## Vaihe 1: Vaatimusmäärittely (*Requirements Engineering*)
+
+- [x] `01-vaatimusmaarittely/index.md` – Vaatimusmäärittelyn yleiskatsaus ja MVP-rajaus (Versio 1.0 vs. 2.0)
+- [x] `01-vaatimusmaarittely/toiminnalliset-vaatimukset.md` – Mitä sovelluksen täytyy tehdä (*Functional Requirements*)
+- [x] `01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.md` – Laatu-, suorituskyky- ja ympäristövaatimukset (*Non-Functional Requirements*)
+- [x] `01-vaatimusmaarittely/kayttajatarinat.md` – Käyttäjätarinat (*User Stories*) ja hyväksymiskriteerit
+
+!!! note "Muistiinpanot – Vaihe 1"
+    - 
+
+---
+
+## Vaihe 2: Projektisuunnitelma (*Project Management*)
+
+- [x] `02-projektisuunnitelma/index.md` – Projektin tavoitteet, rajaus (*Scope*) ja työskentelymalli
+- [x] `02-projektisuunnitelma/vaiheet-ja-aikataulu.md` – Iteratiivinen toteutussuunnitelma ja virstanpylväät (*Milestones*)
+- [x] `02-projektisuunnitelma/riskienhallinta.md` – Projektin riskit ja ennaltaehkäisevät toimenpiteet
+
+!!! note "Muistiinpanot – Vaihe 2"
+    - 
+
+---
+
+## Vaihe 3: Arkkitehtuuri (*Software Architecture*)
+
+- [x] `03-arkkitehtuuri/index.md` – Järjestelmäarkkitehtuurin yleiskuva ja komponenttijako
+- [x] `03-arkkitehtuuri/teknologiavalinnat.md` – Ohjelmointikielet, kirjastot, työkalut ja perustelut (*Tech Stack*)
+- [x] `03-arkkitehtuuri/tietomalli.md` – Opetusmoduulien vakioitu tietorakenne (JSON/Markdown-skeema) ja tilanhallinta
+
+!!! note "Muistiinpanot – Vaihe 3"
+    - luotiin välilehti opiskelu ja luennot (projektin opiskelukeskus)
+
+---
+
+## Vaihe 4: Käyttöliittymä ja UX (*UI/UX Design*)
+
+- [x] `04-kayttoliittyma-ux/index.md` – Käyttäjäpolut (*User Flows*) ja saavutettavuusperiaatteet
+- [x] `04-kayttoliittyma-ux/rautalankamallit.md` – Rautalankamallit (*Wireframes*) päänäkymistä
+
+!!! note "Muistiinpanot – Vaihe 4"
+    - kansio assets käyttöön, kuvalinkin muodon näkee käyttöliittymä-ux index.md:stä
+    - ![Käyttöliittymäsuunnitelman esittely](assets/images/04-kayttoliittyma-ux/ui-mockup.png)
+
+---
+
+## Vaihe 5: Testaus ja julkaisu (*Testing, QA & Deployment*)
+
+- [x] `05-testaus-ja-julkaisu/index.md` – Laadunvarmistusstrategia ja testaustasot
+- [x] `05-testaus-ja-julkaisu/testitapaukset.md` – Konkreettiset testitapaukset (*Test Cases*) MVP-toiminnoille
+
+!!! note "Muistiinpanot – Vaihe 5"
+    - 
+
+---
+
+## Vaihe 6: Varsinaisen sovelluksen kehitys (`00-learning-platform-app`)
+
+- [x] Uuden repositorion (`00-learning-platform-app`) luonti ja alustus
+- [x] Sisältömoduulien (`Fast English from B1 to C2`) muunnos vakioituun muotoon
+- [x] Backend v0.1.0: `GET /api/health` ja `GET /api/courses` (Swagger UI testattu)
+- [x] Backend v0.2.0: kurssin ja oppitunnin haku kielivalinnalla (`?lang=fi/en`), edistymisen `GET` / `POST` / `DELETE` sekä `progress.json`-tallennus
+- [x] Automaattiset `pytest`-testit backendille (16 testiä läpäisty)
+- [x] Moduulin 2.2 luennon viimeistely: kattava teoriaosuus ja kertauskysymysten mallivastaukset
+- [x] `backend/requirements.txt`: testiajon vaatimat `httpx2`-, `httpcore2`- ja `truststore`-paketit lisätty
+- [x] Testitapausten TC-08…TC-12 päivitys ja uudet `pytest`-testit (kieliversiot, 404-virheet, idempotenssi, prosenttilaskenta)
+- [ ] Päätä ja toteuta: nollataanko `last_accessed_lesson` `DELETE`-pyynnössä (nyt se jää osoittamaan poistettuun oppituntiin)
+- [x] Moduulin 3.1 luento (JavaScript & TypeScript): kattava teoria, koodiesimerkit ja 12 kertauskysymystä mallivastauksineen
+- [x] Moduulin 3.2 luento (React-komponentit & tila): komponentit, propsit, `useState`, `useEffect` ja lohko-renderöijä
+- [x] Moduulin 3.3 luento (Next.js & reititys): App Router, dynaamiset reitit, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinta
+- [x] Moduulin 3.4 luento (CSS & Tailwind CSS): CSS:n perusteet, Flexbox, Grid, Tailwind v4, Light/Dark Mode ja responsiivinen layout
+- [x] Frontendin toteutussuunnitelma: reititys, komponenttijako, API-sopimus, i18n, teema ja vaiheet F0–F6
+- [x] F0 – Projektin runko: Next.js 16, React 19, TypeScript `strict`, Tailwind CSS v4 ja npm-skriptit
+- [x] F1 – Design system, layout, teema ja i18n-runko: semanttiset värit, `dark`-variantti, yläpalkki, mobiilivalikko, kielivalitsin, teemakytkin ja `useSyncExternalStore`-pohjaiset asetukset
+- [x] F2 – Kurssikirjasto: palvelinkomponentin datahaku, `Suspense`, kurssikortit, kielimerkinnät, edistymismerkki, tyhjä tila, virhetila ja `error.tsx`
+- [x] F3 - Kurssin etusivu ja edistyminen: palvelinpuolen kurssihaku, `CourseHeader`, `ModuleList`, `CourseProgressPanel`, `ContinueButton`, `?lang=`-ratkaisu ja 404-tila
+- [x] F4 – Oppituntinäkymä ja lohkot: palvelinpuolen oppituntihaku, moduulivälilehdet, sivupalkki, lohko-renderöijä, optimistinen suoritusmerkintä ja edellinen/seuraava-navigaatio
+- [x] F5 – Kielivalinta, teema ja viimeistely
+- [x] F6 – Laadunvarmistus ja dokumentointi: TC-01…TC-07 (9/9 Edge/CDP-tarkistusta), Lighthouse (97–98 / 100 / 100 / 100), saavutettavuuskorjaukset, README:t ja commit `a3c44e6`
+- [x] Testaus (paikallinen QA, Lighthouse ja vastuulliset näyttöleveydet)
+- [ ] Julkaisu pilviympäristöön (v2.0)
+
+!!! note "Muistiinpanot – Vaihe 6"
+
+    - Backendin nykytila: versio `0.2.0`, reitit `GET /api/courses/{course_id}`, `GET /api/courses/{course_id}/lessons/{lesson_id}?lang=fi|en`, `GET /api/progress/{course_id}` sekä `POST` / `DELETE /api/progress/{course_id}/{lesson_id}`.
+    - Testit ajetaan komennolla `python -m pytest backend/tests -q` sovellusrepositorion juuressa. Testit käyttävät väliaikaista `tmp_path`-tiedostoa, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa.
+    - Moduuli 2.2 on valmis: luento sisältää kertauskysymysten mallivastaukset ja `requirements.txt`-riippuvuudet on korjattu (`httpx2`, `httpcore2`, `truststore`). Muutos on pushattu committiin `b3ee797`.
+    - Testitapaukset TC-08…TC-12 on päivitetty ja backendin testisarja kattaa nyt 16 testiä. Edistymisen `POST` ja `DELETE` validoivat nyt myös oppitunnin olemassaolon ja palauttavat `404`, jos oppituntia ei löydy kurssista.
+    - Avoin kohta: `last_accessed_lesson` ei nollaudu `DELETE`-pyynnössä. Ratkaistaan, kun päätetään, tarkoittaako kenttä viimeksi katsottua vai viimeksi suoritettua oppituntia.
+    - Moduulin 3.1 luento (JavaScript & TypeScript) on kirjoitettu: perusteet, asynkronisuus, `fetch`, TypeScript-tyypit ja backendin skeemoja vastaavat rajapintatyypit.
+    - Moduulin 3.2 luento (React-komponentit & tila) on kirjoitettu: komponentit, propsit, `useState`, `useEffect`, custom hookit ja lohko-renderöijä.
+    - Moduulin 3.3 luento (Next.js & reititys) on kirjoitettu: App Router, dynaamiset reitit, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinnan suunnittelu.
+    - Moduulin 3.4 luento (CSS & Tailwind CSS) on kirjoitettu: CSS:n perusteet, box model, Flexbox, Grid, Tailwind CSS v4, semanttiset värimuuttujat, Light/Dark Mode, FOUC:n esto ja responsiivinen kolmiportainen layout.
+    - Moduulin 3.4 luento suosittelee MVP-versioon Tailwind v4:ää, luokkapohjaista `dark`-varianttia ja `localStorage`-muistiin tallennettua teemaa.
+    - Frontendin toteutussuunnitelma on kirjoitettu tiedostoon `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md`. Se määrittelee reitit, komponenttijaon, API-sopimuksen, i18n-ratkaisun, teeman ja vaiheet F0–F6.
+    - F0 on valmis: `frontend/` sisältää Next.js 16.4.6 -projektin (React 19.3.0, TypeScript `strict`, Tailwind CSS 4.3.3 Turbopack-integraatiolla). `npm run lint`, `npm run typecheck` ja `npm run build` menevät läpi, ja kehityspalvelin vastaa osoitteessa `http://localhost:3000`.
+    - Backendin terveystarkistus `GET /api/health` vastasi `{"status":"ok","content_dir_exists":true}`.
+    - F1 on valmis: `app/globals.css` määrittelee semanttiset värimuuttujat ja luokkapohjaisen `dark`-variantin. Yläpalkki, mobiilivalikko, kielivalitsin, teemakytkin, siirtymälinkki sekä `Button`-, `ProgressBar`- ja `Callout`-komponentit on toteutettu. `npm run lint`, `npm run typecheck` ja `npm run build` menevät läpi.
+    - F1:n aikana React 19:n lint-sääntö `react-hooks/set-state-in-effect` esti `setState`-kutsut efektin rungossa. Kielten ja teeman tallennettu arvo luetaan nyt `useSyncExternalStore`-hookilla (`lib/preferences.ts`), jolloin hydraatio pysyy turvallisena ilman efektin sisäistä tilan asetusta.
+    - `AppHeader` on asiakaskomponentti, koska se käyttää kielikontekstia. Teemakuvakkeet vaihtuvat CSS:n `dark:`-variantilla, joten ensimmäinen renderöinti ei riipu Reactin teematilasta.
+    - F2 on valmis: etusivu hakee kurssit palvelinkomponentissa `GET /api/courses`-reitistä ja käärii dynaamisen haun `Suspense`-rajaan. Kurssikortti näyttää otsikon, kuvauksen, kielet, arvioidun keston, edistymisen ja linkin kurssin etusivulle.
+    - F2:n aikana Reactin lint-sääntö `react-hooks/error-boundaries` esti JSX:n rakentamisen `try/catch`-lohkossa. Datan haku ja virheen käsittely erotettiin niin, että JSX rakennetaan vasta lohkon jälkeen.
+    - `CourseCard` ja `CourseLibraryIntro` ovat asiakaskomponentteja, koska ne valitsevat tekstin kielikontekstista. `CourseGrid` pysyy palvelinkomponenttina. `CourseProgressBadge` hakee edistymisen asiakaspuolella ja päivittyy ilman sivun uudelleenlatausta.
+    - Next.js 16:n `app/error.tsx` käyttää `retry`-propia. Virhetila testattiin sekä backendin ollessa sammutettuna että erillisellä mock-palvelimella, joka palautti tyhjän kurssilistan.
+    - F3 on valmis: kurssin etusivu hakee metatiedot palvelinkomponentissa `GET /api/courses/{course_id}`-reitistä ja käärii dynaamisen haun `Suspense`-rajaan. `CourseHeader` ja `ModuleList` näyttävät kurssin otsikon, kuvauksen, moduulit ja oppitunnit. `CourseProgressPanel` hakee edistymisen asiakaspuolella ja `ContinueButton` valitsee seuraavan oppitunnin.
+    - F3:n aikana kurssin opetuskieli ratkaistiin `?lang=`-parametrista ja pudotettiin tuntemattoman arvon kohdalla `course.default_language`-kieleen. Käyttöliittymän kieli pysyy erillisenä React-kontekstin asiana.
+    - F3:n 404-tila testattiin selaimen DOMista. `notFound()` pitää striimauksen alettua HTTP-tilana `200`, renderöi `Kurssia ei löytynyt` -näkymän ja lisää `noindex`-metatagin. Tämä on Next.js:n dokumentoitu käyttäytyminen, ei virhe.
+    - `CourseHeader` ja `ModuleList` pysyvät palvelinkomponentteina. Käyttöliittymän pienet tekstit renderöidään `TranslatedText`-asiakaskomponentilla, jotta kielikontekstia voidaan käyttää ilman koko komponentin muuttamista asiakaskomponentiksi.
+    - Avoin kohta: `last_accessed_lesson` päivittyy toistaiseksi vain `POST`-pyynnössä, ei oppituntia katsottaessa. Lisäksi kenttä ei nollaudu `DELETE`-pyynnössä. Molemmat ratkaistaan backendin yhteydessä.
+    - F4 on valmis: oppituntinäkymä hakee oppitunnin palvelinkomponentissa `?lang=`-parametrilla, renderöi `ModuleTabs`-, `LessonSidebar`-, `LessonBlocks`- ja `LessonActions`-komponentit sekä tukee `heading`-, `paragraph`-, `table`- ja `callout`-lohkoja.
+    - F4:n aikana `ContentBlock.type` laajennettiin merkkijonoksi backendin `str`-skeeman mukaisesti. Tuntemattomat lohkot ohitetaan tuotannossa ja näytetään kehityksessä huomautuksena.
+    - `LessonSidebar` on palvelinkomponentti ja saa edistymisen palvelimelta, joten suoritusmerkit ovat oikein ensimmäisessä renderöinnissä. Mobiilissa sivupalkki avautuu `<details>`-elementistä.
+    - `LessonActions` päivittää suoritusmerkinnän optimistisesti, palauttaa tilan virheessä ja kutsuu onnistumisen jälkeen `router.refresh()`-funktiota. Edellinen/seuraava-navigaatio ylittää moduulirajat ja huomioi kurssin rajat.
+    - Jos oppitunnilta puuttuu valittu kieliversio, sivu yrittää kurssin oletuskieltä ja näyttää `Callout`-varoituksen. Tämä testattiin väliaikaisesti poistamalla englanninkielinen tiedosto ja palauttamalla se testin jälkeen.
+    - F4:n 404-tila testattiin selaimen DOMista sekä kehitys- että tuotantoversiossa. Tuntematon oppitunti ja tuntematon kurssi oppitunti-URLissa renderöivät `Oppituntia ei löytynyt` -näkymän ja `noindex`-metatagin; HTTP-tila pysyy striimauksen alettua `200`.
+    - Suoritusmerkinnän klikkaus testattiin headless-Edgellä CDP:n kautta: optimistinen päivitys, `router.refresh()` ja sivupalkin päivittyminen toimivat. `progress.json` palautettiin alkuperäiseen tilaan ja SHA-256 säilyi.
+    - F4:n jälkeen `npm run lint`, `npm run typecheck`, `npm run build` ja backendin 16 `pytest`-testiä menevät läpi.
+    - F5 on valmis: kurssin kielivalitsin vaihtaa `?lang=`-parametrin, tallentaa valinnan avaimella `course-language:<courseId>` ja palauttaa sen hydraation jälkeen, kun URL:ssa ei ole kieliparametria.
+    - `CourseLanguageSelector` ja `CourseLanguageSync` sijaitsevat `components/courses/`-hakemistossa, koska sama valitsin näytetään kurssin etusivulla ja oppituntinäkymässä. Suunnitelman tiedostopuu päivitettiin vastaamaan toteutusta.
+    - Käyttöliittymän kieli ja kurssin opetuskieli pysyvät erillisinä: yläpalkin kielivalitsin vaihtaa käyttöliittymän tekstit, kun taas kurssin kielivalitsin vaihtaa oppituntisisällön. Tuntematon tai kurssilta puuttuva `?lang=` ei ylikirjoita tallennettua valintaa.
+    - Murupolku lisättiin kurssin etusivulle ja oppituntinäkymään. Viimeinen taso merkitään `aria-current="page"`-attribuutilla, ja moduuliosioilla on ankkurit `id="module-<moduleId>"` sekä `scroll-mt-24`, jotta linkki ei jää kiinteän yläpalkin alle.
+    - Juureen lisättiin `app/loading.tsx` sekä `CourseGridSkeleton`- ja `CourseLibrarySkeleton`-komponentit. Kurssin ja oppitunnin `loading`-, `error`- ja `not-found`-tiedostot viimeisteltiin.
+    - F5:n 12 Edge/CDP-tarkistusta menivät läpi: kielivalinta ja URL, `localStorage`, tallennetun kielen palautus, kielten erillisyys, tuntematon `?lang=`, murupolku ja ankkurit, teeman pysyvyys, kontrastit, näppäimistöfokus, 404-näkymät ja konsolin puhtaus. Kontrastisuhteet ovat vähintään 6,29:1 sekä vaaleassa että tummassa teemassa.
+    - Backendin sammuttua kurssisivu näytti virhetilan ja uudelleenyrityspainikkeen. `progress.json` säilyi muuttumattomana. Backendin 16 `pytest`-testiä pysyivät vihreinä, koska F5 ei muuttanut backendia.
+    - F6 on valmis: `npm run lint`, `npm run typecheck` ja `npm run build` menevät läpi. Edge/CDP-ajossa 9/9 tarkistusta meni läpi: TC-01…TC-07, näyttöleveydet 375 / 768 / 1024 / 1440 pikseliä ja konsolin puhtaus.
+    - Lighthouse (13.6.0, Edge): kurssikirjasto 97 / 100 / 100 / 100 ja oppituntisivu 98 / 100 / 100 / 100 (suorituskyky / saavutettavuus / hyvät käytännöt / SEO).
+    - Lighthouse-havainnot korjattiin: `frontend/app/icon.svg`-favicon, kielipainikkeiden saavutettava nimi vastaa näkyvää tekstiä (`FI` / `EN`), kurssikortin ylimääräinen `aria-label` poistettiin ja oppituntisisältöön lisättiin `lang`-attribuutti.
+    - `data/progress.json` palautettiin testiajon jälkeen ja sen SHA-256 säilyi arvossa `C727E61B…`.
+    - F6:n muutokset commitoitiin ja pushattiin `main`-haaraan (commit `a3c44e6`).
+    - Frontend on MVP-valmis. Jäljellä on jatkokehitystä: `last_accessed_lesson`-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot, Playwright/CI sekä pilvijulkaisu.

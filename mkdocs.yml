@@ -1,0 +1,82 @@
+site_name: "00-learning-platform | Projektinhallinta"
+site_description: "Universaalin oppimisalustan ohjelmistotuotantodokumentaatio"
+
+theme:
+  name: material
+  language: fi
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Vaihda tummaan tilaan
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Vaihda vaaleaan tilaan
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+
+nav:
+  - Etusivu: index.md
+  - Tehtävälista (TODO): todo.md
+  - 1. Vaatimusmäärittely:
+      - 01-vaatimusmaarittely/index.md
+      - Toiminnalliset vaatimukset: 01-vaatimusmaarittely/toiminnalliset-vaatimukset.md
+      - Ei-toiminnalliset vaatimukset: 01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.md
+      - Käyttäjätarinat (User Stories): 01-vaatimusmaarittely/kayttajatarinat.md
+  - 2. Projektisuunnitelma:
+      - 02-projektisuunnitelma/index.md
+      - Vaiheet ja aikataulu: 02-projektisuunnitelma/vaiheet-ja-aikataulu.md
+      - Riskienhallinta: 02-projektisuunnitelma/riskienhallinta.md
+  - 3. Arkkitehtuuri:
+      - 03-arkkitehtuuri/index.md
+      - Teknologiavalinnat: 03-arkkitehtuuri/teknologiavalinnat.md
+      - Tietomalli: 03-arkkitehtuuri/tietomalli.md
+  - 4. Käyttöliittymä ja UX:
+      - 04-kayttoliittyma-ux/index.md
+      - Rautalankamallit (Wireframes): 04-kayttoliittyma-ux/rautalankamallit.md
+  - 5. Testaus ja julkaisu:
+      - 05-testaus-ja-julkaisu/index.md
+      - Testitapaukset: 05-testaus-ja-julkaisu/testitapaukset.md
+  - 6. Oppimisalustan toteutus:
+      - 06-opiskelu-ja-luennot/index.md
+      - 1. Perusteet ja työkalut:
+        - "1.1 Git, GitHub & Terminaali": 06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.md
+        - "1.2 JSON & REST API": 06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.md
+      - 2. Backend ja REST API:
+        - "2.1 Python-ympäristö, FastAPI & Pydantic": 06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.md
+        - "2.1b Toteutussuunnitelma (Backend v0.1.0)": 06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.md
+        - "2.2 REST-päätepisteet, tiedostonkäsittely & pytest": 06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.md
+        - "2.2b Toteutussuunnitelma (Moduuli 2.2)": 06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.md      
+      - 3. Frontend (Next.js, React & TypeScript):
+        - "3.1 JavaScript & TypeScript": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.md
+        - "3.2 React-komponentit & tila": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md
+        - "3.3 Next.js & reititys": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.md
+        - "3.4 CSS & Tailwind CSS": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.md
+        - "3.5 Toteutussuunnitelma (Frontend)": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md
+
