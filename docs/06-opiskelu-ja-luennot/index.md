@@ -71,7 +71,7 @@ Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, test
 | F7 – Playwright E2E -testit ja CI | `frontend/tests/`, `frontend/playwright.config.ts`, `.github/workflows/e2e.yml` | 🟢 Valmis (9/9) |
 | Moduulin 4.4 luento (Robot Framework) | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | 🟡 Luento valmis, kertaus odottaa |
 | Moduulin 4.5 luento (GitHub Actions & GitLab CI/CD) | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | 🟡 Luento valmis, kertaus odottaa |
-| F8-toteutussuunnitelma (CI-putki & julkaisuvalmius) | `04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md` | 🟡 Toteutus käynnissä, F8.3 valmis |
+| F8-toteutussuunnitelma (CI-putki & julkaisuvalmius) | `04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md` | 🟡 Toteutus käynnissä, F8.4 valmis |
 | Frontendin toteutussuunnitelma (ennen koodausta) | `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md` | 🟢 Hyväksytty |
 | F0 – Projektin runko ja työkalut | `frontend/` | 🟢 Valmis |
 | F1 – Design system, layout, teema ja i18n-runko | `frontend/app/`, `frontend/components/`, `frontend/contexts/` | 🟢 Valmis |

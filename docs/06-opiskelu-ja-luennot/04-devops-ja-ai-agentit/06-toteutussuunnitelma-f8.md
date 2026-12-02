@@ -434,12 +434,12 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 | F8.1 Postman-kokoelma ja ympäristöt | 🟢 Valmis | 14 pyyntöä, 52 testiä, kaksi ajoa 14/14 |
 | F8.2 Backend- ja frontend-jobit | 🟢 Valmis | Backend 16/16, frontend lint/typecheck/build, CI vihreä |
 | F8.3 E2E-jobin siirto | 🟢 Valmis | E2E 9/9 osana `ci.yml`, `e2e.yml` poistettu, CI vihreä |
-| F8.4 Newman-job ja artefaktit | ⚪ Odottaa | – |
+| F8.4 Newman-job ja artefaktit | 🟢 Valmis | Newman 14/14 CI:ssä, raportti artefaktina |
 | F8.5 Koontijob ja branch protection | ⚪ Odottaa | – |
 | F8.6 CORS, dokumentaatio ja julkaisuvalmius | ⚪ Odottaa | – |
 
 ## 15. Seuraava askel
 
-Osavaiheet F8.1–F8.3 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin ja E2E-testit; GitHub Actions -ajo `6345346` oli vihreä kaikilla kolmella jobilla. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Seuraavaksi siirrytään osavaiheeseen F8.4: Newman-job, artefaktit ja API-testien dataeristys.
+Osavaiheet F8.1–F8.4 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin, E2E-testit ja Newman-API-testit. GitHub Actions -ajo `bcc6627` oli vihreä kaikilla neljällä jobilla, ja kaikki kolme raporttia syntyivät artefakteiksi. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Seuraavaksi siirrytään osavaiheeseen F8.5: koontijob, concurrency ja branch protection.
 
 Vasta kun paikallinen Newman-ajo on vakaa, siirrytään putken jobeihin. Näin CI:hun ei viedä kokoelmaa, jota ei ole koskaan ajettu onnistuneesti käsin.
