@@ -318,6 +318,8 @@ Koontijob valitaan pakolliseksi tarkistukseksi siksi, että se kattaa kaikki muu
 
 Branch protection vaatii, että repositorio on julkinen tai että käytössä on GitHubin maksullinen taso. Tässä projektissa repositorio on julkinen, joten sääntö on käytettävissä ilmaiseksi.
 
+Säännön käyttöönotto on manuaalinen vaihe GitHubin asetuksissa (`Settings → Branches → Add branch protection rule`), koska CI-ympäristössä ei ole kirjautunutta `gh`-komentoriviä. Pakollisen tarkistuksen nimeksi valitaan `CI success`. Sääntöä ei ole vielä otettu käyttöön; se kirjataan julkaisuvalmiuden tarkistuslistaan.
+
 ## 8. Julkaisuvalmius
 
 Varsinainen pilvijulkaisu tehdään myöhemmin, mutta F8:ssä valmistellaan se, ettei julkaisu vaadi arkkitehtuurin muuttamista kesken kaiken.
@@ -435,11 +437,11 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 | F8.2 Backend- ja frontend-jobit | 🟢 Valmis | Backend 16/16, frontend lint/typecheck/build, CI vihreä |
 | F8.3 E2E-jobin siirto | 🟢 Valmis | E2E 9/9 osana `ci.yml`, `e2e.yml` poistettu, CI vihreä |
 | F8.4 Newman-job ja artefaktit | 🟢 Valmis | Newman 14/14 CI:ssä, raportti artefaktina |
-| F8.5 Koontijob ja branch protection | ⚪ Odottaa | – |
+| F8.5 Koontijob ja branch protection | 🟢 Valmis | `CI success` vihreä; tahallinen vika esti yhdistämisen |
 | F8.6 CORS, dokumentaatio ja julkaisuvalmius | ⚪ Odottaa | – |
 
 ## 15. Seuraava askel
 
-Osavaiheet F8.1–F8.4 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin, E2E-testit ja Newman-API-testit. GitHub Actions -ajo `bcc6627` oli vihreä kaikilla neljällä jobilla, ja kaikki kolme raporttia syntyivät artefakteiksi. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Seuraavaksi siirrytään osavaiheeseen F8.5: koontijob, concurrency ja branch protection.
+Osavaiheet F8.1–F8.5 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin, E2E-testit ja Newman-API-testit sekä `ci-success`-koontijobin. GitHub Actions -ajo `c875166` oli vihreä kaikilla viidellä jobilla. Koontijobin toiminta varmistettiin erillisellä testihaaralla `test/ci-gate-failure`: tahallisesti rikottu health-testi sai `CI success` -jobin epäonnistumaan, vaikka frontend-job oli vihreä, ja E2E- sekä API-jobit jäivät odotetusti väliin. Testihaara on poistettu. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Branch protection -sääntö asetetaan GitHubin asetuksista manuaalisesti, koska `gh`-komentorivi ei ole tässä ympäristössä kirjautunut. Seuraavaksi siirrytään osavaiheeseen F8.6: CORS-ympäristömuuttuja, dokumentaatio ja julkaisuvalmiuden tarkistuslista.
 
 Vasta kun paikallinen Newman-ajo on vakaa, siirrytään putken jobeihin. Näin CI:hun ei viedä kokoelmaa, jota ei ole koskaan ajettu onnistuneesti käsin.
