@@ -83,4 +83,5 @@ nav:
         - "4.3 E2E-testaus: Playwright": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md
         - "4.3b Toteutussuunnitelma (F7)": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.md
         - "4.4 Robot Framework & avainsanapohjainen testaus": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.md
+        - "4.5 GitHub Actions & GitLab CI/CD": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.md
 
