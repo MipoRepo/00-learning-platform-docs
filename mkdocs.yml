@@ -81,4 +81,5 @@ nav:
         - "3.5 Toteutussuunnitelma (Frontend)": 06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md
       - 4. DevOps, testiautomaatio ja AI:
         - "4.3 E2E-testaus: Playwright": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md
+        - "4.3b Toteutussuunnitelma (F7)": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.md
 

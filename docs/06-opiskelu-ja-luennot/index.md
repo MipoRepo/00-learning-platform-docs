@@ -65,6 +65,7 @@ Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, test
 | Moduulin 3.3 luento (Next.js & reititys) | `03-frontend-react-nextjs/03-nextjs-reititys-luento.md` | 🟢 Valmis |
 | Moduulin 3.4 luento (CSS & Tailwind CSS) | `03-frontend-react-nextjs/04-css-ja-tailwind-luento.md` | 🟢 Valmis |
 | Moduulin 4.3 luento (E2E-testaus: Playwright) | `04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md` | 🟡 Luento valmis, F7 odottaa |
+| F7-toteutussuunnitelma (Playwright E2E) | `04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.md` | 🟡 Hyväksyttävänä |
 | Frontendin toteutussuunnitelma (ennen koodausta) | `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md` | 🟢 Hyväksytty |
 | F0 – Projektin runko ja työkalut | `frontend/` | 🟢 Valmis |
 | F1 – Design system, layout, teema ja i18n-runko | `frontend/app/`, `frontend/components/`, `frontend/contexts/` | 🟢 Valmis |
