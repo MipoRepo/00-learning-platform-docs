@@ -55,7 +55,7 @@ Tilamerkinnät: 🟢 Hallussa / valmis, 🟡 Kesken, ⚪ Odottaa.
 
 ## Seuraava tarkastuspiste
 
-Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 16 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) ovat luentojen osalta valmiit ja odottavat kertausta.
+Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 16 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) ovat luentojen osalta valmiit ja odottavat kertausta. F8-toteutussuunnitelma on laadittu ja odottaa hyväksyntää ennen koodausta.
 
 | Seuraava askel | Tiedosto | Tila |
 | :--- | :--- | :--- |
@@ -71,6 +71,7 @@ Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, test
 | F7 – Playwright E2E -testit ja CI | `frontend/tests/`, `frontend/playwright.config.ts`, `.github/workflows/e2e.yml` | 🟢 Valmis (9/9) |
 | Moduulin 4.4 luento (Robot Framework) | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | 🟡 Luento valmis, kertaus odottaa |
 | Moduulin 4.5 luento (GitHub Actions & GitLab CI/CD) | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | 🟡 Luento valmis, kertaus odottaa |
+| F8-toteutussuunnitelma (CI-putki & julkaisuvalmius) | `04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md` | 🟡 Suunnitelma valmis, hyväksyntä odottaa |
 | Frontendin toteutussuunnitelma (ennen koodausta) | `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md` | 🟢 Hyväksytty |
 | F0 – Projektin runko ja työkalut | `frontend/` | 🟢 Valmis |
 | F1 – Design system, layout, teema ja i18n-runko | `frontend/app/`, `frontend/components/`, `frontend/contexts/` | 🟢 Valmis |
