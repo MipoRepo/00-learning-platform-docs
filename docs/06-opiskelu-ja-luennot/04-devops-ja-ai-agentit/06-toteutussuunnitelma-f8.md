@@ -261,7 +261,7 @@ API-testit viedään omaan `postman/`-hakemistoon. Ratkaisu pitää Postman-työ
         "test:api": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml"
       },
       "devDependencies": {
-        "newman": "6.2.1"
+        "newman": "6.2.3"
       }
     }
 
@@ -275,13 +275,14 @@ Kokoelma sisältää vähintään seuraavat pyynnöt:
 | 04 | `GET .../lessons/{{lessonId}}?lang=fi` | Suomenkielinen oppitunti |
 | 05 | `GET .../lessons/{{lessonId}}?lang=en` | Englanninkielinen oppitunti |
 | 06 | `GET .../lessons/{{lessonId}}` | Oletuskieli |
-| 07 | `GET /api/progress/{{courseId}}` | Lähtötila |
-| 08 | `POST /api/progress/{{courseId}}/{{lessonId}}` | Merkitse suoritetuksi |
-| 09 | `GET /api/progress/{{courseId}}` | Tila muuttui |
-| 10 | `DELETE /api/progress/{{courseId}}/{{lessonId}}` | Poista merkintä |
-| 11 | `GET /api/courses/olematon` | 404-kurssi |
-| 12 | `GET .../lessons/99-99` | 404-oppitunti |
-| 13 | `GET .../lessons/{{lessonId}}?lang=xx` | 404-kieliversio |
+| 07 | `DELETE /api/progress/{{courseId}}/{{lessonId}}` | Nollaa lähtötila |
+| 08 | `GET /api/progress/{{courseId}}` | Lähtötila |
+| 09 | `POST /api/progress/{{courseId}}/{{lessonId}}` | Merkitse suoritetuksi |
+| 10 | `GET /api/progress/{{courseId}}` | Tila muuttui |
+| 11 | `DELETE /api/progress/{{courseId}}/{{lessonId}}` | Poista merkintä |
+| 12 | `GET /api/courses/olematon` | 404-kurssi |
+| 13 | `GET .../lessons/99-99` | 404-oppitunti |
+| 14 | `GET .../lessons/{{lessonId}}?lang=xx` | 404-kieliversio |
 
 Jokaisessa pyynnössä on `pm.test`-lohkot statuskoodille, runkorakenteelle ja keskeisille kentille. Negatiiviset pyynnöt tarkistavat myös `detail`-viestin.
 
@@ -392,7 +393,7 @@ Vaihe jaetaan kuuteen osaan, jotta jokainen muutos on tarkistettavissa erikseen.
 
 | Osavaihe | Sisältö | Tarkistus |
 | :--- | :--- | :--- |
-| F8.1 | Postman-kokoelma, ympäristöt ja paikallinen Newman-ajo | `npm run test:api` |
+| F8.1 | Postman-kokoelma, ympäristöt ja paikallinen Newman-ajo | `npm run test:api:local` |
 | F8.2 | `ci.yml`: backend- ja frontend-jobit | Putki vihreä |
 | F8.3 | E2E-jobin siirto ja `e2e.yml`:n poisto | 9/9, ei tuplarunkoa |
 | F8.4 | Newman-job, artefaktit ja dataeristys | API-raportti syntyy |
@@ -429,7 +430,7 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
-| F8.1 Postman-kokoelma ja ympäristöt | ⚪ Odottaa | – |
+| F8.1 Postman-kokoelma ja ympäristöt | 🟢 Valmis | 14 pyyntöä, 52 testiä, kaksi ajoa 14/14 |
 | F8.2 Backend- ja frontend-jobit | ⚪ Odottaa | – |
 | F8.3 E2E-jobin siirto | ⚪ Odottaa | – |
 | F8.4 Newman-job ja artefaktit | ⚪ Odottaa | – |
@@ -438,6 +439,6 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 
 ## 15. Seuraava askel
 
-Kun tämä suunnitelma on hyväksytty, aloitetaan osavaiheesta F8.1: Postman-kokoelman, ympäristöjen ja paikallisen Newman-ajon rakentaminen. Ennen koodausta varmistetaan lähtötila: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256.
+Osavaihe F8.1 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Myös CI-ympäristön komento tuotti JUnit-raportin. Seuraavaksi siirrytään osavaiheeseen F8.2: backend- ja frontend-jobit koottuun `ci.yml`-työnkulkuun.
 
 Vasta kun paikallinen Newman-ajo on vakaa, siirrytään putken jobeihin. Näin CI:hun ei viedä kokoelmaa, jota ei ole koskaan ajettu onnistuneesti käsin.
