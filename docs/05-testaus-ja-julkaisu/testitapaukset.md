@@ -48,7 +48,29 @@ Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostossa `ba
 
 ---
 
-## 3. Testien ajaminen
+## 3. Automaattiset E2E-testit (Playwright)
+
+F7-vaiheessa TC-01…TC-07 automatisoitiin Playwrightilla ja niiden rinnalle lisättiin kaksi virhepolkutestiä. Testit sijaitsevat sovellusrepositorion `frontend/tests/`-hakemistossa ja ajetaan komennolla `npm run test:e2e`.
+
+Testiajo käynnistää backendin porttiin 8100 ja frontendin porttiin 3000. Backend käyttää erillistä `.e2e-data/`-hakemistoa, joten testit eivät muuta oikeaa `data/progress.json`-tiedostoa.
+
+| Tunniste | Tiedosto | Testin nimi | Tulos |
+| :--- | :--- | :--- | :--- |
+| **TC-01** | `tests/library.spec.ts` | Kurssikirjaston lataus | 🟢 Läpi |
+| **TC-02** | `tests/course.spec.ts` | Kurssin etusivun yhteenveto | 🟢 Läpi |
+| **TC-03** | `tests/course.spec.ts` | Moduuli- ja sivupalkkinavigaatio | 🟢 Läpi |
+| **TC-04** | `tests/lesson.spec.ts` | Lohkopohjaisen sisällön esitys | 🟢 Läpi |
+| **TC-05** | `tests/lesson.spec.ts` | Suorituksen kuittaus ja pysyvyys | 🟢 Läpi |
+| **TC-06** | `tests/preferences.spec.ts` | Kielivalinta (`FI / EN`) | 🟢 Läpi |
+| **TC-07** | `tests/preferences.spec.ts` | Vaalea ja tumma tila | 🟢 Läpi |
+| **E2E-08** | `tests/not-found.spec.ts` | Olematon kurssi näyttää 404-sivun | 🟢 Läpi |
+| **E2E-09** | `tests/not-found.spec.ts` | Olematon oppitunti näyttää 404-sivun | 🟢 Läpi |
+
+Testisarja ajettiin 2.12.2026 kahteen kertaan peräkkäin Chromium-selaimella. Molemmilla kerroilla tulos oli 9/9 läpi ja ajo kesti noin 10 sekuntia. Oikean `data/progress.json`-tiedoston SHA-256-tiiviste säilyi arvossa `C727E61B…`.
+
+---
+
+## 4. Testien ajaminen
 
 Testit ajetaan sovellusrepositorion juuresta komennolla:
 
@@ -62,6 +84,8 @@ Testit käyttävät `pytest`-kirjaston `tmp_path`-fixturea, joten ne eivät muut
 
 ---
 
-## 4. Seuraavat testit
+## 5. Seuraavat testit
 
-Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin F6-vaiheessa. Seuraava laajennus on automatisoida ne Playwrightilla. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi `progress.json`-tiedostoon.
+Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3.
+
+Seuraavaksi E2E-testejä kannattaa laajentaa backendin virhetilanteisiin (backend ei vastaa), mobiilinäkymään sekä visuaaliseen regressiotestaukseen. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi `progress.json`-tiedostoon.

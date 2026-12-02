@@ -69,6 +69,36 @@ Korjausten jälkeen molemmat sivut saivat saavutettavuudesta ja hyvistä käytä
 
 ---
 
-## 5. Dokumentaation osat
+## 5. E2E-testauksen tulokset (F7)
 
-* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01` – `TC-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
+F7-vaiheessa 2.12.2026 F6:n manuaaliset testitapaukset automatisoitiin Playwrightilla. Testit ajettiin Chromium-selaimella Playwrightin käynnistämää kehitysversiota vasten (`http://localhost:3000`, backend `http://localhost:8100`).
+
+### 5.1 Testitulokset
+
+| Tarkistus | Tulos |
+| :--- | :--- |
+| TC-01…TC-07 + E2E-08…E2E-09 | 🟢 9/9 |
+| Kaksi peräkkäistä ajoa | 🟢 9/9 molemmilla kerroilla |
+| Ajon kesto | Noin 10 sekuntia |
+| Backendin `pytest`-testit | 🟢 16/16 |
+| `npm run lint` / `typecheck` / `build` | 🟢 Kaikki läpi |
+
+### 5.2 Testidatan eristäminen
+
+Backendin datahakemisto luetaan nyt `LEARNING_PLATFORM_DATA_DIR`-ympäristömuuttujasta. Playwright asettaa sen arvoon `.e2e-data/`, joten testit eivät koske oikeaan `data/progress.json`-tiedostoon. Tiedoston SHA-256 säilyi testiajojen jälkeen arvossa `C727E61B…`.
+
+### 5.3 Havainnot ja korjaukset
+
+1. Moduulivälilehden ja murupolun linkeillä oli sama saavutettava nimi. Testi rajattiin `navigation`-roolin ja nimen `Moduulit` alle, jolloin strict mode -törmäys poistui.
+2. Moduulin oikea otsikko on `1. Lauseen perusrakenteet ja sanajärjestys`, ei lyhyt `Perusrakenteet`. Testit käyttävät nyt säännöllistä lauseketta, joka kestää otsikon tarkennukset.
+3. Teematesti ei oleta vaaleaa lähtötilaa, koska käyttöjärjestelmä voi pyytää tummaa teemaa. Testi vertaa tilaa ennen ja jälkeen klikkauksen.
+
+### 5.4 CI-putki
+
+Sovellusrepositorioon lisättiin `.github/workflows/e2e.yml`, joka asentaa Python- ja Node-riippuvuudet, Playwright-selaimen ja ajaa testit jokaisesta `main`-haaran pushista ja pull requestista. HTML-raportti ladataan artefaktina myös epäonnistuneesta ajosta.
+
+---
+
+## 6. Dokumentaation osat
+
+* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-12` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.

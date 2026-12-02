@@ -167,11 +167,11 @@ Testi avaa `/`, odottaa otsikkoa `Kurssikirjasto` ja varmistaa, että kurssikort
 
 ### TC-02 Kurssin etusivun yhteenveto (`course.spec.ts`)
 
-Testi klikkaa kurssikorttia ja varmistaa, että osoite on `/courses/fast-english-b1-c2`, otsikko `Moduulit` näkyy ja moduulin nimi `Perusrakenteet` on listassa.
+Testi klikkaa kurssikorttia ja varmistaa, että osoite on `/courses/fast-english-b1-c2`, otsikko `Moduulit` näkyy ja moduulin otsikko `1. Lauseen perusrakenteet ja sanajärjestys` on listassa.
 
 ### TC-03 Moduuli- ja sivupalkkinavigaatio (`course.spec.ts`)
 
-Testi avaa kurssin etusivun, klikkaa moduulivälilehteä ja varmistaa, että osoite vaihtuu oppituntiin `/lessons/01-01`. Tämän jälkeen varmistetaan, että sivupalkin oppituntilinkki `Sanajärjestys` on näkyvissä ja `aria-current`-merkintä osoittaa aktiiviseen oppituntiin.
+Testi avaa kurssin etusivun, klikkaa oppituntilinkkiä ja varmistaa, että osoite vaihtuu oppituntiin `/lessons/01-01`. Tämän jälkeen varmistetaan, että navigaation `Moduulit` sisällä oleva moduulivälilehti on merkitty aktiiviseksi (`aria-current="page"`) ja että sivupalkin oppituntilinkki `Sanajärjestys` on näkyvissä.
 
 ### TC-04 Lohkopohjaisen sisällön esitys (`lesson.spec.ts`)
 
@@ -333,6 +333,20 @@ Jokaisen osavaiheen jälkeen ajetaan testit ja tarkistetaan, ettei mikään aiem
 5. Sovellusrepositorion `README.md`: E2E-testien ajaminen ja vaadittavat palvelimet.
 6. `mkdocs.yml`: tämän suunnitelman lisääminen naviin.
 
-## 12. Seuraava askel
+## 12. Toteutuksen tila
+
+Suunnitelma toteutettiin 2.12.2026. Kaikki hyväksymiskriteerit täyttyvät.
+
+| Osavaihe | Tila | Tulos |
+| :--- | :--- | :--- |
+| F7.1 Asennus, konfiguraatio ja datan eristys | 🟢 Valmis | `@playwright/test` asennettu, Chromium asennettu |
+| F7.2 TC-01…TC-04 | 🟢 Valmis | Testit läpi |
+| F7.3 TC-05…TC-07 ja virhepolut | 🟢 Valmis | Testit läpi |
+| F7.4 Komennot, `.gitignore` ja CI | 🟢 Valmis | 9/9 kahdesti, noin 10 s |
+| F7.5 Dokumentaatio | 🟢 Valmis | Testitapaukset, raportti, README, TODO |
+
+Toteutuksen aikana korjattiin kaksi oletusta: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella, ja moduulin otsikko tarkennettiin vastaamaan `course.json`-tiedostoa. Lisäksi teematesti muutettiin vertaamaan tilaa ennen ja jälkeen klikkauksen, jotta käyttöjärjestelmän tumma teema ei riko testiä.
+
+## 13. Seuraava askel
 
 Kun tämä suunnitelma on hyväksytty, aloitetaan osavaiheesta F7.1: Playwrightin asennus, konfiguraatio ja testidatan eristys. Ennen koodausta varmistetaan, että backendin nykyiset 16 `pytest`-testiä menevät läpi, jotta lähtötila on todistetusti ehjä.

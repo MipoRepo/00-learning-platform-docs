@@ -97,6 +97,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [x] F4 – Oppituntinäkymä ja lohkot: palvelinpuolen oppituntihaku, moduulivälilehdet, sivupalkki, lohko-renderöijä, optimistinen suoritusmerkintä ja edellinen/seuraava-navigaatio
 - [x] F5 – Kielivalinta, teema ja viimeistely
 - [x] F6 – Laadunvarmistus ja dokumentointi: TC-01…TC-07 (9/9 Edge/CDP-tarkistusta), Lighthouse (97–98 / 100 / 100 / 100), saavutettavuuskorjaukset, README:t ja commit `a3c44e6`
+- [x] F7 – Playwright E2E -testaus: 9 testiä (TC-01…TC-07 + E2E-08…E2E-09), testidatan eristys, npm-komennot ja GitHub Actions -työnkulku
 - [x] Testaus (paikallinen QA, Lighthouse ja vastuulliset näyttöleveydet)
 - [ ] Julkaisu pilviympäristöön (v2.0)
 
@@ -147,4 +148,9 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
     - Lighthouse-havainnot korjattiin: `frontend/app/icon.svg`-favicon, kielipainikkeiden saavutettava nimi vastaa näkyvää tekstiä (`FI` / `EN`), kurssikortin ylimääräinen `aria-label` poistettiin ja oppituntisisältöön lisättiin `lang`-attribuutti.
     - `data/progress.json` palautettiin testiajon jälkeen ja sen SHA-256 säilyi arvossa `C727E61B…`.
     - F6:n muutokset commitoitiin ja pushattiin `main`-haaraan (commit `a3c44e6`).
-    - Frontend on MVP-valmis. Jäljellä on jatkokehitystä: `last_accessed_lesson`-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot, Playwright/CI sekä pilvijulkaisu.
+    - F7 on valmis: Playwright asennettiin frontendiin ja yhdeksän E2E-testiä kattavat polut TC-01…TC-07 sekä virhetilanteet E2E-08…E2E-09. Kaksi peräkkäistä ajoa tuottivat tuloksen 9/9, ja ajo kesti noin 10 sekuntia.
+    - Testidata eristettiin lisäämällä backendin `DATA_DIR`-asetukseen `LEARNING_PLATFORM_DATA_DIR`-ympäristömuuttuja. Playwright käyttää `.e2e-data/`-hakemistoa, joten oikean `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`.
+    - Playwright käynnistää backendin porttiin 8100 ja frontendin porttiin 3000. `npm run test:e2e`, `test:e2e:ui` ja `test:e2e:report` lisättiin `package.json`-tiedostoon.
+    - E2E-havainnot: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella; moduulin otsikko tarkennettiin muotoon `1. Lauseen perusrakenteet ja sanajärjestys`; teematesti ei oleta vaaleaa lähtötilaa.
+    - CI-putki `.github/workflows/e2e.yml` ajaa E2E-testit pushissa ja pull requestissa sekä tallentaa HTML-raportin artefaktina.
+    - Frontend on MVP-valmis. Jäljellä on jatkokehitystä: `last_accessed_lesson`-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot, CI-putken laajentaminen `pytest`-testeihin sekä pilvijulkaisu.
