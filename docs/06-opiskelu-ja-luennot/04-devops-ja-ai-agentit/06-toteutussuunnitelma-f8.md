@@ -239,6 +239,7 @@ Huomioita rakenteesta:
 3. `permissions: contents: read` rajaa tokenin oikeudet minimiin.
 4. JUnit-raportit tallennetaan `if: always()`-ehdolla, jotta epäonnistuneen ajon tiedot säilyvät.
 5. `ci-success` ajetaan `if: always()`, jotta se raportoi epäonnistumisen eikä jää odottamaan.
+6. `npm run typecheck` ajaa ensin `next typegen`, koska Next.js:n `PageProps`- ja `LayoutProps`-tyypit syntyvät vasta generoinnissa. Ilman tätä tyhjä `.next`-hakemisto rikkoo typecheckin CI:ssä.
 
 ## 6. Postman-kokoelma ja Newman
 
@@ -431,7 +432,7 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
 | F8.1 Postman-kokoelma ja ympäristöt | 🟢 Valmis | 14 pyyntöä, 52 testiä, kaksi ajoa 14/14 |
-| F8.2 Backend- ja frontend-jobit | ⚪ Odottaa | – |
+| F8.2 Backend- ja frontend-jobit | 🟢 Valmis | Backend 16/16, frontend lint/typecheck/build, CI vihreä |
 | F8.3 E2E-jobin siirto | ⚪ Odottaa | – |
 | F8.4 Newman-job ja artefaktit | ⚪ Odottaa | – |
 | F8.5 Koontijob ja branch protection | ⚪ Odottaa | – |
@@ -439,6 +440,6 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 
 ## 15. Seuraava askel
 
-Osavaihe F8.1 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Myös CI-ympäristön komento tuotti JUnit-raportin. Seuraavaksi siirrytään osavaiheeseen F8.2: backend- ja frontend-jobit koottuun `ci.yml`-työnkulkuun.
+Osavaiheet F8.1 ja F8.2 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin ja frontendin jobit, ja GitHub Actions -ajo `71e0869` oli vihreä. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Seuraavaksi siirrytään osavaiheeseen F8.3: E2E-testit osaksi koottua putkea ja vanhan `e2e.yml`-työnkulun poisto.
 
 Vasta kun paikallinen Newman-ajo on vakaa, siirrytään putken jobeihin. Näin CI:hun ei viedä kokoelmaa, jota ei ole koskaan ajettu onnistuneesti käsin.
