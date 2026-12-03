@@ -404,16 +404,32 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. Toteutusta ei ole vielä aloitettu.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1 toteutettiin 3.12.2026.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
-| F9.1 Tallennusrajapinta ja SQLite | ⚪ Odottaa | – |
+| F9.1 Tallennusrajapinta ja SQLite | 🟢 Valmis | `ProgressRepository`, SQLite/PostgreSQL-toteutus ja automaattinen JSON-tuonti; commit `f59ea28`, CI 5/5 |
 | F9.2 JSON-migraatio ja varatie | ⚪ Odottaa | – |
 | F9.3 PostgreSQL ja CI | ⚪ Odottaa | – |
 | F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
 | F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
 | F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
+
+### F9.1 toteutuksen todisteet
+
+F9.1 lisäsi `backend/storage.py`-tiedostoon tallennusrajapinnan ja kolme toteutusta: SQLiten, PostgreSQL:n ja JSON-varatien. `main.py` käyttää rajapintaa lazy-olion kautta, joten testit voivat vaihtaa datahakemiston ilman globaalia tietokantayhteyttä.
+
+Ensimmäisellä tietokantakäytöllä vanha `data/progress.json` tuodaan automaattisesti, jos tietokanta on tyhjä. `storage_meta`-tauluun kirjataan `json_import_completed`, joten tuonti tapahtuu vain kerran. Vanha JSON-tiedosto jää paikoilleen varmuuskopioksi.
+
+Paikalliset tarkistukset:
+
+- `pytest` 27/27, joista 8 uutta tallennus- ja migraatiotestiä.
+- E2E 9/9 ja Newman 52/52 assertiota.
+- `lint`, `typecheck` ja `build` läpi.
+- `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
+- `data/progress.db` ei päätynyt versionhallintaan.
+
+CI-ajo `47047025616` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.2 viimeistelee migraatiokomennon, validoinnin ja varatien testit.
 
 Ennen koodausta varmistetaan lähtötila: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Sen jälkeen aloitetaan F9.1:stä. Jokainen osavaihe hyväksytetään erikseen.
 

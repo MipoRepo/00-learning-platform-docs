@@ -107,7 +107,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 
 | Job | Sisältö | Raportti |
 | :--- | :--- | :--- |
-| `Backend tests` | `pytest` 19 testiä | `pytest-report` |
+| `Backend tests` | `pytest` 27 testiä | `pytest-report` |
 | `Frontend checks` | `lint`, `typecheck`, `build` | – |
 | `E2E tests` | Playwright 9 testiä, Chromium | `playwright-report` |
 | `API tests (Newman)` | Postman-kokoelma, 14 pyyntöä | `newman-report` |
@@ -124,6 +124,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 | `bcc6627` | `46906377298` | ✅ Kaikki neljä jobia |
 | `c875166` | `46906996943` | ✅ Kaikki viisi jobia |
 | `5e6086b` | `47044624597` | ✅ Kaikki viisi jobia, 19 pytest-testiä |
+| `f59ea28` | `47047025616` | ✅ Kaikki viisi jobia, 27 pytest-testiä, F9.1 |
 | `ef47745` | `46908340667` | ❌ Tahallinen vika: `CI success` esti |
 
 Viimeisessä ajossa `ef47745` backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja `CI success` epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.
@@ -158,10 +159,27 @@ Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei o
 
 ### 6.6 Tunnetut rajoitukset
 
-Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. Pysyvä tallennus kuuluu vaiheeseen F9.
+Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, mutta pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.3 ja F9.6.
+
+### 6.7 Tallennuskerroksen testit (F9.1)
+
+F9.1 erotti tallennuksen rajapintalogiikasta. `backend/storage.py` sisältää `ProgressRepository`-rajapinnan ja kolme toteutusta: SQLite, PostgreSQL ja JSON. `main.py` avaa tallennuksen vasta ensimmäisellä pyynnöllä, joten testit voivat vaihtaa datahakemiston turvallisesti.
+
+Automaattinen JSON-tuonti varmistaa, ettei käyttäjän aiempi edistyminen katoa tallennustavan vaihdossa. Tuonti tapahtuu vain, jos tietokanta on tyhjä ja `storage_meta`-taulussa ei ole merkintää `json_import_completed`.
+
+| Tarkistus | Tulos |
+| :--- | :--- |
+| `pytest` | ✅ 27/27, joista 8 uutta tallennus- ja migraatiotestiä |
+| E2E | ✅ 9/9 |
+| Newman | ✅ 52/52 assertiota |
+| `lint`, `typecheck`, `build` | ✅ Läpi |
+| `data/progress.json` SHA-256 | ✅ `C727E61B…4517A4`, ei muutosta |
+| `data/progress.db` versionhallinnassa | ✅ Ei ole |
+
+Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien sekä virheellisen tallennustavan. Seuraava vaihe F9.2 lisää erillisen migraatiokomennon ja validoinnin.
 
 ---
 
 ## 7. Dokumentaation osat
 
-* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-12` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
+* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-14` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
