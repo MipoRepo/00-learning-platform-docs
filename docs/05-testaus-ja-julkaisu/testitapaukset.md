@@ -45,6 +45,7 @@ Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostossa `ba
 | **TC-10** | FR-08 | **Kieliversion haku (`?lang=fi/en`)** | `test_get_lesson_with_language_query` varmistaa, että suomen- ja englanninkielinen oppitunti palautuvat oikealla kielellä. | 🟢 Toteutettu |
 | **TC-11** | FR-01, FR-08 | **Virhetilanteet ja 404-vastaukset** | `test_get_nonexistent_lesson_returns_404`, `test_get_nonexistent_course_returns_404`, `test_get_lesson_with_unsupported_language_returns_404`, `test_get_progress_for_nonexistent_course_returns_404`, `test_progress_post_for_nonexistent_course_returns_404`, `test_progress_post_for_nonexistent_lesson_returns_404` ja `test_progress_delete_for_nonexistent_lesson_returns_404` varmistavat virhepolut. | 🟢 Toteutettu |
 | **TC-12** | FR-04, FR-05 | **Edistymisen tallennus, idempotenssi ja poisto** | `test_get_progress_defaults_to_zero`, `test_progress_post_is_idempotent` ja `test_progress_delete` varmistavat alkutilan, tallennuksen, toistetun `POST`-pyynnön, erillisen `GET`-varmistuksen ja poiston. | 🟢 Toteutettu |
+| **TC-13** | NFR-01 | **CORS-asetuksen lukeminen ympäristömuuttujasta** | `test_cors_default_origins_include_localhost`, `test_cors_origins_are_trimmed` ja `test_cors_middleware_allows_localhost_origin` varmistavat oletusarvot, pilkulla erotetun listan siistimisen ja väliohjelmiston palauttaman `access-control-allow-origin`-otsakkeen. | 🟢 Toteutettu |
 
 ---
 
@@ -70,22 +71,49 @@ Testisarja ajettiin 2.12.2026 kahteen kertaan peräkkäin Chromium-selaimella. M
 
 ---
 
-## 4. Testien ajaminen
+## 4. API-testit (Postman & Newman)
 
-Testit ajetaan sovellusrepositorion juuresta komennolla:
+F8-vaiheessa rajapinnalle rakennettiin Postman-kokoelma, joka ajetaan Newmanilla sekä paikallisesti että CI:ssä. Kokoelma sijaitsee sovellusrepositorion `postman/`-hakemistossa. Jokainen pyyntö sisältää vähintään yhden testin, ja yhteensä testejä on 52.
+
+| Tunniste | Pyyntö | Metodi ja polku | Tarkistus |
+| :--- | :--- | :--- | :--- |
+| **API-01** | Health | `GET /api/health` | Palauttaa 200 ja tilan `ok` |
+| **API-02** | List courses | `GET /api/courses` | Palauttaa vähintään yhden kurssin |
+| **API-03** | Get course | `GET /api/courses/{{courseId}}` | Kurssin tunniste ja moduulit täsmäävät |
+| **API-04** | Lesson fi | `GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=fi` | Suomenkielinen sisältö |
+| **API-05** | Lesson en | `GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=en` | Englanninkielinen sisältö |
+| **API-06** | Lesson default language | `GET /api/courses/{{courseId}}/lessons/{{lessonId}}` | Oletuskieli ilman `lang`-parametria |
+| **API-07** | Reset progress | `DELETE /api/progress/{{courseId}}/{{lessonId}}` | Lähtötila ennen testiä |
+| **API-08** | Get progress | `GET /api/progress/{{courseId}}` | Alkuarvo 0 % |
+| **API-09** | Mark lesson completed | `POST /api/progress/{{courseId}}/{{lessonId}}` | Merkintä syntyy ja prosentti päivittyy |
+| **API-10** | Get progress after POST | `GET /api/progress/{{courseId}}` | Merkintä säilyy erillisessä pyynnössä |
+| **API-11** | Unmark lesson completed | `DELETE /api/progress/{{courseId}}/{{lessonId}}` | Merkintä poistuu ja prosentti palautuu |
+| **API-12** | Missing course returns 404 | `GET /api/courses/olematon-kurssi` | 404-virhe |
+| **API-13** | Missing lesson returns 404 | `GET /api/courses/{{courseId}}/lessons/99-99` | 404-virhe |
+| **API-14** | Unknown language returns 404 | `GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=xx` | 404-virhe |
+
+Kokoelma ajettiin 2.12.2026 kaksi kertaa peräkkäin paikallista ympäristöä vasten. Molemmilla kerroilla tulos oli 14/14 pyyntöä ja 52/52 testiä. CI:ssä ajo käyttää erillistä `ci.postman_environment.json`-ympäristöä ja `.postman-data/`-hakemistoa.
+
+---
+
+## 5. Testien ajaminen
+
+Backendin testit ajetaan sovellusrepositorion juuresta komennolla:
 
     python -m pytest backend/tests -q
 
 Odotettu tulos tällä hetkellä:
 
-    16 passed
+    19 passed
 
 Testit käyttävät `pytest`-kirjaston `tmp_path`-fixturea, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa. Jokainen edistymistä käsittelevä testi saa oman väliaikaisen tiedostonsa.
 
+E2E-testit ajetaan `frontend`-kansiosta komennolla `npm run test:e2e`. API-testit ajetaan `postman`-kansiosta komennolla `npm run test:api:local`, kun backend vastaa portissa 8000.
+
 ---
 
-## 5. Seuraavat testit
+## 6. Seuraavat testit
 
-Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3.
+Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3. F8-vaiheessa rajapinnan testit siirrettiin Postman-kokoelmaan ja CI-putkeen.
 
 Seuraavaksi E2E-testejä kannattaa laajentaa backendin virhetilanteisiin (backend ei vastaa), mobiilinäkymään sekä visuaaliseen regressiotestaukseen. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi `progress.json`-tiedostoon.

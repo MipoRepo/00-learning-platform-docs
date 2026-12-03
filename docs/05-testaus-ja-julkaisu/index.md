@@ -95,10 +95,73 @@ Backendin datahakemisto luetaan nyt `LEARNING_PLATFORM_DATA_DIR`-ympäristömuut
 
 ### 5.4 CI-putki
 
-Sovellusrepositorioon lisättiin `.github/workflows/e2e.yml`, joka asentaa Python- ja Node-riippuvuudet, Playwright-selaimen ja ajaa testit jokaisesta `main`-haaran pushista ja pull requestista. HTML-raportti ladataan artefaktina myös epäonnistuneesta ajosta.
+Sovellusrepositorioon lisättiin GitHub Actions -putki, joka asentaa Python- ja Node-riippuvuudet, Playwright-selaimen ja ajaa testit jokaisesta `main`-haaran pushista ja pull requestista. HTML-raportti ladataan artefaktina myös epäonnistuneesta ajosta. F8-vaiheessa erillinen `e2e.yml` yhdistettiin koottuun `ci.yml`-työnkulkuun.
 
 ---
 
-## 6. Dokumentaation osat
+## 6. CI-putken tulokset (F8)
+
+F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github/workflows/ci.yml`. Putki jakautuu viiteen jobiin, joista neljä tekee varsinaisen työn ja viides kokoaa tuloksen.
+
+### 6.1 Putken rakenne
+
+| Job | Sisältö | Raportti |
+| :--- | :--- | :--- |
+| `Backend tests` | `pytest` 19 testiä | `pytest-report` |
+| `Frontend checks` | `lint`, `typecheck`, `build` | – |
+| `E2E tests` | Playwright 9 testiä, Chromium | `playwright-report` |
+| `API tests (Newman)` | Postman-kokoelma, 14 pyyntöä | `newman-report` |
+| `CI success` | Koontijob, `if: always()` | – |
+
+`E2E tests` ja `API tests (Newman)` käynnistyvät vasta, kun backend- ja frontend-jobit ovat valmiit. Jos perustarkistus epäonnistuu, raskaat testit jäävät väliin ja CI-minuutteja säästyy. `CI success` on ainoa tarkistus, joka tarvitsee merkitä pakolliseksi branch protection -säännössä.
+
+### 6.2 Ajojen tulokset
+
+| Commit | Ajo | Tulos |
+| :--- | :--- | :--- |
+| `71e0869` | `46896317712` | ✅ Backend + frontend |
+| `6345346` | `46903579708` | ✅ Backend + frontend + E2E |
+| `bcc6627` | `46906377298` | ✅ Kaikki neljä jobia |
+| `c875166` | `46906996943` | ✅ Kaikki viisi jobia |
+| `5e6086b` | `47044624597` | ✅ Kaikki viisi jobia, 19 pytest-testiä |
+| `ef47745` | `46908340667` | ❌ Tahallinen vika: `CI success` esti |
+
+Viimeisessä ajossa `ef47745` backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja `CI success` epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.
+
+### 6.3 API-testit
+
+Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä. Kokoelma kattaa health-tarkistuksen, kurssien ja oppituntien haun, kieliversiot, edistymisen tallennuksen, idempotenssin, poiston ja 404-virhepolut. Jokainen `POST`-testi seuraa `DELETE`-testillä, joten ajo voidaan toistaa ilman siivousta.
+
+| Ajo | Tulos |
+| :--- | :--- |
+| Paikallinen ajo 1 | ✅ 14/14 |
+| Paikallinen ajo 2 | ✅ 14/14 |
+| CI-ajo | ✅ 14/14, JUnit-raportti syntyi |
+
+### 6.4 Testidatan eristäminen
+
+Backend lukee datahakemiston `LEARNING_PLATFORM_DATA_DIR`-ympäristömuuttujasta. E2E-testit käyttävät `.e2e-data/`-hakemistoa ja Newman-ajo `.postman-data/`-hakemistoa. Oikean `data/progress.json`-tiedoston SHA-256 säilyi koko F8-vaiheen ajan arvossa `C727E61B…`.
+
+### 6.5 Julkaisuvalmius
+
+CORS-asetus luetaan nyt ympäristömuuttujasta `LEARNING_PLATFORM_CORS_ORIGINS`. Oletusarvo säilyttää paikallisen kehityksen (`http://localhost:3000` ja `http://localhost:8000`), ja pilvijulkaisussa arvoksi annetaan frontendin julkinen osoite. Muutos ei vaadi koodin muokkaamista julkaisun yhteydessä.
+
+Julkaisun tarkistuslista:
+
+1. Frontend julkaistaan ilmaiseen palveluun ja sille asetetaan `NEXT_PUBLIC_API_BASE_URL`.
+2. Backend julkaistaan ilmaiseen palveluun ja sille asetetaan `LEARNING_PLATFORM_CORS_ORIGINS` sekä tarvittaessa `LEARNING_PLATFORM_DATA_DIR`.
+3. Julkaisun jälkeen ajetaan savutesti `GET /api/health`-reittiä vasten.
+4. Jos savutesti epäonnistuu, palataan edelliseen julkaisuun.
+5. `main`-haaran branch protection -sääntö otetaan käyttöön ja pakolliseksi tarkistukseksi valitaan `CI success`.
+
+Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei ollut kirjautunut. Se jää manuaaliseksi vaiheeksi GitHubin asetuksissa.
+
+### 6.6 Tunnetut rajoitukset
+
+Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. Pysyvä tallennus kuuluu vaiheeseen F9.
+
+---
+
+## 7. Dokumentaation osat
 
 * **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-12` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.

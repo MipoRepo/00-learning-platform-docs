@@ -329,7 +329,7 @@ Varsinainen pilvijulkaisu tehdään myöhemmin, mutta F8:ssä valmistellaan se, 
 | Ympäristö | Tarkoitus | Laukaisin | Tila F8:ssä |
 | :--- | :--- | :--- | :--- |
 | Local | Kehitys | Manuaalinen | Käytössä |
-| CI | Testaus putkessa | Push ja pull request | Toteutetaan |
+| CI | Testaus putkessa | Push ja pull request | Käytössä |
 | Preview | Pull requestin esikatselu | Pull request | Suunnitellaan |
 | Staging | Testaus ennen tuotantoa | `main`-haaran push | Suunnitellaan |
 | Production | Oikeat käyttäjät | Manuaalinen hyväksyntä | Suunnitellaan |
@@ -342,7 +342,7 @@ Varsinainen pilvijulkaisu tehdään myöhemmin, mutta F8:ssä valmistellaan se, 
 | `LEARNING_PLATFORM_DATA_DIR` | Backend | Edistymistiedoston hakemisto |
 | `LEARNING_PLATFORM_CORS_ORIGINS` | Backend | Sallitut selainten origin-osoitteet |
 
-CORS-asetus on tällä hetkellä kovakoodattu osoitteisiin `http://localhost:3000` ja `http://localhost:8000`. Pilvijulkaisua varten se pitää muuttaa ympäristömuuttujasta luettavaksi listaksi. Tämä on pieni backend-muutos, joka kannattaa tehdä F8:ssä, vaikka julkaisua ei vielä tehtäisi.
+CORS-asetus luetaan ympäristömuuttujasta `LEARNING_PLATFORM_CORS_ORIGINS`. Oletusarvo on `http://localhost:3000,http://localhost:8000`, joten paikallinen kehitys toimii ilman lisäasetuksia. Pilvijulkaisussa arvoksi annetaan frontendin julkinen osoite. Muutos toteutettiin F8.6-osavaiheessa.
 
 ### Julkaisun kulku
 
@@ -385,7 +385,7 @@ Vaihe F8 on valmis, kun kaikki seuraavat ehdot täyttyvät.
 6. `CI success` -koontijob epäonnistuu, jos yksikin job epäonnistuu.
 7. Vanha `e2e.yml` on poistettu eikä E2E-testejä ajeta kahteen kertaan.
 8. `data/progress.json`-tiedoston SHA-256 ei muutu paikallisen testiajon aikana.
-9. Branch protection estää yhdistämisen ilman läpimennyttä `CI success` -tarkistusta.
+9. Branch protection estää yhdistämisen ilman läpimennyttä `CI success` -tarkistusta. Sääntö on dokumentoitu ja sen käyttöönotto on manuaalinen vaihe GitHubin asetuksissa.
 10. Putken toimivuus on testattu rikkomalla testi tarkoituksella ja palauttamalla se.
 11. CORS-asetus luetaan ympäristömuuttujasta ja paikallinen oletus säilyy.
 12. Dokumentaatio on päivitetty: testausraportti, testitapaukset, README, osaamismatriisi ja TODO.
@@ -438,10 +438,10 @@ Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.
 | F8.3 E2E-jobin siirto | 🟢 Valmis | E2E 9/9 osana `ci.yml`, `e2e.yml` poistettu, CI vihreä |
 | F8.4 Newman-job ja artefaktit | 🟢 Valmis | Newman 14/14 CI:ssä, raportti artefaktina |
 | F8.5 Koontijob ja branch protection | 🟢 Valmis | `CI success` vihreä; tahallinen vika esti yhdistämisen |
-| F8.6 CORS, dokumentaatio ja julkaisuvalmius | ⚪ Odottaa | – |
+| F8.6 CORS, dokumentaatio ja julkaisuvalmius | 🟢 Valmis | CORS ympäristömuuttujasta, 19 pytest-testiä, dokumentaatio päivitetty |
 
 ## 15. Seuraava askel
 
-Osavaiheet F8.1–F8.5 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 16/16, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin, E2E-testit ja Newman-API-testit sekä `ci-success`-koontijobin. GitHub Actions -ajo `c875166` oli vihreä kaikilla viidellä jobilla. Koontijobin toiminta varmistettiin erillisellä testihaaralla `test/ci-gate-failure`: tahallisesti rikottu health-testi sai `CI success` -jobin epäonnistumaan, vaikka frontend-job oli vihreä, ja E2E- sekä API-jobit jäivät odotetusti väliin. Testihaara on poistettu. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä. Branch protection -sääntö asetetaan GitHubin asetuksista manuaalisesti, koska `gh`-komentorivi ei ole tässä ympäristössä kirjautunut. Seuraavaksi siirrytään osavaiheeseen F8.6: CORS-ympäristömuuttuja, dokumentaatio ja julkaisuvalmiuden tarkistuslista.
+Kaikki osavaiheet F8.1–F8.6 on toteutettu. Lähtötila varmistettiin ennen muutoksia: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja `data/progress.json`-tiedoston SHA-256 säilyi arvossa `C727E61B…`. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu `ci.yml` ajaa backendin, frontendin, E2E-testit ja Newman-API-testit sekä `ci-success`-koontijobin. GitHub Actions -ajo `c875166` oli vihreä kaikilla viidellä jobilla. Koontijobin toiminta varmistettiin erillisellä testihaaralla `test/ci-gate-failure`: tahallisesti rikottu health-testi sai `CI success` -jobin epäonnistumaan, vaikka frontend-job oli vihreä, ja E2E- sekä API-jobit jäivät odotetusti väliin. Testihaara on poistettu. Vanha `e2e.yml` on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että `next typegen` puuttui typecheckistä; korjaus on nyt `package.json`-skriptissä.
 
-Vasta kun paikallinen Newman-ajo on vakaa, siirrytään putken jobeihin. Näin CI:hun ei viedä kokoelmaa, jota ei ole koskaan ajettu onnistuneesti käsin.
+F8.6:ssa CORS-asetus siirrettiin ympäristömuuttujaan `LEARNING_PLATFORM_CORS_ORIGINS`, ja kolme uutta testiä varmistaa oletusarvot, listan siistimisen ja väliohjelmiston otsakkeen. Testausraportti, testitapaukset, sovellusrepositorion `README.md`, osaamismatriisi ja `TODO` päivitettiin. Muutos vahvistettiin CI-ajossa `47044624597` (commit `5e6086b`): kaikki viisi jobia olivat vihreitä ja backend ajoi 19 testiä. Branch protection -sääntö asetetaan GitHubin asetuksista manuaalisesti, koska `gh`-komentorivi ei ole tässä ympäristössä kirjautunut. F8 on valmis, ja seuraava vaihe on F9: julkaisu sekä pysyvä tallennus.

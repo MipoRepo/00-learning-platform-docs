@@ -80,7 +80,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [x] Sisältömoduulien (`Fast English from B1 to C2`) muunnos vakioituun muotoon
 - [x] Backend v0.1.0: `GET /api/health` ja `GET /api/courses` (Swagger UI testattu)
 - [x] Backend v0.2.0: kurssin ja oppitunnin haku kielivalinnalla (`?lang=fi/en`), edistymisen `GET` / `POST` / `DELETE` sekä `progress.json`-tallennus
-- [x] Automaattiset `pytest`-testit backendille (16 testiä läpäisty)
+- [x] Automaattiset `pytest`-testit backendille (19 testiä läpäisty)
 - [x] Moduulin 2.2 luennon viimeistely: kattava teoriaosuus ja kertauskysymysten mallivastaukset
 - [x] `backend/requirements.txt`: testiajon vaatimat `httpx2`-, `httpcore2`- ja `truststore`-paketit lisätty
 - [x] Testitapausten TC-08…TC-12 päivitys ja uudet `pytest`-testit (kieliversiot, 404-virheet, idempotenssi, prosenttilaskenta)
@@ -153,4 +153,10 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
     - Playwright käynnistää backendin porttiin 8100 ja frontendin porttiin 3000. `npm run test:e2e`, `test:e2e:ui` ja `test:e2e:report` lisättiin `package.json`-tiedostoon.
     - E2E-havainnot: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella; moduulin otsikko tarkennettiin muotoon `1. Lauseen perusrakenteet ja sanajärjestys`; teematesti ei oleta vaaleaa lähtötilaa.
     - CI-putki `.github/workflows/e2e.yml` ajaa E2E-testit pushissa ja pull requestissa sekä tallentaa HTML-raportin artefaktina.
-    - Frontend on MVP-valmis. Jäljellä on jatkokehitystä: `last_accessed_lesson`-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot, CI-putken laajentaminen `pytest`-testeihin sekä pilvijulkaisu.
+    - F8 on valmis: CI-putki koottiin yhteen `.github/workflows/ci.yml`-työnkulkuun. Jobit ovat `Backend tests`, `Frontend checks`, `E2E tests`, `API tests (Newman)` ja `CI success`. Vanha `e2e.yml` poistettiin, joten E2E-testejä ei ajeta kahteen kertaan.
+    - Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä. Paikallinen ajo onnistui 14/14 kahdesti, ja CI:ssä Newman käyttää `.postman-data/`-hakemistoa sekä JUnit-raporttia.
+    - `next typegen` lisättiin typecheck-skriptiin, koska Next.js:n `PageProps`- ja `LayoutProps`-tyypit syntyvät vasta generoinnissa. Ilman tätä tyhjä `.next`-hakemisto rikkoi CI:n.
+    - Koontijobin toiminta varmistettiin tahallisella vialla: backend-testin epäonnistuminen sai `CI success` -jobin epäonnistumaan ja E2E- sekä API-jobit jäivät väliin. Testihaara poistettiin.
+    - CORS-asetus luetaan nyt `LEARNING_PLATFORM_CORS_ORIGINS`-ympäristömuuttujasta. Oletusarvo säilyttää paikallisen kehityksen, ja kolme uutta `pytest`-testiä kattaa oletukset, listan siistimisen ja CORS-otsakkeen. Testisarja kattaa nyt 19 testiä.
+    - Branch protection -sääntö on dokumentoitu, mutta sen käyttöönotto on manuaalinen vaihe GitHubin asetuksissa (`Settings → Branches`), koska `gh` ei ole kirjautunut.
+    - Frontend on MVP-valmis. Jäljellä on jatkokehitystä: `last_accessed_lesson`-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot sekä pilvijulkaisu ja pysyvä tallennus (F9).

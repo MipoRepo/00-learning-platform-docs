@@ -521,9 +521,9 @@ Alla on esimerkki terveystarkistuksen testistä:
 
 ### Projektin testisarja
 
-Testitiedosto `backend/tests/test_api.py` sisältää tällä hetkellä 16 testiä, jotka on jaettu aihealueisiin:
+Testitiedosto `backend/tests/test_api.py` sisältää tällä hetkellä 19 testiä, jotka on jaettu aihealueisiin:
 
-1. Terveystarkistus ja kurssilista.
+1. Terveystarkistus, kurssilista ja CORS-asetus.
 2. Yksittäisen kurssin ja oppitunnin haku kielivalinnalla.
 3. Sisältötiedostojen Pydantic-validointi.
 4. Virhetilanteet: olematon kurssi, olematon oppitunti, tuntematon kieli sekä olemattomalle kurssille tai oppitunnille merkitty edistyminen.
