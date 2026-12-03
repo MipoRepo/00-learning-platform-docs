@@ -7,7 +7,7 @@ F9 vie sovelluksen paikallisesta kehitysversiosta julkaistavaksi demoksi ja korv
 Vaiheessa on kaksi yhtä tärkeää osaa:
 
 1. **Pysyvä tallennus:** edistyminen tallennetaan tietokantaan, joka toimii sekä paikallisesti että pilvessä.
-2. **Julkaisu:** frontend ja backend viedään ilmaisiin pilvipalveluihin, ja julkaisu voidaan toistaa dokumentoidun ohjeen mukaan.
+2. **Julkaisu:** frontend ja backend viedään ilmaiseen tai krediiteillä katettuun pilvipalveluun, ja julkaisu voidaan toistaa dokumentoidun ohjeen mukaan.
 
 Varsinainen pilveen vienti on viimeinen, manuaalinen osavaihe. Se vaatii käyttäjätilit ja salaisuudet, joita ei voi tallentaa repositorioon. Sitä ennen kaikki muu on toteutettavissa ja testattavissa tässä ympäristössä.
 
@@ -23,8 +23,8 @@ Tavoite ei ole rakentaa tuotantotason monikäyttäjäpalvelua. F9 tuottaa **julk
 4. Automaattinen migraatio olemassa olevasta `data/progress.json`-tiedostosta tietokantaan.
 5. JSON-toteutus varatienä, jotta vanhaan tallennukseen voi palata ongelmatilanteessa.
 6. Transaktiot ja yhtäaikaisten kirjoitusten käsittely.
-7. Docker-kuva backendille ja julkaisukonfiguraatio Renderiin.
-8. Frontendin julkaisukonfiguraatio Verceliin.
+7. Docker-kuva backendille ja julkaisukonfiguraatio valittuun pilveen.
+8. Frontendin julkaisukonfiguraatio valittuun pilveen.
 9. Savutestiskripti julkaistua ympäristöä vasten.
 10. Julkaisuohje, rollback-ohje ja versiointi.
 11. CI-putken laajennus: PostgreSQL-integraatiotesti ja Docker-kuvan rakennus.
@@ -52,7 +52,7 @@ F8:n jälkeen sovellus on MVP-valmis ja CI-putki on vihreä. Edistyminen tallenn
 | Tallennusrajapinta | `read_progress_data` ja `write_progress_data` `main.py`-tiedostossa | Rajapintalogiikka ja tallennus ovat kytketty toisiinsa |
 | Migraatio | Ei migraatiota | Olemassa oleva edistyminen pitää siirtää käsin |
 | Backendin paketointi | Paikallinen `uvicorn`-komento | Ei Docker-kuvaa eikä julkaisukonfiguraatiota |
-| Frontendin julkaisu | Paikallinen `next dev` ja `next build` | Ei Vercel-konfiguraatiota eikä julkaisuohjetta |
+| Frontendin julkaisu | Paikallinen `next dev` ja `next build` | Ei julkaisukonfiguraatiota eikä julkaisuohjetta |
 | Tietokanta | Ei tietokantaa | Pilvessä JSON-tiedosto katoaa uudelleenjulkaisussa |
 | Savutesti | Manuaalinen `GET /api/health` | Ei toistettavaa skriptiä |
 | CI | 5 jobia, SQLite puuttuu | Ei PostgreSQL-integraatiotestiä eikä Docker-buildia |
@@ -70,7 +70,7 @@ graph TD
     B --> D["PostgresProgressRepository"]
     B --> E["JsonProgressRepository (varatie)"]
     C --> F["data/progress.db"]
-    D --> G["Supabase PostgreSQL"]
+    D --> G["Pilvi: PostgreSQL"]
     E --> H["data/progress.json"]
 ```
 
@@ -78,11 +78,13 @@ Julkaisussa komponentit ovat erillisiä palveluita:
 
 ```mermaid
 graph LR
-    A["Selain"] --> B["Vercel: Next.js frontend"]
-    B --> C["Render: FastAPI backend"]
-    C --> D["Supabase: PostgreSQL"]
+    A["Selain"] --> B["Pilvi: Next.js frontend"]
+    B --> C["Pilvi: FastAPI backend"]
+    C --> D["Pilvi: PostgreSQL"]
     C --> E["content-modules: kurssien JSON"]
 ```
+
+Yllä oleva kuva on provider-neutral. Vaihtoehdossa A frontend on Vercelissä, backend Renderissä ja tietokanta Supabasessa. Vaihtoehdoissa B ja C samat roolit toteutetaan AWS:n tai Azuren palveluilla.
 
 Perustelut:
 
@@ -91,8 +93,9 @@ Perustelut:
 3. **Supabase** tarjoaa ilmaisen PostgreSQL-tietokannan, joka säilyy palvelimen uudelleenkäynnistysten yli.
 4. **SQLite** pitää paikallisen kehityksen nopeana eikä vaadi erillistä palvelinta.
 5. **JSON-varatie** mahdollistaa paluun vanhaan tallennukseen ilman koodimuutosta.
+6. **AWS ja Azure** ovat vaihtoehtoisia kohdealustoja, jos krediitit tai infra-oppiminen painavat enemmän kuin 0 euron pysyvyys.
 
-Renderin ilmainen web service sammuu käyttämättömyyden jälkeen. Ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Tämä on hyväksytty demo-rajoitus, ei virhe.
+Vaihtoehdossa A Renderin ilmainen web service sammuu käyttämättömyyden jälkeen. Ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Tämä on hyväksytty demo-rajoitus, ei virhe.
 
 ## 5. Tietomalli
 
@@ -194,11 +197,29 @@ Testit ajetaan kahtena ajona:
 
 PostgreSQL-testit ohitetaan (`skip`) silloin, kun ympäristömuuttujaa ei ole asetettu. Näin paikallinen kehittäjä voi ajaa nopean testisarjan ilman tietokantapalvelinta.
 
-Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docker-imageä ei työnnetä mihinkään rekisteriin tässä vaiheessa, koska Render voi rakentaa kuvan suoraan GitHub-repositoriosta.
+Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docker-imageä ei työnnetä mihinkään rekisteriin tässä vaiheessa, koska julkaisualusta voi rakentaa kuvan suoraan GitHub-repositoriosta.
 
-## 8. Julkaisuarkkitehtuuri
+## 8. Julkaisuarkkitehtuuri ja pilvivaihtoehdot
 
-### Palvelut ja ilmaistasot
+Sovelluksen julkaisukelpoiset osat pidetään pilvipalvelusta riippumattomina: backendistä rakennetaan Docker-kuva, konfiguraatio annetaan ympäristömuuttujilla ja tietokanta on PostgreSQL. Siksi sama toteutus voidaan viedä Verceliin ja Renderiin, AWS:ään tai Azureen ilman koodimuutoksia. Pilvikohtainen konfiguraatio tehdään vasta F9.6:ssa, kun julkaisutavoite on valittu.
+
+### 8.1 Vaihtoehtojen vertailu
+
+| Vaihtoehto | Frontend | Backend | Tietokanta | Kustannus | Työmäärä | Sopivuus |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| A: Vercel + Render + Supabase | Vercel Hobby | Render Free | Supabase Free | 0 € | Pieni | Ensisijainen demo |
+| B: AWS | Amplify Hosting tai S3 + CloudFront | App Runner tai ECS Fargate | RDS PostgreSQL | 100 $ krediitit, sen jälkeen laskutus | Suuri | Infra-oppiminen |
+| C: Azure | Static Web Apps tai Container Apps | Container Apps | Azure Database for PostgreSQL | 100 $ krediitit, sen jälkeen laskutus | Suuri | Azure-oppiminen |
+
+AWS:n ja Azuren 100 dollarin krediitit ovat **tilapäinen etu**, eivät pysyvästi ilmainen taso. Krediittien loputtua resursseista voidaan laskuttaa. Siksi ne sopivat opiskeluun ja määräaikaiseen demoon, eivät pitkäaikaiseen 0 euron ylläpitoon ilman kustannusvahtia.
+
+### 8.2 Suositus
+
+Ensisijainen julkaisutavoite on **vaihtoehto A**, koska se on halvin, nopein ja vaatii vähiten pilvi-infrastruktuurin osaamista. Se sopii F9:n demo-tavoitteeseen.
+
+Vaihtoehdot B ja C ovat perusteltuja silloin, kun tavoitteena on oppia AWS- tai Azure-ympäristöä tai kun krediitit halutaan käyttää hyödyksi. Silloin otetaan käyttöön budjettihälytys, resurssit merkitään tunnisteilla ja ne puretaan demon jälkeen. Koodi ja Docker-kuva pysyvät samoina kaikissa vaihtoehdoissa.
+
+### 8.3 Vaihtoehto A: Vercel + Render + Supabase
 
 | Palvelu | Rooli | Ilmaistaso | Rajoitus |
 | :--- | :--- | :--- | :--- |
@@ -207,7 +228,7 @@ Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docke
 | Supabase | PostgreSQL | Free | Tietokanta voi pysähtyä pitkän käyttämättömyyden jälkeen |
 | GitHub Actions | CI | Public repo | Julkisen repositorion minuutit ilmaisia |
 
-### Julkaisun kulku
+Julkaisun kulku:
 
 1. Supabase-projekti luodaan ja tietokannan yhteysosoite kopioidaan.
 2. Renderiin luodaan web service repositoriosta `render.yaml`-tiedoston avulla.
@@ -219,7 +240,43 @@ Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docke
 8. Ajetaan savutestiskripti julkaistua ympäristöä vasten.
 9. Kirjataan julkaisun versio, päivämäärä ja savutestin tulos.
 
-### Savutesti
+### 8.4 Vaihtoehto B: AWS
+
+| Palvelu | Rooli | Huomio |
+| :--- | :--- | :--- |
+| AWS Amplify Hosting | Next.js-frontend | Tukee SSR:ää; S3 + CloudFront vain, jos frontend viedään staattisena |
+| AWS App Runner | Docker-backend | Yksinkertaisin tapa ajaa FastAPI-konttia |
+| Amazon RDS for PostgreSQL | Tietokanta | Free tier on määräaikainen; varmista ehdot ennen käyttöönottoa |
+| AWS Budgets | Kustannusvahti | Hälytys esimerkiksi 1, 5 ja 10 dollarin kohdalla |
+
+AWS:n kuluriskit liittyvät erityisesti RDS-instanssiin, NAT Gateway -palveluun, kuormantasaajiin ja jatkuvasti käynnissä oleviin kontteihin. Demo pidetään mahdollisimman pienenä: yksi backend-kontti, yksi pieni tietokanta ja staattinen frontend, jos SSR ei ole välttämätön.
+
+### 8.5 Vaihtoehto C: Azure
+
+| Palvelu | Rooli | Huomio |
+| :--- | :--- | :--- |
+| Azure Static Web Apps | Next.js-frontend | Tarkista Next.js-tuen rajoitukset ennen julkaisua |
+| Azure Container Apps | Docker-backend | Skaalautuu nollaan, mutta voi silti laskuttaa vähimmäismäärän |
+| Azure Database for PostgreSQL | Tietokanta | Flexible Server; valitse pienin kehitystaso |
+| Azure Cost Management | Kustannusvahti | Budjetti ja hälytys ennen ensimmäistä julkaisua |
+
+Azuren edu on valmiiksi rakennettu ympäristöjen ja salaisuuksien hallinta. Haittana on suurempi määrä konfiguroitavia resursseja ja se, että ilmaisen tilin krediitit ovat määräaikaisia.
+
+### 8.6 Yhteinen toteutus kaikissa vaihtoehdoissa
+
+Riippumatta pilvestä käytössä ovat samat rakennuspalikat:
+
+1. Backend ajetaan Docker-kuvana ja kuuntelee ympäristömuuttujan `PORT` osoittamaa porttia.
+2. Tietokantayhteys annetaan muuttujalla `LEARNING_PLATFORM_DATABASE_URL`.
+3. Tallennustapa valitaan muuttujalla `LEARNING_PLATFORM_STORAGE=postgres`.
+4. CORS sallii vain julkaistun frontendin osoitteen.
+5. Terveystarkistus on `GET /api/health`.
+6. Savutesti ajetaan `scripts/smoke_test.py`-skriptillä.
+7. Salaisuudet annetaan vain pilvipalvelun ympäristömuuttujina.
+
+Näin F9.1–F9.5 voidaan toteuttaa ilman päätöstä pilvestä. Vasta F9.6:ssa valitaan A, B tai C ja tehdään kyseisen palvelun konfiguraatio.
+
+### 8.7 Savutesti
 
 Uusi tiedosto `scripts/smoke_test.py` käyttää vain Pythonin standardikirjastoa. Se ei vaadi asennettavia riippuvuuksia.
 
@@ -232,20 +289,21 @@ Skripti tarkistaa:
 
 Skripti ei kirjoita dataa, joten se voidaan ajaa tuotantoa vasten turvallisesti. Se palauttaa virhekoodin `1`, jos jokin tarkistus epäonnistuu.
 
-### Rollback
+### 8.8 Rollback
 
 Jos julkaisu epäonnistuu:
 
-1. Vercelissä palataan edelliseen onnistuneeseen deploymentiin.
-2. Renderissä palataan edelliseen imageen tai committiin.
+1. Frontendissä palataan edelliseen onnistuneeseen deploymentiin.
+2. Backendissä palataan edelliseen imageen tai committiin.
 3. Jos vika on tietokannassa, vaihdetaan `LEARNING_PLATFORM_STORAGE=json` ja käynnistetään backend uudelleen.
-4. Kirjataan vian syy ja korjaava toimenpide.
+4. AWS:ssä ja Azuressa tarkistetaan lisäksi, ettei epäonnistunut julkaisu jättänyt käyntiin laskutettavia resursseja.
+5. Kirjataan vian syy ja korjaava toimenpide.
 
 Tietokantaskeema on yhteensopiva taaksepäin: F9 ei poista sarakkeita eikä muuta olemassa olevien sarakkeiden merkitystä. Siksi vanha backend-versio voi lukea samaa tietokantaa.
 
 ## 9. Turvallisuus ja käyttöoikeudet
 
-1. Salaisuudet annetaan vain Renderin ja Vercelin ympäristömuuttujina.
+1. Salaisuudet annetaan vain julkaisualustan ympäristömuuttujina.
 2. Repositorioon ei lisätä `.env`-tiedostoa eikä tietokannan salasanaa.
 3. PostgreSQL-yhteys vaatii SSL:n.
 4. Backend ei paljasta health-vastauksessa salasanoja eikä yhteysosoitetta.
@@ -257,7 +315,7 @@ Koska tunnistautumista ei ole, kuka tahansa voi muuttaa jaettua edistymistä. T�
 
 ## 10. Kustannukset
 
-F9 pysyy 0 euron tavoitteessa.
+Ensisijainen tavoite on edelleen 0 euron infrastruktuuri. Vaihtoehto A pysyy siinä.
 
 1. Vercel Hobby on ilmainen.
 2. Renderin free web service on ilmainen.
@@ -266,7 +324,18 @@ F9 pysyy 0 euron tavoitteessa.
 5. Docker-kuva rakennetaan CI:ssä, ei erillisellä maksullisella palvelulla.
 6. Tietokanta sijaitsee Supabasessa, joten Render ei tarvitse maksullista levyä.
 
-Kustannusriski syntyy vain siitä, jos jokin palvelu muuttaa ilmaistasoaan tai vaatii maksutiedot. Silloin julkaisu siirretään toiseen ilmaiseen palveluun. Arkkitehtuuri on tarkoituksella yksinkertainen, jotta siirto on mahdollinen.
+AWS:n ja Azuren 100 dollarin krediitit eivät muuta pysyvää tavoitetta. Ne ovat määräaikainen opiskelu- ja demobudjetti. Kun krediitit loppuvat, resursseista voidaan laskuttaa normaalihinnaston mukaan.
+
+Kustannusvahdit otetaan käyttöön ennen B- tai C-vaihtoehdon julkaisua:
+
+1. Budjettihälytys 1, 5 ja 10 dollarin kohdalla.
+2. Kaikki resurssit merkitään tunnisteella `project=learning-platform` ja `environment=demo`.
+3. Vältetään NAT Gatewaytä, kuormantasaajia ja muita jatkuvasti laskutettavia taustaresursseja.
+4. Tietokanta pidetään pienimmässä kehityskoossa ja pysäytetään, kun demoa ei käytetä.
+5. Resurssit puretaan demon jälkeen tai siirretään takaisin vaihtoehtoon A.
+6. Ennen julkaisua tarkistetaan palvelun ajantasaiset ilmaistasoehdot, koska ne voivat muuttua.
+
+Kustannusriski syntyy siitä, että pilvipalvelu muuttaa ilmaistasoaan, krediitit loppuvat kesken demon tai jokin taustaresurssi jää käyntiin. Siksi jokainen B/C-julkaisu kirjataan erikseen ja sille asetetaan purkamispäivä.
 
 ## 11. Hyväksymiskriteerit
 
@@ -283,9 +352,10 @@ F9 on valmis, kun kaikki seuraavat ehdot täyttyvät.
 9. Docker-kuva rakentuu CI:ssä ja käynnistyy.
 10. Savutestiskripti toimii paikallista backendia vasten.
 11. Julkaisuohje, rollback-ohje ja ympäristömuuttujat on dokumentoitu.
-12. Pilvijulkaisu on tehty ja savutesti on kirjattu tuloksineen.
+12. Pilvijulkaisu on tehty valittuun vaihtoehtoon (A, B tai C) ja savutesti on kirjattu tuloksineen.
 13. `mkdocs build --strict` ja traceability menevät läpi.
 14. Kaikki muutokset on commitoitu ja CI on vihreä.
+15. Jos julkaisutavoite on B tai C, budjettihälytys ja resurssien purkusuunnitelma on dokumentoitu.
 
 Kohta 12 on manuaalinen, koska se vaatii käyttäjän pilvitilit ja salaisuudet. Jos tilit eivät ole käytettävissä, F9 voidaan päättää kohtaan 11 ja merkitä julkaisu erilliseksi avoimeksi tehtäväksi.
 
@@ -296,9 +366,9 @@ Kohta 12 on manuaalinen, koska se vaatii käyttäjän pilvitilit ja salaisuudet.
 | F9.1 | Tallennusrajapinta, SQLite-toteus ja skeema | `pytest`, API-testit |
 | F9.2 | JSON-migraatio, varatie ja migraatiokomento | Migraatiotestit, SHA-vertailu |
 | F9.3 | PostgreSQL-toteutus ja CI-palvelucontainer | PostgreSQL-testit CI:ssä |
-| F9.4 | Dockerfile, Render-konfiguraatio, Vercel-ohje ja savutesti | Docker-build, savutesti |
-| F9.5 | Julkaisuohje, rollback, versiointi ja dokumentaatio | `mkdocs build --strict` |
-| F9.6 | Manuaalinen pilvijulkaisu ja savutesti | Julkaistu demo, kirjattu tulos |
+| F9.4 | Dockerfile, provider-neutral julkaisukonfiguraatio ja savutesti | Docker-build, savutesti |
+| F9.5 | Julkaisuohjeet (A/B/C), rollback, versiointi ja dokumentaatio | `mkdocs build --strict` |
+| F9.6 | Valitun pilven julkaisu ja savutesti | Julkaistu demo, kirjattu tulos |
 
 Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. Näin vika paikantuu pieneen muutokseen eikä koko julkaisuketjuun.
 
@@ -309,11 +379,15 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 | Migraatio kadottaa dataa | Käyttäjän edistyminen katoaa | Varmuuskopio, validointi, transaktio, idempotentti import |
 | SQLite ja PostgreSQL käyttäytyvät eri tavoin | Testit menevät läpi vain toisella alustalla | Sama skeema ja samat testit molemmille |
 | Ilmaistaso sammuu | Ensimmäinen pyyntö hidastuu | Dokumentoidaan demo-rajoitus, ei käytetä tuotantoon |
-| Supabase-projekti pysähtyy | Tietokantayhteys epäonnistuu | Herätys ohjeistetaan; health kertoo tilan |
-| Renderin free service nollautuu | Ympäristömuuttujat katoavat | Julkaisuohje ja `render.yaml` versioidaan |
+| A: Supabase-projekti pysähtyy | Tietokantayhteys epäonnistuu | Herätys ohjeistetaan; health kertoo tilan |
+| A: Renderin free service nollautuu | Ympäristömuuttujat katoavat | Julkaisuohje ja `render.yaml` versioidaan |
 | Salaisuus päätyy repositorioon | Tietoturvavuoto | `.gitignore`, ympäristömuuttujat, salaisuuksien tarkistus |
 | Docker ei ole paikallisesti | Paketointia ei voi testata käsin | CI rakentaa kuvan jokaisesta muutoksesta |
 | Pilvitilit puuttuvat | Julkaisua ei voi tehdä | F9.6 merkitään manuaaliseksi; muu valmistelu tehdään loppuun |
+| AWS/Azure-krediitit loppuvat | Odottamaton lasku | Budjettihälytys, pienin resurssikoko, purkusuunnitelma |
+| Pilvipalvelun ilmaistaso muuttuu | Kustannus tai julkaisun estyminen | Ehdot tarkistetaan ennen julkaisua; A-vaihtoehto varalla |
+| AWS/Azure-konfiguraatio monimutkainen | Julkaisu viivästyy | Docker ja ympäristömuuttujat pidetään provider-neutral; vaiheittainen ohje |
+| Taustaresurssi jää käyntiin | Jatkuva laskutus | Tunnisteet, budjettihälytys ja erillinen purkuvaihe |
 | JSON-varatie ja tietokanta eriytyvät | Data näyttää erilaiselta | Yksi lähde kerrallaan, ei rinnakkaista kirjoitusta |
 
 ## 14. Dokumentaatiopäivitykset
@@ -322,7 +396,7 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 2. `docs/03-arkkitehtuuri/teknologiavalinnat.md`: SQLite, PostgreSQL ja julkaisupalvelut.
 3. `docs/05-testaus-ja-julkaisu/index.md`: F9:n testi- ja julkaisutulokset.
 4. `docs/05-testaus-ja-julkaisu/testitapaukset.md`: tallennuksen ja migraation testitapaukset.
-5. `docs/05-testaus-ja-julkaisu/julkaisu.md`: julkaisu- ja rollback-ohje.
+5. `docs/05-testaus-ja-julkaisu/julkaisu.md`: julkaisu- ja rollback-ohjeet vaihtoehdoille A, B ja C.
 6. `docs/06-opiskelu-ja-luennot/index.md`: osaamismatriisi ja tarkastuspiste.
 7. `docs/todo.md`: F9:n osavaiheet ja avoimet kohdat.
 8. Sovellusrepositorion `README.md`: tallennustavat, migraatio, Docker ja julkaisu.
@@ -330,7 +404,7 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Toteutusta ei ole vielä aloitettu.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. Toteutusta ei ole vielä aloitettu.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
@@ -339,7 +413,7 @@ Tämä suunnitelma laadittiin 3.12.2026. Toteutusta ei ole vielä aloitettu.
 | F9.3 PostgreSQL ja CI | ⚪ Odottaa | – |
 | F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
 | F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
-| F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen |
+| F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
 
 Ennen koodausta varmistetaan lähtötila: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Sen jälkeen aloitetaan F9.1:stä. Jokainen osavaihe hyväksytetään erikseen.
 
