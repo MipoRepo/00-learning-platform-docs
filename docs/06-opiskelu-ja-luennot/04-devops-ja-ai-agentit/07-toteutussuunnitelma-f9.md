@@ -1,0 +1,346 @@
+# Toteutussuunnitelma – Vaihe F9 (Julkaisu ja pysyvä tallennus)
+
+## 1. Tavoite
+
+F9 vie sovelluksen paikallisesta kehitysversiosta julkaistavaksi demoksi ja korvaa väliaikaisen JSON-tiedostoon perustuvan edistymisen tallennuksen oikealla tietokannalla. Tavoitteena on, että edistyminen säilyy palvelimen uudelleenkäynnistyksen ja uuden julkaisun yli.
+
+Vaiheessa on kaksi yhtä tärkeää osaa:
+
+1. **Pysyvä tallennus:** edistyminen tallennetaan tietokantaan, joka toimii sekä paikallisesti että pilvessä.
+2. **Julkaisu:** frontend ja backend viedään ilmaisiin pilvipalveluihin, ja julkaisu voidaan toistaa dokumentoidun ohjeen mukaan.
+
+Varsinainen pilveen vienti on viimeinen, manuaalinen osavaihe. Se vaatii käyttäjätilit ja salaisuudet, joita ei voi tallentaa repositorioon. Sitä ennen kaikki muu on toteutettavissa ja testattavissa tässä ympäristössä.
+
+Tavoite ei ole rakentaa tuotantotason monikäyttäjäpalvelua. F9 tuottaa **julkaistavan demon**, jossa on yksi jaettu käyttäjäprofiili. Monen käyttäjän tunnistautuminen ja käyttäjäkohtainen edistyminen kuuluvat versioon 3.0.
+
+## 2. Laajuus
+
+### Mukana
+
+1. Tallennuskerros, joka erottaa rajapintalogiikan tietokantatoteutuksesta.
+2. SQLite-toteutus paikalliseen kehitykseen ja testeihin.
+3. PostgreSQL-toteutus pilvijulkaisuun.
+4. Automaattinen migraatio olemassa olevasta `data/progress.json`-tiedostosta tietokantaan.
+5. JSON-toteutus varatienä, jotta vanhaan tallennukseen voi palata ongelmatilanteessa.
+6. Transaktiot ja yhtäaikaisten kirjoitusten käsittely.
+7. Docker-kuva backendille ja julkaisukonfiguraatio Renderiin.
+8. Frontendin julkaisukonfiguraatio Verceliin.
+9. Savutestiskripti julkaistua ympäristöä vasten.
+10. Julkaisuohje, rollback-ohje ja versiointi.
+11. CI-putken laajennus: PostgreSQL-integraatiotesti ja Docker-kuvan rakennus.
+12. Dokumentaation päivitys: arkkitehtuuri, tietomalli, testitapaukset, README ja TODO.
+
+### Ei mukana tässä vaiheessa
+
+1. Käyttäjätunnistus, salasanat ja monikäyttäjätuki.
+2. Käyttäjäkohtainen edistyminen ja profilien hallinta.
+3. Maksulliset pilvipalvelut, kiinteät kuukausikulut tai ajonaikainen AI-riippuvuus.
+4. Tietokannan hallintakäyttöliittymä.
+5. Automaattinen Continuous Deployment ilman ihmisen hyväksyntää.
+6. Mobiilisovellus.
+7. Visuaalinen regressiotestaus ja usean selaimen matrix.
+
+Yksi jaettu profiili on tietoinen rajaus. Julkinen demo näyttää saman edistymisen kaikille vierailijoille, joten demo ei sovellu oikeaan opetuskäyttöön ennen tunnistautumista.
+
+## 3. Nykytila ja lähtökohta
+
+F8:n jälkeen sovellus on MVP-valmis ja CI-putki on vihreä. Edistyminen tallennetaan edelleen `data/progress.json`-tiedostoon, ja julkaisu on tekemättä.
+
+| Osa-alue | Nykytila | Puute |
+| :--- | :--- | :--- |
+| Tallennus | `data/progress.json`, koko tiedosto luetaan ja kirjoitetaan kerralla | Ei transaktioita, ei tietokantaa, ei pysyvyyttä pilvessä |
+| Tallennusrajapinta | `read_progress_data` ja `write_progress_data` `main.py`-tiedostossa | Rajapintalogiikka ja tallennus ovat kytketty toisiinsa |
+| Migraatio | Ei migraatiota | Olemassa oleva edistyminen pitää siirtää käsin |
+| Backendin paketointi | Paikallinen `uvicorn`-komento | Ei Docker-kuvaa eikä julkaisukonfiguraatiota |
+| Frontendin julkaisu | Paikallinen `next dev` ja `next build` | Ei Vercel-konfiguraatiota eikä julkaisuohjetta |
+| Tietokanta | Ei tietokantaa | Pilvessä JSON-tiedosto katoaa uudelleenjulkaisussa |
+| Savutesti | Manuaalinen `GET /api/health` | Ei toistettavaa skriptiä |
+| CI | 5 jobia, SQLite puuttuu | Ei PostgreSQL-integraatiotestiä eikä Docker-buildia |
+
+Lähtötila varmistetaan ennen ensimmäistä koodimuutosta: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Lisäksi `data/progress.json`-tiedostosta otetaan SHA-256-tiiviste ja varmuuskopio.
+
+## 4. Arkkitehtuuri: tallennuskerros ja julkaisu
+
+Tallennus jaetaan kolmeen kerrokseen. Rajapintafunktiot eivät enää tiedä, onko tallennus JSON-tiedosto, SQLite vai PostgreSQL.
+
+```mermaid
+graph TD
+    A["FastAPI-reitit"] --> B["ProgressRepository-rajapinta"]
+    B --> C["SqliteProgressRepository"]
+    B --> D["PostgresProgressRepository"]
+    B --> E["JsonProgressRepository (varatie)"]
+    C --> F["data/progress.db"]
+    D --> G["Supabase PostgreSQL"]
+    E --> H["data/progress.json"]
+```
+
+Julkaisussa komponentit ovat erillisiä palveluita:
+
+```mermaid
+graph LR
+    A["Selain"] --> B["Vercel: Next.js frontend"]
+    B --> C["Render: FastAPI backend"]
+    C --> D["Supabase: PostgreSQL"]
+    C --> E["content-modules: kurssien JSON"]
+```
+
+Perustelut:
+
+1. **Vercel** sopii Next.js-sovellukselle ja tarjoaa ilmaisen Hobby-tason.
+2. **Render** ajaa Docker-kontissa olevan FastAPI-backendin ilmaisella web service -tasolla.
+3. **Supabase** tarjoaa ilmaisen PostgreSQL-tietokannan, joka säilyy palvelimen uudelleenkäynnistysten yli.
+4. **SQLite** pitää paikallisen kehityksen nopeana eikä vaadi erillistä palvelinta.
+5. **JSON-varatie** mahdollistaa paluun vanhaan tallennukseen ilman koodimuutosta.
+
+Renderin ilmainen web service sammuu käyttämättömyyden jälkeen. Ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Tämä on hyväksytty demo-rajoitus, ei virhe.
+
+## 5. Tietomalli
+
+Tietokannassa on kolme taulua. Prosenttiosuutta ei tallenneta, koska se voidaan laskea aina suoritettujen oppituntien ja kurssin kokonaismäärän perusteella.
+
+    preferences
+        id INTEGER PRIMARY KEY
+        ui_language TEXT NOT NULL
+        theme TEXT NOT NULL
+
+    courses
+        course_id TEXT PRIMARY KEY
+        preferred_course_language TEXT NOT NULL
+        last_accessed_lesson TEXT NULL
+
+    completed_lessons
+        course_id TEXT NOT NULL
+        lesson_id TEXT NOT NULL
+        completed_at TEXT NOT NULL
+        PRIMARY KEY (course_id, lesson_id)
+        FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+
+`preferences`-taulussa on täsmälleen yksi rivi (`id = 1`). Se säilyttää nykyisen `progress.json`-rakenteen yleiset asetukset, vaikka frontend tallentaa kielen ja teeman toistaiseksi selaimeen.
+
+`completed_lessons`-taulun yhdistetty pääavain estää saman oppitunnin merkitsemisen kahdesti. `completed_at` tallentaa UTC-ajan ISO 8601 -muodossa ja mahdollistaa myöhemmän aikajanan ilman skeemamuutosta.
+
+SQLite-tietokanta sijaitsee oletuksena polussa `data/progress.db`. PostgreSQL-yhteys muodostetaan ympäristömuuttujasta.
+
+## 6. Tallennusrajapinta ja migraatio
+
+Uusi tiedosto `backend/storage.py` sisältää rajapinnan ja toteutukset. Rajapinta määrittelee vähintään seuraavat operaatiot:
+
+1. `get_preferences()` palauttaa käyttöliittymän asetukset.
+2. `update_preferences(ui_language, theme)` tallentaa asetukset.
+3. `get_course_progress(course_id, default_language)` palauttaa kurssin edistymisen.
+4. `mark_completed(course_id, lesson_id)` merkitsee oppitunnin suoritetuksi.
+5. `unmark_completed(course_id, lesson_id)` poistaa suoritusmerkinnän.
+6. `import_from_json(path)` siirtää vanhan JSON-datan tietokantaan.
+7. `health()` kertoo tallennuksen tilan ja tietokantayhteyden.
+
+Reitit käyttävät jatkossa vain rajapintaa. Ne eivät avaa tiedostoa eivätkä kirjoita SQL:ää suoraan. Tämä pitää `main.py`-tiedoston lyhyenä ja tekee uusien tallennustapojen lisäämisestä hallittua.
+
+### Ympäristömuuttujat
+
+| Muuttuja | Oletusarvo | Tarkoitus |
+| :--- | :--- | :--- |
+| `LEARNING_PLATFORM_STORAGE` | `sqlite` | Tallennustapa: `sqlite`, `postgres` tai `json` |
+| `LEARNING_PLATFORM_DATA_DIR` | `data/` | SQLiten ja JSON-varmuuskopion hakemisto |
+| `LEARNING_PLATFORM_DATABASE_URL` | – | PostgreSQL-yhteys, esimerkiksi Supabase |
+| `LEARNING_PLATFORM_CORS_ORIGINS` | `http://localhost:3000,http://localhost:8000` | Sallitut selainten origin-osoitteet |
+
+PostgreSQL-yhteys vaatii SSL-asetuksen (`sslmode=require`). Salasana ei koskaan ole repositoriossa eikä oletusarvossa.
+
+### Migraation kulku
+
+1. Sovellus käynnistyy ja lukee tallennustavan.
+2. SQLite-tietokanta luodaan, jos sitä ei ole.
+3. Jos tietokanta on tyhjä ja `data/progress.json` on olemassa, tiedosto validoidaan Pydantic-mallilla.
+4. Validoidut kurssit, oppitunnit ja asetukset kirjoitetaan yhdessä transaktiossa.
+5. Alkuperäinen JSON jätetään paikalleen varmuuskopioksi.
+6. Migraatio kirjaa lokiin siirrettyjen kurssien ja oppituntien määrän.
+7. Jos migraatio epäonnistuu, transaktio perutaan eikä tietokantaan jää puolikasta dataa.
+
+Migraatio on idempotentti. Toinen käynnistys ei kopioi samoja rivejä uudelleen, koska taulujen pääavaimet estävät duplikaatit.
+
+Erillinen komento `python backend/migrate_progress.py` mahdollistaa migraation ajamisen käsin ennen julkaisua. Komento tulostaa yhteenvedon ja palauttaa virhekoodin, jos validointi epäonnistuu.
+
+### Varatie
+
+Jos tietokannassa havaitaan ongelma julkaisun jälkeen, tallennustapa voidaan vaihtaa takaisin JSON-tiedostoon asettamalla `LEARNING_PLATFORM_STORAGE=json`. Tämä ei vaadi uutta koodijulkaisua, vain ympäristömuuttujan muutoksen ja palvelun uudelleenkäynnistyksen. Varatienä toimiminen on yksi F9:n hyväksymiskriteereistä.
+
+## 7. PostgreSQL ja CI
+
+PostgreSQL-toteutus käyttää SQLAlchemy 2.0:n Core-rajapintaa ja `psycopg`-ajuria. Uudet riippuvuudet lisätään `backend/requirements.txt`-tiedostoon.
+
+SQLite ja PostgreSQL jakavat saman skeeman ja samat kyselyt. SQLAlchemy huolehtii eroista parametrien ja transaktioiden välillä. Erillistä ORM-mallikerrosta ei tarvita, koska tauluja on vain kolme.
+
+CI-putkeen lisätään PostgreSQL-palvelucontainer:
+
+    services:
+        postgres:
+            image: postgres:16
+            env:
+                POSTGRES_USER: test
+                POSTGRES_PASSWORD: test
+                POSTGRES_DB: learning_platform_test
+            ports:
+                - 5432:5432
+            options: >-
+                --health-cmd pg_isready
+                --health-interval 10s
+                --health-timeout 5s
+                --health-retries 5
+
+Testit ajetaan kahtena ajona:
+
+1. Oletusajo SQLite-tietokantaa vasten.
+2. PostgreSQL-ajo ympäristömuuttujalla `LEARNING_PLATFORM_TEST_DATABASE_URL`.
+
+PostgreSQL-testit ohitetaan (`skip`) silloin, kun ympäristömuuttujaa ei ole asetettu. Näin paikallinen kehittäjä voi ajaa nopean testisarjan ilman tietokantapalvelinta.
+
+Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docker-imageä ei työnnetä mihinkään rekisteriin tässä vaiheessa, koska Render voi rakentaa kuvan suoraan GitHub-repositoriosta.
+
+## 8. Julkaisuarkkitehtuuri
+
+### Palvelut ja ilmaistasot
+
+| Palvelu | Rooli | Ilmaistaso | Rajoitus |
+| :--- | :--- | :--- | :--- |
+| Vercel | Frontend | Hobby | Kaupallinen käyttö rajoitettu |
+| Render | Backend | Free web service | Sammuu käyttämättömyyden jälkeen |
+| Supabase | PostgreSQL | Free | Tietokanta voi pysähtyä pitkän käyttämättömyyden jälkeen |
+| GitHub Actions | CI | Public repo | Julkisen repositorion minuutit ilmaisia |
+
+### Julkaisun kulku
+
+1. Supabase-projekti luodaan ja tietokannan yhteysosoite kopioidaan.
+2. Renderiin luodaan web service repositoriosta `render.yaml`-tiedoston avulla.
+3. Renderiin asetetaan `LEARNING_PLATFORM_STORAGE=postgres`, `LEARNING_PLATFORM_DATABASE_URL` ja `LEARNING_PLATFORM_CORS_ORIGINS`.
+4. Backend julkaistaan ja `GET /api/health` tarkistetaan.
+5. Verceliin yhdistetään repositorion `frontend/`-hakemisto.
+6. Verceliin asetetaan `NEXT_PUBLIC_API_BASE_URL` osoittamaan Renderin backendin.
+7. Frontend julkaistaan ja CORS-asetus päivitetään vastaamaan Vercelin osoitetta.
+8. Ajetaan savutestiskripti julkaistua ympäristöä vasten.
+9. Kirjataan julkaisun versio, päivämäärä ja savutestin tulos.
+
+### Savutesti
+
+Uusi tiedosto `scripts/smoke_test.py` käyttää vain Pythonin standardikirjastoa. Se ei vaadi asennettavia riippuvuuksia.
+
+Skripti tarkistaa:
+
+1. `GET /api/health` palauttaa `200` ja tilan `ok`.
+2. `GET /api/courses` palauttaa vähintään yhden kurssin.
+3. `GET /api/progress/{course_id}` palauttaa validin rakenteen.
+4. Tallennustapa raportoidaan health-vastauksessa.
+
+Skripti ei kirjoita dataa, joten se voidaan ajaa tuotantoa vasten turvallisesti. Se palauttaa virhekoodin `1`, jos jokin tarkistus epäonnistuu.
+
+### Rollback
+
+Jos julkaisu epäonnistuu:
+
+1. Vercelissä palataan edelliseen onnistuneeseen deploymentiin.
+2. Renderissä palataan edelliseen imageen tai committiin.
+3. Jos vika on tietokannassa, vaihdetaan `LEARNING_PLATFORM_STORAGE=json` ja käynnistetään backend uudelleen.
+4. Kirjataan vian syy ja korjaava toimenpide.
+
+Tietokantaskeema on yhteensopiva taaksepäin: F9 ei poista sarakkeita eikä muuta olemassa olevien sarakkeiden merkitystä. Siksi vanha backend-versio voi lukea samaa tietokantaa.
+
+## 9. Turvallisuus ja käyttöoikeudet
+
+1. Salaisuudet annetaan vain Renderin ja Vercelin ympäristömuuttujina.
+2. Repositorioon ei lisätä `.env`-tiedostoa eikä tietokannan salasanaa.
+3. PostgreSQL-yhteys vaatii SSL:n.
+4. Backend ei paljasta health-vastauksessa salasanoja eikä yhteysosoitetta.
+5. CORS sallii vain tunnetut frontend-osoitteet.
+6. Julkinen demo ei sisällä henkilötietoja eikä tunnistautumista.
+7. Tietokantaan kirjoitetaan vain kurssitunnisteita ja oppituntitunnisteita, ei käyttäjän syöttämää tekstiä.
+
+Koska tunnistautumista ei ole, kuka tahansa voi muuttaa jaettua edistymistä. Tämä on hyväksytty demo-rajoitus ja kirjataan sekä README-tiedostoon että julkaisuohjeeseen.
+
+## 10. Kustannukset
+
+F9 pysyy 0 euron tavoitteessa.
+
+1. Vercel Hobby on ilmainen.
+2. Renderin free web service on ilmainen.
+3. Supabase Free -taso riittää yhden käyttäjän demoon.
+4. GitHub Actions on julkisessa repositoriossa ilmainen.
+5. Docker-kuva rakennetaan CI:ssä, ei erillisellä maksullisella palvelulla.
+6. Tietokanta sijaitsee Supabasessa, joten Render ei tarvitse maksullista levyä.
+
+Kustannusriski syntyy vain siitä, jos jokin palvelu muuttaa ilmaistasoaan tai vaatii maksutiedot. Silloin julkaisu siirretään toiseen ilmaiseen palveluun. Arkkitehtuuri on tarkoituksella yksinkertainen, jotta siirto on mahdollinen.
+
+## 11. Hyväksymiskriteerit
+
+F9 on valmis, kun kaikki seuraavat ehdot täyttyvät.
+
+1. Tallennusrajapinta on erotettu `main.py`-tiedostosta ja reitit käyttävät sitä.
+2. SQLite on paikallinen oletustallennus ja API käyttäytyy kuten ennen.
+3. PostgreSQL-toteutus toimii ja sen testit ajetaan CI:ssä.
+4. JSON-migraatio siirtää olemassa olevan edistymisen ja on idempotentti.
+5. JSON-varatie toimii ympäristömuuttujalla ilman koodimuutosta.
+6. Yhtäaikaiset kirjoitukset eivät katoa eivätkä riko tietokantaa.
+7. Kaikki vanhat 19 testiä ja uudet tallennustestit menevät läpi.
+8. `data/progress.json`-tiedoston SHA-256 ei muutu testiajon aikana.
+9. Docker-kuva rakentuu CI:ssä ja käynnistyy.
+10. Savutestiskripti toimii paikallista backendia vasten.
+11. Julkaisuohje, rollback-ohje ja ympäristömuuttujat on dokumentoitu.
+12. Pilvijulkaisu on tehty ja savutesti on kirjattu tuloksineen.
+13. `mkdocs build --strict` ja traceability menevät läpi.
+14. Kaikki muutokset on commitoitu ja CI on vihreä.
+
+Kohta 12 on manuaalinen, koska se vaatii käyttäjän pilvitilit ja salaisuudet. Jos tilit eivät ole käytettävissä, F9 voidaan päättää kohtaan 11 ja merkitä julkaisu erilliseksi avoimeksi tehtäväksi.
+
+## 12. Toteutusjärjestys
+
+| Osavaihe | Sisältö | Tarkistus |
+| :--- | :--- | :--- |
+| F9.1 | Tallennusrajapinta, SQLite-toteus ja skeema | `pytest`, API-testit |
+| F9.2 | JSON-migraatio, varatie ja migraatiokomento | Migraatiotestit, SHA-vertailu |
+| F9.3 | PostgreSQL-toteutus ja CI-palvelucontainer | PostgreSQL-testit CI:ssä |
+| F9.4 | Dockerfile, Render-konfiguraatio, Vercel-ohje ja savutesti | Docker-build, savutesti |
+| F9.5 | Julkaisuohje, rollback, versiointi ja dokumentaatio | `mkdocs build --strict` |
+| F9.6 | Manuaalinen pilvijulkaisu ja savutesti | Julkaistu demo, kirjattu tulos |
+
+Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. Näin vika paikantuu pieneen muutokseen eikä koko julkaisuketjuun.
+
+## 13. Riskit ja niiden hallinta
+
+| Riski | Vaikutus | Hallinta |
+| :--- | :--- | :--- |
+| Migraatio kadottaa dataa | Käyttäjän edistyminen katoaa | Varmuuskopio, validointi, transaktio, idempotentti import |
+| SQLite ja PostgreSQL käyttäytyvät eri tavoin | Testit menevät läpi vain toisella alustalla | Sama skeema ja samat testit molemmille |
+| Ilmaistaso sammuu | Ensimmäinen pyyntö hidastuu | Dokumentoidaan demo-rajoitus, ei käytetä tuotantoon |
+| Supabase-projekti pysähtyy | Tietokantayhteys epäonnistuu | Herätys ohjeistetaan; health kertoo tilan |
+| Renderin free service nollautuu | Ympäristömuuttujat katoavat | Julkaisuohje ja `render.yaml` versioidaan |
+| Salaisuus päätyy repositorioon | Tietoturvavuoto | `.gitignore`, ympäristömuuttujat, salaisuuksien tarkistus |
+| Docker ei ole paikallisesti | Paketointia ei voi testata käsin | CI rakentaa kuvan jokaisesta muutoksesta |
+| Pilvitilit puuttuvat | Julkaisua ei voi tehdä | F9.6 merkitään manuaaliseksi; muu valmistelu tehdään loppuun |
+| JSON-varatie ja tietokanta eriytyvät | Data näyttää erilaiselta | Yksi lähde kerrallaan, ei rinnakkaista kirjoitusta |
+
+## 14. Dokumentaatiopäivitykset
+
+1. `docs/03-arkkitehtuuri/tietomalli.md`: tietokantaskeema ja tallennuskerros.
+2. `docs/03-arkkitehtuuri/teknologiavalinnat.md`: SQLite, PostgreSQL ja julkaisupalvelut.
+3. `docs/05-testaus-ja-julkaisu/index.md`: F9:n testi- ja julkaisutulokset.
+4. `docs/05-testaus-ja-julkaisu/testitapaukset.md`: tallennuksen ja migraation testitapaukset.
+5. `docs/05-testaus-ja-julkaisu/julkaisu.md`: julkaisu- ja rollback-ohje.
+6. `docs/06-opiskelu-ja-luennot/index.md`: osaamismatriisi ja tarkastuspiste.
+7. `docs/todo.md`: F9:n osavaiheet ja avoimet kohdat.
+8. Sovellusrepositorion `README.md`: tallennustavat, migraatio, Docker ja julkaisu.
+9. `mkdocs.yml`: F9-suunnitelman ja julkaisuohjeen navigaatio.
+
+## 15. Tila ja seuraava askel
+
+Tämä suunnitelma laadittiin 3.12.2026. Toteutusta ei ole vielä aloitettu.
+
+| Osavaihe | Tila | Tulos |
+| :--- | :--- | :--- |
+| F9.1 Tallennusrajapinta ja SQLite | ⚪ Odottaa | – |
+| F9.2 JSON-migraatio ja varatie | ⚪ Odottaa | – |
+| F9.3 PostgreSQL ja CI | ⚪ Odottaa | – |
+| F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
+| F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
+| F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen |
+
+Ennen koodausta varmistetaan lähtötila: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Sen jälkeen aloitetaan F9.1:stä. Jokainen osavaihe hyväksytetään erikseen.
+
+Kun haluat aloittaa toteutuksen, vastaa **`jatka`**. Jos haluat muuttaa laajuutta, vastaa **`ei`** ja kerro, mikä kohta pitää muuttaa.
