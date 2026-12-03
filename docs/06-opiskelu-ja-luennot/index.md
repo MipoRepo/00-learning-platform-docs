@@ -55,11 +55,11 @@ Tilamerkinnät: 🟢 Hallussa / valmis, 🟡 Kesken, ⚪ Odottaa.
 
 ## Seuraava tarkastuspiste
 
-Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 27 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) ovat luentojen osalta valmiit ja odottavat kertausta. F8 on toteutettu: CI-putki kattaa backendin, frontendin, E2E- ja API-testit sekä koontijobin, ja julkaisuvalmius on dokumentoitu. F9.1 on toteutettu: tallennusrajapinta, SQLite-oletus, PostgreSQL-toteutus ja automaattinen JSON-tuonti. F9 jatkuu migraatiokomennolla ja varatien testeillä. Julkaisuvaihtoehdot ovat Vercel + Render + Supabase, AWS ja Azure.
+Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 42 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) ovat luentojen osalta valmiit ja odottavat kertausta. F8 on toteutettu: CI-putki kattaa backendin, frontendin, E2E- ja API-testit sekä koontijobin, ja julkaisuvalmius on dokumentoitu. F9.1 ja F9.2 on toteutettu: tallennusrajapinta, SQLite-oletus, PostgreSQL-toteutus, validoitu JSON-migraatio ja JSON-varatie. F9 jatkuu PostgreSQL-integraatiolla ja CI-lisäyksillä. Julkaisuvaihtoehdot ovat Vercel + Render + Supabase, AWS ja Azure.
 
 | Seuraava askel | Tiedosto | Tila |
 | :--- | :--- | :--- |
-| Testitapausten täydentäminen (TC-08…TC-13) ja uudet `pytest`-testit | `05-testaus-ja-julkaisu/testitapaukset.md`, `backend/tests/test_api.py` | 🟢 Valmis (27 testiä) |
+| Testitapausten täydentäminen (TC-08…TC-15) ja uudet `pytest`-testit | `05-testaus-ja-julkaisu/testitapaukset.md`, `backend/tests/` | 🟢 Valmis (42 testiä) |
 | Moduulin 3.1 luento (JavaScript & TypeScript) | `03-frontend-react-nextjs/01-javascript-ja-typescript-luento.md` | 🟢 Valmis |
 | Moduulin 3.2 luento (React-komponentit & tila) | `03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md` | 🟢 Valmis |
 | Moduulin 3.3 luento (Next.js & reititys) | `03-frontend-react-nextjs/03-nextjs-reititys-luento.md` | 🟢 Valmis |
@@ -72,7 +72,7 @@ Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, test
 | Moduulin 4.4 luento (Robot Framework) | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | 🟡 Luento valmis, kertaus odottaa |
 | Moduulin 4.5 luento (GitHub Actions & GitLab CI/CD) | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | 🟡 Luento valmis, kertaus odottaa |
 | F8-toteutussuunnitelma (CI-putki & julkaisuvalmius) | `04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md` | 🟢 Toteutus valmis (F8.1–F8.6) |
-| F9-toteutussuunnitelma (julkaisu & pysyvä tallennus) | `04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md` | 🟢 F9.1 valmis, F9.2–F9.6 odottavat |
+| F9-toteutussuunnitelma (julkaisu & pysyvä tallennus) | `04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md` | 🟢 F9.1–F9.2 valmiit, F9.3–F9.6 odottavat |
 | Frontendin toteutussuunnitelma (ennen koodausta) | `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md` | 🟢 Hyväksytty |
 | F0 – Projektin runko ja työkalut | `frontend/` | 🟢 Valmis |
 | F1 – Design system, layout, teema ja i18n-runko | `frontend/app/`, `frontend/components/`, `frontend/contexts/` | 🟢 Valmis |

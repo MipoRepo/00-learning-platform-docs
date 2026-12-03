@@ -347,7 +347,7 @@ F9 on valmis, kun kaikki seuraavat ehdot täyttyvät.
 4. JSON-migraatio siirtää olemassa olevan edistymisen ja on idempotentti.
 5. JSON-varatie toimii ympäristömuuttujalla ilman koodimuutosta.
 6. Yhtäaikaiset kirjoitukset eivät katoa eivätkä riko tietokantaa.
-7. Kaikki vanhat 19 testiä ja uudet tallennustestit menevät läpi.
+7. Kaikki aiemmat testit ja uudet tallennus- ja migraatiotestit menevät läpi.
 8. `data/progress.json`-tiedoston SHA-256 ei muutu testiajon aikana.
 9. Docker-kuva rakentuu CI:ssä ja käynnistyy.
 10. Savutestiskripti toimii paikallista backendia vasten.
@@ -404,12 +404,12 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1 toteutettiin 3.12.2026.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1 ja F9.2 toteutettiin 3.12.2026.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
 | F9.1 Tallennusrajapinta ja SQLite | 🟢 Valmis | `ProgressRepository`, SQLite/PostgreSQL-toteutus ja automaattinen JSON-tuonti; commit `f59ea28`, CI 5/5 |
-| F9.2 JSON-migraatio ja varatie | ⚪ Odottaa | – |
+| F9.2 JSON-migraatio ja varatie | 🟢 Valmis | Validoitu `migrate_progress.py`, varatien API-testi ja BOM-tuki; commit `bc1efd4`, CI 5/5 |
 | F9.3 PostgreSQL ja CI | ⚪ Odottaa | – |
 | F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
 | F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
@@ -429,7 +429,25 @@ Paikalliset tarkistukset:
 - `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
 - `data/progress.db` ei päätynyt versionhallintaan.
 
-CI-ajo `47047025616` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.2 viimeistelee migraatiokomennon, validoinnin ja varatien testit.
+CI-ajo `47047025616` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.2 viimeisteli migraatiokomennon, validoinnin ja varatien testit.
+
+### F9.2 toteutuksen todisteet
+
+F9.2 lisäsi `backend/migrate_progress.py`-komentotyökalun. Se validoi `data/progress.json`-tiedoston Pydantic-mallilla ennen tietokantayhteyden avaamista, tukee `--dry-run`-tilaa ja käyttää `auto_import=False`-asetusta, jotta komento voi itse kertoa migraation tuloksen.
+
+Migraatio on idempotentti. Jos `storage_meta`-taulussa on jo merkintä `json_import_completed`, komento ei muuta tietokantaa. Rikkinäinen JSON palauttaa virhekoodin `1` eikä kirjoita tietokantaan mitään. UTF-8 BOM hyväksytään, koska Windows-työkalut voivat lisätä sen tiedoston alkuun.
+
+JSON-varatie testataan API-tasolla: `LEARNING_PLATFORM_STORAGE=json` ohjaa edistymisen `data/progress.json`-tiedostoon, ei luo SQLite-tietokantaa ja raportoi health-vastauksessa tallennustavan `json`.
+
+Paikalliset tarkistukset:
+
+- `pytest` 42/42, joista 15 uutta migraatio- ja validointitestiä.
+- E2E 9/9 ja Newman 52/52 assertiota.
+- `lint`, `typecheck` ja `build` läpi.
+- `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
+- `data/progress.db` ei päätynyt versionhallintaan.
+
+CI-ajo `47048781911` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.3 ottaa käyttöön PostgreSQL-ajurin ja integraatiotestit CI:ssä.
 
 Ennen koodausta varmistetaan lähtötila: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Sen jälkeen aloitetaan F9.1:stä. Jokainen osavaihe hyväksytetään erikseen.
 

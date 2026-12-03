@@ -127,25 +127,64 @@ Jokainen oppitunti koostuu järjestetystä taulukosta (`blocks`), jossa jokaisel
 
 ---
 
-## 4. Käyttäjän edistymisen tallennusmalli (`progress.json` – MVP)
+## 4. Käyttäjän edistymisen tallennusmalli (F9)
 
-Paikallisessa MVP-versiossa edistyminen tallennetaan kevyeen JSON-tiedostoon:
+F9:ssä edistyminen siirrettiin JSON-tiedostosta tietokantaan. Paikallinen oletus on SQLite (`data/progress.db`) ja pilvijulkaisussa käytetään PostgreSQL:ää. JSON-tiedosto säilyy varatienä ja varmuuskopiona.
+
+### 4.1 Tietokantaskeema
+
+Tietokannassa on kolme taulua. Prosenttiosuutta ei tallenneta, koska se voidaan laskea suoritettujen oppituntien ja kurssin kokonaismäärän perusteella.
+
+    preferences
+        id INTEGER PRIMARY KEY
+        ui_language TEXT NOT NULL
+        theme TEXT NOT NULL
+
+    courses
+        course_id TEXT PRIMARY KEY
+        preferred_course_language TEXT NOT NULL
+        last_accessed_lesson TEXT NULL
+
+    completed_lessons
+        course_id TEXT NOT NULL
+        lesson_id TEXT NOT NULL
+        completed_at TEXT NOT NULL
+        PRIMARY KEY (course_id, lesson_id)
+        FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+
+`preferences`-taulussa on täsmälleen yksi rivi (`id = 1`). `completed_lessons`-taulun yhdistetty pääavain estää saman oppitunnin merkitsemisen kahdesti. `completed_at` tallentaa UTC-ajan ISO 8601 -muodossa.
+
+Skeema luodaan SQLAlchemy Core -rajapinnalla. SQLite ja PostgreSQL käyttävät samoja tauluja ja kyselyitä, joten tallennustavan vaihtaminen ei vaadi muutoksia reitteihin.
+
+### 4.2 JSON-varatie ja migraatio
+
+JSON-varatien rakenne säilyy yhteensopivana vanhan tiedoston kanssa:
 
 ```json
 {
-  "user_id": "local-user",
   "preferences": {
-    "theme": "light",
-    "ui_language": "fi"
+    "ui_language": "fi",
+    "theme": "light"
   },
   "courses": {
     "fast-english-b1-c2": {
-      "preferred_content_language": "fi",
+      "preferred_course_language": "fi",
       "completed_lessons": ["01-01"],
-      "last_accessed_lesson": "01-01",
-      "updated_at": "2026-11-21T01:33:00Z"
+      "last_accessed_lesson": "01-01"
     }
   }
 }
 ```
 
+Ensimmäisellä tietokantakäytöllä vanha `data/progress.json` validoidaan Pydantic-mallilla ja tuodaan automaattisesti, jos tietokanta on tyhjä. `storage_meta`-tauluun kirjataan merkintä `json_import_completed`, joten tuonti tapahtuu vain kerran.
+
+Migraatio voidaan ajaa myös käsin ennen julkaisua:
+
+```powershell
+.\venv\Scripts\python.exe backend\migrate_progress.py --dry-run
+.\venv\Scripts\python.exe backend\migrate_progress.py
+```
+
+Ensimmäinen komento validoi tiedoston ilman kirjoittamista. Jälkimmäinen siirtää datan tietokantaan ja tulostaa yhteenvedon. Jos validointi epäonnistuu, komento palauttaa virhekoodin `1` eikä kirjoita tietokantaan mitään.
+
+Tallennustapa valitaan ympäristömuuttujalla `LEARNING_PLATFORM_STORAGE`. Arvo `json` palauttaa vanhan tiedostotallennuksen ilman koodimuutosta. Tämä on tarkoitettu väliaikaiseksi varatieksi, ei rinnakkaiseksi tallennukseksi.

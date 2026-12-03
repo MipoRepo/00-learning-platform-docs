@@ -36,7 +36,7 @@ Lisäksi tarkistettiin näyttöleveydet 375, 768, 1024 ja 1440 pikseliä, konsol
 
 ## 2. Automaattiset yksikkö- ja skeematestit (`pytest`)
 
-Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostossa `backend/tests/test_api.py`.
+Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostoissa `backend/tests/test_api.py`, `backend/tests/test_storage.py` ja `backend/tests/test_migrate_progress.py`.
 
 | Tunniste | Liittyy vaatimukseen | Testin nimi | Kuvaus (`pytest`) | Tila |
 | :--- | :--- | :--- | :--- | :--- |
@@ -47,6 +47,7 @@ Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostossa `ba
 | **TC-12** | FR-04, FR-05 | **Edistymisen tallennus, idempotenssi ja poisto** | `test_get_progress_defaults_to_zero`, `test_progress_post_is_idempotent` ja `test_progress_delete` varmistavat alkutilan, tallennuksen, toistetun `POST`-pyynnön, erillisen `GET`-varmistuksen ja poiston. | 🟢 Toteutettu |
 | **TC-13** | NFR-01 | **CORS-asetuksen lukeminen ympäristömuuttujasta** | `test_cors_default_origins_include_localhost`, `test_cors_origins_are_trimmed` ja `test_cors_middleware_allows_localhost_origin` varmistavat oletusarvot, pilkulla erotetun listan siistimisen ja väliohjelmiston palauttaman `access-control-allow-origin`-otsakkeen. | 🟢 Toteutettu |
 | **TC-14** | FR-04, NFR-01 | **Tallennusrajapinta ja JSON-migraatio** | `test_storage.py` varmistaa SQLite-tuonnin olemassa olevasta JSONista, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien ja virheellisen tallennustavan. `test_sqlite_imports_existing_json_on_first_request` tarkistaa saman API-tason kautta. | 🟢 Toteutettu |
+| **TC-15** | FR-04, NFR-01 | **Migraatiokomento, validointi ja varatien API-testi** | `test_migrate_progress.py` varmistaa onnistuneen migraation, idempotenssin, `--dry-run`-tilan, puuttuvan tiedoston ja rikkinäisen JSONin virhekoodin. `test_storage.py` kattaa Pydantic-validoinnin ja UTF-8 BOM:n. `test_json_storage_fallback_writes_progress_json` varmistaa, että `LEARNING_PLATFORM_STORAGE=json` kirjoittaa JSON-tiedostoon eikä luo tietokantaa. | 🟢 Toteutettu |
 
 ---
 

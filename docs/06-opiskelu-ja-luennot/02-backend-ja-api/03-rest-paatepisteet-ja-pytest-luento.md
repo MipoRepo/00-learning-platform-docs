@@ -521,7 +521,9 @@ Alla on esimerkki terveystarkistuksen testistä:
 
 ### Projektin testisarja
 
-Testitiedosto `backend/tests/test_api.py` sisältää tällä hetkellä 19 testiä, jotka on jaettu aihealueisiin:
+Backendin testisarja koostuu kolmesta tiedostosta ja kattaa tällä hetkellä 42 testiä. `test_api.py` sisältää 21 rajapintatestiä, `test_storage.py` 15 tallennus- ja validointitestiä ja `test_migrate_progress.py` 6 migraatiokomennon testiä.
+
+Testit on jaettu aihealueisiin:
 
 1. Terveystarkistus, kurssilista ja CORS-asetus.
 2. Yksittäisen kurssin ja oppitunnin haku kielivalinnalla.
@@ -529,6 +531,8 @@ Testitiedosto `backend/tests/test_api.py` sisältää tällä hetkellä 19 testi
 4. Virhetilanteet: olematon kurssi, olematon oppitunti, tuntematon kieli sekä olemattomalle kurssille tai oppitunnille merkitty edistyminen.
 5. Edistymisen alkutila, tallennus, idempotenssi ja poisto.
 6. Prosenttilaskennan rajatapaukset.
+7. SQLite- ja JSON-tallennus, automaattinen JSON-tuonti ja varatie.
+8. JSON-datan validointi, UTF-8 BOM ja migraatiokomennon virhekoodit.
 
 Esimerkki kielivalinnan testistä:
 
