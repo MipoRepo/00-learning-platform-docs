@@ -521,7 +521,7 @@ Alla on esimerkki terveystarkistuksen testistä:
 
 ### Projektin testisarja
 
-Backendin testisarja koostuu kolmesta tiedostosta ja kattaa tällä hetkellä 42 testiä. `test_api.py` sisältää 21 rajapintatestiä, `test_storage.py` 15 tallennus- ja validointitestiä ja `test_migrate_progress.py` 6 migraatiokomennon testiä.
+Backendin testisarja koostuu neljästä tiedostosta ja kattaa tällä hetkellä 52 testiä. `test_api.py` sisältää 21 rajapintatestiä, `test_storage.py` 17 tallennus- ja validointitestiä, `test_migrate_progress.py` 6 migraatiokomennon testiä ja `test_postgres.py` 8 PostgreSQL-integraatiotestiä.
 
 Testit on jaettu aihealueisiin:
 

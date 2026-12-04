@@ -404,13 +404,13 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1 ja F9.2 toteutettiin 3.12.2026.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
 | F9.1 Tallennusrajapinta ja SQLite | 🟢 Valmis | `ProgressRepository`, SQLite/PostgreSQL-toteutus ja automaattinen JSON-tuonti; commit `f59ea28`, CI 5/5 |
 | F9.2 JSON-migraatio ja varatie | 🟢 Valmis | Validoitu `migrate_progress.py`, varatien API-testi ja BOM-tuki; commit `bc1efd4`, CI 5/5 |
-| F9.3 PostgreSQL ja CI | ⚪ Odottaa | – |
+| F9.3 PostgreSQL ja CI | 🟢 Valmis | `psycopg`-ajuri, URL-normalisointi, 8 integraatiotestiä ja `postgres:16`-palvelucontainer; commit `d0074c2`, CI 5/5 |
 | F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
 | F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
 | F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
@@ -447,8 +447,25 @@ Paikalliset tarkistukset:
 - `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
 - `data/progress.db` ei päätynyt versionhallintaan.
 
-CI-ajo `47048781911` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.3 ottaa käyttöön PostgreSQL-ajurin ja integraatiotestit CI:ssä.
+CI-ajo `47048781911` valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.3 otti käyttöön PostgreSQL-ajurin ja integraatiotestit CI:ssä.
 
-Ennen koodausta varmistetaan lähtötila: `pytest` 19/19, `lint`, `typecheck`, `build`, E2E 9/9 ja Newman 14/14. Sen jälkeen aloitetaan F9.1:stä. Jokainen osavaihe hyväksytetään erikseen.
+### F9.3 toteutuksen todisteet
 
-Kun haluat aloittaa toteutuksen, vastaa **`jatka`**. Jos haluat muuttaa laajuutta, vastaa **`ei`** ja kerro, mikä kohta pitää muuttaa.
+F9.3 otti käyttöön `psycopg`-ajurin ja PostgreSQL-integraatiotestit. `storage.py` sai `normalize_database_url`-apufunktion, joka muuntaa pilvipalvelun `postgres://`- ja `postgresql://`-osoitteet muotoon `postgresql+psycopg://`. Ilman tätä SQLAlchemy yrittäisi käyttää psycopg2-ajuria, jota ei ole asennettu.
+
+`backend/tests/test_postgres.py` sisältää kahdeksan integraatiotestiä: health-vastaus, ajurin valinta, merkintä ja poisto, tuntemattoman kurssin oletusarvot, JSON-migraatio, migraation idempotenssi, käyttöliittymän asetusten kierrätys ja `is_empty`-tilan vaihtuminen. Testit ohitetaan, jos `LEARNING_PLATFORM_TEST_DATABASE_URL` puuttuu, joten paikallinen nopea testisarja toimii ilman tietokantapalvelinta.
+
+CI:n backend-job sai `postgres:16`-palvelucontainerin ja erillisen vaiheen, joka ajaa PostgreSQL-testit ja tallentaa `pytest-postgres-report`-artefaktin. Näin PostgreSQL-validointi tapahtuu oikeaa palvelinta vasten jokaisessa ajossa.
+
+Paikalliset tarkistukset:
+
+- `pytest` 44/44 ja 8 ohitettua ilman testitietokantaa.
+- E2E 9/9 ja Newman 52/52 assertiota.
+- `lint`, `typecheck` ja `build` läpi.
+- `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
+- `data/progress.db` ei päätynyt versionhallintaan.
+- Paikallinen PostgreSQL puuttui (ei Dockeria eikä `psql`-komentoa), joten varsinainen PostgreSQL-validointi tapahtui CI:ssä.
+
+CI-ajo `47049917845` valmistui 5/5 jobilla vihreänä. Backend-jobin vaihe `Aja PostgreSQL-integraatiotestit` onnistui ja `pytest-postgres-report`-artefakti syntyi. Koko testisarja on nyt 52 testiä: 21 API-, 17 tallennus-, 6 migraatio- ja 8 PostgreSQL-testiä.
+
+Seuraavaksi F9.4 paketoi sovelluksen Dockerfileen, lisää toimittajariippumattoman julkaisukonfiguraation ja savutestin. F9.5 kirjoittaa julkaisuohjeen ja F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti.

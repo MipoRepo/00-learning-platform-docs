@@ -107,7 +107,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 
 | Job | Sisältö | Raportti |
 | :--- | :--- | :--- |
-| `Backend tests` | `pytest` 42 testiä | `pytest-report` |
+| `Backend tests` | `pytest` 52 testiä (44 + 8 PostgreSQL) | `pytest-report`, `pytest-postgres-report` |
 | `Frontend checks` | `lint`, `typecheck`, `build` | – |
 | `E2E tests` | Playwright 9 testiä, Chromium | `playwright-report` |
 | `API tests (Newman)` | Postman-kokoelma, 14 pyyntöä | `newman-report` |
@@ -126,6 +126,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 | `5e6086b` | `47044624597` | ✅ Kaikki viisi jobia, 19 pytest-testiä |
 | `f59ea28` | `47047025616` | ✅ Kaikki viisi jobia, 27 pytest-testiä, F9.1 |
 | `bc1efd4` | `47048781911` | ✅ Kaikki viisi jobia, 42 pytest-testiä, F9.2 |
+| `d0074c2` | `47049917845` | ✅ Kaikki viisi jobia, 52 pytest-testiä ja PostgreSQL-vaihe, F9.3 |
 | `ef47745` | `46908340667` | ❌ Tahallinen vika: `CI success` esti |
 
 Viimeisessä ajossa `ef47745` backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja `CI success` epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.
@@ -160,9 +161,9 @@ Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei o
 
 ### 6.6 Tunnetut rajoitukset
 
-Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen ja F9.2 validoidun JSON-migraation. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.3 ja F9.6.
+Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, F9.2 validoidun JSON-migraation ja F9.3 PostgreSQL-integraatiotestit CI:hen. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.4–F9.6.
 
-### 6.7 Tallennuskerroksen ja migraation testit (F9.1–F9.2)
+### 6.7 Tallennuskerroksen, migraation ja PostgreSQL:n testit (F9.1–F9.3)
 
 F9.1 erotti tallennuksen rajapintalogiikasta. `backend/storage.py` sisältää `ProgressRepository`-rajapinnan ja kolme toteutusta: SQLite, PostgreSQL ja JSON. `main.py` avaa tallennuksen vasta ensimmäisellä pyynnöllä, joten testit voivat vaihtaa datahakemiston turvallisesti.
 
@@ -172,19 +173,22 @@ F9.2 lisäsi `backend/migrate_progress.py`-komentotyökalun. Se validoi JSON-dat
 
 JSON-varatie testataan myös API-tasolla: `LEARNING_PLATFORM_STORAGE=json` ohjaa edistymisen `data/progress.json`-tiedostoon, ei luo SQLite-tietokantaa ja raportoi health-vastauksessa tallennustavan `json`.
 
+F9.3 lisäsi `psycopg`-ajurin ja `normalize_database_url`-apufunktion, joka muuntaa pilvipalvelun `postgresql://`-osoitteen muotoon `postgresql+psycopg://`. `backend/tests/test_postgres.py` sisältää kahdeksan integraatiotestiä, jotka ohitetaan ilman `LEARNING_PLATFORM_TEST_DATABASE_URL`-muuttujaa. CI:n backend-job käynnistää `postgres:16`-palvelucontainerin ja ajaa testit oikeaa PostgreSQL:ää vasten.
+
 | Tarkistus | Tulos |
 | :--- | :--- |
-| `pytest` | ✅ 42/42, joista 15 uutta migraatio- ja validointitestiä |
+| `pytest` | ✅ 52 testiä: 21 API, 17 tallennus, 6 migraatio, 8 PostgreSQL |
+| Paikallinen ajo ilman testitietokantaa | ✅ 44/44, 8 ohitettua |
 | E2E | ✅ 9/9 |
 | Newman | ✅ 52/52 assertiota |
 | `lint`, `typecheck`, `build` | ✅ Läpi |
 | `data/progress.json` SHA-256 | ✅ `C727E61B…4517A4`, ei muutosta |
 | `data/progress.db` versionhallinnassa | ✅ Ei ole |
 
-Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien, virheellisen tallennustavan, rikkinäisen JSONin, väärän rakenteen, BOM-merkinnän ja migraatiokomennon virhekoodit. Seuraava vaihe F9.3 lisää PostgreSQL-integraation ja CI-palvelucontainerin.
+Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien, virheellisen tallennustavan, rikkinäisen JSONin, väärän rakenteen, BOM-merkinnän, migraatiokomennon virhekoodit ja PostgreSQL:n vastaavat operaatiot. Seuraava vaihe F9.4 paketoi sovelluksen Dockerfileen ja lisää savutestin.
 
 ---
 
 ## 7. Dokumentaation osat
 
-* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-15` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
+* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-16` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.

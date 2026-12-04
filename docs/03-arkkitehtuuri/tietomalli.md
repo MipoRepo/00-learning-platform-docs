@@ -154,7 +154,7 @@ Tietokannassa on kolme taulua. Prosenttiosuutta ei tallenneta, koska se voidaan 
 
 `preferences`-taulussa on täsmälleen yksi rivi (`id = 1`). `completed_lessons`-taulun yhdistetty pääavain estää saman oppitunnin merkitsemisen kahdesti. `completed_at` tallentaa UTC-ajan ISO 8601 -muodossa.
 
-Skeema luodaan SQLAlchemy Core -rajapinnalla. SQLite ja PostgreSQL käyttävät samoja tauluja ja kyselyitä, joten tallennustavan vaihtaminen ei vaadi muutoksia reitteihin.
+Skeema luodaan SQLAlchemy Core -rajapinnalla. SQLite ja PostgreSQL käyttävät samoja tauluja ja kyselyitä, joten tallennustavan vaihtaminen ei vaadi muutoksia reitteihin. PostgreSQL-yhteys käyttää `psycopg`-ajuria, ja CI ajaa integraatiotestit `postgres:16`-palvelucontainerilla.
 
 ### 4.2 JSON-varatie ja migraatio
 
