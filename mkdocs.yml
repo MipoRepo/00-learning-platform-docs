@@ -19,12 +19,15 @@ theme:
         name: Vaihda vaaleaan tilaan
   features:
     - navigation.tabs
-    - navigation.sections
+    - navigation.tabs.sticky
     - navigation.indexes
     - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - pymdownx.superfences:
@@ -91,4 +94,8 @@ nav:
         - "4.5 GitHub Actions & GitLab CI/CD": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.md
         - "4.5b Toteutussuunnitelma (F8)": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md
         - "4.5c Toteutussuunnitelma (F9)": 06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md
+  - 7. Käyttö ja asennus:
+      - 07-kaytto-ja-asennus/index.md
+      - Asennus: 07-kaytto-ja-asennus/asennus.md
+      - Käyttö: 07-kaytto-ja-asennus/kaytto.md
 

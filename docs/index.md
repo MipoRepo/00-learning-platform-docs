@@ -35,6 +35,7 @@ Projekti on jaettu kahteen itsenäiseen Git-repositorioon:
 | **Vaihe 4** | **Käyttöliittymä ja UX** (Rautalankamallit & käyttäjäpolut) | 🟢 Valmis | [4. Käyttöliittymä ja UX](04-kayttoliittyma-ux/index.md) |
 | **Vaihe 5** | **Testaus ja julkaisu** (Laadunvarmistus & testitapaukset) | 🟢 Valmis | [5. Testaus ja julkaisu](05-testaus-ja-julkaisu/index.md) |
 | **Vaihe 6** | **Sovelluskehitys (`00-learning-platform-app`)** | 🟢 Valmis | Backend v0.2.0 ja 16 `pytest`-testiä; moduulit 3.1–3.4 luennoitu; frontend F0–F6 valmis (QA, Lighthouse 97–98 / 100 / 100 / 100 ja käynnistysohjeet). Julkaisu pilveen on jatkokehitystä |
+| **Vaihe 7** | **Käyttö ja asennus** (Asennusohje ja käyttöopas) | 🟢 Valmis | [7. Käyttö ja asennus](07-kaytto-ja-asennus/index.md) |
 
 ---
 

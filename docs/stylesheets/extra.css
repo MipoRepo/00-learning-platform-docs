@@ -1,0 +1,56 @@
+/* Kiinteä alatunnisteen selauspalkki.
+   Edellinen- ja seuraava-nuolet pysyvät aina näkyvissä sivun alareunassa,
+   joten pitkässä dokumentissa ei tarvitse vierittää koko sivua alaspäin. */
+.md-footer__inner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  max-width: none;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  background-color: var(--md-footer-bg-color);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Pienennetään palkin pystysuuntaista korkeutta. */
+.md-footer__inner .md-footer__link {
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0.1rem 0.4rem;
+}
+
+.md-footer__inner .md-footer__title {
+  margin-bottom: 0;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+}
+
+.md-footer__inner .md-footer__button {
+  margin: 0;
+  padding: 0.2rem;
+}
+
+.md-footer__inner .md-footer__direction {
+  font-size: 0.55rem;
+}
+
+/* Varataan tilaa kiinteälle palkille, ettei se peitä sivun viimeistä sisältöä. */
+.md-main {
+  padding-bottom: 2.8rem;
+}
+
+.md-footer-meta {
+  padding-bottom: 3rem;
+}
+
+/* Tulostuksessa palkki ei ole kiinteä. */
+@media print {
+  .md-footer__inner {
+    position: static;
+    box-shadow: none;
+  }
+}
