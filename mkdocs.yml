@@ -57,6 +57,7 @@ nav:
       - 03-arkkitehtuuri/index.md
       - Teknologiavalinnat: 03-arkkitehtuuri/teknologiavalinnat.md
       - Tietomalli: 03-arkkitehtuuri/tietomalli.md
+      - Sisällön luonti: 03-arkkitehtuuri/sisallon-luonti.md
   - 4. Käyttöliittymä ja UX:
       - 04-kayttoliittyma-ux/index.md
       - Rautalankamallit (Wireframes): 04-kayttoliittyma-ux/rautalankamallit.md

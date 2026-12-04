@@ -51,3 +51,4 @@ Tämä osio kuvaa universaalin oppimisalustan (`00-learning-platform-app`) tekni
 
 * **[Teknologiavalinnat (Tech Stack)](teknologiavalinnat.md):** Valitut ohjelmointikielet, kehykset ja kirjastot perusteluineen (työelämärelevanssi, kustannustehokkuus ja oppimispolku).
 * **[Tietomalli (Data Model & Schema)](tietomalli.md):** Kurssien, moduulien ja lohkopohjaisten oppituntien tarkka JSON-rakenne sekä AI-agenttien alustusstandardi.
+* **[Sisällön luonti (Content Authoring)](sisallon-luonti.md):** Käytännön ohje, promptipohjat, JSON-mallit ja tarkistuslista uuden oppitunnin tai kurssin tekemiseen.

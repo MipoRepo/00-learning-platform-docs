@@ -425,3 +425,5 @@ Tässä luennossa opimme seuraavat asiat:
 AI-skeemojen ja agenttien perusta on nyt hallussa: tiedämme, miten malli rajataan skeemalla, miten luonnos validoidaan ja miten ihminen pidetään mukana hyväksynnässä.
 
 Seuraavaksi siirrymme moduuliin 4.2 eli API-testaukseen Postmanilla. Siinä opimme testaamaan FastAPI-rajapinnan reittejä systemaattisesti ja viemään samat pyynnöt osaksi CI-putkea. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.
+
+Käytännön prompti- ja JSON-pohjat sekä tarkistuslista ovat ohjeessa [Sisällön luonti](../../03-arkkitehtuuri/sisallon-luonti.md).
