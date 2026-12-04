@@ -404,14 +404,14 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026 ja F9.4 4.12.2026.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
 | F9.1 Tallennusrajapinta ja SQLite | 🟢 Valmis | `ProgressRepository`, SQLite/PostgreSQL-toteutus ja automaattinen JSON-tuonti; commit `f59ea28`, CI 5/5 |
 | F9.2 JSON-migraatio ja varatie | 🟢 Valmis | Validoitu `migrate_progress.py`, varatien API-testi ja BOM-tuki; commit `bc1efd4`, CI 5/5 |
 | F9.3 PostgreSQL ja CI | 🟢 Valmis | `psycopg`-ajuri, URL-normalisointi, 8 integraatiotestiä ja `postgres:16`-palvelucontainer; commit `d0074c2`, CI 5/5 |
-| F9.4 Paketointi ja julkaisukonfiguraatio | ⚪ Odottaa | – |
+| F9.4 Paketointi ja julkaisukonfiguraatio | 🟢 Valmis | `Dockerfile`, `render.yaml`, `.env.example`, `.dockerignore` ja savutesti; commit `5f463f7`, CI 5/5 (ajo `47242860595`) |
 | F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
 | F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
 
@@ -468,4 +468,26 @@ Paikalliset tarkistukset:
 
 CI-ajo `47049917845` valmistui 5/5 jobilla vihreänä. Backend-jobin vaihe `Aja PostgreSQL-integraatiotestit` onnistui ja `pytest-postgres-report`-artefakti syntyi. Koko testisarja on nyt 52 testiä: 21 API-, 17 tallennus-, 6 migraatio- ja 8 PostgreSQL-testiä.
 
-Seuraavaksi F9.4 paketoi sovelluksen Dockerfileen, lisää toimittajariippumattoman julkaisukonfiguraation ja savutestin. F9.5 kirjoittaa julkaisuohjeen ja F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti.
+### F9.4 toteutuksen todisteet
+
+F9.4 paketoi backendin Docker-kuvaksi ja lisäsi toimittajariippumattoman julkaisukonfiguraation. `Dockerfile` käyttää `python:3.11-slim`-kuvaa, asentaa riippuvuudet `backend/requirements.txt`-tiedostosta ja kopioi `backend/`- sekä `content-modules/`-hakemistot. Kuvaa ei ajeta juurikäyttäjänä, ja se käynnistyy ympäristömuuttujan `PORT` osoittamaan porttiin. Terveystarkistus käyttää `/api/health`-reittiä.
+
+`render.yaml` sisältää Renderin blueprintin, joka käyttää samaa Dockerfileä. Tietokantayhteys ja CORS-osoite kysytään palvelua luotaessa (`sync: false`), joten salaisuudet eivät päädy repositorioon. `.env.example` dokumentoi kaikki ympäristömuuttujat, ja `.dockerignore` pitää build-kontekstin pienenä.
+
+`scripts/smoke_test.py` tarkistaa health-, kurssilista- ja edistymisreitit pelkällä Pythonin standardikirjastolla. Se ei kirjoita dataa ja palauttaa virhekoodin `1`, jos jokin tarkistus epäonnistuu. `--wait`-valitsimella voidaan odottaa ilmaisten pilvipalvelujen hidasta käynnistymistä.
+
+CI:n backend-job rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin oikeaa konttia vasten.
+
+Paikalliset tarkistukset:
+
+- `pytest` 44/44 ja 8 ohitettua ilman testitietokantaa.
+- E2E 9/9 ja Newman 52/52 assertiota.
+- `lint`, `typecheck` ja `build` läpi.
+- Savutesti paikallista backendia vasten: health, kurssilista ja edistyminen OK; virhepolku palautti virhekoodin `1`.
+- `actionlint` hyväksyi `.github/workflows/ci.yml`-tiedoston.
+- `data/progress.json` SHA256 pysyi samana: `C727E61B...4517A4`.
+- Paikallinen Docker puuttui, joten Docker-build ja kontin savutesti validoitiin CI:ssä.
+
+CI-ajo `47242860595` (commit `22d49a5`) valmistui 5/5 jobilla vihreänä. Backend-jobin Docker-build ja savutesti onnistuivat. GitHub Actions -palvelussa oli samaan aikaan hetkellinen häiriö, minkä vuoksi ensimmäiset ajot peruuntuivat; lopullinen vihreä ajo tehtiin häiriön väistyttyä.
+
+Seuraavaksi F9.5 kirjoittaa julkaisuohjeen, rollback-ohjeen ja ympäristömuuttujien kuvauksen. F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti.

@@ -36,7 +36,7 @@ Lisäksi tarkistettiin näyttöleveydet 375, 768, 1024 ja 1440 pikseliä, konsol
 
 ## 2. Automaattiset yksikkö- ja skeematestit (`pytest`)
 
-Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostoissa `backend/tests/test_api.py`, `backend/tests/test_storage.py` ja `backend/tests/test_migrate_progress.py`.
+Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostoissa `backend/tests/test_api.py`, `backend/tests/test_storage.py`, `backend/tests/test_migrate_progress.py` ja `backend/tests/test_postgres.py`.
 
 | Tunniste | Liittyy vaatimukseen | Testin nimi | Kuvaus (`pytest`) | Tila |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,6 +49,7 @@ Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostoissa `b
 | **TC-14** | FR-04, NFR-01 | **Tallennusrajapinta ja JSON-migraatio** | `test_storage.py` varmistaa SQLite-tuonnin olemassa olevasta JSONista, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien ja virheellisen tallennustavan. `test_sqlite_imports_existing_json_on_first_request` tarkistaa saman API-tason kautta. | 🟢 Toteutettu |
 | **TC-15** | FR-04, NFR-01 | **Migraatiokomento, validointi ja varatien API-testi** | `test_migrate_progress.py` varmistaa onnistuneen migraation, idempotenssin, `--dry-run`-tilan, puuttuvan tiedoston ja rikkinäisen JSONin virhekoodin. `test_storage.py` kattaa Pydantic-validoinnin ja UTF-8 BOM:n. `test_json_storage_fallback_writes_progress_json` varmistaa, että `LEARNING_PLATFORM_STORAGE=json` kirjoittaa JSON-tiedostoon eikä luo tietokantaa. | 🟢 Toteutettu |
 | **TC-16** | FR-04, NFR-01 | **PostgreSQL-integraatio ja ajurin normalisointi** | `test_postgres.py` varmistaa health-vastauksen, `psycopg`-ajurin valinnan, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-migraation, migraation idempotenssin, asetusten kierrätyksen ja `is_empty`-tilan. `test_storage.py` testaa `postgres://`- ja `postgresql://`-osoitteiden normalisoinnin. Testit ohitetaan ilman `LEARNING_PLATFORM_TEST_DATABASE_URL`-muuttujaa ja ajetaan CI:ssä `postgres:16`-palvelucontainerilla. | 🟢 Toteutettu |
+| **TC-17** | NFR-01, NFR-04 | **Docker-paketointi ja julkaisun savutesti** | `Dockerfile` rakentaa backendistä ajokelpoisen kuvan, joka ei aja juurikäyttäjänä ja käynnistyy `PORT`-ympäristömuuttujan porttiin. `scripts/smoke_test.py` tarkistaa health-, kurssilista- ja edistymisreitit standardikirjastolla ja palauttaa virhekoodin `1` virheestä. CI:n backend-job rakentaa kuvan, käynnistää kontin ja ajaa savutestin. | 🟢 Toteutettu |
 
 ---
 
@@ -107,7 +108,9 @@ Backendin testit ajetaan sovellusrepositorion juuresta komennolla:
 
 Odotettu tulos tällä hetkellä:
 
-    19 passed
+    44 passed, 8 skipped
+
+Kahdeksan PostgreSQL-testiä ohitetaan, jos `LEARNING_PLATFORM_TEST_DATABASE_URL` ei ole asetettu. CI:ssä ne ajetaan `postgres:16`-palvelucontainerilla, jolloin koko sarja on 52 testiä.
 
 Testit käyttävät `pytest`-kirjaston `tmp_path`-fixturea, joten ne eivät muuta oikeaa `data/progress.json`-tiedostoa. Jokainen edistymistä käsittelevä testi saa oman väliaikaisen tiedostonsa.
 
@@ -117,6 +120,6 @@ E2E-testit ajetaan `frontend`-kansiosta komennolla `npm run test:e2e`. API-testi
 
 ## 6. Seuraavat testit
 
-Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3. F8-vaiheessa rajapinnan testit siirrettiin Postman-kokoelmaan ja CI-putkeen.
+Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3. F8-vaiheessa rajapinnan testit siirrettiin Postman-kokoelmaan ja CI-putkeen. F9.4 lisäsi Docker-paketoinnin ja julkaisun savutestin (TC-17), jotka ajetaan CI:ssä osana backend-jobia.
 
-Seuraavaksi E2E-testejä kannattaa laajentaa backendin virhetilanteisiin (backend ei vastaa), mobiilinäkymään sekä visuaaliseen regressiotestaukseen. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi `progress.json`-tiedostoon.
+Seuraavaksi E2E-testejä kannattaa laajentaa backendin virhetilanteisiin (backend ei vastaa), mobiilinäkymään sekä visuaaliseen regressiotestaukseen. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi tietokantaan.

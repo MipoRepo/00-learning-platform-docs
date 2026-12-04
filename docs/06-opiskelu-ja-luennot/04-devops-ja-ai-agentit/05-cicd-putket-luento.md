@@ -359,7 +359,7 @@ GitHub Actionsissa ympäristöt määritellään `environment`-avainsanalla. Ymp
         steps:
             - run: echo "Julkaise tähän"
 
-Tässä projektissa varsinainen pilvijulkaisu on vielä tekemättä. Suunnitelma on viedä frontend Verceliin ja backend Renderiin tai vastaavaan ilmaiseen palveluun. Silloin putki voi julkaista preview-version jokaisesta pull requestista ja tuotantoversion vasta hyväksynnän jälkeen.
+Tässä projektissa varsinainen pilvijulkaisu on vielä tekemättä. Suunnitelma on viedä frontend Verceliin ja backend Renderiin tai vastaavaan ilmaiseen palveluun. F9.4 valmisteli tätä paketoimalla backendin Docker-kuvaksi ja lisäämällä savutestin, jonka CI ajaa käynnistettyä konttia vasten. Silloin putki voi julkaista preview-version jokaisesta pull requestista ja tuotantoversion vasta hyväksynnän jälkeen.
 
 Julkaisuun liittyy aina **rollback**-suunnitelma. Jos uusi versio rikkoo sovelluksen, pitää pystyä palaamaan edelliseen. Yksinkertaisin tapa on säilyttää edellinen onnistunut build artefaktina ja dokumentoida, miten se otetaan uudelleen käyttöön.
 

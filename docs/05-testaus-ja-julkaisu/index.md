@@ -107,7 +107,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 
 | Job | Sisältö | Raportti |
 | :--- | :--- | :--- |
-| `Backend tests` | `pytest` 52 testiä (44 + 8 PostgreSQL) | `pytest-report`, `pytest-postgres-report` |
+| `Backend tests` | `pytest` 52 testiä (44 + 8 PostgreSQL), Docker-build ja savutesti | `pytest-report`, `pytest-postgres-report` |
 | `Frontend checks` | `lint`, `typecheck`, `build` | – |
 | `E2E tests` | Playwright 9 testiä, Chromium | `playwright-report` |
 | `API tests (Newman)` | Postman-kokoelma, 14 pyyntöä | `newman-report` |
@@ -127,6 +127,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 | `f59ea28` | `47047025616` | ✅ Kaikki viisi jobia, 27 pytest-testiä, F9.1 |
 | `bc1efd4` | `47048781911` | ✅ Kaikki viisi jobia, 42 pytest-testiä, F9.2 |
 | `d0074c2` | `47049917845` | ✅ Kaikki viisi jobia, 52 pytest-testiä ja PostgreSQL-vaihe, F9.3 |
+| `22d49a5` | `47242860595` | ✅ Kaikki viisi jobia, Docker-build ja savutesti, F9.4 |
 | `ef47745` | `46908340667` | ❌ Tahallinen vika: `CI success` esti |
 
 Viimeisessä ajossa `ef47745` backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja `CI success` epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.
@@ -161,7 +162,7 @@ Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei o
 
 ### 6.6 Tunnetut rajoitukset
 
-Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, F9.2 validoidun JSON-migraation ja F9.3 PostgreSQL-integraatiotestit CI:hen. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.4–F9.6.
+Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, F9.2 validoidun JSON-migraation, F9.3 PostgreSQL-integraatiotestit CI:hen ja F9.4 Docker-paketoinnin sekä savutestin. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.5–F9.6.
 
 ### 6.7 Tallennuskerroksen, migraation ja PostgreSQL:n testit (F9.1–F9.3)
 
@@ -185,10 +186,34 @@ F9.3 lisäsi `psycopg`-ajurin ja `normalize_database_url`-apufunktion, joka muun
 | `data/progress.json` SHA-256 | ✅ `C727E61B…4517A4`, ei muutosta |
 | `data/progress.db` versionhallinnassa | ✅ Ei ole |
 
-Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien, virheellisen tallennustavan, rikkinäisen JSONin, väärän rakenteen, BOM-merkinnän, migraatiokomennon virhekoodit ja PostgreSQL:n vastaavat operaatiot. Seuraava vaihe F9.4 paketoi sovelluksen Dockerfileen ja lisää savutestin.
+Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien, virheellisen tallennustavan, rikkinäisen JSONin, väärän rakenteen, BOM-merkinnän, migraatiokomennon virhekoodit ja PostgreSQL:n vastaavat operaatiot.
+
+### 6.8 Docker-paketointi ja savutesti (F9.4)
+
+F9.4 paketoi backendin ajokelpoiseksi Docker-kuvaksi ja lisäsi julkaisun jälkeisen savutestin. `Dockerfile` käyttää `python:3.11-slim`-pohjakuvaa, asentaa riippuvuudet `backend/requirements.txt`-tiedostosta ja kopioi `backend/`- sekä `content-modules/`-hakemistot. Kontti ei aja juurikäyttäjänä, kuuntelee ympäristömuuttujan `PORT` osoittamaa porttia ja käyttää terveystarkistuksessaan `/api/health`-reittiä.
+
+`render.yaml` sisältää Renderin blueprintin, joka käyttää samaa Dockerfileä. Tietokantayhteys ja CORS-osoite kysytään palvelua luotaessa (`sync: false`), joten salaisuudet eivät päädy repositorioon. `.env.example` dokumentoi kaikki backendin ympäristömuuttujat ja `.dockerignore` pitää build-kontekstin pienenä. Sama kuva toimii myös AWS:ssä ja Azuressa.
+
+`scripts/smoke_test.py` tarkistaa health-, kurssilista- ja edistymisreitit pelkällä Pythonin standardikirjastolla. Se ei kirjoita dataa, joten sen voi ajaa myös julkaistua ympäristöä vasten. `--wait`-valitsimella voidaan odottaa ilmaisten pilvipalvelujen hidasta käynnistymistä. Skripti palauttaa virhekoodin `1`, jos jokin tarkistus epäonnistuu.
+
+CI:n backend-job rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin oikeaa konttia vasten. Näin paketointi ja julkaisukonfiguraatio testataan jokaisessa pushissa, vaikka paikallisella työasemalla ei olisi Dockeria.
+
+| Tarkistus | Tulos |
+| :--- | :--- |
+| `pytest` | ✅ 44/44, 8 ohitettua ilman testitietokantaa |
+| E2E | ✅ 9/9 |
+| Newman | ✅ 52/52 assertiota |
+| `lint`, `typecheck`, `build` | ✅ Läpi |
+| Savutesti paikallista backendia vasten | ✅ Health, kurssilista ja edistyminen OK |
+| Savutestin virhepolku | ✅ Virhekoodi `1`, kun backend ei vastaa |
+| `actionlint` | ✅ `.github/workflows/ci.yml` hyväksyttiin |
+| `data/progress.json` SHA-256 | ✅ `C727E61B…4517A4`, ei muutosta |
+| Docker-build ja kontin savutesti | ✅ CI-ajossa `47242860595`, commit `22d49a5`, 5/5 jobia |
+
+Paikallisella työasemalla ei ollut Dockeria, joten Docker-build ja kontin savutesti validoitiin CI:ssä. GitHub Actions -palvelussa oli samaan aikaan hetkellinen häiriö, minkä vuoksi ensimmäiset ajot peruuntuivat; lopullinen vihreä ajo tehtiin häiriön väistyttyä.
 
 ---
 
 ## 7. Dokumentaation osat
 
-* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-16` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
+* **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-17` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.

@@ -34,6 +34,7 @@ Kaikki valitut teknologiat täyttävät kolme tiukkaa valintakriteeriä:
 | :--- | :--- | :--- |
 | **Tietovarasto (Versio 1.0 – MVP / F9)** | SQLite paikallisesti, PostgreSQL pilvessä, JSON-varatie | SQLite ei vaadi erillistä palvelinta. PostgreSQL mahdollistaa pysyvän tallennuksen pilvijulkaisussa, ja JSON toimii varatienä. |
 | **Tietokantakerros (F9)** | SQLAlchemy 2.0 Core + `psycopg` 3 | Sama skeema ja samat kyselyt SQLitelle ja PostgreSQL:lle. CI ajaa PostgreSQL-integraatiotestit `postgres:16`-palvelucontainerilla. |
+| **Kontitus ja julkaisupaketointi (F9.4)** | Docker + Render blueprint | Backend paketoidaan yhdeksi ajokelpoiseksi kuvaksi, joka ei sisällä salaisuuksia. Sama kuva toimii Renderissä, AWS:ssä ja Azuressa, ja CI rakentaa sen sekä ajaa savutestin. |
 | **Testaus (MVP → Versio 2.0)** | `pytest` (MVP), jatkossa `Postman`, `Playwright` & `Robot Framework` | Kattava ja työelämässä kysytty testausautomaatio-osaaminen sekä rajapinnoille että selainkäyttöliittymälle. |
 | **Versionhallinta & CI/CD** | **Git + GitHub** (heti Vaiheesta 1 alkaen), jatkossa **GitHub Actions & GitLab CI/CD** | Teollisuusstandardi koodin hallintaan heti alusta alkaen; Vaiheessa 2 kytketään automaattiset testaus- ja tarkastusputket (CI/CD). |
 | **Pilvi-SaaS & Mobiili (Versio 3.0)** | PostgreSQL (esim. Supabase Free Tier) + Vercel / Cloudflare *(tarkennetaan myöhemmin)* | Ilmaiset pilvipalvelutasot (*Free Tier*) mahdollistavat myöhemmän julkaisun ilman kiinteitä kuukausikuluja. |
