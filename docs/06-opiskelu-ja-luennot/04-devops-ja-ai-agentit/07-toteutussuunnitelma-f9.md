@@ -404,7 +404,7 @@ Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. 
 
 ## 15. Tila ja seuraava askel
 
-Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026 ja F9.4 4.12.2026.
+Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026, F9.4 4.12.2026 ja F9.5 4.12.2026.
 
 | Osavaihe | Tila | Tulos |
 | :--- | :--- | :--- |
@@ -412,7 +412,7 @@ Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä l
 | F9.2 JSON-migraatio ja varatie | 🟢 Valmis | Validoitu `migrate_progress.py`, varatien API-testi ja BOM-tuki; commit `bc1efd4`, CI 5/5 |
 | F9.3 PostgreSQL ja CI | 🟢 Valmis | `psycopg`-ajuri, URL-normalisointi, 8 integraatiotestiä ja `postgres:16`-palvelucontainer; commit `d0074c2`, CI 5/5 |
 | F9.4 Paketointi ja julkaisukonfiguraatio | 🟢 Valmis | `Dockerfile`, `render.yaml`, `.env.example`, `.dockerignore` ja savutesti; commit `5f463f7`, CI 5/5 (ajo `47242860595`) |
-| F9.5 Julkaisuohje ja dokumentaatio | ⚪ Odottaa | – |
+| F9.5 Julkaisuohje ja dokumentaatio | 🟢 Valmis | Julkaisuohje A/B/C, ympäristömuuttujat, versiointi `v1.0.0-rc.1` ja rollback-ohje; `julkaisu.md` |
 | F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
 
 ### F9.1 toteutuksen todisteet
@@ -490,4 +490,21 @@ Paikalliset tarkistukset:
 
 CI-ajo `47242860595` (commit `22d49a5`) valmistui 5/5 jobilla vihreänä. Backend-jobin Docker-build ja savutesti onnistuivat. GitHub Actions -palvelussa oli samaan aikaan hetkellinen häiriö, minkä vuoksi ensimmäiset ajot peruuntuivat; lopullinen vihreä ajo tehtiin häiriön väistyttyä.
 
-Seuraavaksi F9.5 kirjoittaa julkaisuohjeen, rollback-ohjeen ja ympäristömuuttujien kuvauksen. F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti.
+### F9.5 toteutuksen todisteet
+
+F9.5 kirjoitti julkaisun kokonaisohjeen tiedostoon `docs/05-testaus-ja-julkaisu/julkaisu.md`. Ohje kattaa esivalmistelut, ympäristömuuttujat, vaihtoehdon A (Vercel + Render + Supabase) askel askeleelta, vaihtoehdot B (AWS) ja C (Azure) kustannusvahteineen, julkaisun jälkeisen savutestin, versioinnin, rollbackin sekä tietoturvan ja tunnetut rajoitukset.
+
+Ympäristömuuttujat dokumentoitiin sekä julkaisuohjeessa että sovellusrepositorion `.env.example`- ja `README.md`-tiedostoissa. Salaisuudet annetaan vain julkaisualustan ympäristömuuttujina, ja PostgreSQL-yhteys vaatii `sslmode=require`-asetuksen.
+
+Versiointi otettiin käyttöön git-tagilla `v1.0.0-rc.1`, joka osoittaa committiin `22d49a5`. Lopullinen `v1.0.0` luodaan vasta, kun F9.6:n pilvijulkaisu ja savutesti ovat onnistuneet. Julkaisuohjeessa on versioloki, johon jokainen julkaisu ja rollback kirjataan.
+
+Rollback-ohje etenee järjestyksessä frontend, backend, tietokanta ja kustannusten tarkistus. Tietokantaskeema on taaksepäin yhteensopiva, joten vanha backend-versio voi lukea samaa tietokantaa. Jos tietokanta on alhaalla, väliaikainen `LEARNING_PLATFORM_STORAGE=json` pitää sovelluksen käynnissä korjauksen ajan.
+
+Dokumentaation tarkistukset:
+
+- `mkdocs build --strict` läpäisi.
+- Traceability: 37 navigaatiopolkua ja 20 luentotiedostoa, ei puuttuvia tiedostoja.
+- `git diff --check` läpäisi.
+- Julkaisuohje lisättiin `mkdocs.yml`-navigaatioon ja testausosion dokumenttiluetteloon.
+
+Seuraavaksi F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti ja kirjaa savutestin tuloksen. Julkaisu vaatii käyttäjän pilvitilit ja salaisuudet.

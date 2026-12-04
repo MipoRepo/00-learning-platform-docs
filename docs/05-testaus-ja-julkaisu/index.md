@@ -160,6 +160,8 @@ Julkaisun tarkistuslista:
 
 Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei ollut kirjautunut. Se jää manuaaliseksi vaiheeksi GitHubin asetuksissa.
 
+F9.5 kirjoitti julkaisun yksityiskohtaiset vaiheet, ympäristömuuttujat, versiointikäytännön ja rollback-ohjeen tiedostoon [Julkaisuohje ja rollback](julkaisu.md).
+
 ### 6.6 Tunnetut rajoitukset
 
 Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, F9.2 validoidun JSON-migraation, F9.3 PostgreSQL-integraatiotestit CI:hen ja F9.4 Docker-paketoinnin sekä savutestin. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.5–F9.6.
@@ -217,3 +219,4 @@ Paikallisella työasemalla ei ollut Dockeria, joten Docker-build ja kontin savut
 ## 7. Dokumentaation osat
 
 * **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-17` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
+* **[Julkaisuohje ja rollback](julkaisu.md):** Julkaisun vaiheet vaihtoehdoille A (Vercel + Render + Supabase), B (AWS) ja C (Azure), ympäristömuuttujat, versiointi, savutesti ja rollback-ohje.

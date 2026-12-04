@@ -63,6 +63,7 @@ nav:
   - 5. Testaus ja julkaisu:
       - 05-testaus-ja-julkaisu/index.md
       - Testitapaukset: 05-testaus-ja-julkaisu/testitapaukset.md
+      - Julkaisuohje ja rollback: 05-testaus-ja-julkaisu/julkaisu.md
   - 6. Oppimisalustan toteutus:
       - 06-opiskelu-ja-luennot/index.md
       - 1. Perusteet ja työkalut:
