@@ -412,7 +412,7 @@ Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä l
 | F9.2 JSON-migraatio ja varatie | 🟢 Valmis | Validoitu `migrate_progress.py`, varatien API-testi ja BOM-tuki; commit `bc1efd4`, CI 5/5 |
 | F9.3 PostgreSQL ja CI | 🟢 Valmis | `psycopg`-ajuri, URL-normalisointi, 8 integraatiotestiä ja `postgres:16`-palvelucontainer; commit `d0074c2`, CI 5/5 |
 | F9.4 Paketointi ja julkaisukonfiguraatio | 🟢 Valmis | `Dockerfile`, `render.yaml`, `.env.example`, `.dockerignore` ja savutesti; commit `5f463f7`, CI 5/5 (ajo `47242860595`) |
-| F9.5 Julkaisuohje ja dokumentaatio | 🟢 Valmis | Julkaisuohje A/B/C, ympäristömuuttujat, versiointi `v1.0.0-rc.1` ja rollback-ohje; `julkaisu.md` |
+| F9.5 Julkaisuohje ja dokumentaatio | 🟢 Valmis | Julkaisuohje A/B/C, ympäristömuuttujat, versiointi `v1.0.0-rc.1` ja rollback-ohje; `julkaisu.md`, commit `b292f49`, CI 5/5 |
 | F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
 
 ### F9.1 toteutuksen todisteet
@@ -506,5 +506,7 @@ Dokumentaation tarkistukset:
 - Traceability: 37 navigaatiopolkua ja 20 luentotiedostoa, ei puuttuvia tiedostoja.
 - `git diff --check` läpäisi.
 - Julkaisuohje lisättiin `mkdocs.yml`-navigaatioon ja testausosion dokumenttiluetteloon.
+
+Sovellusrepositorion `README.md` täydennettiin julkaisun päävaiheilla ja rollbackin tiivistelmällä. Muutos commitoitiin (`b292f49`), ja CI-ajo `47244886601` valmistui 5/5 jobilla vihreänä.
 
 Seuraavaksi F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti ja kirjaa savutestin tuloksen. Julkaisu vaatii käyttäjän pilvitilit ja salaisuudet.

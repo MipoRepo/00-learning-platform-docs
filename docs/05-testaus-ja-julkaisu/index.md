@@ -128,6 +128,7 @@ F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun `.github
 | `bc1efd4` | `47048781911` | ✅ Kaikki viisi jobia, 42 pytest-testiä, F9.2 |
 | `d0074c2` | `47049917845` | ✅ Kaikki viisi jobia, 52 pytest-testiä ja PostgreSQL-vaihe, F9.3 |
 | `22d49a5` | `47242860595` | ✅ Kaikki viisi jobia, Docker-build ja savutesti, F9.4 |
+| `b292f49` | `47244886601` | ✅ Kaikki viisi jobia, julkaisu- ja rollback-ohje, F9.5 |
 | `ef47745` | `46908340667` | ❌ Tahallinen vika: `CI success` esti |
 
 Viimeisessä ajossa `ef47745` backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja `CI success` epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.
