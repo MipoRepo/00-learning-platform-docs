@@ -106,9 +106,36 @@ Kieliversioissa kannattaa säilyttää samat lohkojen `id`-tunnisteet ja sama j�
 
 Kurssi on kansio `content-modules/`-hakemistossa. Kurssin juuressa on `course.json` ja sen lisäksi kielikohtaiset kansiot.
 
-Tarkempi skeemakuvaus on sivulla [Tietomalli](../03-arkkitehtuuri/tietomalli.md). Valmis promptipohja ja tarkistuslista ovat sivulla [Sisällön luonti](../03-arkkitehtuuri/sisallon-luonti.md).
+Tarkempi skeemakuvaus on sivulla [Tietomalli](../03-arkkitehtuuri/tietomalli.md). Valmis promptipohja ja tarkistuslista ovat sivulla [Sisällön luonti](../03-arkkitehtuuri/sisallon-luonti.md). Valmiit kurssin luontipromptit ovat luvussa [7.6 Valmiit promptit](#76-valmiit-promptit).
 
-### 7.1 Luo kansiorakenne
+### 7.1 Materiaalikansion rakenne
+
+Kurssimateriaalit pidetään erillään sovelluksen lähdekoodista. Sovi niille oma kansio, esimerkiksi:
+
+```text
+C:\Users\<oma-kayttajatunnus>\Documents\kurssimateriaalit\
+└── devops-perusteet\
+    ├── 1-johdanto.md
+    ├── 1.1-mita-devops-on.md
+    ├── 1.2-devops-elinkaari.md
+    ├── 2-tyokalut.pdf
+    ├── 2.1-git.md
+    └── 2.2-docker.docx
+```
+
+Kansion nimi ja tiedostojen nimet saavat olla vapaasti valittuja, mutta numerointi ratkaisee hierarkian. Tulkinta on seuraava.
+
+| Materiaalissa | Kurssirakenteessa | Esimerkki |
+| :--- | :--- | :--- |
+| `1`, `2`, `3` | Moduuli | `module_id`: `01-johdanto` |
+| `1.1`, `1.2`, `2.1` | Oppitunti | `lesson_id`: `01-01`, `01-02`, `02-01` |
+| `1.1.1` | Oppitunnin väliotsikko | `heading`-lohko, `level`: 3 |
+
+Tuetut tiedostomuodot ovat Markdown (`.md`), teksti (`.txt`), Word (`.doc`, `.docx`) ja PDF (`.pdf`). Jos materiaali on Google Docsissa, vie se ensin `.docx`- tai `.pdf`-muotoon. Jos materiaalissa on useita otsikoita samassa tiedostossa, jaa sisältö otsikoiden perusteella moduuleihin ja oppitunteihin. Jos tiedostoja on enemmän kuin otsikkotasoja, käytä tiedostonimeä ensisijaisena järjestyksen lähteenä.
+
+Materiaalikansio on vain lähde. Generoidut JSON-tiedostot kirjoitetaan aina sovelluksen `content-modules/<course_id>/`-kansioon.
+
+### 7.2 Luo kansiorakenne
 
 Avaa PowerShell sovelluksen juuressa ja luo esimerkkikurssi:
 
@@ -126,7 +153,7 @@ content-modules/
         └── 01-aloitus/
 ```
 
-### 7.2 Luo `course.json`
+### 7.3 Luo `course.json`
 
 Luo tiedosto `content-modules/demo-course/course.json` ja tallenna siihen seuraava sisältö. Käytä UTF-8-koodausta, jotta ääkköset säilyvät.
 
@@ -167,7 +194,7 @@ Luo tiedosto `content-modules/demo-course/course.json` ja tallenna siihen seuraa
 }
 ```
 
-### 7.3 Luo oppituntitiedosto
+### 7.4 Luo oppituntitiedosto
 
 Luo tiedosto `content-modules/demo-course/fi/01-aloitus/01-01-tervetuloa.json`:
 
@@ -200,7 +227,7 @@ Luo tiedosto `content-modules/demo-course/fi/01-aloitus/01-01-tervetuloa.json`:
 }
 ```
 
-### 7.4 Validoi ja avaa kurssi
+### 7.5 Validoi ja avaa kurssi
 
 Aja validointi sovelluksen juuresta:
 
@@ -210,6 +237,161 @@ cd ..
 ```
 
 Jos testi menee läpi, palaa selaimeen ja päivitä kurssikirjasto. Backend lukee manifestin jokaisen pyynnön yhteydessä, joten erillistä uudelleenkäynnistystä ei tarvita.
+
+### 7.6 Valmiit promptit
+
+Nämä promptit on tarkoitettu työkalulle, jolla on pääsy paikallisiin tiedostoihin. Esimerkkejä ovat Claude Code, Cursor, OpenCode ja vastaavat koodausagentit. Kopioi prompti, täytä kulmasulkeisiin merkityt kohdat ja anna agentin lukea materiaalikansio.
+
+Jos työkalu ei osaa lukea PDF- tai Word-tiedostoa suoraan, muunna tiedosto ensin tekstiksi tai kerro käyttäjälle, ettei tiedostoa voitu lukea. Älä anna agentin arvata sisältöä.
+
+#### 7.6.1 Täytettävät kohdat
+
+| Kohta | Merkitys | Esimerkki |
+| :--- | :--- | :--- |
+| `<KURSSIMATERIAALIN_POLKU>` | Paikallinen kansio, jossa lähdemateriaali on | `C:\Users\mikko\Documents\kurssimateriaalit\devops-perusteet` |
+| `<SOVELLUKSEN_POLKU>` | Sovellusrepositorion juurikansio | `F:\00-Learning-platform-app` |
+| `<COURSE_ID>` | Kurssin tunniste ja kansio `content-modules`-hakemistossa | `devops-perusteet` |
+| `<KURSSIN_NIMI>` | Ihmiselle näkyvä kurssin nimi | `DevOps-perusteet` |
+| `<KOHDEKIELI>` | Kurssin opetuskieli | `fi` tai `en` |
+| `<LAHDEKIELI>` | Kieli, josta käännös tehdään | `fi` |
+| `<KOHDEYLEISO>` | Kenelle kurssi on tarkoitettu | `Aloitteleva ohjelmistokehittäjä` |
+| `<TAVOITE>` | Mitä oppija osaa kurssin jälkeen | `Ymmärtää DevOpsin perusteet ja osaa käyttää Gitiä` |
+
+#### 7.6.2 Prompti 1: Luo kurssi materiaaleista
+
+Tämä on tärkein prompti. Se lukee lähdekansion, muodostaa hierarkian ja kirjoittaa `course.json`-tiedoston sekä oppituntien JSON-tiedostot.
+
+```text
+Olet kurssisisällön tuottaja. Tehtäväsi on muuttaa paikallinen kurssimateriaali oppimisalustan JSON-kurssipaketiksi.
+
+Lähdemateriaali:
+- Kansio: <KURSSIMATERIAALIN_POLKU>
+- Esimerkki: C:\Users\mikko\Documents\kurssimateriaalit\devops-perusteet
+- Tiedostomuodot: .md, .txt, .doc, .docx, .pdf
+- Hierarkia: 1, 1.1, 1.2, 2, 2.1, 2.2, ...
+
+Kohde:
+- Kurssin tunniste: <COURSE_ID>
+- Kurssin nimi: <KURSSIN_NIMI>
+- Opetuskieli: <KOHDEKIELI>
+- Kohdeyleisö: <KOHDEYLEISO>
+- Tavoite: <TAVOITE>
+- Kohdekansio: <SOVELLUKSEN_POLKU>\content-modules\<COURSE_ID>
+
+Skeema:
+- Lue <SOVELLUKSEN_POLKU>\backend\schemas.py.
+- Lue esimerkki <SOVELLUKSEN_POLKU>\content-modules\fast-english-b1-c2\course.json.
+- Noudata malleja CourseManifest, ModuleInfo, LessonReference, LessonDetail ja ContentBlock.
+- Älä lisää kenttiä, joita skeemassa ei ole.
+
+Tehtävät:
+1. Käy läpi kaikki lähdekansion tiedostot rekursiivisesti.
+2. Muodosta sisällysluettelo tiedostonimien numeroiden ja dokumenttien otsikoiden perusteella.
+3. Tulkitse ylimmän tason numero (1, 2, 3) moduuliksi ja toisen tason numero (1.1, 1.2) oppitunniksi.
+4. Luo jokaisesta oppitunnista oma JSON-tiedosto.
+5. Kirjoita course.json ja oppituntitiedostot kohdekansioon.
+6. Säilytä sisällön järjestys ja merkitys. Älä keksi faktoja äläkä lähteitä.
+7. Jos materiaali on puutteellinen, kirjoita näkyvä TODO-teksti ja listaa puutteet loppuyhteenvedossa.
+
+Lohkot:
+- Otsikko -> heading. Käytä level 2 pääotsikolle ja level 3 alaotsikolle.
+- Kappale -> paragraph.
+- Taulukko -> table. Säilytä headers ja rows.
+- Vinkki, huomio tai varoitus -> callout. Käytä variant-arvoa tip, info tai warning.
+- Älä käytä image- tai video-lohkoja.
+- Älä käytä HTML:ää.
+- Koodiesimerkit kirjoitetaan paragraph-lohkoon, koska code-lohkoa ei vielä tueta.
+
+Nimeäminen:
+- Moduulikansio: NN-<slug>, esimerkiksi 01-johdanto.
+- Oppituntitiedosto: NN-MM-<slug>.json, esimerkiksi 01-01-mita-devops-on.json.
+- lesson_id: NN-MM.
+- files-polku course.jsonissa: <kieli>/<moduulikansio>/<tiedosto>.json.
+- Käytä poluissa vinoviivoja myös Windowsissa.
+
+Laatu:
+- Jokaisessa oppitunnissa on vähintään yksi heading- ja yksi paragraph-lohko.
+- Jokaisessa taulukossa on headers ja vähintään yksi rivi.
+- Arvioitu kesto on 10-60 minuuttia oppitunnin pituuden mukaan.
+- Kirjoita opetuskielellä ja pidä englanninkieliset ammattitermit tarvittaessa englanniksi.
+- Kirjoita tiedostot UTF-8-koodauksella.
+- Älä lisää JSONiin kommentteja.
+
+Lopuksi:
+- Aja <SOVELLUKSEN_POLKU>-kansiossa:
+  .\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+- Korjaa virheet, kunnes testi menee läpi.
+- Tulosta yhteenveto: moduulit, oppitunnit, luodut tiedostot ja TODO-kohdat.
+```
+
+#### 7.6.3 Prompti 2: Käännä hyväksytty kurssi toiselle kielelle
+
+Käännä aina hyväksytystä lähdekieliversiosta. Silloin kieliversiot kertovat saman asian ja lohkorakenne pysyy samana.
+
+```text
+Olet kurssisisällön kääntäjä. Käännä valmis kurssipaketti kielelle <KOHDEKIELI>.
+
+Lähde:
+- Manifesti: <SOVELLUKSEN_POLKU>\content-modules\<COURSE_ID>\course.json
+- Lähdekieli: <LAHDEKIELI>
+- Kohdekieli: <KOHDEKIELI>
+- Kohdekansio: <SOVELLUKSEN_POLKU>\content-modules\<COURSE_ID>\<KOHDEKIELI>
+
+Tehtävät:
+1. Lue manifesti ja kaikki lähdekielen oppituntitiedostot.
+2. Käännä vain ihmiselle näkyvät tekstit: title, text, headers, rows sekä calloutin title.
+3. Säilytä täsmälleen lesson_id, jokaisen lohkon id, type ja lohkojen järjestys.
+4. Älä lisää, poista tai järjestä lohkoja uudelleen.
+5. Älä käännä JSON-avaimia, tiedostonimiä, polkuja, komentoja äläkä koodiesimerkkejä.
+6. Kirjoita käännetyt tiedostot kohdekansioon.
+7. Lisää jokaisen oppitunnin files-karttaan kohdekielen polku.
+8. Päivitä course.jsonin available_languages ja tarvittaessa titles sekä descriptions.
+9. Älä käytä image- tai video-lohkoja.
+
+Lopuksi:
+- Aja <SOVELLUKSEN_POLKU>-kansiossa:
+  .\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+- Vertaa jokaisen oppitunnin lohkojen määrää, id-tunnisteita ja tyyppejä lähdekieleen.
+- Raportoi mahdolliset erot ja korjaa ne.
+```
+
+#### 7.6.4 Prompti 3: Tarkista ja korjaa kurssipaketti
+
+Käytä tätä promptia ennen kurssin hyväksymistä. Pyydä agenttia listaamaan löydökset ensin ja korjaamaan vasta sen jälkeen.
+
+```text
+Tarkista kurssipaketti <SOVELLUKSEN_POLKU>\content-modules\<COURSE_ID>.
+
+Älä muuta sisältöä ennen kuin olet listannut löydökset. Korjaa vain selvät virheet.
+
+Tarkista vähintään:
+1. course.json on syntaktisesti kelvollista JSONia ja vastaa CourseManifest-skeemaa.
+2. Jokainen files-polku osoittaa olemassa olevaan tiedostoon.
+3. Jokaisen oppitunnin lesson_id ja language vastaavat manifestia.
+4. Jokaisella lohkolla on id ja sallittu type.
+5. Käytössä on vain tyypit heading, paragraph, table ja callout.
+6. Tiedostoissa ei ole image- tai video-lohkoja.
+7. Jokaisessa oppitunnissa on vähintään yksi heading- ja yksi paragraph-lohko.
+8. Jokaisessa taulukossa on headers ja vähintään yksi rivi.
+9. Kieliversioissa on sama määrä lohkoja samoilla id-tunnisteilla ja tyypeillä.
+10. Moduulien ja oppituntien järjestys vastaa lähdemateriaalin numerointia.
+11. Valmiiseen sisältöön ei ole jäänyt TODO-merkintöjä ilman selitystä.
+
+Aja lopuksi:
+.\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+
+Raportoi tulokset taulukkona: tiedosto, ongelma, vakavuus ja korjaus.
+```
+
+#### 7.6.5 Promptien käyttö järjestyksessä
+
+1. Kopioi kurssimateriaalit omaan kansioonsa ja nimeä tiedostot hierarkian mukaan.
+2. Täytä promptin 1 kohdat ja anna agentin luoda kurssi.
+3. Tarkista agentin listaamat TODO-kohdat ja täydennä puuttuva materiaali.
+4. Aja prompti 3 ja korjaa löydökset.
+5. Tarkista sisältö ihmisenä: kieli, pedagogiikka ja faktat.
+6. Käännä kurssi promptilla 2, jos kurssille tarvitaan useampi kieli.
+7. Aja validointi vielä kerran ennen committia.
 
 ---
 

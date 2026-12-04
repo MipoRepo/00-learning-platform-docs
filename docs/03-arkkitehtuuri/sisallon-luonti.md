@@ -4,6 +4,8 @@ Tämä ohje kuvaa, miten uusi oppitunti tai kurssi luodaan nykyiseen lohkopohjai
 
 Skeeman kanoninen toteutus on sovellusrepositorion tiedostossa `backend/schemas.py`. Rakenteen kuvaus on tiedostossa [Tietomalli](tietomalli.md).
 
+Jos sinulla on valmis kurssimateriaalikansio, käyttöoppaan luvussa [Uuden kurssin luominen](../07-kaytto-ja-asennus/kaytto.md#7-uuden-kurssin-luominen) on valmiit promptit materiaalien lukemiseen ja JSON-kurssipaketin luomiseen.
+
 ---
 
 ## 1. Periaatteet
