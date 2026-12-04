@@ -248,7 +248,7 @@ Jos työkalu ei osaa lukea PDF- tai Word-tiedostoa suoraan, muunna tiedosto ensi
 
 | Kohta | Merkitys | Esimerkki |
 | :--- | :--- | :--- |
-| `<KURSSIMATERIAALIN_POLKU>` | Paikallinen kansio, jossa lähdemateriaali on | `C:\Users\mikko\Documents\kurssimateriaalit\devops-perusteet` |
+| `<KURSSIMATERIAALIN_POLKU>` | Paikallinen kansio, jossa lähdemateriaali on | `C:\Users\<oma-kayttajatunnus>\Documents\kurssimateriaalit\devops-perusteet` |
 | `<SOVELLUKSEN_POLKU>` | Sovellusrepositorion juurikansio | `F:\00-Learning-platform-app` |
 | `<COURSE_ID>` | Kurssin tunniste ja kansio `content-modules`-hakemistossa | `devops-perusteet` |
 | `<KURSSIN_NIMI>` | Ihmiselle näkyvä kurssin nimi | `DevOps-perusteet` |
@@ -266,7 +266,7 @@ Olet kurssisisällön tuottaja. Tehtäväsi on muuttaa paikallinen kurssimateria
 
 Lähdemateriaali:
 - Kansio: <KURSSIMATERIAALIN_POLKU>
-- Esimerkki: C:\Users\mikko\Documents\kurssimateriaalit\devops-perusteet
+- Esimerkki: C:\Users\<oma-kayttajatunnus>\Documents\kurssimateriaalit\devops-perusteet
 - Tiedostomuodot: .md, .txt, .doc, .docx, .pdf
 - Hierarkia: 1, 1.1, 1.2, 2, 2.1, 2.2, ...
 

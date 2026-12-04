@@ -2098,7 +2098,7 @@ Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 
-mikko@Koti MINGW64 /f/00-learning-platform-app (main)
+<käyttäjä>@<kone> MINGW64 /f/00-learning-platform-app (main)
 8.04
 Kaikki on jo valmiina ja synkronoituna GitHubiin!
 Tulosteesta näkyy kolme täydellistä asiaa:

@@ -197,8 +197,8 @@ Funktioille voi antaa oletusarvoja ja vaihtelevan määrän argumentteja.
         return `Hei, ${name}!`;
     }
 
-    console.log(greet());        // "Hei, opiskelija!"
-    console.log(greet("Mikko")); // "Hei, Mikko!"
+    console.log(greet());          // "Hei, opiskelija!"
+    console.log(greet("käyttäjä")); // "Hei, käyttäjä!"
 
     function sum(...numbers) {
         return numbers.reduce((total, number) => total + number, 0);
