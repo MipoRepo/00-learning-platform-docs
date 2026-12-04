@@ -161,7 +161,7 @@ Julkaisun tarkistuslista:
 
 Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska `gh` ei ollut kirjautunut. Se jää manuaaliseksi vaiheeksi GitHubin asetuksissa.
 
-F9.5 kirjoitti julkaisun yksityiskohtaiset vaiheet, ympäristömuuttujat, versiointikäytännön ja rollback-ohjeen tiedostoon [Julkaisuohje ja rollback](julkaisu.md).
+F9.5 kirjoitti julkaisun yksityiskohtaiset vaiheet, ympäristömuuttujat, versiointikäytännön ja rollback-ohjeen tiedostoon [Julkaisuohje ja rollback](julkaisu.md). Klikkauskohtaiset toimenpiteet ovat [Pilvijulkaisun manuaalissa](pilvijulkaisun-manuaali.md).
 
 ### 6.6 Tunnetut rajoitukset
 
@@ -221,3 +221,4 @@ Paikallisella työasemalla ei ollut Dockeria, joten Docker-build ja kontin savut
 
 * **[Testitapaukset (Test Cases)](testitapaukset.md):** Yksilöidyt testitapaukset (`TC-01`…`TC-17` ja `E2E-08`…`E2E-09`), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.
 * **[Julkaisuohje ja rollback](julkaisu.md):** Julkaisun vaiheet vaihtoehdoille A (Vercel + Render + Supabase), B (AWS) ja C (Azure), ympäristömuuttujat, versiointi, savutesti ja rollback-ohje.
+* **[Pilvijulkaisun manuaali](pilvijulkaisun-manuaali.md):** Klikkauskohtaiset ohjeet Supabasen, Renderin, Vercelin, AWS:n ja Azuren käyttöön sekä julkaisun kirjaamiseen.

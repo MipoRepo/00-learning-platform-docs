@@ -6,6 +6,8 @@ Ensisijainen vaihtoehto on **A: Vercel + Render + Supabase**, joka pysyy 0 euron
 
 Sovelluksessa ei ole tunnistautumista. Julkinen demo on tarkoitettu esittelyyn, ei tuotantokäyttöön. Kuka tahansa voi muuttaa jaettua edistymistä, joten demoon ei saa laittaa henkilötietoja.
 
+Klikkauskohtaiset ohjeet ovat erillisessä [Pilvijulkaisun manuaalissa](pilvijulkaisun-manuaali.md). Tämä sivu antaa kokonaiskuvan ja tarkistuslistat.
+
 ---
 
 ## 1. Ennen julkaisua
@@ -66,7 +68,7 @@ GET /api/health
 
 ## 3. Vaihtoehto A: Vercel + Render + Supabase
 
-Tämä on ensisijainen vaihtoehto. Kaikki kolme palvelua tarjoavat ilmaisen tason, joka riittää yhteen demoon.
+Tämä on ensisijainen vaihtoehto. Kaikki kolme palvelua tarjoavat ilmaisen tason, joka riittää yhteen demoon. Klikkauskohtaiset vaiheet ovat [Pilvijulkaisun manuaalissa](pilvijulkaisun-manuaali.md#2-vaihtoehto-a-supabase--render--vercel).
 
 ### 3.1 Supabase-tietokanta
 
@@ -120,7 +122,7 @@ Savutesti onnistui
 
 ## 4. Vaihtoehto B: AWS
 
-AWS sopii opiskeluun, mutta ei ole pysyvästi ilmainen. Ennen julkaisua otetaan käyttöön budjettihälytykset.
+AWS sopii opiskeluun, mutta ei ole pysyvästi ilmainen. Ennen julkaisua otetaan käyttöön budjettihälytykset. Klikkauskohtaiset vaiheet ovat [Pilvijulkaisun manuaalissa](pilvijulkaisun-manuaali.md#3-vaihtoehto-b-aws).
 
 | Palvelu | Rooli | Huomio |
 | :--- | :--- | :--- |
@@ -146,7 +148,7 @@ Vältä NAT Gatewaytä, kuormantasaajia ja muita taustaresursseja, jotka laskutt
 
 ## 5. Vaihtoehto C: Azure
 
-Azure tarjoaa valmiin ympäristöjen ja salaisuuksien hallinnan, mutta vaatii enemmän konfiguroitavia resursseja kuin vaihtoehto A.
+Azure tarjoaa valmiin ympäristöjen ja salaisuuksien hallinnan, mutta vaatii enemmän konfiguroitavia resursseja kuin vaihtoehto A. Klikkauskohtaiset vaiheet ovat [Pilvijulkaisun manuaalissa](pilvijulkaisun-manuaali.md#4-vaihtoehto-c-azure).
 
 | Palvelu | Rooli | Huomio |
 | :--- | :--- | :--- |

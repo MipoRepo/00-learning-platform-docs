@@ -413,7 +413,7 @@ Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä l
 | F9.3 PostgreSQL ja CI | 🟢 Valmis | `psycopg`-ajuri, URL-normalisointi, 8 integraatiotestiä ja `postgres:16`-palvelucontainer; commit `d0074c2`, CI 5/5 |
 | F9.4 Paketointi ja julkaisukonfiguraatio | 🟢 Valmis | `Dockerfile`, `render.yaml`, `.env.example`, `.dockerignore` ja savutesti; commit `5f463f7`, CI 5/5 (ajo `47242860595`) |
 | F9.5 Julkaisuohje ja dokumentaatio | 🟢 Valmis | Julkaisuohje A/B/C, ympäristömuuttujat, versiointi `v1.0.0-rc.1` ja rollback-ohje; `julkaisu.md`, commit `b292f49`, CI 5/5 |
-| F9.6 Pilvijulkaisu ja savutesti | ⚪ Odottaa | Manuaalinen, pilvi valitaan ennen vaihetta |
+| F9.6 Pilvijulkaisu ja savutesti | 🟡 Valmisteltu | Klikkauskohtainen `pilvijulkaisun-manuaali.md` valmis; odottaa käyttäjän tilejä ja julkaisua |
 
 ### F9.1 toteutuksen todisteet
 
@@ -508,5 +508,13 @@ Dokumentaation tarkistukset:
 - Julkaisuohje lisättiin `mkdocs.yml`-navigaatioon ja testausosion dokumenttiluetteloon.
 
 Sovellusrepositorion `README.md` täydennettiin julkaisun päävaiheilla ja rollbackin tiivistelmällä. Muutos commitoitiin (`b292f49`), ja CI-ajo `47244886601` valmistui 5/5 jobilla vihreänä.
+
+### F9.6 valmistelu
+
+F9.6:n toteutus vaatii käyttäjän pilvitilit ja salaisuudet, joten varsinainen julkaisu on manuaalinen. Valmisteluna kirjoitettiin `docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md`, joka antaa klikkauskohtaiset ohjeet ensisijaiseen polkuun Supabase → Render → Vercel sekä varavaihtoehtoihin AWS ja Azure.
+
+Manuaali kattaa tilien luonnin, Supabasen Session pooler -yhteysosoitteen, Renderin blueprintin ja ympäristömuuttujat, Vercelin juurihakemiston ja build-aikaisen `NEXT_PUBLIC_API_BASE_URL`-muuttujan, CORS-asetuksen päivityksen, savutestin, AWS-budjetit ja ECR/App Runner -polun, Azuren resurssiryhmän ja Container Apps -polun sekä julkaisun kirjaamisen ja salaisuuksien käsittelyn.
+
+Manuaali lisättiin `mkdocs.yml`-navigaatioon ja testausosion dokumenttiluetteloon. Seuraava askel on, että käyttäjä suorittaa valitun vaihtoehdon vaiheet ja toimittaa julkiset URL-osoitteet ilman salaisuuksia. Tämän jälkeen savutesti ajetaan julkaistua backendia vasten ja tulos kirjataan.
 
 Seuraavaksi F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti ja kirjaa savutestin tuloksen. Julkaisu vaatii käyttäjän pilvitilit ja salaisuudet.
