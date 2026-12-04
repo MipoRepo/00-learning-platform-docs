@@ -45,17 +45,17 @@ Tilamerkinnät: 🟢 Hallussa / valmis, 🟡 Kesken, ⚪ Odottaa.
 
 | Moduuli & Aihe | Luentotiedosto | Mihin sovelluksen osaan liittyy? | Vaihe | Tila |
 | :--- | :--- | :--- | :--- | :--- |
-| **4.1 AI-skeemat & agentit** | `04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md` | Kurssien ja käännösten generointi tekoälyagenteilla | MVP (v1.0) | 🟡 Kesken |
-| **4.2 API-testaus: Postman** | `04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md` | FastAPI-rajapintojen systemaattinen testaus | v2.0 | 🟡 Kesken |
+| **4.1 AI-skeemat & agentit** | `04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md` | Kurssien ja käännösten generointi tekoälyagenteilla | MVP (v1.0) | 🟢 Hallussa |
+| **4.2 API-testaus: Postman** | `04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md` | FastAPI-rajapintojen systemaattinen testaus | v2.0 | 🟢 Hallussa |
 | **4.3 E2E-testaus: Playwright** | `04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md` | Selainautomaatio ja käyttöliittymäpolkujen testaus | v2.0 | 🟢 Hallussa |
-| **4.4 Robot Framework** | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | Avainsanapohjainen testiautomaatio | v2.0 | 🟡 Kesken |
-| **4.5 GitHub Actions & GitLab CI/CD** | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | Automaattiset testaus- ja tarkastusputket | v2.0 | 🟡 Kesken |
+| **4.4 Robot Framework** | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | Avainsanapohjainen testiautomaatio | v2.0 | 🟢 Hallussa |
+| **4.5 GitHub Actions & GitLab CI/CD** | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | Automaattiset testaus- ja tarkastusputket | v2.0 | 🟢 Hallussa |
 
 ---
 
 ## Seuraava tarkastuspiste
 
-Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 52 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) ovat luentojen osalta valmiit ja odottavat kertausta. F8 on toteutettu: CI-putki kattaa backendin, frontendin, E2E- ja API-testit sekä koontijobin, ja julkaisuvalmius on dokumentoitu. F9.1–F9.5 on toteutettu: tallennusrajapinta, SQLite-oletus, PostgreSQL-toteutus, validoitu JSON-migraatio, JSON-varatie, PostgreSQL-integraatiotestit CI:ssä, Docker-paketointi ja savutesti sekä julkaisuohje, ympäristömuuttujat ja rollback-ohje. F9.6:n klikkauskohtainen julkaisumanuaali on valmis, ja varsinainen pilvijulkaisu odottaa käyttäjän tilejä. Julkaisuvaihtoehdot ovat Vercel + Render + Supabase, AWS ja Azure.
+Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, testisarja kattaa 52 testiä ja luento sisältää kattavan teoriaosuuden sekä kertauskysymysten mallivastaukset. Moduulin 3 neljä frontend-luentoa, toteutussuunnitelma sekä vaiheet F0–F6 on tehty. Frontend on MVP-valmis ja laadunvarmistus on dokumentoitu. Moduuli 4.3 (Playwright) sisältää luennon, hyväksytyn toteutussuunnitelman ja toteutetut E2E-testit (9/9). Moduuli 4.1 (AI-skeemat & agentit), 4.2 (API-testaus: Postman), 4.4 (Robot Framework) ja 4.5 (CI/CD) on kerrattu ja ne ovat valmiit. F8 on toteutettu: CI-putki kattaa backendin, frontendin, E2E- ja API-testit sekä koontijobin, ja julkaisuvalmius on dokumentoitu. F9.1–F9.5 on toteutettu: tallennusrajapinta, SQLite-oletus, PostgreSQL-toteutus, validoitu JSON-migraatio, JSON-varatie, PostgreSQL-integraatiotestit CI:ssä, Docker-paketointi ja savutesti sekä julkaisuohje, ympäristömuuttujat ja rollback-ohje. F9.6:n klikkauskohtainen julkaisumanuaali on valmis, ja varsinainen pilvijulkaisu odottaa käyttäjän tilejä. Julkaisuvaihtoehdot ovat Vercel + Render + Supabase, AWS ja Azure.
 
 | Seuraava askel | Tiedosto | Tila |
 | :--- | :--- | :--- |
@@ -64,13 +64,13 @@ Moduuli 2.2 on kokonaisuudessaan valmis: backend v0.2.0 on viety GitHubiin, test
 | Moduulin 3.2 luento (React-komponentit & tila) | `03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md` | 🟢 Valmis |
 | Moduulin 3.3 luento (Next.js & reititys) | `03-frontend-react-nextjs/03-nextjs-reititys-luento.md` | 🟢 Valmis |
 | Moduulin 3.4 luento (CSS & Tailwind CSS) | `03-frontend-react-nextjs/04-css-ja-tailwind-luento.md` | 🟢 Valmis |
-| Moduulin 4.1 luento (AI-skeemat & agentit) | `04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md` | 🟡 Luento valmis, kertaus odottaa |
-| Moduulin 4.2 luento (API-testaus: Postman) | `04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md` | 🟡 Luento valmis, kertaus odottaa |
+| Moduulin 4.1 luento (AI-skeemat & agentit) | `04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md` | 🟢 Valmis |
+| Moduulin 4.2 luento (API-testaus: Postman) | `04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md` | 🟢 Valmis |
 | Moduulin 4.3 luento (E2E-testaus: Playwright) | `04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md` | 🟢 Valmis |
 | F7-toteutussuunnitelma (Playwright E2E) | `04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.md` | 🟢 Hyväksytty |
 | F7 – Playwright E2E -testit ja CI | `frontend/tests/`, `frontend/playwright.config.ts`, `.github/workflows/ci.yml` | 🟢 Valmis (9/9) |
-| Moduulin 4.4 luento (Robot Framework) | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | 🟡 Luento valmis, kertaus odottaa |
-| Moduulin 4.5 luento (GitHub Actions & GitLab CI/CD) | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | 🟡 Luento valmis, kertaus odottaa |
+| Moduulin 4.4 luento (Robot Framework) | `04-devops-ja-ai-agentit/04-robot-framework-luento.md` | 🟢 Valmis |
+| Moduulin 4.5 luento (GitHub Actions & GitLab CI/CD) | `04-devops-ja-ai-agentit/05-cicd-putket-luento.md` | 🟢 Valmis |
 | F8-toteutussuunnitelma (CI-putki & julkaisuvalmius) | `04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md` | 🟢 Toteutus valmis (F8.1–F8.6) |
 | F9-toteutussuunnitelma (julkaisu & pysyvä tallennus) | `04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md` | 🟢 F9.1–F9.5 valmiit, F9.6 manuaali valmis |
 | Frontendin toteutussuunnitelma (ennen koodausta) | `03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md` | 🟢 Hyväksytty |
