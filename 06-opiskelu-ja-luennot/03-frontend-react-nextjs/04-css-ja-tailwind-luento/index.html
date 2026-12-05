@@ -1,0 +1,4656 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento/">
+      
+      
+        <link rel="prev" href="../03-nextjs-reititys-luento/">
+      
+      
+        <link rel="next" href="../05-toteutussuunnitelma-frontend/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>3.4 CSS & Tailwind CSS - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-34-css-tailwind-css" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.4 CSS & Tailwind CSS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-ulkoasu-on-tarkea" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi ulkoasu on tärkeä?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi ulkoasu on tärkeä?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miten-ulkoasu-rakentuu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten ulkoasu rakentuu?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cssn-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. CSS:n perusteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. CSS:n perusteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-mika-css-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Mikä CSS on?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-valitsimet-ja-kaskadi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Valitsimet ja kaskadi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-box-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Box model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-display-ja-peruslayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Display ja peruslayout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-yksikot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Yksiköt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-varit-ja-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Värit ja typografia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-responsiivisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Responsiivisuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-css-muuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 CSS-muuttujat
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-flexbox-ja-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Flexbox ja Grid
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Flexbox ja Grid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-flexbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Flexbox
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Grid
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-milloin-flexbox-ja-milloin-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Milloin Flexbox ja milloin Grid?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tailwind-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Tailwind CSS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tailwind CSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-utility-first-ajattelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Utility-first-ajattelu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-asennus-nextjs-projektiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Asennus Next.js-projektiin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-perusluokat" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Perusluokat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-responsiiviset-variantit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Responsiiviset variantit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-tila-ja-teemavariantit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Tila- ja teemavariantit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-mukautettu-teema-theme-lohkolla" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Mukautettu teema @theme-lohkolla
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-luokkien-yhdistaminen-ja-cn-apufunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Luokkien yhdistäminen ja cn-apufunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-milloin-apply-direktiivia-kannattaa-kayttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.8 Milloin @apply-direktiiviä kannattaa käyttää?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lightdark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Light/Dark Mode
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Light/Dark Mode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-teemanvaihdon-strategiat" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Teemanvaihdon strategiat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tailwindin-dark-variantti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Tailwindin dark-variantti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-themeprovider" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 ThemeProvider
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-vaaran-teeman-valahdys-fouc" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Väärän teeman välähdys (FOUC)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-themetoggle-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 ThemeToggle-komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-semanttiset-varit-ja-kontrasti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 Semanttiset värit ja kontrasti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-teeman-tallennus" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 Teeman tallennus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-projektin-design-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Projektin design system
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Projektin design system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-varit" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Värit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Typografia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Spacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-komponenttien-ulkoasu" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Komponenttien ulkoasu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-kolmiportainen-responsiivinen-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Kolmiportainen responsiivinen layout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-oppituntisisallon-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Oppituntisisällön typografia
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-esimerkkeja-komponenteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Esimerkkejä komponenteista
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Esimerkkejä komponenteista">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kurssikortti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kurssikortti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-edistymispalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Edistymispalkki
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-vinkkilaatikko" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Vinkkilaatikko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-painike" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Painike
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-sivupalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Sivupalkki
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-yleisimmat-virheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Yleisimmät virheet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Yleisimmät virheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-liian-monta-korostusvaria" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Liian monta korostusväriä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-kontrastin-laiminlyonti" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Kontrastin laiminlyönti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-kohdistuksen-poistaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Kohdistuksen poistaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-mobiilin-unohtaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Mobiilin unohtaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-kuvien-mittojen-puuttuminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Kuvien mittojen puuttuminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-h-screen-mobiilissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 h-screen mobiilissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-liiallinen-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.7 Liiallinen @apply
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-teeman-valahdys" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.8 Teeman välähdys
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ulkoasun-testaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Ulkoasun testaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mika-on-cssn-tehtava-ja-miten-se-liittyy-htmlaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mikä on CSS:n tehtävä ja miten se liittyy HTML:ään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-box-model-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä box model tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-milloin-kannattaa-kayttaa-flexboxia-ja-milloin-gridia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Milloin kannattaa käyttää Flexboxia ja milloin Gridiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-mobile-first-periaate-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä mobile first -periaate tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-mika-on-tailwind-cssn-utility-first-ajatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Mikä on Tailwind CSS:n utility-first-ajatus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-miten-tailwindin-responsiiviset-variantit-toimivat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Miten Tailwindin responsiiviset variantit toimivat?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miten-dark-variantti-toimii-ja-mita-se-vaatii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miten dark:-variantti toimii ja mitä se vaatii?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-miksi-teeman-valahdys-syntyy-ja-miten-se-estetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Miksi teeman välähdys syntyy ja miten se estetään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-semanttiset-varimuuttujat-ovat-hyodyllisia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi semanttiset värimuuttujat ovat hyödyllisiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miten-varmistat-etta-ulkoasu-on-saavutettava" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miten varmistat, että ulkoasu on saavutettava?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-milloin-apply-direktiivia-kannattaa-kayttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Milloin @apply-direktiiviä kannattaa käyttää?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-kolmiportainen-layout-toteutetaan-responsiivisesti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten kolmiportainen layout toteutetaan responsiivisesti?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-ulkoasu-on-tarkea" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi ulkoasu on tärkeä?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi ulkoasu on tärkeä?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miten-ulkoasu-rakentuu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten ulkoasu rakentuu?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cssn-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. CSS:n perusteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. CSS:n perusteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-mika-css-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Mikä CSS on?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-valitsimet-ja-kaskadi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Valitsimet ja kaskadi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-box-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Box model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-display-ja-peruslayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Display ja peruslayout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-yksikot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Yksiköt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-varit-ja-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Värit ja typografia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-responsiivisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Responsiivisuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-css-muuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 CSS-muuttujat
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-flexbox-ja-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Flexbox ja Grid
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Flexbox ja Grid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-flexbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Flexbox
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Grid
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-milloin-flexbox-ja-milloin-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Milloin Flexbox ja milloin Grid?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tailwind-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Tailwind CSS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tailwind CSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-utility-first-ajattelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Utility-first-ajattelu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-asennus-nextjs-projektiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Asennus Next.js-projektiin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-perusluokat" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Perusluokat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-responsiiviset-variantit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Responsiiviset variantit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-tila-ja-teemavariantit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Tila- ja teemavariantit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-mukautettu-teema-theme-lohkolla" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Mukautettu teema @theme-lohkolla
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-luokkien-yhdistaminen-ja-cn-apufunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Luokkien yhdistäminen ja cn-apufunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-milloin-apply-direktiivia-kannattaa-kayttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.8 Milloin @apply-direktiiviä kannattaa käyttää?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-lightdark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Light/Dark Mode
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Light/Dark Mode">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-teemanvaihdon-strategiat" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Teemanvaihdon strategiat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-tailwindin-dark-variantti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Tailwindin dark-variantti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-themeprovider" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 ThemeProvider
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-vaaran-teeman-valahdys-fouc" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Väärän teeman välähdys (FOUC)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-themetoggle-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 ThemeToggle-komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-semanttiset-varit-ja-kontrasti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 Semanttiset värit ja kontrasti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-teeman-tallennus" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 Teeman tallennus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-projektin-design-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Projektin design system
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Projektin design system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-varit" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Värit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Typografia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-spacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Spacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-komponenttien-ulkoasu" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Komponenttien ulkoasu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-kolmiportainen-responsiivinen-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Kolmiportainen responsiivinen layout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-oppituntisisallon-typografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Oppituntisisällön typografia
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-esimerkkeja-komponenteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Esimerkkejä komponenteista
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Esimerkkejä komponenteista">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kurssikortti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kurssikortti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-edistymispalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Edistymispalkki
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-vinkkilaatikko" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Vinkkilaatikko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-painike" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Painike
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-sivupalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Sivupalkki
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-yleisimmat-virheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Yleisimmät virheet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Yleisimmät virheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-liian-monta-korostusvaria" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Liian monta korostusväriä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-kontrastin-laiminlyonti" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Kontrastin laiminlyönti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-kohdistuksen-poistaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Kohdistuksen poistaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-mobiilin-unohtaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Mobiilin unohtaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-kuvien-mittojen-puuttuminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Kuvien mittojen puuttuminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-h-screen-mobiilissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 h-screen mobiilissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-liiallinen-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.7 Liiallinen @apply
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#88-teeman-valahdys" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.8 Teeman välähdys
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ulkoasun-testaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Ulkoasun testaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mika-on-cssn-tehtava-ja-miten-se-liittyy-htmlaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mikä on CSS:n tehtävä ja miten se liittyy HTML:ään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-box-model-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä box model tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-milloin-kannattaa-kayttaa-flexboxia-ja-milloin-gridia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Milloin kannattaa käyttää Flexboxia ja milloin Gridiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-mobile-first-periaate-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä mobile first -periaate tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-mika-on-tailwind-cssn-utility-first-ajatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Mikä on Tailwind CSS:n utility-first-ajatus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-miten-tailwindin-responsiiviset-variantit-toimivat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Miten Tailwindin responsiiviset variantit toimivat?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miten-dark-variantti-toimii-ja-mita-se-vaatii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miten dark:-variantti toimii ja mitä se vaatii?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-miksi-teeman-valahdys-syntyy-ja-miten-se-estetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Miksi teeman välähdys syntyy ja miten se estetään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-semanttiset-varimuuttujat-ovat-hyodyllisia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi semanttiset värimuuttujat ovat hyödyllisiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miten-varmistat-etta-ulkoasu-on-saavutettava" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miten varmistat, että ulkoasu on saavutettava?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-milloin-apply-direktiivia-kannattaa-kayttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Milloin @apply-direktiiviä kannattaa käyttää?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-kolmiportainen-layout-toteutetaan-responsiivisesti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten kolmiportainen layout toteutetaan responsiivisesti?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-34-css-tailwind-css">Luento 3.4: CSS &amp; Tailwind CSS</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Käyttöliittymän ulkoasu, kolmiportaisen rakenteen responsiivisuus, oppituntisisällön typografia sekä vaalea ja tumma teema.</li>
+<li><strong>Edellytys:</strong> Luennot 3.1–3.3. Erityisesti React-komponentit, <code>useState</code>, <code>useEffect</code>, Next.js:n layoutit ja <code>"use client"</code>-direktiivi.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-ulkoasu-on-tarkea">1. Johdanto: Miksi ulkoasu on tärkeä?</h2>
+<p>Toimiva sovellus ei riitä. Jos käyttäjä ei löydä painiketta, ei erota suoritettua oppituntia keskeneräisestä tai joutuu squinttaamaan huonolla kontrastilla olevaa tekstiä, käyttökokemus kärsii. <strong>CSS</strong> (<em>Cascading Style Sheets</em>) on kieli, jolla kerromme selaimelle, miltä sisältö näyttää.</p>
+<p>Kurssimme käyttöliittymässä on kolme haastetta:</p>
+<ol>
+<li><strong>Kolmiportainen rakenne:</strong> kurssikirjasto, kurssin etusivu ja oppituntinäkymä tarvitsevat selkeän visuaalisen hierarkian.</li>
+<li><strong>Responsiivisuus:</strong> sama sovellus toimii työpöydällä, tabletilla ja puhelimella.</li>
+<li><strong>Vaalea ja tumma teema:</strong> pitkät opiskelusessiot sujuvat paremmin, kun käyttäjä voi valita miellyttävän teeman.</li>
+</ol>
+<p>Tässä luennossa opimme CSS:n perusteet, Flexboxin ja Gridin, <strong>Tailwind CSS</strong> -kehyksen sekä teemanvaihdon toteutuksen. Tavoite ei ole ulkoa opetella satoja luokkia, vaan ymmärtää periaatteet, joilla ulkoasu rakennetaan johdonmukaisesti.</p>
+<h3 id="miten-ulkoasu-rakentuu">Miten ulkoasu rakentuu?</h3>
+<pre class="mermaid"><code>flowchart TD
+    "Design tokenit" --&gt;|"värit, spacing, fontit"| "Tailwind-teema"
+    "Tailwind-teema" --&gt;|"luokat"| "React-komponentit"
+    "React-komponentit" --&gt;|"renderöinti"| "HTML ja CSS"
+    "HTML ja CSS" --&gt;|"selain"| "Käyttöliittymä"
+    "Käyttäjä" --&gt;|"teeman vaihto"| "ThemeProvider"
+    "ThemeProvider" --&gt;|"class dark"| "HTML ja CSS"</code></pre>
+<p>Hyvä ulkoasu ei synny yksittäisistä hienoista efekteistä, vaan johdonmukaisista säännöistä: samat värit, samat välit ja samat komponenttirakenteet toistuvat kaikkialla.</p>
+<hr />
+<h2 id="2-cssn-perusteet">2. CSS:n perusteet</h2>
+<h3 id="21-mika-css-on">2.1 Mikä CSS on?</h3>
+<p>CSS koostuu säännöistä. Jokaisessa säännössä on <strong>valitsin</strong> (<em>selector</em>) ja joukko <strong>määrittelyitä</strong> (<em>declarations</em>).</p>
+<pre><code>/* Valitsin: h1. Määrittelyt: color ja font-size. */
+h1 {
+    color: #0f172a;
+    font-size: 2rem;
+}
+</code></pre>
+<p>Valitsin kertoo, mihin elementteihin sääntö kohdistuu. Määrittely kertoo, mitä ominaisuutta muutetaan ja mihin arvoon.</p>
+<h3 id="22-valitsimet-ja-kaskadi">2.2 Valitsimet ja kaskadi</h3>
+<p>Yleisimmät valitsimet:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Valitsin</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Elementtivalitsin</td>
+<td style="text-align: left;">Kohdistaa tiettyyn HTML-elementtiin</td>
+<td style="text-align: left;"><code>p { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Luokkavalitsin</td>
+<td style="text-align: left;">Kohdistaa elementteihin, joilla on luokka</td>
+<td style="text-align: left;"><code>.course-card { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ID-valitsin</td>
+<td style="text-align: left;">Kohdistaa yhteen yksilöityyn elementtiin</td>
+<td style="text-align: left;"><code>#main { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Jälkeläisvalitsin</td>
+<td style="text-align: left;">Kohdistaa elementin sisällä oleviin</td>
+<td style="text-align: left;"><code>.lesson p { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pseudoluokka</td>
+<td style="text-align: left;">Kohdistaa tilaan</td>
+<td style="text-align: left;"><code>button:hover { ... }</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kaskadi</strong> (<em>cascade</em>) tarkoittaa, että useampi sääntö voi kohdistua samaan elementtiin. Silloin selain ratkaisee, mikä sääntö voittaa. Ratkaisuun vaikuttavat <strong>spesifisyys</strong> (<em>specificity</em>), järjestys ja <code>!important</code>-määrittely.</p>
+<p>Spesifisyyden järjestys on karkeasti:</p>
+<ol>
+<li>Elementtivalitsin.</li>
+<li>Luokkavalitsin.</li>
+<li>ID-valitsin.</li>
+<li>Inline-tyyli.</li>
+<li><code>!important</code>.</li>
+</ol>
+<p>Käytännössä kannattaa välttää ID-valitsimia tyylittelyssä ja <code>!important</code>-määrittelyitä. Tailwindin kanssa spesifisyysongelmat vähenevät, koska tyylit ovat pääosin yksittäisiä luokkia.</p>
+<h3 id="23-box-model">2.3 Box model</h3>
+<p>Jokainen HTML-elementti on laatikkomalli (<em>box model</em>). Laatikolla on neljä kerrosta:</p>
+<ol>
+<li><strong>Content:</strong> varsinainen sisältö, esimerkiksi teksti tai kuva.</li>
+<li><strong>Padding:</strong> sisällön ja reunuksen välinen tila.</li>
+<li><strong>Border:</strong> reunus.</li>
+<li><strong>Margin:</strong> laatikon ulkopuolinen tila.</li>
+</ol>
+<p>Oletuksena <code>width</code> ja <code>height</code> koskevat vain sisältöä. <code>box-sizing: border-box</code> muuttaa laskennan niin, että leveys sisältää paddingin ja reunuksen. Tailwindissä tämä on oletuksena käytössä.</p>
+<pre><code>.card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1rem;
+}
+</code></pre>
+<h3 id="24-display-ja-peruslayout">2.4 Display ja peruslayout</h3>
+<p><code>display</code>-ominaisuus kertoo, miten elementti osallistuu layoutiin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arvo</th>
+<th style="text-align: left;">Merkitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>block</code></td>
+<td style="text-align: left;">Vie koko rivin leveyden, alkaa uudelta riviltä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inline</code></td>
+<td style="text-align: left;">Virtaa tekstin seassa, ei hyväksy leveyttä ja korkeutta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inline-block</code></td>
+<td style="text-align: left;">Virtaa tekstin seassa mutta hyväksyy mitat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex</code></td>
+<td style="text-align: left;">Ottaa käyttöön Flexbox-layoutin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grid</code></td>
+<td style="text-align: left;">Ottaa käyttöön Grid-layoutin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: left;">Piilottaa elementin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-yksikot">2.5 Yksiköt</h3>
+<p>CSS:ssä on useita yksiköitä. Tärkeimmät:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Yksikkö</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Milloin käytetään</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>px</code></td>
+<td style="text-align: left;">Kuvapiste</td>
+<td style="text-align: left;">Reunukset, hienosäätö</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rem</code></td>
+<td style="text-align: left;">Juurifontin koko, yleensä 16 px</td>
+<td style="text-align: left;">Fonttikoot ja välit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>em</code></td>
+<td style="text-align: left;">Elementin oman fontin koko</td>
+<td style="text-align: left;">Komponentin sisäinen skaalaus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%</code></td>
+<td style="text-align: left;">Prosentti vanhemmasta</td>
+<td style="text-align: left;">Leveydet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vh</code> / <code>vw</code></td>
+<td style="text-align: left;">Näkymän korkeus ja leveys</td>
+<td style="text-align: left;">Koko näkymän korkuiset osiot</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dvh</code></td>
+<td style="text-align: left;">Dynaaminen näkymän korkeus</td>
+<td style="text-align: left;">Mobiilin selainpalkit huomioiva korkeus</td>
+</tr>
+</tbody>
+</table>
+<p>Mobiilissa <code>100vh</code> voi olla ongelmallinen, koska selaimen osoitepalkki muuttaa näkymän korkeutta. Siksi nykyaikainen ratkaisu on <code>min-h-dvh</code> tai <code>100dvh</code>.</p>
+<h3 id="26-varit-ja-typografia">2.6 Värit ja typografia</h3>
+<p>Värit voidaan kirjoittaa monella tavalla: nimettyinä (<code>red</code>), heksadesimaaleina (<code>#ff0000</code>), <code>rgb()</code>-funktiolla tai <code>hsl()</code>-funktiolla. Nykyaikaisissa projekteissa käytetään usein <strong>design tokeneita</strong> eli nimettyjä muuttujia, kuten <code>--color-accent</code>.</p>
+<p>Typografiassa tärkeitä ominaisuuksia ovat:</p>
+<ol>
+<li><code>font-family</code>: fonttiperhe.</li>
+<li><code>font-size</code>: kirjainkoko.</li>
+<li><code>font-weight</code>: kirjainten paksuus.</li>
+<li><code>line-height</code>: riviväli.</li>
+<li><code>letter-spacing</code>: kirjainten väli.</li>
+<li><code>max-width</code>: tekstin enimmäisleveys luettavuuden vuoksi.</li>
+</ol>
+<p>Pitkän tekstin luettavuuden kultainen sääntö on noin 60–75 merkkiä rivillä. Siksi oppituntisisältö kannattaa rajata esimerkiksi <code>max-w-3xl</code>-luokalla.</p>
+<h3 id="27-responsiivisuus">2.7 Responsiivisuus</h3>
+<p>Responsiivinen suunnittelu tarkoittaa, että ulkoasu mukautuu näytön kokoon. Periaate on <strong>mobile first</strong>: suunnitellaan ensin pieni näyttö ja laajennetaan sitä isommille näytöille.</p>
+<p>CSS:ssä tämä tehdään <strong>mediakyselyillä</strong> (<em>media query</em>).</p>
+<pre><code>.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</code></pre>
+<p>Tailwindissä sama asia ilmaistaan etuliitteillä <code>md:</code> ja <code>lg:</code>.</p>
+<h3 id="28-css-muuttujat">2.8 CSS-muuttujat</h3>
+<p><strong>CSS-muuttujat</strong> (<em>custom properties</em>) mahdollistavat arvojen uudelleenkäytön ja teeman vaihtamisen.</p>
+<pre><code>:root {
+    --color-background: #ffffff;
+    --color-foreground: #0f172a;
+    --color-accent: #4f46e5;
+}
+
+.dark {
+    --color-background: #020617;
+    --color-foreground: #e2e8f0;
+    --color-accent: #818cf8;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+}
+</code></pre>
+<p>Kun <code>.dark</code>-luokka lisätään <code>html</code>-elementtiin, kaikki muuttujat vaihtuvat kerralla. Tämä on teemanvaihdon perusta.</p>
+<hr />
+<h2 id="3-flexbox-ja-grid">3. Flexbox ja Grid</h2>
+<h3 id="31-flexbox">3.1 Flexbox</h3>
+<p><strong>Flexbox</strong> on yksiulotteinen layout-malli. Se sopii rivien ja sarakkeiden asetteluun, kun halutaan jakaa tilaa elementtien kesken.</p>
+<pre><code>.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+</code></pre>
+<p>Tärkeimmät ominaisuudet:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ominaisuus</th>
+<th style="text-align: left;">Merkitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flex-direction</code></td>
+<td style="text-align: left;">Rivin suunta: <code>row</code> tai <code>column</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>justify-content</code></td>
+<td style="text-align: left;">Jakaa tilaa pääakselilla</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>align-items</code></td>
+<td style="text-align: left;">Kohdistaa poikittaisakselilla</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gap</code></td>
+<td style="text-align: left;">Elementtien välinen tila</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-wrap</code></td>
+<td style="text-align: left;">Sallii rivittyvän</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-grow</code></td>
+<td style="text-align: left;">Kuinka paljon elementti kasvaa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-shrink</code></td>
+<td style="text-align: left;">Kuinka paljon elementti kutistuu</td>
+</tr>
+</tbody>
+</table>
+<p>Tailwindissä:</p>
+<pre><code>&lt;div className="flex items-center justify-between gap-4"&gt;
+    &lt;h1&gt;Kurssi&lt;/h1&gt;
+    &lt;button type="button"&gt;Asetukset&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Flexbox sopii erityisesti yläpalkkiin, painikeriveihin ja kortin sisäiseen asetteluun.</p>
+<h3 id="32-grid">3.2 Grid</h3>
+<p><strong>Grid</strong> on kaksiulotteinen layout-malli. Se sopii ruudukkoihin, joissa on sekä rivejä että sarakkeita.</p>
+<pre><code>.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+</code></pre>
+<p><code>auto-fit</code> ja <code>minmax</code> tekevät ruudukosta automaattisesti responsiivisen: sarakkeita tulee niin monta kuin tilaan mahtuu.</p>
+<p>Tailwindissä:</p>
+<pre><code>&lt;div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+    &lt;article&gt;Kurssi 1&lt;/article&gt;
+    &lt;article&gt;Kurssi 2&lt;/article&gt;
+    &lt;article&gt;Kurssi 3&lt;/article&gt;
+&lt;/div&gt;
+</code></pre>
+<h3 id="33-milloin-flexbox-ja-milloin-grid">3.3 Milloin Flexbox ja milloin Grid?</h3>
+<p>Käytä Flexboxia, kun asettelet asioita yhteen suuntaan: riviin tai sarakkeeseen. Käytä Gridiä, kun tarvitset sekä rivejä että sarakkeita tai kun haluat ruudukon, joka mukautuu automaattisesti.</p>
+<p>Käytännössä molempia käytetään usein samassa komponentissa: Grid jakaa sivun pääalueet, ja Flexbox hoitaa yksittäisen kortin sisäisen asettelun.</p>
+<hr />
+<h2 id="4-tailwind-css">4. Tailwind CSS</h2>
+<h3 id="41-utility-first-ajattelu">4.1 Utility-first-ajattelu</h3>
+<p><strong>Tailwind CSS</strong> on <strong>utility-first</strong>-kehys. Sen sijaan että kirjoittaisimme jokaiselle komponentille oman CSS-luokan, yhdistämme valmiita apuluokkia suoraan JSX:ään.</p>
+<pre><code>&lt;article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"&gt;
+    &lt;h2 className="text-xl font-semibold text-slate-900"&gt;Kurssin nimi&lt;/h2&gt;
+    &lt;p className="mt-2 text-slate-600"&gt;Kurssin kuvaus&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>Jokainen luokka tekee yhden asian: <code>rounded-xl</code> pyöristää kulmat, <code>border</code> lisää reunuksen, <code>p-6</code> lisää paddingin ja <code>shadow-sm</code> lisää varjon.</p>
+<p>Utility-first-ajattelun edut:</p>
+<ol>
+<li>Tyylit ovat lähellä komponenttia, joten kokonaisuus on helpompi nähdä.</li>
+<li>Luokkien nimet eivät ole keksittyjä, joten nimeämisongelmia on vähemmän.</li>
+<li>Käyttämättömät tyylit poistetaan automaattisesti tuotantoversiosta.</li>
+<li>Responsiivisuus ja teemat ovat yksinkertaisia variantteja.</li>
+</ol>
+<p>Haaste on se, että pitkät luokkaluettelot voivat tehdä JSX:stä vaikealukuista. Siksi komponentit kannattaa pitää pieninä ja toistuvat yhdistelmät kannattaa kapseloida omiksi komponenteikseen.</p>
+<h3 id="42-asennus-nextjs-projektiin">4.2 Asennus Next.js-projektiin</h3>
+<p>Tailwind CSS:n nykyaikainen versio (v4) asennetaan Next.js-projektiin seuraavasti.</p>
+<pre><code>npm install tailwindcss @tailwindcss/postcss postcss
+</code></pre>
+<p>Luodaan <code>postcss.config.mjs</code>.</p>
+<pre><code>const config = {
+    plugins: {
+        "@tailwindcss/postcss": {},
+    },
+};
+
+export default config;
+</code></pre>
+<p>Lisätään <code>app/globals.css</code>-tiedostoon Tailwindin tuonti.</p>
+<pre><code>@import "tailwindcss";
+</code></pre>
+<p>Lopuksi varmistetaan, että juurilayout tuo tyylitiedoston.</p>
+<pre><code>import "./globals.css";
+</code></pre>
+<p>Tailwind v4 ei tarvitse erillistä <code>tailwind.config.js</code>-tiedostoa oletusasetuksilla. Teeman mukautukset tehdään CSS:ssä <code>@theme</code>-lohkolla. Jos käytössä on Tailwind v3, asennus ja asetukset poikkeavat hieman: silloin käytetään <code>tailwind.config.ts</code>-tiedostoa ja <code>content</code>-polkuja. Tässä luennossa keskitymme v4:n malliin.</p>
+<h3 id="43-perusluokat">4.3 Perusluokat</h3>
+<p>Tailwindin luokat jakautuvat aihealueisiin. Alla on meidän projektimme kannalta tärkeimmät.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Aihe</th>
+<th style="text-align: left;">Esimerkkiluokat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;"><code>flex</code>, <code>grid</code>, <code>block</code>, <code>hidden</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Asettelu</td>
+<td style="text-align: left;"><code>items-center</code>, <code>justify-between</code>, <code>gap-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Koko</td>
+<td style="text-align: left;"><code>w-full</code>, <code>max-w-3xl</code>, <code>min-h-dvh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Väli</td>
+<td style="text-align: left;"><code>p-4</code>, <code>px-6</code>, <code>py-2</code>, <code>mt-4</code>, <code>space-y-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reunus</td>
+<td style="text-align: left;"><code>border</code>, <code>border-slate-200</code>, <code>rounded-xl</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tausta</td>
+<td style="text-align: left;"><code>bg-white</code>, <code>bg-slate-50</code>, <code>bg-indigo-600</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Teksti</td>
+<td style="text-align: left;"><code>text-sm</code>, <code>text-xl</code>, <code>font-semibold</code>, <code>text-slate-900</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Varjo</td>
+<td style="text-align: left;"><code>shadow-sm</code>, <code>shadow-lg</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Siirtymä</td>
+<td style="text-align: left;"><code>transition-colors</code>, <code>duration-200</code></td>
+</tr>
+</tbody>
+</table>
+<p>Luokkien järjestyksellä ei ole toiminnallista merkitystä, mutta johdonmukainen järjestys helpottaa lukemista. Suosittu järjestys on layout, koko, väli, reunus, tausta, teksti ja efekti.</p>
+<h3 id="44-responsiiviset-variantit">4.4 Responsiiviset variantit</h3>
+<p>Tailwindin breakpointit ovat mobile first -periaatteella.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Etuliite</th>
+<th style="text-align: left;">Vähimmäisleveys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sm:</code></td>
+<td style="text-align: left;">40rem (640 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>md:</code></td>
+<td style="text-align: left;">48rem (768 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lg:</code></td>
+<td style="text-align: left;">64rem (1024 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xl:</code></td>
+<td style="text-align: left;">80rem (1280 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2xl:</code></td>
+<td style="text-align: left;">96rem (1536 px)</td>
+</tr>
+</tbody>
+</table>
+<p>Esimerkki responsiivisesta ruudukosta:</p>
+<pre><code>&lt;div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+    {courses.map((course) =&gt; (
+        &lt;CourseCard key={course.course_id} course={course} /&gt;
+    ))}
+&lt;/div&gt;
+</code></pre>
+<p>Luokka <code>grid-cols-1</code> on oletus pienellä näytöllä. <code>md:grid-cols-2</code> ottaa kaksi saraketta käyttöön 768 pikselistä alkaen. <code>lg:grid-cols-3</code> ottaa kolme saraketta käyttöön 1024 pikselistä alkaen.</p>
+<h3 id="45-tila-ja-teemavariantit">4.5 Tila- ja teemavariantit</h3>
+<p>Tailwindissä on valmiit variantit vuorovaikutustiloille.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg bg-indigo-600 px-4 py-2 text-white transition-colors hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+&gt;
+    Merkitse suoritetuksi
+&lt;/button&gt;
+</code></pre>
+<p><code>hover:</code> kohdistuu hiiren osoittimeen. <code>focus-visible:</code> kohdistuu näppäimistökohdistukseen. <code>active:</code> kohdistuu painallukseen. <code>disabled:</code> kohdistuu pois päältä olevaan elementtiin.</p>
+<p>Teemavariantti <code>dark:</code> kohdistuu tummaan teemaan.</p>
+<pre><code>&lt;article className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"&gt;
+    ...
+&lt;/article&gt;
+</code></pre>
+<h3 id="46-mukautettu-teema-theme-lohkolla">4.6 Mukautettu teema <code>@theme</code>-lohkolla</h3>
+<p>Tailwind v4:ssä omat design tokenit määritellään CSS:ssä.</p>
+<pre><code>@import "tailwindcss";
+
+@theme {
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+</code></pre>
+<p>Tämän jälkeen luokat <code>bg-brand-600</code> ja <code>text-brand-700</code> ovat käytettävissä.</p>
+<p>Teeman voi rakentaa myös semanttisten muuttujien varaan. Silloin komponentit käyttävät nimiä kuten <code>bg-background</code> ja <code>text-foreground</code>, eivät suoria värisävyjä.</p>
+<pre><code>:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --accent: #4f46e5;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #e2e8f0;
+    --surface: #0f172a;
+    --border: #1e293b;
+    --accent: #818cf8;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface: var(--surface);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+}
+</code></pre>
+<p>Nyt komponentti voi käyttää luokkia <code>bg-background</code>, <code>text-foreground</code>, <code>border-border</code> ja <code>bg-accent</code>. Kun teema vaihtuu, värit vaihtuvat automaattisesti ilman, että jokaiseen komponenttiin tarvitsee kirjoittaa <code>dark:</code>-varianttia.</p>
+<h3 id="47-luokkien-yhdistaminen-ja-cn-apufunktio">4.7 Luokkien yhdistäminen ja <code>cn</code>-apufunktio</h3>
+<p>Joskus luokka riippuu tilasta. Silloin voidaan käyttää ehdollista merkkijonoa.</p>
+<pre><code>&lt;div className={isCompleted ? "bg-green-100" : "bg-slate-100"}&gt;
+    ...
+&lt;/div&gt;
+</code></pre>
+<p>Kun ehtoja on useita, merkkijonojen yhdistäminen vaikeutuu. Siihen voidaan käyttää <code>clsx</code>-kirjastoa ja <code>tailwind-merge</code>-kirjastoa.</p>
+<pre><code>import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
+
+function cn(...inputs: Parameters&lt;typeof clsx&gt;) {
+    return twMerge(clsx(inputs));
+}
+
+&lt;div
+    className={cn(
+        "rounded-lg border p-4",
+        isCompleted &amp;&amp; "border-green-300 bg-green-50",
+        isSaving &amp;&amp; "opacity-60"
+    )}
+&gt;
+    ...
+&lt;/div&gt;
+</code></pre>
+<p><code>twMerge</code> ratkaisee ristiriitaiset Tailwind-luokat niin, että viimeisin voittaa. Se on hyödyllinen erityisesti silloin, kun komponentille annetaan omat luokat propsina.</p>
+<h3 id="48-milloin-apply-direktiivia-kannattaa-kayttaa">4.8 Milloin <code>@apply</code>-direktiiviä kannattaa käyttää?</h3>
+<p><code>@apply</code>-direktiivi kopioi Tailwind-luokkien tyylit omaan CSS-luokkaan.</p>
+<pre><code>.btn-primary {
+    @apply rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700;
+}
+</code></pre>
+<p>Tämä voi olla hyödyllistä esimerkiksi kolmannen osapuolen kirjaston tyylittelyssä tai silloin, kun sama tyyli toistuu monessa paikassa eikä komponenttia voi jakaa. Pääsääntöisesti kannattaa kuitenkin suosia suoria luokkia JSX:ssä ja komponenttien jakamista. Liiallinen <code>@apply</code> palauttaa meidät takaisin tilanteeseen, jossa tyylit ovat kaukana käyttöpaikastaan.</p>
+<hr />
+<h2 id="5-lightdark-mode">5. Light/Dark Mode</h2>
+<h3 id="51-teemanvaihdon-strategiat">5.1 Teemanvaihdon strategiat</h3>
+<p>Teemanvaihtoon on kolme yleistä tapaa.</p>
+<ol>
+<li><strong>Järjestelmän asetus:</strong> käytetään <code>prefers-color-scheme</code>-mediakyselyä. Käyttäjä ei voi vaihtaa teemaa sovelluksessa.</li>
+<li><strong>Luokka tai data-attribuutti:</strong> <code>html</code>-elementtiin lisätään <code>.dark</code>-luokka tai <code>data-theme="dark"</code>. Käyttäjä voi vaihtaa teemaa.</li>
+<li><strong>Molemmat:</strong> oletuksena järjestelmän asetus, mutta käyttäjä voi valita vaalean tai tumman ja valinta muistetaan.</li>
+</ol>
+<p>Meidän sovelluksessamme käytetään kolmatta tapaa. Käyttäjä voi valita vaalean tai tumman teeman, ja valinta tallennetaan <code>localStorage</code>-muistiin. Jos valintaa ei ole, käytetään järjestelmän asetusta.</p>
+<h3 id="52-tailwindin-dark-variantti">5.2 Tailwindin <code>dark</code>-variantti</h3>
+<p>Tailwindissä <code>dark:</code>-variantti toimii oletuksena <code>prefers-color-scheme</code>-asetuksen mukaan. Jos haluamme luokkapohjaisen teeman, se täytyy määritellä erikseen.</p>
+<p>Tailwind v4:ssä luokkapohjainen dark-variantti määritellään CSS:ssä.</p>
+<pre><code>@import "tailwindcss";
+
+@custom-variant dark (&amp;:where(.dark, .dark *));
+</code></pre>
+<p>Tämän jälkeen <code>dark:</code>-luokat aktivoituvat, kun <code>html</code>-elementissä on <code>dark</code>-luokka.</p>
+<pre><code>&lt;html lang="fi" class="dark"&gt;
+</code></pre>
+<p>Tailwind v3:ssa vastaava asetus oli <code>darkMode: "class"</code> tiedostossa <code>tailwind.config.ts</code>.</p>
+<h3 id="53-themeprovider">5.3 ThemeProvider</h3>
+<p>Teeman tila jaetaan koko sovellukselle React-kontekstilla. Tässä on yksinkertainen toteutus.</p>
+<pre><code>"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+type Theme = "light" | "dark";
+
+type ThemeContextValue = {
+    theme: Theme;
+    toggleTheme: () =&gt; void;
+};
+
+const ThemeContext = createContext&lt;ThemeContextValue | null&gt;(null);
+
+function getInitialTheme(): Theme {
+    const stored = window.localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") {
+        return stored;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+    const [theme, setTheme] = useState&lt;Theme&gt;("light");
+
+    useEffect(() =&gt; {
+        setTheme(getInitialTheme());
+    }, []);
+
+    useEffect(() =&gt; {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+        window.localStorage.setItem("theme", theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme((previous) =&gt; (previous === "light" ? "dark" : "light"));
+    }
+
+    return (
+        &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+            {children}
+        &lt;/ThemeContext.Provider&gt;
+    );
+}
+
+export function useTheme(): ThemeContextValue {
+    const context = useContext(ThemeContext);
+
+    if (!context) {
+        throw new Error("useTheme täytyy kutsua ThemeProviderin sisällä.");
+    }
+
+    return context;
+}
+</code></pre>
+<p>Provider kääritään juurilayoutin sisään samalla tavalla kuin kielikonteksti.</p>
+<pre><code>&lt;Providers&gt;
+    &lt;ThemeProvider&gt;{children}&lt;/ThemeProvider&gt;
+&lt;/Providers&gt;
+</code></pre>
+<h3 id="54-vaaran-teeman-valahdys-fouc">5.4 Väärän teeman välähdys (<em>FOUC</em>)</h3>
+<p>Jos teema luetaan vasta Reactin latauduttua, sivu voi välähtää ensin vaaleana ja vaihtua sitten tummaksi. Tätä kutsutaan nimellä <strong>FOUC</strong> (<em>Flash of Unstyled Content</em>) tai tarkemmin väärän teeman välähdykseksi.</p>
+<p>Ratkaisu on lukea tallennettu teema mahdollisimman aikaisin, ennen kuin sivu renderöidään. Next.js:ssä tämä voidaan tehdä pienellä inline-skriptillä <code>head</code>-osassa tai käyttämällä <code>next-themes</code>-kirjastoa, joka hoitaa asian puolestamme.</p>
+<pre><code>&lt;script
+    dangerouslySetInnerHTML={{
+        __html: `
+            try {
+                const stored = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (stored === "dark" || (!stored &amp;&amp; prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (error) {}
+        `,
+    }}
+/&gt;
+</code></pre>
+<p>Kun skripti on suoritettu ennen näkyvää sisältöä, käyttäjä ei näe välähdystä. <code>next-themes</code> on tuotantokäytössä suositeltava vaihtoehto, koska se käsittelee myös hydration- ja SSR-erikoistapaukset.</p>
+<h3 id="55-themetoggle-komponentti">5.5 ThemeToggle-komponentti</h3>
+<pre><code>"use client";
+
+import { useTheme } from "./ThemeProvider";
+
+export function ThemeToggle() {
+    const { theme, toggleTheme } = useTheme();
+    const isDark = theme === "dark";
+
+    return (
+        &lt;button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan"}
+            className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        &gt;
+            {isDark ? "☀️" : "🌙"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Pelkkä emoji ei ole riittävä kuvaus ruudunlukijalle, joten <code>aria-label</code> on tärkeä. Visuaalinen kuvake ja tekstuaalinen kuvaus täydentävät toisiaan.</p>
+<h3 id="56-semanttiset-varit-ja-kontrasti">5.6 Semanttiset värit ja kontrasti</h3>
+<p>Teeman värit kannattaa määritellä semanttisina muuttujina, ei suorina sävyinä. Silloin komponentti pyytää <code>background</code>-väriä, ja teema päättää, mikä sävy sillä hetkellä on.</p>
+<pre><code>:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --muted: #475569;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --accent: #4f46e5;
+    --accent-foreground: #ffffff;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #e2e8f0;
+    --muted: #94a3b8;
+    --surface: #0f172a;
+    --border: #1e293b;
+    --accent: #818cf8;
+    --accent-foreground: #020617;
+}
+</code></pre>
+<p>Kontrasti kannattaa tarkistaa sekä vaaleassa että tummassa teemassa. WCAG-ohjeen mukaan tavallisen tekstin kontrastisuhde taustaan tulisi olla vähintään 4.5:1 ja suuren tekstin vähintään 3:1. Pelkkä tumma harmaa vaalealla taustalla ei aina riitä.</p>
+<h3 id="57-teeman-tallennus">5.7 Teeman tallennus</h3>
+<p>Teema voidaan tallentaa <code>localStorage</code>-muistiin, kuten yllä tehtiin. Vaihtoehtoisesti se voidaan tallentaa evästeeseen, jolloin palvelin voi lukea sen ja renderöidä oikean teeman jo ensimmäisellä kerralla. Evästepohjainen ratkaisu vaatii enemmän työtä, mutta poistaa välähdyksen kokonaan ilman inline-skriptiä.</p>
+<p>MVP-versiossa <code>localStorage</code> ja inline-skripti ovat riittävä ratkaisu. Jos teema halutaan synkronoida laitteiden välillä, se voidaan myöhemmin tallentaa backendin <code>preferences</code>-rakenteeseen.</p>
+<hr />
+<h2 id="6-projektin-design-system">6. Projektin design system</h2>
+<h3 id="61-varit">6.1 Värit</h3>
+<p>Käytämme kolmea roolia: tausta, pinta ja korostus. Jokaisella on vaalea ja tumma arvo.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Vaalea</th>
+<th style="text-align: left;">Tumma</th>
+<th style="text-align: left;">Käyttö</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Background</td>
+<td style="text-align: left;"><code>#ffffff</code></td>
+<td style="text-align: left;"><code>#020617</code></td>
+<td style="text-align: left;">Koko sivun tausta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Foreground</td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;">Ensisijainen teksti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Muted</td>
+<td style="text-align: left;"><code>#475569</code></td>
+<td style="text-align: left;"><code>#94a3b8</code></td>
+<td style="text-align: left;">Toissijainen teksti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Surface</td>
+<td style="text-align: left;"><code>#f8fafc</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;">Kortit ja paneelit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Border</td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;"><code>#1e293b</code></td>
+<td style="text-align: left;">Reunukset</td>
+</tr>
+<tr>
+<td style="text-align: left;">Accent</td>
+<td style="text-align: left;"><code>#4f46e5</code></td>
+<td style="text-align: left;"><code>#818cf8</code></td>
+<td style="text-align: left;">Painikkeet ja linkit</td>
+</tr>
+</tbody>
+</table>
+<p>Korostusväriä käytetään säästeliäästi. Jos kaikki on korostettua, mikään ei erotu.</p>
+<h3 id="62-typografia">6.2 Typografia</h3>
+<p>Käytämme yhtä fonttiperhettä ja selkeää kokoskaalaa.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käyttö</th>
+<th style="text-align: left;">Tailwind-luokka</th>
+<th style="text-align: left;">Koko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sivun otsikko</td>
+<td style="text-align: left;"><code>text-3xl font-bold</code></td>
+<td style="text-align: left;">30 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Osion otsikko</td>
+<td style="text-align: left;"><code>text-2xl font-semibold</code></td>
+<td style="text-align: left;">24 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kortin otsikko</td>
+<td style="text-align: left;"><code>text-xl font-semibold</code></td>
+<td style="text-align: left;">20 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Leipäteksti</td>
+<td style="text-align: left;"><code>text-base leading-relaxed</code></td>
+<td style="text-align: left;">16 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pieni teksti</td>
+<td style="text-align: left;"><code>text-sm text-muted</code></td>
+<td style="text-align: left;">14 px</td>
+</tr>
+</tbody>
+</table>
+<p>Oppituntisisällössä riviväli kannattaa pitää väljänä (<code>leading-relaxed</code>), koska pitkä teksti rasittaa silmiä helpommin kuin lyhyt.</p>
+<h3 id="63-spacing">6.3 Spacing</h3>
+<p>Käytämme 4 pikselin perusyksikköä. Tailwindin <code>p-4</code> on 16 pikseliä, <code>p-6</code> on 24 pikseliä ja <code>gap-8</code> on 32 pikseliä. Johdonmukainen spacing tekee ulkoasusta rauhallisen.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käyttö</th>
+<th style="text-align: left;">Luokka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pieni väli</td>
+<td style="text-align: left;"><code>gap-2</code>, <code>p-2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Normaali väli</td>
+<td style="text-align: left;"><code>gap-4</code>, <code>p-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kortin sisäväli</td>
+<td style="text-align: left;"><code>p-6</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Osioiden väli</td>
+<td style="text-align: left;"><code>space-y-8</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sivun reunus</td>
+<td style="text-align: left;"><code>px-4 sm:px-6 lg:px-8</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-komponenttien-ulkoasu">6.4 Komponenttien ulkoasu</h3>
+<p>Toistuvat komponentit kannattaa suunnitella kerran ja käyttää uudelleen.</p>
+<p><strong>Kurssikortti:</strong> valkoinen pinta, pyöristetyt kulmat, kevyt varjo ja selkeä otsikko.</p>
+<pre><code>&lt;article className="rounded-xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"&gt;
+    &lt;h2 className="text-xl font-semibold text-foreground"&gt;{title}&lt;/h2&gt;
+    &lt;p className="mt-2 text-sm text-muted"&gt;{description}&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p><strong>Ensisijainen painike:</strong> korostusväri, valkoinen teksti ja selkeä kohdistus.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg bg-accent px-4 py-2 font-medium text-accent-foreground transition-colors hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+&gt;
+    Aloita kurssi
+&lt;/button&gt;
+</code></pre>
+<p><strong>Toissijainen painike:</strong> läpinäkyvä tausta ja reunus.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg border border-border bg-transparent px-4 py-2 font-medium text-foreground transition-colors hover:bg-surface"
+&gt;
+    Peruuta
+&lt;/button&gt;
+</code></pre>
+<h3 id="65-kolmiportainen-responsiivinen-layout">6.5 Kolmiportainen responsiivinen layout</h3>
+<p>Työpöydällä kurssin sivupalkki on vasemmalla ja sisältö oikealla. Mobiilissa sivupalkki muuttuu avattavaksi valikoksi.</p>
+<pre><code>&lt;div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col lg:flex-row"&gt;
+    &lt;aside className="hidden w-72 shrink-0 border-r border-border lg:block"&gt;
+        &lt;CourseSidebar /&gt;
+    &lt;/aside&gt;
+    &lt;main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8"&gt;
+        {children}
+    &lt;/main&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Mobiilissa sivupalkki piilotetaan <code>hidden</code>-luokalla ja näytetään <code>lg:block</code>-luokalla vasta isommilla näytöillä. Mobiilin valikko voidaan toteuttaa erillisenä komponenttina, joka avautuu painikkeesta.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg p-2 lg:hidden"
+    aria-label="Avaa valikko"
+&gt;
+    ☰
+&lt;/button&gt;
+</code></pre>
+<h3 id="66-oppituntisisallon-typografia">6.6 Oppituntisisällön typografia</h3>
+<p>Oppitunnin sisältö on pitkää tekstiä, taulukoita ja vinkkilaatikoita. Sille kannattaa antaa oma typografia-alue.</p>
+<pre><code>&lt;div className="prose prose-slate max-w-3xl dark:prose-invert"&gt;
+    &lt;LessonBlocks blocks={lesson.blocks} /&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>prose</code>-luokat tulevat Tailwindin typography-pluginista. Ne antavat otsikoille, kappaleille, listoille ja taulukoille järkevät oletustyylit ilman, että jokaista elementtiä täytyy tyylitellä erikseen.</p>
+<p>Tailwind v4:ssä plugin otetaan käyttöön CSS:ssä.</p>
+<pre><code>@plugin "@tailwindcss/typography";
+</code></pre>
+<p>Taulukot kannattaa kääriä vaakavieritettävään säiliöön, jotta ne eivät riko layoutia pienellä näytöllä.</p>
+<pre><code>&lt;div className="overflow-x-auto"&gt;
+    &lt;table className="w-full border-collapse text-left text-sm"&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+<hr />
+<h2 id="7-esimerkkeja-komponenteista">7. Esimerkkejä komponenteista</h2>
+<h3 id="71-kurssikortti">7.1 Kurssikortti</h3>
+<pre><code>type CourseCardProps = {
+    title: string;
+    description: string;
+    lessonCount: number;
+    href: string;
+};
+
+export function CourseCard({
+    title,
+    description,
+    lessonCount,
+    href,
+}: CourseCardProps) {
+    return (
+        &lt;article className="flex h-full flex-col rounded-xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"&gt;
+            &lt;h2 className="text-xl font-semibold text-foreground"&gt;{title}&lt;/h2&gt;
+            &lt;p className="mt-2 flex-1 text-sm leading-relaxed text-muted"&gt;
+                {description}
+            &lt;/p&gt;
+            &lt;div className="mt-4 flex items-center justify-between text-sm text-muted"&gt;
+                &lt;span&gt;{lessonCount} oppituntia&lt;/span&gt;
+                &lt;a
+                    href={href}
+                    className="font-medium text-accent hover:underline"
+                &gt;
+                    Avaa kurssi
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p><code>flex h-full flex-col</code> varmistaa, että kortit venyvät samaan korkeuteen ruudukossa. <code>flex-1</code> työntää alaosan linkin kortin pohjaan.</p>
+<h3 id="72-edistymispalkki">7.2 Edistymispalkki</h3>
+<pre><code>type ProgressBarProps = {
+    percentage: number;
+};
+
+export function ProgressBar({ percentage }: ProgressBarProps) {
+    const safePercentage = Math.min(100, Math.max(0, percentage));
+
+    return (
+        &lt;div
+            className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+            role="progressbar"
+            aria-valuenow={safePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+        &gt;
+            &lt;div
+                className="h-full rounded-full bg-accent transition-[width] duration-300"
+                style={{ width: `${safePercentage}%` }}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Leveys annetaan inline-tyylinä, koska se riippuu dynaamisesta prosentista. Tailwindin staattiset luokat eivät pysty ilmaisemaan mielivaltaista prosenttia ilman laajaa luokkasarjaa.</p>
+<h3 id="73-vinkkilaatikko">7.3 Vinkkilaatikko</h3>
+<pre><code>type CalloutProps = {
+    variant?: "info" | "tip" | "warning";
+    title?: string;
+    children: React.ReactNode;
+};
+
+const calloutStyles = {
+    info: "border-blue-200 bg-blue-50 text-blue-950 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-100",
+    tip: "border-green-200 bg-green-50 text-green-950 dark:border-green-900 dark:bg-green-950 dark:text-green-100",
+    warning: "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100",
+};
+
+export function Callout({ variant = "info", title, children }: CalloutProps) {
+    return (
+        &lt;aside className={`rounded-lg border p-4 ${calloutStyles[variant]}`}&gt;
+            {title &amp;&amp; &lt;strong className="block font-semibold"&gt;{title}&lt;/strong&gt;}
+            &lt;div className="mt-1 text-sm leading-relaxed"&gt;{children}&lt;/div&gt;
+        &lt;/aside&gt;
+    );
+}
+</code></pre>
+<p>Varianttien tyylit on koottu yhteen objektiin, jotta uuden variantin lisääminen on helppoa. Tässäkin tapauksessa <code>cn</code>-apufunktio voisi olla hyödyllinen.</p>
+<h3 id="74-painike">7.4 Painike</h3>
+<pre><code>type ButtonProps = {
+    variant?: "primary" | "secondary";
+    children: React.ReactNode;
+    onClick?: () =&gt; void;
+};
+
+export function Button({ variant = "primary", children, onClick }: ButtonProps) {
+    const base =
+        "rounded-lg px-4 py-2 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+    const variants = {
+        primary: "bg-accent text-accent-foreground hover:opacity-90 focus-visible:outline-accent",
+        secondary: "border border-border bg-transparent text-foreground hover:bg-surface focus-visible:outline-accent",
+    };
+
+    return (
+        &lt;button type="button" onClick={onClick} className={`${base} ${variants[variant]}`}&gt;
+            {children}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3 id="75-sivupalkki">7.5 Sivupalkki</h3>
+<pre><code>export function CourseSidebar({ modules }: { modules: ModuleInfo[] }) {
+    return (
+        &lt;nav className="space-y-6 p-4" aria-label="Kurssin navigaatio"&gt;
+            {modules.map((module) =&gt; (
+                &lt;section key={module.module_id}&gt;
+                    &lt;h2 className="text-sm font-semibold uppercase tracking-wide text-muted"&gt;
+                        {module.titles.fi}
+                    &lt;/h2&gt;
+                    &lt;ul className="mt-2 space-y-1"&gt;
+                        {module.lessons.map((lesson) =&gt; (
+                            &lt;li key={lesson.lesson_id}&gt;
+                                &lt;a
+                                    href={`/lessons/${lesson.lesson_id}`}
+                                    className="block rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface"
+                                &gt;
+                                    {lesson.titles.fi}
+                                &lt;/a&gt;
+                            &lt;/li&gt;
+                        ))}
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            ))}
+        &lt;/nav&gt;
+    );
+}
+</code></pre>
+<p>Sivupalkissa kannattaa korostaa aktiivinen oppitunti esimerkiksi <code>aria-current="page"</code>-attribuutilla ja taustavärillä. Pelkkä väri ei riitä kertomaan tilaa.</p>
+<hr />
+<h2 id="8-yleisimmat-virheet">8. Yleisimmät virheet</h2>
+<h3 id="81-liian-monta-korostusvaria">8.1 Liian monta korostusväriä</h3>
+<p>Jos jokainen painike, linkki ja otsikko on eri värinen, käyttäjä ei tiedä, mihin katse kannattaa kohdistaa. Käytä yhtä korostusväriä ja sen sävyjä.</p>
+<h3 id="82-kontrastin-laiminlyonti">8.2 Kontrastin laiminlyönti</h3>
+<p>Vaaleanharmaa teksti valkoisella taustalla näyttää tyylikkäältä suunnittelijan näytöllä mutta voi olla lukukelvoton heikommalla näytöllä. Tarkista kontrasti molemmissa teemoissa.</p>
+<h3 id="83-kohdistuksen-poistaminen">8.3 Kohdistuksen poistaminen</h3>
+<p><code>outline: none</code> ilman korvaavaa tyyliä tekee näppäimistökäytöstä mahdotonta. Käytä <code>focus-visible</code>-tyylejä, jotka näkyvät selkeästi.</p>
+<h3 id="84-mobiilin-unohtaminen">8.4 Mobiilin unohtaminen</h3>
+<p>Suunnittele ensin pieni näyttö ja laajenna sitten. Testaa vähintään 375 pikselin leveydellä, 768 pikselin tabletilla ja 1280 pikselin työpöydällä.</p>
+<h3 id="85-kuvien-mittojen-puuttuminen">8.5 Kuvien mittojen puuttuminen</h3>
+<p>Jos kuvalla ei ole leveyttä ja korkeutta, sivu voi hypähtää, kun kuva latautuu. Käytä <code>width</code>- ja <code>height</code>-attribuutteja tai <code>aspect-ratio</code>-luokkaa.</p>
+<h3 id="86-h-screen-mobiilissa">8.6 <code>h-screen</code> mobiilissa</h3>
+<p><code>h-screen</code> voi aiheuttaa ongelmia mobiiliselaimen osoitepalkin vuoksi. Käytä <code>min-h-dvh</code>-luokkaa.</p>
+<h3 id="87-liiallinen-apply">8.7 Liiallinen <code>@apply</code></h3>
+<p>Jos suurin osa tyyleistä on <code>@apply</code>-luokissa, olet käytännössä kirjoittanut oman CSS-kehyksen. Suosi suoria luokkia ja komponenttien jakamista.</p>
+<h3 id="88-teeman-valahdys">8.8 Teeman välähdys</h3>
+<p>Jos teema luetaan vasta Reactin latauduttua, sivu voi välähtää väärän värisenä. Käytä inline-skriptiä tai <code>next-themes</code>-kirjastoa.</p>
+<hr />
+<h2 id="9-ulkoasun-testaaminen">9. Ulkoasun testaaminen</h2>
+<p>Ulkoasun toimivuutta kannattaa testata järjestelmällisesti.</p>
+<ol>
+<li><strong>Selaimen device toolbar:</strong> testaa 375 px, 768 px, 1024 px ja 1440 px leveydet.</li>
+<li><strong>Teemanvaihto:</strong> käy läpi kaikki kolme päänäkymää vaaleassa ja tummassa teemassa.</li>
+<li><strong>Kontrasti:</strong> tarkista teksti ja painikkeet kontrastityökalulla.</li>
+<li><strong>Näppäimistö:</strong> navigoi koko sivu <code>Tab</code>-näppäimellä ja varmista, että kohdistus näkyy.</li>
+<li><strong>Zoomaus:</strong> suurenna sivu 200 prosenttiin ja varmista, ettei sisältö leikkaudu.</li>
+<li><strong>Lighthouse:</strong> aja saavutettavuus- ja suorituskykytarkastus.</li>
+<li><strong>Tulostus:</strong> jos oppitunteja halutaan tulostaa, tarkista tulostusnäkymä erikseen.</li>
+</ol>
+<hr />
+<h2 id="10-yhteenveto-tarkeimmista-kasitteista">10. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CSS</td>
+<td style="text-align: left;">Kieli, jolla määritellään ulkoasu</td>
+<td style="text-align: left;">Värit, välit, typografia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Box model</td>
+<td style="text-align: left;">Elementin sisältö, padding, reunus ja margin</td>
+<td style="text-align: left;">Korttien sisäväli</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flexbox</td>
+<td style="text-align: left;">Yksiulotteinen layout</td>
+<td style="text-align: left;">Yläpalkki ja painikerivit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grid</td>
+<td style="text-align: left;">Kaksiulotteinen layout</td>
+<td style="text-align: left;">Kurssikorttien ruudukko</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media query</td>
+<td style="text-align: left;">Näytön koon mukaan vaihtuva tyyli</td>
+<td style="text-align: left;">Mobiili, tabletti, työpöytä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSS-muuttuja</td>
+<td style="text-align: left;">Uudelleenkäytettävä arvo</td>
+<td style="text-align: left;"><code>--color-accent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind CSS</td>
+<td style="text-align: left;">Utility-first-kehys</td>
+<td style="text-align: left;"><code>rounded-xl p-6 shadow-sm</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Responsiivinen variantti</td>
+<td style="text-align: left;">Breakpoint-etuliite</td>
+<td style="text-align: left;"><code>md:grid-cols-2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dark:</code>-variantti</td>
+<td style="text-align: left;">Tummassa teemassa aktivoituva tyyli</td>
+<td style="text-align: left;"><code>dark:bg-slate-900</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Design token</td>
+<td style="text-align: left;">Nimetty suunnitteluarvo</td>
+<td style="text-align: left;"><code>--color-background</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">FOUC</td>
+<td style="text-align: left;">Väärän teeman välähdys</td>
+<td style="text-align: left;">Estetään inline-skriptillä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kontrasti</td>
+<td style="text-align: left;">Tekstin ja taustan ero</td>
+<td style="text-align: left;">WCAG 4.5:1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-kertauskysymykset-ja-mallivastaukset">11. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-mika-on-cssn-tehtava-ja-miten-se-liittyy-htmlaan">Kysymys 1: Mikä on CSS:n tehtävä ja miten se liittyy HTML:ään?</h3>
+<p><strong>Mallivastaus:</strong> HTML määrittelee sisällön rakenteen ja merkityksen, kun taas CSS määrittelee, miltä sisältö näyttää. CSS kohdistuu valitsimilla HTML-elementteihin ja antaa niille tyylejä, kuten värejä, fontteja, välejä ja asetteluja. Ilman CSS:ää sivu olisi pelkkä tyylitön tekstivirta. Ilman HTML:ää CSS:llä ei olisi mitään kohdistettavaa.</p>
+<h3 id="kysymys-2-mita-box-model-tarkoittaa">Kysymys 2: Mitä box model tarkoittaa?</h3>
+<p><strong>Mallivastaus:</strong> Box model kuvaa, miten jokainen HTML-elementti muodostuu neljästä kerroksesta: sisältö, padding, reunus ja margin. Sisältö on varsinainen teksti tai kuva, padding on sisällön ja reunuksen välinen tila, reunus on näkyvä viiva ja margin on elementin ulkopuolinen tila. <code>box-sizing: border-box</code> helpottaa laskentaa, koska silloin leveys sisältää paddingin ja reunuksen.</p>
+<h3 id="kysymys-3-milloin-kannattaa-kayttaa-flexboxia-ja-milloin-gridia">Kysymys 3: Milloin kannattaa käyttää Flexboxia ja milloin Gridiä?</h3>
+<p><strong>Mallivastaus:</strong> Flexbox sopii yksiulotteiseen asetteluun eli rivin tai sarakkeen sisällä tapahtuvaan jakamiseen. Sitä käytetään esimerkiksi yläpalkissa, painikeriveissä ja kortin sisäisessä asettelussa. Grid sopii kaksiulotteiseen asetteluun, jossa on sekä rivejä että sarakkeita, kuten kurssikorttien ruudukkoon. Usein molempia käytetään samassa näkymässä eri tasoilla.</p>
+<h3 id="kysymys-4-mita-mobile-first-periaate-tarkoittaa">Kysymys 4: Mitä mobile first -periaate tarkoittaa?</h3>
+<p><strong>Mallivastaus:</strong> Mobile first tarkoittaa, että ulkoasu suunnitellaan ensin pienelle näytölle ja laajennetaan sitten isommille näytöille. Tällöin varmistetaan, että tärkein sisältö toimii jo kapealla näytöllä, eikä mobiiliversiota jätetä jälkikäteen tehtäväksi. Tailwindissä tämä näkyy siten, että perusluokat ovat pienelle näytölle ja <code>md:</code>- ja <code>lg:</code>-etuliitteet lisäävät ominaisuuksia isommille näytöille.</p>
+<h3 id="kysymys-5-mika-on-tailwind-cssn-utility-first-ajatus">Kysymys 5: Mikä on Tailwind CSS:n utility-first-ajatus?</h3>
+<p><strong>Mallivastaus:</strong> Utility-first tarkoittaa, että tyylit rakennetaan pienistä, yhden asian tekevistä apuluokista suoraan JSX:ään. Esimerkiksi <code>rounded-xl</code>, <code>p-6</code> ja <code>shadow-sm</code> tekevät kukin yhden asian. Luokkia yhdistelemällä syntyy komponentin ulkoasu. Etuna on, että tyylit ovat lähellä käyttöpaikkaa ja käyttämättömät tyylit poistuvat tuotantoversiosta. Haasteena on pitkien luokkaluetteloiden hallinta, jota helpottaa komponenttien jakaminen.</p>
+<h3 id="kysymys-6-miten-tailwindin-responsiiviset-variantit-toimivat">Kysymys 6: Miten Tailwindin responsiiviset variantit toimivat?</h3>
+<p><strong>Mallivastaus:</strong> Responsiiviset variantit ovat etuliitteitä, kuten <code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code> ja <code>2xl:</code>. Ne aktivoivat luokan, kun näytön leveys ylittää kyseisen breakpointin. Koska Tailwind on mobile first, perusluokka toimii pienellä näytöllä ja etuliitteellinen luokka ottaa ominaisuuden käyttöön isommalla näytöllä. Esimerkiksi <code>grid-cols-1 md:grid-cols-2 lg:grid-cols-3</code> tuottaa yhden, kahden tai kolmen sarakkeen ruudukon näytön koon mukaan.</p>
+<h3 id="kysymys-7-miten-dark-variantti-toimii-ja-mita-se-vaatii">Kysymys 7: Miten <code>dark:</code>-variantti toimii ja mitä se vaatii?</h3>
+<p><strong>Mallivastaus:</strong> <code>dark:</code>-variantti aktivoi luokan, kun tumma teema on käytössä. Oletuksena Tailwind voi käyttää järjestelmän <code>prefers-color-scheme</code>-asetusta. Jos halutaan käyttäjän valitsema luokkapohjainen teema, <code>dark:</code>-variantti täytyy määritellä luokkaan perustuvaksi. Tailwind v4:ssä se tehdään <code>@custom-variant</code>-direktiivillä ja lisäämällä <code>dark</code>-luokka <code>html</code>-elementtiin. Tailwind v3:ssa vastaava asetus oli <code>darkMode: "class"</code>.</p>
+<h3 id="kysymys-8-miksi-teeman-valahdys-syntyy-ja-miten-se-estetaan">Kysymys 8: Miksi teeman välähdys syntyy ja miten se estetään?</h3>
+<p><strong>Mallivastaus:</strong> Teeman välähdys syntyy, kun sivu renderöidään ensin oletusteemalla ja vasta Reactin latauduttua luetaan tallennettu teema. Käyttäjä näkee hetken väärän värisen sivun. Välähdys estetään lukemalla teema mahdollisimman aikaisin ennen näkyvää renderöintiä. Käytännössä se tehdään pienellä inline-skriptillä <code>head</code>-osassa tai käyttämällä <code>next-themes</code>-kirjastoa, joka hoitaa ajoituksen ja hydration-erikoistapaukset.</p>
+<h3 id="kysymys-9-miksi-semanttiset-varimuuttujat-ovat-hyodyllisia">Kysymys 9: Miksi semanttiset värimuuttujat ovat hyödyllisiä?</h3>
+<p><strong>Mallivastaus:</strong> Semanttiset värimuuttujat kuvaavat käyttötarkoitusta, eivät tiettyä sävyä. Esimerkiksi <code>--background</code>, <code>--foreground</code> ja <code>--accent</code> kertovat, mihin väriä käytetään. Kun teema vaihtuu, muuttujien arvot vaihtuvat ja kaikki komponentit päivittyvät automaattisesti. Jos komponenteissa olisi suoria sävyjä, kuten <code>bg-white</code>, tumman teeman tuki vaatisi jokaisen komponentin muuttamista erikseen.</p>
+<h3 id="kysymys-10-miten-varmistat-etta-ulkoasu-on-saavutettava">Kysymys 10: Miten varmistat, että ulkoasu on saavutettava?</h3>
+<p><strong>Mallivastaus:</strong> Käytän oikeita HTML-elementtejä, varmistan riittävän kontrastin molemmissa teemoissa, säilytän näkyvän kohdistuksen näppäimistökäytössä ja annan kuville mielekkäät <code>alt</code>-tekstit. Testaan sivun näppäimistöllä, zoomauksella ja ruudunlukijalla sekä ajan kontrasti- ja saavutettavuustarkastukset. Pelkkä ulkoasun katsominen ei riitä, koska saavutettavuusongelmat eivät aina näy visuaalisesti.</p>
+<h3 id="kysymys-11-milloin-apply-direktiivia-kannattaa-kayttaa">Kysymys 11: Milloin <code>@apply</code>-direktiiviä kannattaa käyttää?</h3>
+<p><strong>Mallivastaus:</strong> <code>@apply</code> kannattaa käyttää silloin, kun sama tyylikokonaisuus toistuu monessa paikassa eikä sitä voi kapseloida komponenttiin, tai kun tyylitellään kolmannen osapuolen kirjaston tuottamaa rakennetta. Pääsääntöisesti kannattaa suosia suoria Tailwind-luokkia JSX:ssä ja jakaa toistuvat rakenteet omiksi komponenteikseen. Liiallinen <code>@apply</code> etäännyttää tyylit käyttöpaikastaan ja tekee muutosten seuraamisesta vaikeampaa.</p>
+<h3 id="kysymys-12-miten-kolmiportainen-layout-toteutetaan-responsiivisesti">Kysymys 12: Miten kolmiportainen layout toteutetaan responsiivisesti?</h3>
+<p><strong>Mallivastaus:</strong> Työpöydällä käytetään kahta palstaa: kiinteä sivupalkki ja joustava sisältöalue. Sivupalkki piilotetaan pienillä näytöillä ja näytetään <code>lg:block</code>-luokalla vasta 1024 pikselistä alkaen. Mobiilissa sivupalkin tilalla on avattava valikko. Pääsäiliö käyttää <code>flex-col</code>-luokkaa pienellä näytöllä ja <code>lg:flex-row</code>-luokkaa isommalla, jolloin rakenne mukautuu ilman erillisiä sivupohjia.</p>
+<hr />
+<h2 id="12-sanasto">12. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CSS</td>
+<td style="text-align: left;">Kieli, jolla määritellään verkkosivun ulkoasu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kaskadi</td>
+<td style="text-align: left;">Sääntöjen järjestys ja painoarvo, joka ratkaisee voittavan tyylin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Spesifisyys</td>
+<td style="text-align: left;">Valitsimen painoarvo kaskadissa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Box model</td>
+<td style="text-align: left;">Elementin sisältö, padding, reunus ja margin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flexbox</td>
+<td style="text-align: left;">Yksiulotteinen layout-malli</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grid</td>
+<td style="text-align: left;">Kaksiulotteinen layout-malli</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media query</td>
+<td style="text-align: left;">Näytön koon mukaan aktivoituva tyylisääntö</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSS-muuttuja</td>
+<td style="text-align: left;">Uudelleenkäytettävä arvo, joka voidaan määritellä uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind CSS</td>
+<td style="text-align: left;">Utility-first-tyylikehys</td>
+</tr>
+<tr>
+<td style="text-align: left;">Utility class</td>
+<td style="text-align: left;">Yhden asian tekevä tyyliluokka</td>
+</tr>
+<tr>
+<td style="text-align: left;">Breakpoint</td>
+<td style="text-align: left;">Näytön leveyden raja-arvo, jossa ulkoasu muuttuu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Design token</td>
+<td style="text-align: left;">Nimetty suunnitteluarvo, kuten väri tai väli</td>
+</tr>
+<tr>
+<td style="text-align: left;">Teema</td>
+<td style="text-align: left;">Värien ja tyylien kokonaisuus, esimerkiksi vaalea tai tumma</td>
+</tr>
+<tr>
+<td style="text-align: left;">FOUC</td>
+<td style="text-align: left;">Väärän teeman tai tyylin hetkellinen välähdys</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kontrasti</td>
+<td style="text-align: left;">Tekstin ja taustan välinen ero</td>
+</tr>
+<tr>
+<td style="text-align: left;">WCAG</td>
+<td style="text-align: left;">Verkkosisällön saavutettavuusohjeet</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-seuraava-askel">13. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi CSS:n perusteet, Flexboxin ja Gridin, Tailwind CSS:n sekä vaalean ja tumman teeman toteutuksen. Moduulin 3 neljä luentoa muodostavat yhdessä frontendin teoreettisen perustan: JavaScript ja TypeScript, React-komponentit ja tila, Next.js:n reititys sekä ulkoasu.</p>
+<p>Seuraavaksi laaditaan <strong>frontendin toteutussuunnitelma</strong>, jossa päätetään konkreettisesti:</p>
+<ol>
+<li>Frontend-projektin hakemistorakenne ja riippuvuudet.</li>
+<li>Käytettävä Tailwind-versio ja teeman toteutustapa.</li>
+<li>Kielivalinnan lopullinen ratkaisu ja mahdollinen <code>PATCH /api/progress/{course_id}</code> -laajennus.</li>
+<li>Kolmiportaisen sivurakenteen komponenttijako.</li>
+<li>Ensimmäisen toteutusvaiheen rajaus ja hyväksymiskriteerit.</li>
+</ol>
+<p>Vasta hyväksytyn suunnitelman jälkeen siirrytään varsinaiseen koodaukseen.</p>
+<p>Ennen seuraavaa vaihetta kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Ymmärrät box modelin ja CSS:n kaskadin perusajatuksen.</li>
+<li>Osaat valita Flexboxin ja Gridin välillä tilanteen mukaan.</li>
+<li>Osaat kirjoittaa responsiivisia Tailwind-luokkia mobile first -periaatteella.</li>
+<li>Ymmärrät, miten <code>dark:</code>-variantti ja <code>ThemeProvider</code> toimivat yhdessä.</li>
+<li>Tiedät, miksi semanttiset värimuuttujat helpottavat teemanvaihtoa.</li>
+<li>Osaat tarkistaa ulkoasun saavutettavuuden perusasiat.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../03-nextjs-reititys-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 3.3 Next.js &amp; reititys">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            3.3 Next.js & reititys
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../05-toteutussuunnitelma-frontend/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 3.5 Toteutussuunnitelma (Frontend)">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            3.5 Toteutussuunnitelma (Frontend)
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

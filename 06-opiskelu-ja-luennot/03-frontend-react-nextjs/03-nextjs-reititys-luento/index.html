@@ -1,0 +1,4464 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento/">
+      
+      
+        <link rel="prev" href="../02-react-komponentit-ja-tila-luento/">
+      
+      
+        <link rel="next" href="../04-css-ja-tailwind-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>3.3 Next.js & reititys - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-33-nextjs-reititys" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.3 Next.js & reititys
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-reactin-paalle-tarvitaan-nextjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mita-tassa-luennossa-opitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mitä tässä luennossa opitaan?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nextjsn-hakemistorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Next.js:n hakemistorakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Next.js:n hakemistorakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-app-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 App Router
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ensimmainen-sivu" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Ensimmäinen sivu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-juurilayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Juurilayout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sisakkaiset-layoutit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Sisäkkäiset layoutit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-layouttsx-ja-templatetsx-ero" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 layout.tsx ja template.tsx ero
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-erityistiedostot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Erityistiedostot
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reititys" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Reititys
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Reititys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-staattiset-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Staattiset reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-dynaamiset-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Dynaamiset reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-searchparams-ja-kyselyparametrit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 searchParams ja kyselyparametrit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-route-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Route groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-catch-all-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Catch-all-reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-notfound-ja-404-sivu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 notFound() ja 404-sivu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-uudelleenohjaus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Uudelleenohjaus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-navigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Navigaatio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Navigaatio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-link-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Link-komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-aktiivisen-linkin-korostaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Aktiivisen linkin korostaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ohjelmallinen-navigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Ohjelmallinen navigaatio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-linkit-ja-saavutettavuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Linkit ja saavutettavuus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-palvelin-ja-asiakaskomponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Palvelin- ja asiakaskomponentit
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Palvelin- ja asiakaskomponentit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-kaksi-suoritusymparistoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Kaksi suoritusympäristöä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-milloin-tarvitaan-use-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Milloin tarvitaan "use client"?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-asiakaskomponentin-raja" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Asiakaskomponentin raja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-propsien-sarjoitettavuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Propsien sarjoitettavuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-palvelinkomponentin-async" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 Palvelinkomponentin async
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-datan-hakeminen-nextjsssa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Datan hakeminen Next.js:ssä
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Datan hakeminen Next.js:ssä">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-palvelin-vai-asiakaspuoli" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Palvelin- vai asiakaspuoli?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-valimuisti" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Välimuisti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-ymparistomuuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Ympäristömuuttujat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-lataus-ja-virhetilat-reitittimessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Lataus- ja virhetilat reitittimessä
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-kolmiportainen-sivurakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Kolmiportainen sivurakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Kolmiportainen sivurakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kolme-tasoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kolme tasoa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-hakemistorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Hakemistorakenne
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-kurssin-etusivun-komponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Kurssin etusivun komponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-oppituntinakyman-komponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Oppituntinäkymän komponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-murupolku" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Murupolku
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-kielivalinta-ja-i18n" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Kielivalinta ja i18n
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kielivalinta ja i18n">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-kaksi-eri-kielivalintaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Kaksi eri kielivalintaa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-vaihtoehdot" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Vaihtoehdot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-suositus-mvp-versioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Suositus MVP-versioon
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-kielikonteksti" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Kielikonteksti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-hydraatio-ja-localstorage" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Hydraatio ja localStorage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-kielivalitsin" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 Kielivalitsin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-kielivalinnan-tallentaminen-backendiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.7 Kielivalinnan tallentaminen backendiin
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-suorituskyky-ja-hyvat-kaytannot" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Suorituskyky ja hyvät käytännöt
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Suorituskyky ja hyvät käytännöt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-pida-asiakaskomponentit-pienina" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Pidä asiakaskomponentit pieninä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-kayta-link-komponenttia" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 Käytä Link-komponenttia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-ala-hae-samaa-dataa-kahdesti" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Älä hae samaa dataa kahdesti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-kayta-loadingtsx-ja-errortsx-tiedostoja" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Käytä loading.tsx- ja error.tsx-tiedostoja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-valta-useeffect-hookia-palvelindatalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 Vältä useEffect-hookia palvelindatalle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-nextjs-valitaan-reactin-paalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi Next.js valitaan Reactin päälle?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-miten-tiedostopohjainen-reititys-toimii-app-routerissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Miten tiedostopohjainen reititys toimii App Routerissa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-mika-ero-on-layouttsx-ja-templatetsx-tiedostoilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Mikä ero on layout.tsx- ja template.tsx-tiedostoilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-miten-dynaaminen-reitti-courseid-toimii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Miten dynaaminen reitti [courseId] toimii?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miksi-params-on-nextjs-15ssa-promise" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miksi params on Next.js 15:ssä Promise?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-milloin-komponentti-tarvitsee-use-client-direktiivin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Milloin komponentti tarvitsee "use client"-direktiivin?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-mita-eroa-on-palvelin-ja-asiakaskomponentilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Mitä eroa on palvelin- ja asiakaskomponentilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-miten-link-eroaa-tavallisesta-a-elementista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Miten Link eroaa tavallisesta &lt;a&gt;-elementistä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miten-kolmiportainen-sivurakenne-toteutetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miten kolmiportainen sivurakenne toteutetaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miten-kayttoliittyman-kieli-ja-kurssin-opetuskieli-eroavat-toisistaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miten käyttöliittymän kieli ja kurssin opetuskieli eroavat toisistaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miksi-localstorage-arvoa-ei-saa-lukea-suoraan-renderoinnin-aikana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miksi localStorage-arvoa ei saa lukea suoraan renderöinnin aikana?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-loadingtsx-ja-errortsx-parantavat-kayttokokemusta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten loading.tsx ja error.tsx parantavat käyttökokemusta?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-reactin-paalle-tarvitaan-nextjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mita-tassa-luennossa-opitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mitä tässä luennossa opitaan?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nextjsn-hakemistorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Next.js:n hakemistorakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Next.js:n hakemistorakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-app-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 App Router
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ensimmainen-sivu" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Ensimmäinen sivu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-juurilayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Juurilayout
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sisakkaiset-layoutit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Sisäkkäiset layoutit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-layouttsx-ja-templatetsx-ero" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 layout.tsx ja template.tsx ero
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-erityistiedostot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Erityistiedostot
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reititys" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Reititys
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Reititys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-staattiset-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Staattiset reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-dynaamiset-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Dynaamiset reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-searchparams-ja-kyselyparametrit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 searchParams ja kyselyparametrit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-route-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Route groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-catch-all-reitit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Catch-all-reitit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-notfound-ja-404-sivu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 notFound() ja 404-sivu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-uudelleenohjaus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Uudelleenohjaus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-navigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Navigaatio
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Navigaatio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-link-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Link-komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-aktiivisen-linkin-korostaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Aktiivisen linkin korostaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-ohjelmallinen-navigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Ohjelmallinen navigaatio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-linkit-ja-saavutettavuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Linkit ja saavutettavuus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-palvelin-ja-asiakaskomponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Palvelin- ja asiakaskomponentit
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Palvelin- ja asiakaskomponentit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-kaksi-suoritusymparistoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Kaksi suoritusympäristöä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-milloin-tarvitaan-use-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Milloin tarvitaan "use client"?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-asiakaskomponentin-raja" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Asiakaskomponentin raja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-propsien-sarjoitettavuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Propsien sarjoitettavuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-palvelinkomponentin-async" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 Palvelinkomponentin async
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-datan-hakeminen-nextjsssa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Datan hakeminen Next.js:ssä
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Datan hakeminen Next.js:ssä">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-palvelin-vai-asiakaspuoli" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Palvelin- vai asiakaspuoli?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-valimuisti" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Välimuisti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-ymparistomuuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Ympäristömuuttujat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-lataus-ja-virhetilat-reitittimessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Lataus- ja virhetilat reitittimessä
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-kolmiportainen-sivurakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Kolmiportainen sivurakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Kolmiportainen sivurakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kolme-tasoa" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kolme tasoa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-hakemistorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Hakemistorakenne
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-kurssin-etusivun-komponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Kurssin etusivun komponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-oppituntinakyman-komponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Oppituntinäkymän komponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-murupolku" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Murupolku
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-kielivalinta-ja-i18n" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Kielivalinta ja i18n
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kielivalinta ja i18n">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-kaksi-eri-kielivalintaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Kaksi eri kielivalintaa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-vaihtoehdot" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Vaihtoehdot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-suositus-mvp-versioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Suositus MVP-versioon
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-kielikonteksti" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Kielikonteksti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-hydraatio-ja-localstorage" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Hydraatio ja localStorage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-kielivalitsin" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 Kielivalitsin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#87-kielivalinnan-tallentaminen-backendiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.7 Kielivalinnan tallentaminen backendiin
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-suorituskyky-ja-hyvat-kaytannot" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Suorituskyky ja hyvät käytännöt
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Suorituskyky ja hyvät käytännöt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-pida-asiakaskomponentit-pienina" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Pidä asiakaskomponentit pieninä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-kayta-link-komponenttia" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 Käytä Link-komponenttia
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-ala-hae-samaa-dataa-kahdesti" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Älä hae samaa dataa kahdesti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-kayta-loadingtsx-ja-errortsx-tiedostoja" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Käytä loading.tsx- ja error.tsx-tiedostoja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-valta-useeffect-hookia-palvelindatalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 Vältä useEffect-hookia palvelindatalle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-nextjs-valitaan-reactin-paalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi Next.js valitaan Reactin päälle?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-miten-tiedostopohjainen-reititys-toimii-app-routerissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Miten tiedostopohjainen reititys toimii App Routerissa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-mika-ero-on-layouttsx-ja-templatetsx-tiedostoilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Mikä ero on layout.tsx- ja template.tsx-tiedostoilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-miten-dynaaminen-reitti-courseid-toimii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Miten dynaaminen reitti [courseId] toimii?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miksi-params-on-nextjs-15ssa-promise" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miksi params on Next.js 15:ssä Promise?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-milloin-komponentti-tarvitsee-use-client-direktiivin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Milloin komponentti tarvitsee "use client"-direktiivin?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-mita-eroa-on-palvelin-ja-asiakaskomponentilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Mitä eroa on palvelin- ja asiakaskomponentilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-miten-link-eroaa-tavallisesta-a-elementista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Miten Link eroaa tavallisesta &lt;a&gt;-elementistä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miten-kolmiportainen-sivurakenne-toteutetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miten kolmiportainen sivurakenne toteutetaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miten-kayttoliittyman-kieli-ja-kurssin-opetuskieli-eroavat-toisistaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miten käyttöliittymän kieli ja kurssin opetuskieli eroavat toisistaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miksi-localstorage-arvoa-ei-saa-lukea-suoraan-renderoinnin-aikana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miksi localStorage-arvoa ei saa lukea suoraan renderöinnin aikana?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-loadingtsx-ja-errortsx-parantavat-kayttokokemusta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten loading.tsx ja error.tsx parantavat käyttökokemusta?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-33-nextjs-reititys">Luento 3.3: Next.js &amp; reititys</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kolmiportainen sivurakenne (kurssikirjasto, kurssin etusivu, oppituntinäkymä), sivujen välinen navigaatio sekä käyttöliittymän kielen ja kurssin opetuskielen valinta.</li>
+<li><strong>Edellytys:</strong> Luennot 3.1 (JavaScript &amp; TypeScript) ja 3.2 (React-komponentit &amp; tila). Erityisesti komponentit, propsit, <code>useState</code>, <code>useEffect</code> ja <code>fetchJson&lt;T&gt;</code>.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-reactin-paalle-tarvitaan-nextjs">1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?</h2>
+<p>React on kirjasto käyttöliittymän rakentamiseen. Se ei kuitenkaan yksinään kerro, miten sovellus jaetaan sivuihin, miten osoitteet toimivat, miten sivut ladataan palvelimella tai miten tuotantoversio rakennetaan. Nämä asiat hoitaa <strong>Next.js</strong>, joka on Reactin päälle rakennettu <strong>kehys</strong> (<em>framework</em>).</p>
+<p>Next.js antaa meille neljä tärkeää asiaa:</p>
+<ol>
+<li><strong>Tiedostopohjainen reititys</strong> (<em>file-based routing</em>): jokainen <code>app</code>-kansion tiedosto vastaa jotain osoitetta.</li>
+<li><strong>Layoutit</strong>: yhteinen yläpalkki, sivupalkki ja alatunniste voidaan määritellä kerran.</li>
+<li><strong>Palvelin- ja asiakaskomponentit</strong>: osa koodista voidaan suorittaa palvelimella, osa selaimessa.</li>
+<li><strong>Tuotantovalmis rakennelma</strong>: kääntäminen, optimointi ja julkaisu ovat sisäänrakennettuja.</li>
+</ol>
+<p>Meidän sovelluksessamme Next.js mahdollistaa sen, että käyttäjä voi siirtyä suoraan osoitteeseen <code>http://localhost:3000/courses/fast-english-b1-c2/lessons/01-01</code> ja nähdä oikean oppitunnin. Ilman reititystä joutuisimme rakentamaan tämän logiikan itse.</p>
+<h3 id="mita-tassa-luennossa-opitaan">Mitä tässä luennossa opitaan?</h3>
+<ol>
+<li>Next.js:n App Router -hakemistorakenne.</li>
+<li>Staattiset ja dynaamiset reitit.</li>
+<li>Layoutit, lataustilat ja virhesivut.</li>
+<li><code>Link</code>-komponentti ja ohjelmallinen navigaatio.</li>
+<li>Palvelin- ja asiakaskomponenttien ero.</li>
+<li>Kolmiportainen sivurakenne meidän projektissamme.</li>
+<li>Käyttöliittymän kielen ja kurssin opetuskielen ero.</li>
+<li>Kielivalinnan toteutusvaihtoehdot ja suositus MVP-versioon.</li>
+</ol>
+<hr />
+<h2 id="2-nextjsn-hakemistorakenne">2. Next.js:n hakemistorakenne</h2>
+<h3 id="21-app-router">2.1 App Router</h3>
+<p>Next.js:n nykyaikainen reititys perustuu <strong>App Router</strong> -malliin, joka käyttää <code>app</code>-hakemistoa. Jokainen kansio ja tiedosto muodostaa osan osoitteesta.</p>
+<pre><code>frontend/
+  app/
+    layout.tsx
+    page.tsx
+    globals.css
+    courses/
+      [courseId]/
+        page.tsx
+        lessons/
+          [lessonId]/
+            page.tsx
+  public/
+  next.config.ts
+  package.json
+  tsconfig.json
+</code></pre>
+<p>Tärkeimmät tiedostot:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Merkitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/layout.tsx</code></td>
+<td style="text-align: left;">Koko sovelluksen juurilayout, joka ympäröi kaikki sivut</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/page.tsx</code></td>
+<td style="text-align: left;">Etusivu, osoite <code>/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/page.tsx</code></td>
+<td style="text-align: left;">Kurssilista, osoite <code>/courses</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+<td style="text-align: left;">Yksittäinen kurssi, osoite <code>/courses/fast-english-b1-c2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code></td>
+<td style="text-align: left;">Yksittäinen oppitunti, osoite <code>/courses/fast-english-b1-c2/lessons/01-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/loading.tsx</code></td>
+<td style="text-align: left;">Lataustila koko reitille</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/error.tsx</code></td>
+<td style="text-align: left;">Virhetila koko reitille</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/not-found.tsx</code></td>
+<td style="text-align: left;">404-sivu</td>
+</tr>
+</tbody>
+</table>
+<p>Hakemiston nimi <code>[courseId]</code> on <strong>dynaaminen segmentti</strong>. Se tarkoittaa, että sama sivu palvelee kaikkia kursseja. Segmentin arvo tulee sivukomponentin <code>params</code>-oliosta.</p>
+<h3 id="22-ensimmainen-sivu">2.2 Ensimmäinen sivu</h3>
+<p>Etusivu on <code>app/page.tsx</code>. Se on oletuksena <strong>palvelinkomponentti</strong> (<em>Server Component</em>), joka voi olla <code>async</code> ja hakea dataa suoraan.</p>
+<pre><code>export default function HomePage() {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Oppimisalusta&lt;/h1&gt;
+            &lt;p&gt;Valitse kurssi ja aloita opiskelu.&lt;/p&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Kun käynnistät kehityspalvelimen komennolla <code>npm run dev</code>, sivu löytyy osoitteesta <code>http://localhost:3000</code>.</p>
+<h3 id="23-juurilayout">2.3 Juurilayout</h3>
+<p><code>app/layout.tsx</code> on pakollinen. Se määrittelee koko sovelluksen perusrakenteen: <code>html</code>- ja <code>body</code>-elementit, fontit, yhteisen yläpalkin ja mahdollisen sivupalkin.</p>
+<pre><code>import type { ReactNode } from "react";
+import Link from "next/link";
+import "./globals.css";
+
+export const metadata = {
+    title: "Learning Platform",
+    description: "Modulaarinen oppimisalusta",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;html lang="fi"&gt;
+            &lt;body&gt;
+                &lt;header className="site-header"&gt;
+                    &lt;Link href="/"&gt;Learning Platform&lt;/Link&gt;
+                &lt;/header&gt;
+                &lt;div className="site-content"&gt;{children}&lt;/div&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}
+</code></pre>
+<p>Layout säilyy paikallaan, kun käyttäjä siirtyy sivulta toiselle. Siksi yläpalkkia ei tarvitse renderöidä uudelleen jokaisella navigaatiolla.</p>
+<h3 id="24-sisakkaiset-layoutit">2.4 Sisäkkäiset layoutit</h3>
+<p>Layoutteja voi olla useita. Esimerkiksi kurssisivulla voi olla oma layout, joka lisää kurssin sivupalkin.</p>
+<pre><code>app/
+  layout.tsx
+  courses/
+    [courseId]/
+      layout.tsx
+      page.tsx
+      lessons/
+        [lessonId]/
+          page.tsx
+</code></pre>
+<p>Kurssin layout voi näyttää kurssin nimen ja moduulivalikon.</p>
+<pre><code>import type { ReactNode } from "react";
+
+export default function CourseLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;div className="course-layout"&gt;
+            &lt;aside className="course-sidebar"&gt;
+                &lt;p&gt;Kurssin navigaatio&lt;/p&gt;
+            &lt;/aside&gt;
+            &lt;section className="course-content"&gt;{children}&lt;/section&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Sisäkkäiset layoutit perivät ulomman layoutin. Juurilayout antaa <code>html</code>- ja <code>body</code>-rakenteen, ja kurssilayout antaa kurssikohtaisen asettelun.</p>
+<h3 id="25-layouttsx-ja-templatetsx-ero">2.5 <code>layout.tsx</code> ja <code>template.tsx</code> ero</h3>
+<p><code>layout.tsx</code> säilyttää tilansa navigaation aikana eikä renderöidy uudelleen. <code>template.tsx</code> puolestaan luo jokaisella navigaatiolla uuden ilmentymän, jolloin komponentin tila nollautuu.</p>
+<p>Käytä layoutia silloin, kun osan pitää pysyä paikallaan. Käytä templatea silloin, kun haluat esimerkiksi käynnistää animaation tai nollata lomakkeen joka kerta, kun sivu avataan.</p>
+<h3 id="26-erityistiedostot">2.6 Erityistiedostot</h3>
+<p>Next.js tunnistaa tietyt tiedostonimet automaattisesti.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Milloin se näytetään?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>loading.tsx</code></td>
+<td style="text-align: left;">Kun sivun dataa ladataan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>error.tsx</code></td>
+<td style="text-align: left;">Kun sivun renderöinnissä tapahtuu virhe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>not-found.tsx</code></td>
+<td style="text-align: left;">Kun kutsutaan <code>notFound()</code>-funktiota tai reittiä ei ole</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>global-error.tsx</code></td>
+<td style="text-align: left;">Kun virhe tapahtuu juurilayoutissa</td>
+</tr>
+</tbody>
+</table>
+<p>Nämä tiedostot parantavat käyttökokemusta, koska käyttäjä näkee selkeän tilan eikä tyhjää sivua.</p>
+<hr />
+<h2 id="3-reititys">3. Reititys</h2>
+<h3 id="31-staattiset-reitit">3.1 Staattiset reitit</h3>
+<p>Staattinen reitti syntyy, kun kansio ja tiedosto nimetään kiinteästi.</p>
+<pre><code>app/page.tsx                          -&gt; /
+app/courses/page.tsx                  -&gt; /courses
+app/about/page.tsx                    -&gt; /about
+</code></pre>
+<p>Staattinen reitti sopii sivuille, joiden osoite ei riipu datasta.</p>
+<h3 id="32-dynaamiset-reitit">3.2 Dynaamiset reitit</h3>
+<p>Dynaaminen reitti syntyy hakasulkeista.</p>
+<pre><code>app/courses/[courseId]/page.tsx       -&gt; /courses/:courseId
+app/courses/[courseId]/lessons/[lessonId]/page.tsx
+                                      -&gt; /courses/:courseId/lessons/:lessonId
+</code></pre>
+<p>Sivukomponentti saa segmenttien arvot <code>params</code>-propsina. Next.js 15:ssä ja uudemmissa <code>params</code> on <strong>Promise</strong>, joka täytyy odottaa.</p>
+<pre><code>type CoursePageProps = {
+    params: Promise&lt;{ courseId: string }&gt;;
+};
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Kurssi: {courseId}&lt;/h1&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Vanhemmissa Next.js-versioissa <code>params</code> oli tavallinen objekti. Jos luet vanhoja esimerkkejä, tarkista aina käytössä oleva versio. Meidän projektissamme käytämme uutta <code>Promise</code>-mallia.</p>
+<h3 id="33-searchparams-ja-kyselyparametrit">3.3 <code>searchParams</code> ja kyselyparametrit</h3>
+<p>Kyselyparametrit eli osoitteen <code>?</code>-osan arvot tulevat <code>searchParams</code>-propsina. Myös se on Next.js 15:ssä Promise.</p>
+<pre><code>type LessonPageProps = {
+    params: Promise&lt;{ courseId: string; lessonId: string }&gt;;
+    searchParams: Promise&lt;{ lang?: string }&gt;;
+};
+
+export default async function LessonPage({
+    params,
+    searchParams,
+}: LessonPageProps) {
+    const { courseId, lessonId } = await params;
+    const { lang } = await searchParams;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;{lessonId}&lt;/h1&gt;
+            &lt;p&gt;Kieli: {lang ?? "fi"}&lt;/p&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Kyselyparametri sopii hyvin valinnaiseen tietoon, kuten kielivalintaan. Polkuparametri puolestaan yksilöi resurssin.</p>
+<h3 id="34-route-groups">3.4 Route groups</h3>
+<p>Sulkeissa oleva kansion nimi on <strong>route group</strong>. Se ei näy osoitteessa, mutta sen avulla voidaan ryhmitellä sivuja ja layoutteja.</p>
+<pre><code>app/
+  (auth)/
+    login/page.tsx          -&gt; /login
+    register/page.tsx       -&gt; /register
+  (learning)/
+    courses/page.tsx        -&gt; /courses
+</code></pre>
+<p>Route group sopii esimerkiksi tilanteeseen, jossa kirjautumissivuilla on eri layout kuin opiskelusivuilla.</p>
+<h3 id="35-catch-all-reitit">3.5 Catch-all-reitit</h3>
+<p>Kolmella pisteellä merkityt kansiot ottavat vastaan useita segmenttejä.</p>
+<pre><code>app/docs/[...slug]/page.tsx     -&gt; /docs/a, /docs/a/b, /docs/a/b/c
+app/docs/[[...slug]]/page.tsx   -&gt; myös /docs
+</code></pre>
+<p>Näitä tarvitaan harvemmin. Meidän kolmiportainen rakenteemme tulee toimeen tavallisilla dynaamisilla segmenteillä.</p>
+<h3 id="36-notfound-ja-404-sivu">3.6 <code>notFound()</code> ja 404-sivu</h3>
+<p>Jos kurssia tai oppituntia ei löydy, sivu kannattaa ohjata 404-tilaan. Next.js:ssä se tehdään <code>notFound()</code>-funktiolla.</p>
+<pre><code>import { notFound } from "next/navigation";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const course = await response.json();
+
+    return &lt;h1&gt;{course.titles.fi}&lt;/h1&gt;;
+}
+</code></pre>
+<p><code>notFound()</code> pysäyttää renderöinnin ja näyttää lähimmän <code>not-found.tsx</code>-tiedoston sisällön.</p>
+<h3 id="37-uudelleenohjaus">3.7 Uudelleenohjaus</h3>
+<p>Palvelinkomponentissa voidaan käyttää <code>redirect()</code>-funktiota.</p>
+<pre><code>import { redirect } from "next/navigation";
+
+export default async function OldCoursePage() {
+    redirect("/courses/fast-english-b1-c2");
+}
+</code></pre>
+<p>Asiakaskomponentissa vastaava tehdään <code>useRouter</code>-hookilla.</p>
+<pre><code>"use client";
+
+import { useRouter } from "next/navigation";
+
+export function BackButton() {
+    const router = useRouter();
+
+    return (
+        &lt;button type="button" onClick={() =&gt; router.back()}&gt;
+            Takaisin
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<hr />
+<h2 id="4-navigaatio">4. Navigaatio</h2>
+<h3 id="41-link-komponentti">4.1 <code>Link</code>-komponentti</h3>
+<p>Next.js:n <code>Link</code>-komponentti mahdollistaa nopean asiakaspuolen navigaation. Se esilataa (<em>prefetch</em>) näkyviin tulevia sivuja ja välttää koko sivun uudelleenlatauksen.</p>
+<pre><code>import Link from "next/link";
+
+export function CourseCard({ courseId, title }: { courseId: string; title: string }) {
+    return (
+        &lt;article&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;Link href={`/courses/${courseId}`}&gt;Avaa kurssi&lt;/Link&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p>Tavallinen <code>&lt;a&gt;</code>-elementti lataa koko sivun uudelleen. <code>Link</code> sen sijaan päivittää vain tarvittavan osan. Sisäisessä navigaatiossa käytetään siis aina <code>Link</code>-komponenttia.</p>
+<h3 id="42-aktiivisen-linkin-korostaminen">4.2 Aktiivisen linkin korostaminen</h3>
+<p><code>usePathname</code>-hook kertoo nykyisen polun. Sen avulla voidaan korostaa aktiivinen valikko.</p>
+<pre><code>"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const links = [
+    { href: "/", label: "Kurssit" },
+    { href: "/progress", label: "Edistyminen" },
+];
+
+export function MainNav() {
+    const pathname = usePathname();
+
+    return (
+        &lt;nav&gt;
+            {links.map((link) =&gt; (
+                &lt;Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                &gt;
+                    {link.label}
+                &lt;/Link&gt;
+            ))}
+        &lt;/nav&gt;
+    );
+}
+</code></pre>
+<p><code>aria-current="page"</code> kertoo ruudunlukijalle, mikä linkki on aktiivinen. Pelkkä väri ei riitä.</p>
+<h3 id="43-ohjelmallinen-navigaatio">4.3 Ohjelmallinen navigaatio</h3>
+<p>Lomakkeen lähettämisen jälkeen voidaan siirtyä toiselle sivulle <code>useRouter</code>-hookilla.</p>
+<pre><code>"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+export function SearchForm() {
+    const router = useRouter();
+    const [query, setQuery] = useState("");
+
+    function handleSubmit(event: React.FormEvent&lt;HTMLFormElement&gt;) {
+        event.preventDefault();
+        router.push(`/search?q=${encodeURIComponent(query)}`);
+    }
+
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                value={query}
+                onChange={(event) =&gt; setQuery(event.target.value)}
+            /&gt;
+            &lt;button type="submit"&gt;Etsi&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}
+</code></pre>
+<p><code>encodeURIComponent</code> varmistaa, että käyttäjän syöte ei riko URL-osoitetta.</p>
+<h3 id="44-linkit-ja-saavutettavuus">4.4 Linkit ja saavutettavuus</h3>
+<p>Jokaisella linkillä täytyy olla ymmärrettävä teksti. Pelkkä "Lue lisää" ei kerro ruudunlukijalle, mihin linkki johtaa. Jos linkin visuaalinen teksti on lyhyt, <code>aria-label</code> voi tarkentaa sitä.</p>
+<pre><code>&lt;Link href={`/courses/${courseId}`} aria-label={`Avaa kurssi ${title}`}&gt;
+    Avaa
+&lt;/Link&gt;
+</code></pre>
+<hr />
+<h2 id="5-palvelin-ja-asiakaskomponentit">5. Palvelin- ja asiakaskomponentit</h2>
+<h3 id="51-kaksi-suoritusymparistoa">5.1 Kaksi suoritusympäristöä</h3>
+<p>Next.js:n App Routerissa komponentit ovat oletuksena <strong>palvelinkomponentteja</strong> (<em>Server Components</em>). Ne suoritetaan palvelimella, eivätkä ne lähetä JavaScriptiä selaimeen. Palvelinkomponentti voi olla <code>async</code> ja hakea dataa suoraan.</p>
+<p><strong>Asiakaskomponentti</strong> (<em>Client Component</em>) merkitään tiedoston alussa direktiivillä <code>"use client"</code>. Se suoritetaan selaimessa ja voi käyttää Reactin hookeja sekä selaimen API-rajapintoja.</p>
+<pre><code>"use client";
+
+import { useState } from "react";
+
+export function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+        &lt;button type="button" onClick={() =&gt; setCount((previous) =&gt; previous + 1)}&gt;
+            {count}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3 id="52-milloin-tarvitaan-use-client">5.2 Milloin tarvitaan <code>"use client"</code>?</h3>
+<p>Asiakaskomponentti tarvitaan, jos komponentti käyttää jotain seuraavista:</p>
+<ol>
+<li>Reactin hookeja, kuten <code>useState</code>, <code>useEffect</code> tai <code>useReducer</code>.</li>
+<li>Tapahtumankäsittelijöitä, kuten <code>onClick</code> tai <code>onChange</code>.</li>
+<li>Selaimen API-rajapintoja, kuten <code>window</code>, <code>document</code> tai <code>localStorage</code>.</li>
+<li>Next.js:n asiakaspuolen hookeja, kuten <code>useRouter</code>, <code>usePathname</code> tai <code>useSearchParams</code>.</li>
+</ol>
+<p>Pelkkä datan näyttäminen ei vaadi asiakaskomponenttia. Staattinen sisältö ja palvelimella haettu data kannattaa pitää palvelinkomponenteissa.</p>
+<h3 id="53-asiakaskomponentin-raja">5.3 Asiakaskomponentin raja</h3>
+<p>Kun tiedostoon kirjoitetaan <code>"use client"</code>, kaikki sen tuomat komponentit kuuluvat asiakaspuolelle. Siksi direktiivi kannattaa sijoittaa mahdollisimman alas: vain se komponentti, joka oikeasti tarvitsee selainta.</p>
+<pre><code>// app/courses/[courseId]/page.tsx (palvelinkomponentti)
+import { CourseProgressPanel } from "./CourseProgressPanel";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Kurssi&lt;/h1&gt;
+            &lt;CourseProgressPanel courseId={courseId} /&gt;
+        &lt;/main&gt;
+    );
+}
+
+// app/courses/[courseId]/CourseProgressPanel.tsx (asiakaskomponentti)
+"use client";
+
+export function CourseProgressPanel({ courseId }: { courseId: string }) {
+    // tässä voi käyttää useState- ja useEffect-hookeja
+    return &lt;p&gt;Kurssi: {courseId}&lt;/p&gt;;
+}
+</code></pre>
+<p>Näin suurin osa sivusta pysyy palvelinkomponenttina ja vain vuorovaikutteinen osa siirtyy selaimeen.</p>
+<h3 id="54-propsien-sarjoitettavuus">5.4 Propsien sarjoitettavuus</h3>
+<p>Palvelinkomponentista asiakaskomponenttiin voidaan välittää vain <strong>sarjoitettavia</strong> (<em>serializable</em>) arvoja: merkkijonoja, numeroita, taulukoita ja tavallisia objekteja. Funktioita ei voi välittää suoraan.</p>
+<pre><code>// Toimii: merkkijono ja taulukko
+&lt;CourseProgressPanel courseId={courseId} completedLessons={["01-01"]} /&gt;
+
+// Ei toimi: funktio palvelinkomponentista asiakaskomponenttiin
+&lt;CourseProgressPanel onComplete={() =&gt; {}} /&gt;
+</code></pre>
+<p>Jos tarvitaan callback, se määritellään asiakaskomponentin sisällä tai erillisessä asiakaspuolen tiedostossa.</p>
+<h3 id="55-palvelinkomponentin-async">5.5 Palvelinkomponentin <code>async</code></h3>
+<p>Palvelinkomponentti voi olla <code>async</code>, jolloin se voi odottaa verkkopyyntöä ennen renderöintiä.</p>
+<pre><code>export default async function CoursesPage() {
+    const response = await fetch("http://localhost:8000/api/courses", {
+        cache: "no-store",
+    });
+    const courses = await response.json();
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course: { course_id: string; titles: { fi: string } }) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Tämä on kätevää, mutta meidän projektissamme on yksi erityispiirre: backend pyörii eri portissa ja käyttäjän edistyminen muuttuu jatkuvasti. Siksi osa datasta haetaan asiakaspuolella.</p>
+<hr />
+<h2 id="6-datan-hakeminen-nextjsssa">6. Datan hakeminen Next.js:ssä</h2>
+<h3 id="61-palvelin-vai-asiakaspuoli">6.1 Palvelin- vai asiakaspuoli?</h3>
+<p>Molemmilla tavoilla on etunsa.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tapa</th>
+<th style="text-align: left;">Edut</th>
+<th style="text-align: left;">Haitat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Palvelinkomponentti</td>
+<td style="text-align: left;">Nopea ensilataus, ei ylimääräistä JavaScriptiä, hyvä SEO</td>
+<td style="text-align: left;">Ei voi käyttää käyttäjän selaimen tilaa suoraan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asiakaskomponentti</td>
+<td style="text-align: left;">Reagoi käyttäjän toimintoihin, voi käyttää <code>localStorage</code>- ja selain-API:ta</td>
+<td style="text-align: left;">Vaatii JavaScriptiä, lataus näkyy käyttäjälle</td>
+</tr>
+</tbody>
+</table>
+<p>Meidän MVP-ratkaisumme:</p>
+<ol>
+<li>Kurssien ja oppituntien <strong>sisältö</strong> voidaan hakea palvelinpuolella, koska se on kaikille sama.</li>
+<li><strong>Edistyminen</strong> ja <strong>kielivalinta</strong> haetaan asiakaspuolella, koska ne riippuvat käyttäjästä.</li>
+<li>Yksinkertaisin ensimmäinen versio voi hakea kaiken asiakaspuolella, jolloin logiikka on yhdessä paikassa. Optimointi tehdään myöhemmin.</li>
+</ol>
+<h3 id="62-valimuisti">6.2 Välimuisti</h3>
+<p>Next.js 15:ssä <code>fetch</code> ei ole oletuksena välimuistissa. Voit pyytää välimuistia erikseen.</p>
+<pre><code>// Ei välimuistia: haetaan aina tuore data
+const response = await fetch("http://localhost:8000/api/courses", {
+    cache: "no-store",
+});
+
+// Välimuisti 60 sekunniksi
+const cachedResponse = await fetch("http://localhost:8000/api/courses", {
+    next: { revalidate: 60 },
+});
+</code></pre>
+<p>Kurssien sisältö muuttuu harvoin, joten välimuisti voi olla järkevä. Edistyminen sen sijaan muuttuu joka pyynnöllä, joten se kannattaa hakea ilman välimuistia.</p>
+<h3 id="63-ymparistomuuttujat">6.3 Ympäristömuuttujat</h3>
+<p>Backendin osoite kannattaa laittaa ympäristömuuttujaan. Next.js:ssä <code>NEXT_PUBLIC_</code>-etuliitteellä alkavat muuttujat ovat selaimen nähtävissä.</p>
+<pre><code># .env.local
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+API_BASE_URL=http://localhost:8000
+</code></pre>
+<p><code>NEXT_PUBLIC_API_BASE_URL</code> sopii asiakaspuolen <code>fetch</code>-kutsuille. <code>API_BASE_URL</code> ilman etuliitettä on vain palvelimen käytössä. Älä koskaan laita salaisuuksia <code>NEXT_PUBLIC_</code>-muuttujaan, koska ne päätyvät selaimeen.</p>
+<pre><code>const API_BASE_URL =
+    process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+</code></pre>
+<h3 id="64-lataus-ja-virhetilat-reitittimessa">6.4 Lataus- ja virhetilat reitittimessä</h3>
+<p>Next.js näyttää <code>loading.tsx</code>-tiedoston automaattisesti, kun sivun dataa ladataan. <code>error.tsx</code> puolestaan näyttää virheen.</p>
+<pre><code>// app/courses/[courseId]/loading.tsx
+export default function Loading() {
+    return &lt;p&gt;Ladataan kurssia...&lt;/p&gt;;
+}
+
+// app/courses/[courseId]/error.tsx
+"use client";
+
+export default function Error({
+    error,
+    reset,
+}: {
+    error: Error;
+    reset: () =&gt; void;
+}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Jotain meni pieleen&lt;/h2&gt;
+            &lt;p&gt;{error.message}&lt;/p&gt;
+            &lt;button type="button" onClick={reset}&gt;
+                Yritä uudelleen
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>error.tsx</code> on asiakaskomponentti, koska se tarvitsee <code>reset</code>-funktion ja painikkeen tapahtumankäsittelijän.</p>
+<hr />
+<h2 id="7-kolmiportainen-sivurakenne">7. Kolmiportainen sivurakenne</h2>
+<h3 id="71-kolme-tasoa">7.1 Kolme tasoa</h3>
+<p>Sovelluksemme sivurakenne koostuu kolmesta tasosta.</p>
+<ol>
+<li><strong>Kurssikirjasto:</strong> <code>/</code> näyttää kaikki kurssit kortteina.</li>
+<li><strong>Kurssin etusivu:</strong> <code>/courses/[courseId]</code> näyttää kurssin kuvauksen, moduulit ja edistymisen.</li>
+<li><strong>Oppituntinäkymä:</strong> <code>/courses/[courseId]/lessons/[lessonId]</code> näyttää yksittäisen oppitunnin lohkot ja suorituspainikkeen.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TD
+    "Kurssikirjasto /" --&gt;|"Klikkaa kurssikorttia"| "Kurssin etusivu /courses/[courseId]"
+    "Kurssin etusivu /courses/[courseId]" --&gt;|"Klikkaa oppituntia"| "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]"
+    "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]" --&gt;|"Edellinen / seuraava"| "Oppituntinäkymä"
+    "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]" --&gt;|"Takaisin kurssille"| "Kurssin etusivu /courses/[courseId]"
+    "Kurssin etusivu /courses/[courseId]" --&gt;|"Takaisin kirjastoon"| "Kurssikirjasto /"</code></pre>
+<h3 id="72-hakemistorakenne">7.2 Hakemistorakenne</h3>
+<pre><code>app/
+  layout.tsx
+  page.tsx
+  globals.css
+  courses/
+    [courseId]/
+      layout.tsx
+      page.tsx
+      loading.tsx
+      error.tsx
+      lessons/
+        [lessonId]/
+          page.tsx
+          not-found.tsx
+</code></pre>
+<p><code>app/page.tsx</code> on kurssikirjasto. <code>app/courses/[courseId]/page.tsx</code> on kurssin etusivu. <code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code> on oppituntinäkymä.</p>
+<h3 id="73-kurssin-etusivun-komponentit">7.3 Kurssin etusivun komponentit</h3>
+<p>Kurssin etusivu kokoaa yhteen kurssin otsikon, kuvauksen, moduulit ja edistymisen.</p>
+<pre><code>import { notFound } from "next/navigation";
+import { CourseHeader } from "./CourseHeader";
+import { ModuleList } from "./ModuleList";
+import { CourseProgressPanel } from "./CourseProgressPanel";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const course = await response.json();
+
+    return (
+        &lt;main&gt;
+            &lt;CourseHeader course={course} /&gt;
+            &lt;CourseProgressPanel courseId={courseId} /&gt;
+            &lt;ModuleList modules={course.modules} /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p><code>CourseHeader</code> ja <code>ModuleList</code> voivat olla palvelinkomponentteja, koska ne vain näyttävät dataa. <code>CourseProgressPanel</code> on asiakaskomponentti, koska se hakee ja päivittää edistymistä.</p>
+<h3 id="74-oppituntinakyman-komponentit">7.4 Oppituntinäkymän komponentit</h3>
+<p>Oppituntinäkymä hakee oppitunnin kieliversion ja näyttää lohkot.</p>
+<pre><code>import { notFound } from "next/navigation";
+import { LessonBlocks } from "@/components/LessonBlocks";
+import { LessonActions } from "./LessonActions";
+import { CourseLanguageSelector } from "./CourseLanguageSelector";
+
+export default async function LessonPage({ params, searchParams }: LessonPageProps) {
+    const { courseId, lessonId } = await params;
+    const { lang } = await searchParams;
+    const selectedLanguage = lang === "en" ? "en" : "fi";
+
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}/lessons/${lessonId}?lang=${selectedLanguage}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const lesson = await response.json();
+
+    return (
+        &lt;main&gt;
+            &lt;CourseLanguageSelector selectedLanguage={selectedLanguage} /&gt;
+            &lt;h1&gt;{lesson.title}&lt;/h1&gt;
+            &lt;LessonBlocks blocks={lesson.blocks} /&gt;
+            &lt;LessonActions courseId={courseId} lessonId={lessonId} /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>LessonBlocks</code> voi olla palvelinkomponentti, koska se vain renderöi lohkot. <code>LessonActions</code> ja <code>CourseLanguageSelector</code> ovat asiakaskomponentteja, koska ne käsittelevät käyttäjän toimintoja.</p>
+<h3 id="75-murupolku">7.5 Murupolku</h3>
+<p>Kolmiportaisessa rakenteessa käyttäjän on helppo eksyä. <strong>Murupolku</strong> (<em>breadcrumb</em>) kertoo, missä ollaan.</p>
+<pre><code>Kursikirjasto / Fast English / 1.1 Sanajärjestys
+</code></pre>
+<p>Murupolku kannattaa rakentaa samoista tiedoista kuin sivun otsikko. Se ei ole erillinen totuuden lähde, vaan johdettu navigaatioapu.</p>
+<hr />
+<h2 id="8-kielivalinta-ja-i18n">8. Kielivalinta ja i18n</h2>
+<h3 id="81-kaksi-eri-kielivalintaa">8.1 Kaksi eri kielivalintaa</h3>
+<p>Meidän sovelluksessamme on kaksi toisistaan riippumatonta kielivalintaa.</p>
+<ol>
+<li><strong>Käyttöliittymän kieli:</strong> painikkeet, valikot ja virheilmoitukset ovat suomeksi tai englanniksi.</li>
+<li><strong>Kurssin opetuskieli:</strong> oppitunnin selitys ja sisältö ovat suomeksi tai englanniksi.</li>
+</ol>
+<p>Käyttäjä voi haluta suomenkielisen käyttöliittymän mutta englanninkielisen kurssin. Siksi valinnat täytyy pitää erillään. Backend tallentaa kurssikohtaisen valinnan kenttään <code>preferred_course_language</code>, ja käyttöliittymän kielelle on omat asetukset.</p>
+<h3 id="82-vaihtoehdot">8.2 Vaihtoehdot</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tapa</th>
+<th style="text-align: left;">Edut</th>
+<th style="text-align: left;">Haitat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kyselyparametri <code>?lang=fi</code></td>
+<td style="text-align: left;">Yksinkertainen, näkyy URL:ssa, helppo välittää backendille</td>
+<td style="text-align: left;">Jokainen linkki täytyy rakentaa kieliparametrilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reittisegmentti <code>/fi/courses/...</code></td>
+<td style="text-align: left;">Selkeä, SEO-ystävällinen, jaettava linkki</td>
+<td style="text-align: left;">Monimutkaistaa kaikkia reittejä ja vaatii middlewarea</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eväste (<em>cookie</em>)</td>
+<td style="text-align: left;">Palvelin voi lukea kielen suoraan</td>
+<td style="text-align: left;">Vaatii palvelinpuolen käsittelyä ja evästeiden hallintaa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>localStorage</code></td>
+<td style="text-align: left;">Yksinkertainen asiakaspuolella</td>
+<td style="text-align: left;">Ei näy palvelimelle, aiheuttaa helposti hydraatio-ongelman</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-suositus-mvp-versioon">8.3 Suositus MVP-versioon</h3>
+<p>MVP-versiossa suosittelen seuraavaa yhdistelmää:</p>
+<ol>
+<li><strong>Käyttöliittymän kieli</strong> pidetään Reactin kontekstissa ja tallennetaan <code>localStorage</code>-muistiin.</li>
+<li><strong>Kurssin opetuskieli</strong> pidetään kurssikohtaisena tilana ja välitetään backendille <code>?lang=fi|en</code>-parametrina.</li>
+<li><strong>URL-osoitteet</strong> pidetään kolmiportaisina ilman kielietuliitetta, jotta rakenne pysyy yksinkertaisena.</li>
+<li><strong>Myöhemmin</strong>, jos SEO tai jaettavat kielilinkit nousevat tärkeiksi, siirrytään reittipohjaiseen i18n-ratkaisuun <code>app/[lang]/...</code>.</li>
+</ol>
+<p>Tämä on tietoinen kompromissi: MVP:ssä yksinkertaisuus voittaa, mutta ratkaisu on suunniteltu niin, että kielietuliitteeseen siirtyminen on myöhemmin mahdollista.</p>
+<h3 id="84-kielikonteksti">8.4 Kielikonteksti</h3>
+<p>Käyttöliittymän kieli voidaan jakaa koko sovellukselle React-kontekstilla.</p>
+<pre><code>"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+type UiLanguage = "fi" | "en";
+
+type LanguageContextValue = {
+    language: UiLanguage;
+    setLanguage: (language: UiLanguage) =&gt; void;
+};
+
+const LanguageContext = createContext&lt;LanguageContextValue | null&gt;(null);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+    const [language, setLanguage] = useState&lt;UiLanguage&gt;("fi");
+
+    useEffect(() =&gt; {
+        const stored = window.localStorage.getItem("ui-language");
+        if (stored === "fi" || stored === "en") {
+            setLanguage(stored);
+        }
+    }, []);
+
+    useEffect(() =&gt; {
+        window.localStorage.setItem("ui-language", language);
+        document.documentElement.lang = language;
+    }, [language]);
+
+    return (
+        &lt;LanguageContext.Provider value={{ language, setLanguage }}&gt;
+            {children}
+        &lt;/LanguageContext.Provider&gt;
+    );
+}
+
+export function useLanguage(): LanguageContextValue {
+    const context = useContext(LanguageContext);
+
+    if (!context) {
+        throw new Error("useLanguage täytyy kutsua LanguageProviderin sisällä.");
+    }
+
+    return context;
+}
+</code></pre>
+<p>Provider kääritään juurilayoutin sisään asiakaskomponenttina.</p>
+<pre><code>// app/providers.tsx
+"use client";
+
+import type { ReactNode } from "react";
+import { LanguageProvider } from "./LanguageProvider";
+
+export function Providers({ children }: { children: ReactNode }) {
+    return &lt;LanguageProvider&gt;{children}&lt;/LanguageProvider&gt;;
+}
+
+// app/layout.tsx
+import { Providers } from "./providers";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;html lang="fi"&gt;
+            &lt;body&gt;
+                &lt;Providers&gt;{children}&lt;/Providers&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}
+</code></pre>
+<h3 id="85-hydraatio-ja-localstorage">8.5 Hydraatio ja <code>localStorage</code></h3>
+<p>Next.js renderöi sivun ensin palvelimella. Jos selaimessa luetaan <code>localStorage</code> heti renderöinnin aikana, palvelimen ja selaimen tulos voi erota. Tätä kutsutaan <strong>hydraatiovirheeksi</strong> (<em>hydration mismatch</em>).</p>
+<p>Siksi <code>localStorage</code>-arvo luetaan vasta <code>useEffect</code>-hookissa, joka suoritetaan selaimessa ensimmäisen renderöinnin jälkeen. Alkuarvo on aina turvallinen oletus, esimerkiksi <code>"fi"</code>. Vasta efektin jälkeen kieli vaihtuu, jos käyttäjällä oli aiempi valinta.</p>
+<h3 id="86-kielivalitsin">8.6 Kielivalitsin</h3>
+<p>Kielivalitsin on pieni asiakaskomponentti, joka käyttää kontekstia.</p>
+<pre><code>"use client";
+
+import { useLanguage } from "./LanguageProvider";
+
+export function LanguageToggle() {
+    const { language, setLanguage } = useLanguage();
+
+    return (
+        &lt;button
+            type="button"
+            onClick={() =&gt; setLanguage(language === "fi" ? "en" : "fi")}
+            aria-label="Vaihda käyttöliittymän kieltä"
+        &gt;
+            {language === "fi" ? "FI" : "EN"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Kurssin opetuskielen valitsin on erillinen komponentti, joka päivittää <code>?lang=</code>-parametrin ja tarvittaessa tallentaa valinnan backendiin tulevaisuudessa.</p>
+<pre><code>"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+
+export function CourseLanguageSelector({
+    selectedLanguage,
+}: {
+    selectedLanguage: "fi" | "en";
+}) {
+    const router = useRouter();
+    const pathname = usePathname();
+
+    function changeLanguage(language: "fi" | "en") {
+        router.push(`${pathname}?lang=${language}`);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;button
+                type="button"
+                onClick={() =&gt; changeLanguage("fi")}
+                aria-pressed={selectedLanguage === "fi"}
+            &gt;
+                Suomi
+            &lt;/button&gt;
+            &lt;button
+                type="button"
+                onClick={() =&gt; changeLanguage("en")}
+                aria-pressed={selectedLanguage === "en"}
+            &gt;
+                English
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>aria-pressed</code> kertoo, kumpi kieli on valittuna. Se on saavutettavuuden kannalta parempi kuin pelkkä väri.</p>
+<h3 id="87-kielivalinnan-tallentaminen-backendiin">8.7 Kielivalinnan tallentaminen backendiin</h3>
+<p>Backend palauttaa tällä hetkellä <code>preferred_course_language</code>-kentän, mutta sitä ei vielä voi päivittää erillisellä pyynnöllä. Kun kielivalinnan tallennus toteutetaan, se voidaan tehdä esimerkiksi <code>PATCH /api/progress/{course_id}</code> -pyynnöllä.</p>
+<pre><code>async function savePreferredLanguage(courseId: string, language: "fi" | "en") {
+    const response = await fetch(
+        `http://localhost:8000/api/progress/${courseId}`,
+        {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ preferred_course_language: language }),
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Kielen tallennus epäonnistui: ${response.status}`);
+    }
+
+    return await response.json();
+}
+</code></pre>
+<p>Tämä on seuraava backend-laajennus. Siihen asti kurssikieli voidaan säilyttää selaimen muistissa ja välittää <code>?lang=</code>-parametrina.</p>
+<hr />
+<h2 id="9-suorituskyky-ja-hyvat-kaytannot">9. Suorituskyky ja hyvät käytännöt</h2>
+<h3 id="91-pida-asiakaskomponentit-pienina">9.1 Pidä asiakaskomponentit pieninä</h3>
+<p>Mitä vähemmän JavaScriptiä selaimelle lähetetään, sitä nopeampi sivu on. Siksi <code>"use client"</code> kannattaa sijoittaa vain niihin komponentteihin, jotka tarvitsevat selainta.</p>
+<h3 id="92-kayta-link-komponenttia">9.2 Käytä <code>Link</code>-komponenttia</h3>
+<p>Sisäiset linkit tehdään <code>Link</code>-komponentilla. Se mahdollistaa esilatauksen ja välttää koko sivun uudelleenlatauksen.</p>
+<h3 id="93-ala-hae-samaa-dataa-kahdesti">9.3 Älä hae samaa dataa kahdesti</h3>
+<p>Jos palvelinkomponentti on jo hakenut kurssin tiedot, niitä ei kannata hakea uudelleen asiakaskomponentissa. Välitä data propsina. Jos data muuttuu käyttäjän toimesta, päivitä vain se osa, joka tarvitsee päivitystä.</p>
+<h3 id="94-kayta-loadingtsx-ja-errortsx-tiedostoja">9.4 Käytä <code>loading.tsx</code>- ja <code>error.tsx</code>-tiedostoja</h3>
+<p>Käyttäjä ei saa jäädä katsomaan tyhjää sivua. Lataustila ja virhetila ovat osa hyvää käyttökokemusta, eivät ylimääräinen koriste.</p>
+<h3 id="95-valta-useeffect-hookia-palvelindatalle">9.5 Vältä <code>useEffect</code>-hookia palvelindatalle</h3>
+<p>Jos data on sama kaikille käyttäjille, hae se palvelinkomponentissa. <code>useEffect</code>-haku asiakaspuolella lisää turhaa JavaScriptiä ja näyttää latausvälähdyksen.</p>
+<hr />
+<h2 id="10-yhteenveto-tarkeimmista-kasitteista">10. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">App Router</td>
+<td style="text-align: left;">Next.js:n tiedostopohjainen reititys</td>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>layout.tsx</code></td>
+<td style="text-align: left;">Yhteinen rakenne, joka säilyy navigaatiossa</td>
+<td style="text-align: left;">Yläpalkki ja sivupalkki</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>page.tsx</code></td>
+<td style="text-align: left;">Yksittäisen reitin sisältö</td>
+<td style="text-align: left;">Kurssin etusivu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dynaaminen segmentti</td>
+<td style="text-align: left;">Reitin muuttuva osa</td>
+<td style="text-align: left;"><code>[courseId]</code>, <code>[lessonId]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>params</code></td>
+<td style="text-align: left;">Dynaamisen segmentin arvot</td>
+<td style="text-align: left;"><code>{ courseId: "fast-english-b1-c2" }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>searchParams</code></td>
+<td style="text-align: left;">Kyselyparametrien arvot</td>
+<td style="text-align: left;"><code>?lang=fi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Link</code></td>
+<td style="text-align: left;">Asiakaspuolen navigaatiolinkki</td>
+<td style="text-align: left;">Kurssikortin linkki</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useRouter</code></td>
+<td style="text-align: left;">Ohjelmallinen navigaatio</td>
+<td style="text-align: left;">Lomakkeen lähetyksen jälkeen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Server Component</td>
+<td style="text-align: left;">Palvelimella suoritettava komponentti</td>
+<td style="text-align: left;">Kurssin tietojen haku</td>
+</tr>
+<tr>
+<td style="text-align: left;">Client Component</td>
+<td style="text-align: left;">Selaimessa suoritettava komponentti</td>
+<td style="text-align: left;">Kielivalitsin ja suorituspainike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>"use client"</code></td>
+<td style="text-align: left;">Merkitsee tiedoston asiakaskomponentiksi</td>
+<td style="text-align: left;"><code>useState</code>-komponentit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notFound()</code></td>
+<td style="text-align: left;">Siirtää sivun 404-tilaan</td>
+<td style="text-align: left;">Olematon kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>loading.tsx</code></td>
+<td style="text-align: left;">Automaattinen lataustila</td>
+<td style="text-align: left;">Kurssin lataaminen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>error.tsx</code></td>
+<td style="text-align: left;">Automaattinen virhetila</td>
+<td style="text-align: left;">Verkkopyynnön epäonnistuminen</td>
+</tr>
+<tr>
+<td style="text-align: left;">i18n</td>
+<td style="text-align: left;">Kansainvälistäminen</td>
+<td style="text-align: left;">Käyttöliittymän ja kurssin kieli</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-kertauskysymykset-ja-mallivastaukset">11. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-miksi-nextjs-valitaan-reactin-paalle">Kysymys 1: Miksi Next.js valitaan Reactin päälle?</h3>
+<p><strong>Mallivastaus:</strong> React on kirjasto käyttöliittymän rakentamiseen, mutta se ei yksinään tarjoa reititystä, layoutteja, palvelinrenderöintiä eikä tuotantovalmista rakennetta. Next.js antaa nämä valmiina. Se mahdollistaa tiedostopohjaisen reitityksen, yhteiset layoutit, palvelin- ja asiakaskomponentit sekä optimoidun tuotantoversion. Näin voimme keskittyä oppimisalustan ominaisuuksiin eikä infrastruktuurin rakentamiseen.</p>
+<h3 id="kysymys-2-miten-tiedostopohjainen-reititys-toimii-app-routerissa">Kysymys 2: Miten tiedostopohjainen reititys toimii App Routerissa?</h3>
+<p><strong>Mallivastaus:</strong> <code>app</code>-hakemiston kansiot ja tiedostot muodostavat osoitteen. <code>app/page.tsx</code> vastaa juurta <code>/</code>, <code>app/courses/page.tsx</code> vastaa osoitetta <code>/courses</code> ja <code>app/courses/[courseId]/page.tsx</code> vastaa dynaamista osoitetta <code>/courses/:courseId</code>. Hakasulkeissa oleva nimi on dynaaminen segmentti, jonka arvo tulee sivukomponentin <code>params</code>-propsista.</p>
+<h3 id="kysymys-3-mika-ero-on-layouttsx-ja-templatetsx-tiedostoilla">Kysymys 3: Mikä ero on <code>layout.tsx</code>- ja <code>template.tsx</code>-tiedostoilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>layout.tsx</code> säilyttää tilansa ja pysyy paikallaan navigaation aikana, joten se sopii yläpalkille, sivupalkille ja muulle yhteiselle rakenteelle. <code>template.tsx</code> luo jokaisella navigaatiolla uuden ilmentymän, jolloin komponentin tila nollautuu. Templatea voidaan käyttää esimerkiksi silloin, kun halutaan käynnistää animaatio tai nollata lomake joka kerta.</p>
+<h3 id="kysymys-4-miten-dynaaminen-reitti-courseid-toimii">Kysymys 4: Miten dynaaminen reitti <code>[courseId]</code> toimii?</h3>
+<p><strong>Mallivastaus:</strong> Hakasulkeissa oleva kansion nimi kertoo Next.js:lle, että kyseinen reitin osa on muuttuva. Kun käyttäjä avaa osoitteen <code>/courses/fast-english-b1-c2</code>, <code>courseId</code>-parametrin arvoksi tulee <code>"fast-english-b1-c2"</code>. Sivukomponentti saa arvon <code>params</code>-propsista ja voi käyttää sitä esimerkiksi backend-pyynnön rakentamiseen.</p>
+<h3 id="kysymys-5-miksi-params-on-nextjs-15ssa-promise">Kysymys 5: Miksi <code>params</code> on Next.js 15:ssä Promise?</h3>
+<p><strong>Mallivastaus:</strong> Next.js 15 muutti <code>params</code>- ja <code>searchParams</code>-propsit asynkronisiksi, jotta reititystä ja renderöintiä voidaan optimoida paremmin. Siksi sivukomponentissa täytyy kirjoittaa <code>const { courseId } = await params;</code>. Vanhemmissa versioissa sama arvo oli tavallinen objekti. Muutos kannattaa huomioida, kun luetaan vanhoja esimerkkejä.</p>
+<h3 id="kysymys-6-milloin-komponentti-tarvitsee-use-client-direktiivin">Kysymys 6: Milloin komponentti tarvitsee <code>"use client"</code>-direktiivin?</h3>
+<p><strong>Mallivastaus:</strong> Komponentti tarvitsee <code>"use client"</code>-direktiivin, jos se käyttää Reactin hookeja, tapahtumankäsittelijöitä, selaimen API-rajapintoja tai Next.js:n asiakaspuolen hookeja. Pelkkä datan näyttäminen ei vaadi direktiiviä. Direktiivi kannattaa sijoittaa mahdollisimman alas, jotta mahdollisimman suuri osa sovelluksesta pysyy palvelinkomponentteina.</p>
+<h3 id="kysymys-7-mita-eroa-on-palvelin-ja-asiakaskomponentilla">Kysymys 7: Mitä eroa on palvelin- ja asiakaskomponentilla?</h3>
+<p><strong>Mallivastaus:</strong> Palvelinkomponentti suoritetaan palvelimella, se voi olla <code>async</code> ja hakea dataa suoraan, eikä se lähetä JavaScriptiä selaimeen. Asiakaskomponentti suoritetaan selaimessa, ja se voi käyttää tilaa, efektejä ja selaimen API-rajapintoja. Palvelinkomponentti sopii sisällön näyttämiseen ja datan hakemiseen, asiakaskomponentti vuorovaikutteisiin osiin.</p>
+<h3 id="kysymys-8-miten-link-eroaa-tavallisesta-a-elementista">Kysymys 8: Miten <code>Link</code> eroaa tavallisesta <code>&lt;a&gt;</code>-elementistä?</h3>
+<p><strong>Mallivastaus:</strong> <code>Link</code>-komponentti mahdollistaa asiakaspuolen navigaation, esilataa linkin kohdesivua ja välttää koko sivun uudelleenlatauksen. Tavallinen <code>&lt;a&gt;</code>-elementti lataa koko sivun uudelleen, mikä on hitaampaa ja nollaa sovelluksen tilan. Sisäisessä navigaatiossa käytetään siksi <code>Link</code>-komponenttia. Ulkoisiin linkkeihin tavallinen <code>&lt;a&gt;</code> on edelleen oikea valinta.</p>
+<h3 id="kysymys-9-miten-kolmiportainen-sivurakenne-toteutetaan">Kysymys 9: Miten kolmiportainen sivurakenne toteutetaan?</h3>
+<p><strong>Mallivastaus:</strong> Rakenne toteutetaan kolmella reitillä. Kurssikirjasto on <code>app/page.tsx</code> eli <code>/</code>. Kurssin etusivu on <code>app/courses/[courseId]/page.tsx</code> eli <code>/courses/:courseId</code>. Oppituntinäkymä on <code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code> eli <code>/courses/:courseId/lessons/:lessonId</code>. Yhteinen yläpalkki ja sivupalkki voidaan toteuttaa layoutteina, ja dynaamiset segmentit välittävät kurssin ja oppitunnin tunnisteet sivukomponenteille.</p>
+<h3 id="kysymys-10-miten-kayttoliittyman-kieli-ja-kurssin-opetuskieli-eroavat-toisistaan">Kysymys 10: Miten käyttöliittymän kieli ja kurssin opetuskieli eroavat toisistaan?</h3>
+<p><strong>Mallivastaus:</strong> Käyttöliittymän kieli kääntää painikkeet, valikot ja virheilmoitukset. Kurssin opetuskieli valitsee, millä kielellä oppitunnin sisältö näytetään. Ne ovat erillisiä valintoja, koska käyttäjä voi haluta suomenkielisen käyttöliittymän mutta englanninkielisen kurssin. Backend tallentaa kurssikohtaisen valinnan kenttään <code>preferred_course_language</code>, ja käyttöliittymän kielelle on omat asetukset.</p>
+<h3 id="kysymys-11-miksi-localstorage-arvoa-ei-saa-lukea-suoraan-renderoinnin-aikana">Kysymys 11: Miksi <code>localStorage</code>-arvoa ei saa lukea suoraan renderöinnin aikana?</h3>
+<p><strong>Mallivastaus:</strong> Next.js renderöi sivun ensin palvelimella, jossa <code>localStorage</code> ei ole käytettävissä. Jos selaimessa luetaan <code>localStorage</code> suoraan renderöinnin aikana, palvelimen ja selaimen tuottama sisältö voi erota, jolloin syntyy hydraatiovirhe. Siksi arvo luetaan vasta <code>useEffect</code>-hookissa ensimmäisen renderöinnin jälkeen. Alkuarvona käytetään turvallista oletusta.</p>
+<h3 id="kysymys-12-miten-loadingtsx-ja-errortsx-parantavat-kayttokokemusta">Kysymys 12: Miten <code>loading.tsx</code> ja <code>error.tsx</code> parantavat käyttökokemusta?</h3>
+<p><strong>Mallivastaus:</strong> <code>loading.tsx</code> näyttää lataustilan silloin, kun sivun dataa vielä haetaan, jolloin käyttäjä ei jää katsomaan tyhjää sivua. <code>error.tsx</code> puolestaan näyttää selkeän virheilmoituksen ja tarjoaa <code>reset</code>-funktion avulla mahdollisuuden yrittää uudelleen. Molemmat ovat osa hyvää käyttökokemusta ja vähentävät käyttäjän epävarmuutta siitä, mitä sovelluksessa tapahtuu.</p>
+<hr />
+<h2 id="12-sanasto">12. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Next.js</td>
+<td style="text-align: left;">Reactin päälle rakennettu kehys, joka tarjoaa reitityksen ja tuotantovalmiin rakenteen</td>
+</tr>
+<tr>
+<td style="text-align: left;">App Router</td>
+<td style="text-align: left;">Next.js:n tiedostopohjainen reititysjärjestelmä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reitti (<em>route</em>)</td>
+<td style="text-align: left;">Osoite, jolla sivu avataan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dynaaminen segmentti</td>
+<td style="text-align: left;">Reitin muuttuva osa, merkitään hakasulkeilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;">Yhteinen rakenne, joka säilyy navigaatiossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Template</td>
+<td style="text-align: left;">Rakenne, joka luodaan uudelleen jokaisella navigaatiolla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Server Component</td>
+<td style="text-align: left;">Palvelimella suoritettava React-komponentti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Client Component</td>
+<td style="text-align: left;">Selaimessa suoritettava React-komponentti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydraatio</td>
+<td style="text-align: left;">Prosessi, jossa palvelimella renderöity sivu otetaan käyttöön selaimessa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydraatiovirhe</td>
+<td style="text-align: left;">Palvelimen ja selaimen renderöinnin eroavuus</td>
+</tr>
+<tr>
+<td style="text-align: left;">i18n</td>
+<td style="text-align: left;">Kansainvälistäminen (<em>internationalization</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locale</td>
+<td style="text-align: left;">Kieli- ja alueasetus, esimerkiksi <code>fi</code> tai <code>en</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Middleware</td>
+<td style="text-align: left;">Pyyntöjen välissä suoritettava funktio, esimerkiksi kielen tunnistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prefetch</td>
+<td style="text-align: left;">Linkin kohdesivun esilataus ennen klikkausta</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-seuraava-askel">13. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi Next.js:n reitityksen, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinnan suunnittelun. Seuraavassa moduulissa (3.4) siirrymme CSS:ään ja Tailwind CSS:ään: miten ulkoasu rakennetaan, miten vaalea ja tumma teema toteutetaan ja miten responsiivisuus hoidetaan.</p>
+<p>Ennen seuraavaa moduulia kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Osaat selittää, miten <code>app</code>-hakemiston rakenne muodostaa osoitteet.</li>
+<li>Osaat kirjoittaa dynaamisen reitin ja lukea <code>params</code>-arvon.</li>
+<li>Ymmärrät, milloin komponentti tarvitsee <code>"use client"</code>-direktiivin.</li>
+<li>Osaat käyttää <code>Link</code>-komponenttia ja <code>useRouter</code>-hookia.</li>
+<li>Ymmärrät käyttöliittymän kielen ja kurssin opetuskielen eron.</li>
+<li>Tiedät, miksi <code>localStorage</code>-arvo luetaan vasta <code>useEffect</code>-hookissa.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../02-react-komponentit-ja-tila-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 3.2 React-komponentit &amp; tila">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            3.2 React-komponentit & tila
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../04-css-ja-tailwind-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 3.4 CSS &amp; Tailwind CSS">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            3.4 CSS & Tailwind CSS
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

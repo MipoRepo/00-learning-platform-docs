@@ -1,0 +1,4615 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/">
+      
+      
+        <link rel="prev" href="../01-javascript-ja-typescript-luento/">
+      
+      
+        <link rel="next" href="../03-nextjs-reititys-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>3.2 React-komponentit & tila - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-32-react-komponentit-tila" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.2 React-komponentit & tila
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi React?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi React?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miten-react-sijoittuu-kokonaisuuteen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten React sijoittuu kokonaisuuteen?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-komponentti-ja-jsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Komponentti ja JSX
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Komponentti ja JSX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ensimmainen-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Ensimmäinen komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-jsxn-perussaannot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 JSX:n perussäännöt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ehdollinen-renderointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Ehdollinen renderöinti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-listojen-renderointi-ja-key-attribuutti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Listojen renderöinti ja key-attribuutti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-propsit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Propsit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-children-props" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 children-props
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-tapahtumankasittelijat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Tapahtumankäsittelijät
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tila-ja-usestate" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Tila ja useState
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Tila ja useState">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-mika-on-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Mikä on tila?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tilaa-ei-saa-muuttaa-suoraan" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Tilaa ei saa muuttaa suoraan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-setter-funktion-updater-muoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Setter-funktion updater-muoto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-tilan-nostaminen-ylos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Tilan nostaminen ylös
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-johdettu-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Johdettu tila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-lomakkeen-kontrolloitu-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Lomakkeen kontrolloitu komponentti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sivuvaikutukset-ja-useeffect" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Sivuvaikutukset ja useEffect
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sivuvaikutukset ja useEffect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mika-on-sivuvaikutus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Mikä on sivuvaikutus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-siivousfunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Siivousfunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-dependency-array" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Dependency array
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-react-strictmode-ja-kaksinkertainen-suoritus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 React StrictMode ja kaksinkertainen suoritus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-milloin-useeffect-hookia-ei-tarvita" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Milloin useEffect-hookia ei tarvita?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-datan-hakeminen-ja-tilan-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Datan hakeminen ja tilan hallinta
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Datan hakeminen ja tilan hallinta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-latauksen-kolme-tilaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Latauksen kolme tilaa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-custom-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Custom hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-kilpajuoksu-ja-vanhentuneet-vastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Kilpajuoksu ja vanhentuneet vastaukset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-edistymisen-paivittaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Edistymisen päivittäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lohko-renderoija-miten-oppitunnin-sisalto-esitetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-backendin-lohkorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Backendin lohkorakenne
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-paarenderoija" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Päärenderöijä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-otsikko-ja-kappalelohkot" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Otsikko- ja kappalelohkot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-taulukkolohko" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Taulukkolohko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-vinkkilaatikkolohko" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Vinkkilaatikkolohko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-kuva-ja-videolohkot" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Kuva- ja videolohkot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-miksi-lohko-renderoija-kannattaa-erottaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 Miksi lohko-renderöijä kannattaa erottaa?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-kurssin-etusivu-ja-edistyminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Kurssin etusivu ja edistyminen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Kurssin etusivu ja edistyminen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kurssikortti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kurssikortti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-moduulilista-ja-oppituntilinkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Moduulilista ja oppituntilinkit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-edistymispalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Edistymispalkki
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-suoritettujen-oppituntien-nayttaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Suoritettujen oppituntien näyttäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-komponenttien-suunnitteluperiaatteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Komponenttien suunnitteluperiaatteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Komponenttien suunnitteluperiaatteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-yksi-vastuu" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Yksi vastuu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-esitys-ja-sailiokomponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Esitys- ja säiliökomponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-data-alas-tapahtumat-ylos" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Data alas, tapahtumat ylös
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-koostaminen-perinnan-sijaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Koostaminen perinnän sijaan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-milloin-optimoida" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Milloin optimoida?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-saavutettavuuden-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Saavutettavuuden perusteet
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yleisimmat-virheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yleisimmät virheet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Yleisimmät virheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-tilan-mutatointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 Tilan mutatointi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-puuttuva-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 Puuttuva key
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-indeksin-kayttaminen-key-arvona" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 Indeksin käyttäminen key-arvona
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-loputon-useeffect-silmukka" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.4 Loputon useEffect-silmukka
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-vanhentunut-tila-setterissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.5 Vanhentunut tila setterissä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#106-johdetun-tilan-tallentaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.6 Johdetun tilan tallentaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#107-verkkopyynnon-siivouksen-unohtaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.7 Verkkopyynnön siivouksen unohtaminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mika-on-react-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mikä on React-komponentti?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-jsx-tarkoittaa-ja-miksi-class-attribuutin-tilalla-kaytetaan-classname-attribuuttia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä JSX tarkoittaa ja miksi class-attribuutin tilalla käytetään className-attribuuttia?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-listan-alkioilla-taytyy-olla-key-attribuutti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi listan alkioilla täytyy olla key-attribuutti?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-propsit-ovat-ja-voiko-niita-muuttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä propsit ovat ja voiko niitä muuttaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-mita-usestate-tekee" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Mitä useState tekee?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-miksi-tilaa-ei-saa-muuttaa-suoraan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Miksi tilaa ei saa muuttaa suoraan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-mita-eroa-on-setcountcount-1-ja-setcountprevious-previous-1-kutsuilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Mitä eroa on setCount(count + 1)- ja setCount((previous) =&gt; previous + 1) -kutsuilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-milloin-useeffect-suoritetaan-ja-mita-dependency-array-tekee" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Milloin useEffect suoritetaan ja mitä dependency array tekee?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-useeffect-siivousfunktio-on-tarkea-fetch-pyynnossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi useEffect-siivousfunktio on tärkeä fetch-pyynnössä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-mita-tarkoittaa-lifting-state-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Mitä tarkoittaa "lifting state up"?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miksi-johdettua-tilaa-ei-kannata-tallentaa-omaan-usestate-muuttujaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miksi johdettua tilaa ei kannata tallentaa omaan useState-muuttujaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-lohko-renderoija-kannattaa-rakentaa-jotta-uusia-lohkotyyppeja-on-helppo-lisata" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten lohko-renderöijä kannattaa rakentaa, jotta uusia lohkotyyppejä on helppo lisätä?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-react" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi React?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi React?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#miten-react-sijoittuu-kokonaisuuteen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten React sijoittuu kokonaisuuteen?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-komponentti-ja-jsx" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Komponentti ja JSX
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Komponentti ja JSX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ensimmainen-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Ensimmäinen komponentti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-jsxn-perussaannot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 JSX:n perussäännöt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-ehdollinen-renderointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Ehdollinen renderöinti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-listojen-renderointi-ja-key-attribuutti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Listojen renderöinti ja key-attribuutti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-propsit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Propsit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-children-props" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 children-props
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-tapahtumankasittelijat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Tapahtumankäsittelijät
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tila-ja-usestate" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Tila ja useState
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Tila ja useState">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-mika-on-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Mikä on tila?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-tilaa-ei-saa-muuttaa-suoraan" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Tilaa ei saa muuttaa suoraan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-setter-funktion-updater-muoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Setter-funktion updater-muoto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-tilan-nostaminen-ylos" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Tilan nostaminen ylös
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-johdettu-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Johdettu tila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-lomakkeen-kontrolloitu-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Lomakkeen kontrolloitu komponentti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sivuvaikutukset-ja-useeffect" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Sivuvaikutukset ja useEffect
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sivuvaikutukset ja useEffect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mika-on-sivuvaikutus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Mikä on sivuvaikutus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-siivousfunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Siivousfunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-dependency-array" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Dependency array
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-react-strictmode-ja-kaksinkertainen-suoritus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 React StrictMode ja kaksinkertainen suoritus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-milloin-useeffect-hookia-ei-tarvita" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Milloin useEffect-hookia ei tarvita?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-datan-hakeminen-ja-tilan-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Datan hakeminen ja tilan hallinta
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Datan hakeminen ja tilan hallinta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-latauksen-kolme-tilaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Latauksen kolme tilaa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-custom-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Custom hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-kilpajuoksu-ja-vanhentuneet-vastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Kilpajuoksu ja vanhentuneet vastaukset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-edistymisen-paivittaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Edistymisen päivittäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lohko-renderoija-miten-oppitunnin-sisalto-esitetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-backendin-lohkorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Backendin lohkorakenne
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-paarenderoija" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Päärenderöijä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-otsikko-ja-kappalelohkot" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Otsikko- ja kappalelohkot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-taulukkolohko" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Taulukkolohko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-vinkkilaatikkolohko" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Vinkkilaatikkolohko
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-kuva-ja-videolohkot" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Kuva- ja videolohkot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-miksi-lohko-renderoija-kannattaa-erottaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 Miksi lohko-renderöijä kannattaa erottaa?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-kurssin-etusivu-ja-edistyminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Kurssin etusivu ja edistyminen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Kurssin etusivu ja edistyminen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kurssikortti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Kurssikortti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-moduulilista-ja-oppituntilinkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Moduulilista ja oppituntilinkit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-edistymispalkki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Edistymispalkki
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-suoritettujen-oppituntien-nayttaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Suoritettujen oppituntien näyttäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-komponenttien-suunnitteluperiaatteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Komponenttien suunnitteluperiaatteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Komponenttien suunnitteluperiaatteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-yksi-vastuu" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Yksi vastuu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-esitys-ja-sailiokomponentit" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Esitys- ja säiliökomponentit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-data-alas-tapahtumat-ylos" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Data alas, tapahtumat ylös
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-koostaminen-perinnan-sijaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 Koostaminen perinnän sijaan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-milloin-optimoida" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Milloin optimoida?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-saavutettavuuden-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Saavutettavuuden perusteet
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-yleisimmat-virheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Yleisimmät virheet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Yleisimmät virheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-tilan-mutatointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 Tilan mutatointi
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-puuttuva-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 Puuttuva key
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-indeksin-kayttaminen-key-arvona" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 Indeksin käyttäminen key-arvona
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-loputon-useeffect-silmukka" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.4 Loputon useEffect-silmukka
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-vanhentunut-tila-setterissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.5 Vanhentunut tila setterissä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#106-johdetun-tilan-tallentaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.6 Johdetun tilan tallentaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#107-verkkopyynnon-siivouksen-unohtaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.7 Verkkopyynnön siivouksen unohtaminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mika-on-react-komponentti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mikä on React-komponentti?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-jsx-tarkoittaa-ja-miksi-class-attribuutin-tilalla-kaytetaan-classname-attribuuttia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä JSX tarkoittaa ja miksi class-attribuutin tilalla käytetään className-attribuuttia?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-listan-alkioilla-taytyy-olla-key-attribuutti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi listan alkioilla täytyy olla key-attribuutti?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-propsit-ovat-ja-voiko-niita-muuttaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä propsit ovat ja voiko niitä muuttaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-mita-usestate-tekee" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Mitä useState tekee?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-miksi-tilaa-ei-saa-muuttaa-suoraan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Miksi tilaa ei saa muuttaa suoraan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-mita-eroa-on-setcountcount-1-ja-setcountprevious-previous-1-kutsuilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Mitä eroa on setCount(count + 1)- ja setCount((previous) =&gt; previous + 1) -kutsuilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-milloin-useeffect-suoritetaan-ja-mita-dependency-array-tekee" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Milloin useEffect suoritetaan ja mitä dependency array tekee?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-useeffect-siivousfunktio-on-tarkea-fetch-pyynnossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi useEffect-siivousfunktio on tärkeä fetch-pyynnössä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-mita-tarkoittaa-lifting-state-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Mitä tarkoittaa "lifting state up"?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miksi-johdettua-tilaa-ei-kannata-tallentaa-omaan-usestate-muuttujaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miksi johdettua tilaa ei kannata tallentaa omaan useState-muuttujaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miten-lohko-renderoija-kannattaa-rakentaa-jotta-uusia-lohkotyyppeja-on-helppo-lisata" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miten lohko-renderöijä kannattaa rakentaa, jotta uusia lohkotyyppejä on helppo lisätä?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-32-react-komponentit-tila">Luento 3.2: React-komponentit &amp; tila</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssilista, kurssin etusivu, oppitunnin lohko-renderöijät (teksti, taulukko, kuva, video), edistymispalkki ja "Merkitse suoritetuksi" -toiminto.</li>
+<li><strong>Edellytys:</strong> Luento 3.1 (JavaScript &amp; TypeScript). Erityisesti <code>interface</code>-tyypit, <code>map</code>-metodi, <code>async</code>/<code>await</code> ja <code>fetchJson&lt;T&gt;</code>-apufunktio.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-react">1. Johdanto: Miksi React?</h2>
+<p>Edellisessä luennossa opimme kielen perusteet. Voisimme periaatteessa rakentaa koko käyttöliittymän pelkällä JavaScriptillä ja DOM-kutsuilla, mutta se olisi työlästä ja virhealtista. Jokainen muutos vaatisi, että etsimme oikean HTML-elementin, muutamme sen sisältöä ja huolehdimme, ettei mikään muu osa sivusta jää epäsynkroniin.</p>
+<p><strong>React</strong> ratkaisee tämän ongelman <strong>komponenttipohjaisella</strong> ja <strong>deklaratiivisella</strong> mallilla. Sen sijaan että kertoisimme selaimelle askel askeleelta, miten DOMia muutetaan, kerromme <em>miltä käyttöliittymän pitäisi näyttää</em> tietyllä datalla. Kun data muuttuu, React päivittää tarvittavat osat automaattisesti.</p>
+<p>Reactin keskeiset ajatukset:</p>
+<ol>
+<li><strong>Komponentti</strong> on uudelleenkäytettävä pala käyttöliittymää.</li>
+<li><strong>Props</strong> ovat komponentin sisään tulevaa dataa.</li>
+<li><strong>Tila</strong> (<em>state</em>) on komponentin oma muisti, joka voi muuttua.</li>
+<li><strong>JSX</strong> on syntaksi, jolla käyttöliittymä kuvataan JavaScriptin seassa.</li>
+<li><strong>Renderöinti</strong> on prosessi, jossa React laskee, miltä käyttöliittymän pitäisi näyttää.</li>
+</ol>
+<p>Tässä luennossa rakennamme ymmärryksen siitä, miten kurssi- ja oppituntidata muutetaan React-komponenteiksi ja miten käyttäjän toiminnot päivittävät tilaa.</p>
+<h3 id="miten-react-sijoittuu-kokonaisuuteen">Miten React sijoittuu kokonaisuuteen?</h3>
+<pre class="mermaid"><code>flowchart TD
+    "Next.js sovellus" --&gt; "Sivu (page)"
+    "Sivu (page)" --&gt; "Kurssilista"
+    "Sivu (page)" --&gt; "Kurssin etusivu"
+    "Kurssin etusivu" --&gt; "Moduulilista"
+    "Kurssin etusivu" --&gt; "Edistymispalkki"
+    "Moduulilista" --&gt; "Oppituntilinkki"
+    "Oppituntilinkki" --&gt; "Oppituntinäkymä"
+    "Oppituntinäkymä" --&gt; "Lohko-renderöijä"
+    "Lohko-renderöijä" --&gt; "Teksti"
+    "Lohko-renderöijä" --&gt; "Taulukko"
+    "Lohko-renderöijä" --&gt; "Kuva"
+    "Lohko-renderöijä" --&gt; "Video"</code></pre>
+<p>Next.js toimii kehyksenä, joka hoitaa reitityksen ja sivujen rakenteen. React puolestaan hoitaa komponentit ja tilan. Tässä moduulissa keskitymme Reactiin; Next.js:n reititykseen palaamme Moduulissa 3.3.</p>
+<hr />
+<h2 id="2-komponentti-ja-jsx">2. Komponentti ja JSX</h2>
+<h3 id="21-ensimmainen-komponentti">2.1 Ensimmäinen komponentti</h3>
+<p>React-komponentti on funktio, joka palauttaa JSX:ää. Komponentin nimi alkaa aina isolla kirjaimella, jotta React erottaa sen tavallisesta HTML-elementistä.</p>
+<pre><code>function Welcome() {
+    return &lt;h1&gt;Tervetuloa oppimisalustalle!&lt;/h1&gt;;
+}
+</code></pre>
+<p>Komponenttia käytetään ikään kuin se olisi HTML-elementti.</p>
+<pre><code>function App() {
+    return (
+        &lt;main&gt;
+            &lt;Welcome /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p><code>&lt;Welcome /&gt;</code> ei ole HTML-elementti vaan React-komponentti. React kutsuu <code>Welcome</code>-funktiota ja sijoittaa sen palauttaman sisällön <code>main</code>-elementin sisään.</p>
+<h3 id="22-jsxn-perussaannot">2.2 JSX:n perussäännöt</h3>
+<p><strong>JSX</strong> (<em>JavaScript XML</em>) näyttää HTML:ltä, mutta siinä on muutama tärkeä ero.</p>
+<ol>
+<li>Attribuutit kirjoitetaan camelCase-muodossa: <code>className</code> eikä <code>class</code>, <code>onClick</code> eikä <code>onclick</code>.</li>
+<li>Itse sulkeutuvat elementit on suljettava: <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>.</li>
+<li>JavaScript-lausekkeet sijoitetaan aaltosulkeisiin: <code>{muuttuja}</code>.</li>
+<li>Komponentin täytyy palauttaa yksi juurielementti tai fragmentti.</li>
+<li>
+<p>Kommentit kirjoitetaan aaltosulkeiden sisään: <code>{/* kommentti */}</code>.</p>
+<p>function CourseTitle() {
+    const title = "Fast English from B1 to C2";
+    const lessonCount = 12;</p>
+<pre><code>return (
+    &lt;header className="course-header"&gt;
+        &lt;h1&gt;{title}&lt;/h1&gt;
+        &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+    &lt;/header&gt;
+);
+</code></pre>
+<p>}</p>
+</li>
+</ol>
+<p>Jos haluat palauttaa useita elementtejä ilman ylimääräistä <code>div</code>-elementtiä, käytä <strong>fragmenttia</strong>.</p>
+<pre><code>function CourseMeta() {
+    return (
+        &lt;&gt;
+            &lt;span&gt;B1–C2&lt;/span&gt;
+            &lt;span&gt;36 tuntia&lt;/span&gt;
+        &lt;/&gt;
+    );
+}
+</code></pre>
+<h3 id="23-ehdollinen-renderointi">2.3 Ehdollinen renderöinti</h3>
+<p>JSX:ssä ehtoja voi kirjoittaa tavallisilla JavaScript-lausekkeilla. Yleisin tapa on <code>&amp;&amp;</code>-operaattori tai ternäärioperaattori.</p>
+<pre><code>function CompletionBadge({ isCompleted }: { isCompleted: boolean }) {
+    return (
+        &lt;span&gt;
+            {isCompleted ? "Suoritettu" : "Kesken"}
+        &lt;/span&gt;
+    );
+}
+
+function ErrorMessage({ message }: { message: string | null }) {
+    return message ? &lt;p className="error"&gt;{message}&lt;/p&gt; : null;
+}
+
+function LessonList({ lessons }: { lessons: string[] }) {
+    return (
+        &lt;div&gt;
+            {lessons.length &gt; 0 &amp;&amp; &lt;p&gt;Oppitunteja: {lessons.length}&lt;/p&gt;}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Huomaa, että <code>0 &amp;&amp; &lt;p&gt;...&lt;/p&gt;</code> renderöi luvun <code>0</code>, koska <code>0</code> on JavaScriptissä falsy mutta React renderöi sen silti tekstinä. Siksi kannattaa käyttää eksplisiittistä vertailua <code>lessons.length &gt; 0</code>.</p>
+<h3 id="24-listojen-renderointi-ja-key-attribuutti">2.4 Listojen renderöinti ja <code>key</code>-attribuutti</h3>
+<p>Listan renderöintiin käytetään <code>map</code>-metodia. Jokaisella listan alkiolle täytyy antaa <strong><code>key</code></strong>-attribuutti, joka auttaa Reactia tunnistamaan, mikä alkio on mikä päivitysten yhteydessä.</p>
+<pre><code>type Lesson = {
+    lesson_id: string;
+    title: string;
+};
+
+function LessonList({ lessons }: { lessons: Lesson[] }) {
+    return (
+        &lt;ul&gt;
+            {lessons.map((lesson) =&gt; (
+                &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p><code>key</code>-arvon täytyy olla vakaa ja yksilöllinen. Älä käytä taulukon indeksiä, jos lista voi järjestyä uudelleen, koska silloin React voi yhdistää väärän tilan väärään alkioon. Käytä mieluummin tietokannan tai API:n antamaa tunnistetta, kuten <code>lesson_id</code>.</p>
+<h3 id="25-propsit">2.5 Propsit</h3>
+<p><strong>Props</strong> ovat komponentin sisään tulevia arvoja. Ne ovat vain luku -tyyppisiä: komponentti ei saa muuttaa niitä.</p>
+<pre><code>type CourseCardProps = {
+    courseId: string;
+    title: string;
+    description: string;
+    lessonCount: number;
+};
+
+function CourseCard({
+    courseId,
+    title,
+    description,
+    lessonCount,
+}: CourseCardProps) {
+    return (
+        &lt;article className="course-card"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+            &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+            &lt;a href={`/courses/${courseId}`}&gt;Avaa kurssi&lt;/a&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p>Propsien tyypitys on yksi TypeScriptin tärkeimmistä hyödyistä Reactissa. Jos unohdat antaa pakollisen propsin, kääntäjä varoittaa siitä.</p>
+<pre><code>function App() {
+    return (
+        &lt;CourseCard
+            courseId="fast-english-b1-c2"
+            title="Fast English from B1 to C2"
+            description="Englannin kielen syventävä kurssi."
+            lessonCount={12}
+        /&gt;
+    );
+}
+</code></pre>
+<h3 id="26-children-props">2.6 <code>children</code>-props</h3>
+<p>Komponentti voi vastaanottaa myös lapsia. Silloin tyyppi on <code>React.ReactNode</code>.</p>
+<pre><code>import type { ReactNode } from "react";
+
+type PanelProps = {
+    title: string;
+    children: ReactNode;
+};
+
+function Panel({ title, children }: PanelProps) {
+    return (
+        &lt;section className="panel"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;div&gt;{children}&lt;/div&gt;
+        &lt;/section&gt;
+    );
+}
+</code></pre>
+<p>Käyttö:</p>
+<pre><code>function CoursePage() {
+    return (
+        &lt;Panel title="Kurssin tiedot"&gt;
+            &lt;p&gt;Kurssi koostuu neljästä moduulista.&lt;/p&gt;
+        &lt;/Panel&gt;
+    );
+}
+</code></pre>
+<p><code>children</code> mahdollistaa joustavan koostamisen: sama <code>Panel</code>-komponentti voi ympäröidä mitä tahansa sisältöä.</p>
+<h3 id="27-tapahtumankasittelijat">2.7 Tapahtumankäsittelijät</h3>
+<p>Tapahtumankäsittelijät annetaan propseina, joiden nimet alkavat <code>on</code>-etuliitteellä. React käyttää synteettisiä tapahtumia, jotka toimivat samalla tavalla eri selaimissa.</p>
+<pre><code>type CompleteButtonProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function CompleteButton({ isCompleted, onToggle }: CompleteButtonProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Tapahtuman käsittelijä voi ottaa vastaan tapahtumaolion, jos sitä tarvitaan.</p>
+<pre><code>function SearchField() {
+    function handleChange(event: React.ChangeEvent&lt;HTMLInputElement&gt;) {
+        console.log(event.target.value);
+    }
+
+    return &lt;input type="text" onChange={handleChange} /&gt;;
+}
+</code></pre>
+<p>Käytä aina oikeaa <code>&lt;button&gt;</code>-elementtiä äläkä <code>div</code>-elementtiä, johon on lisätty <code>onClick</code>. Painike on lähtökohtaisesti näppäimistöllä käytettävä ja ruudunlukijalle tunnistettava.</p>
+<hr />
+<h2 id="3-tila-ja-usestate">3. Tila ja <code>useState</code></h2>
+<h3 id="31-mika-on-tila">3.1 Mikä on tila?</h3>
+<p><strong>Tila</strong> (<em>state</em>) on dataa, joka voi muuttua komponentin elinaikana ja jonka muuttuminen saa komponentin renderöitymään uudelleen. Tyypillisiä tiloja meidän sovelluksessamme:</p>
+<ol>
+<li>Valittu kieli (<code>fi</code> tai <code>en</code>).</li>
+<li>Vaalea tai tumma teema.</li>
+<li>Onko oppitunti suoritettu.</li>
+<li>Latausindikaattori ja virheilmoitus.</li>
+<li>Avoinna oleva moduuli kurssin etusivulla.</li>
+</ol>
+<p>Reactissa tila luodaan <code>useState</code>-hookilla. Hook on funktio, jonka nimi alkaa <code>use</code>-etuliitteellä ja jota kutsutaan komponentin sisällä.</p>
+<pre><code>import { useState } from "react";
+
+function LanguageToggle() {
+    const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+
+    return (
+        &lt;button
+            type="button"
+            onClick={() =&gt; setLanguage(language === "fi" ? "en" : "fi")}
+        &gt;
+            Kieli: {language}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p><code>useState</code> palauttaa taulukon, jossa on kaksi alkiota: nykyinen arvo ja setter-funktio. Destrukturointi antaa niille nimet.</p>
+<pre><code>const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+</code></pre>
+<p>Ensimmäinen alkio <code>language</code> on nykyinen arvo. Toinen alkio <code>setLanguage</code> on funktio, jolla arvoa voi muuttaa. Kun setteriä kutsutaan, React renderöi komponentin uudelleen.</p>
+<h3 id="32-tilaa-ei-saa-muuttaa-suoraan">3.2 Tilaa ei saa muuttaa suoraan</h3>
+<p>Reactissa tila on käsitettävä muuttumattomana. Älä koskaan muuta tilaa suoraan, vaan käytä aina setter-funktiota.</p>
+<pre><code>// Väärin: React ei huomaa muutosta
+lessons.push("01-03");
+
+// Oikein: luodaan uusi taulukko ja asetetaan se tilaksi
+setLessons([...lessons, "01-03"]);
+</code></pre>
+<p>Sama koskee objekteja.</p>
+<pre><code>// Väärin
+progress.completed_lessons.push("01-01");
+
+// Oikein
+setProgress({
+    ...progress,
+    completed_lessons: [...progress.completed_lessons, "01-01"],
+});
+</code></pre>
+<p>Muuttumattomuus on tärkeää siksi, että React vertaa vanhaa ja uutta tilaa viittauksien perusteella. Jos muutat samaa oliota, React ei välttämättä huomaa, että jotain muuttui.</p>
+<h3 id="33-setter-funktion-updater-muoto">3.3 Setter-funktion updater-muoto</h3>
+<p>Jos uusi tila riippuu edellisestä tilasta, käytä setter-funktion updater-muotoa.</p>
+<pre><code>// Väärin: voi käyttää vanhentunutta arvoa
+setCount(count + 1);
+
+// Oikein: käyttää aina tuoreinta arvoa
+setCount((previous) =&gt; previous + 1);
+</code></pre>
+<p>Tämä korostuu silloin, kun useita päivityksiä tehdään nopeasti peräkkäin. React voi niputtaa päivitykset, jolloin suoraan muuttujaan viittaava laskenta voi jäädä vanhentuneeksi.</p>
+<pre><code>function Counter() {
+    const [count, setCount] = useState(0);
+
+    function incrementTwice() {
+        setCount((previous) =&gt; previous + 1);
+        setCount((previous) =&gt; previous + 1);
+    }
+
+    return &lt;button onClick={incrementTwice}&gt;{count}&lt;/button&gt;;
+}
+</code></pre>
+<h3 id="34-tilan-nostaminen-ylos">3.4 Tilan nostaminen ylös</h3>
+<p>Kun kaksi komponenttia tarvitsee samaa tilaa, tila nostetaan niiden yhteiseen vanhempaan. Tätä kutsutaan nimellä <strong>lifting state up</strong>.</p>
+<pre><code>type LessonActionsProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function LessonActions({ isCompleted, onToggle }: LessonActionsProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+
+function LessonView() {
+    const [isCompleted, setIsCompleted] = useState(false);
+
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;1.1 Sanajärjestys&lt;/h1&gt;
+            &lt;LessonActions
+                isCompleted={isCompleted}
+                onToggle={() =&gt; setIsCompleted((previous) =&gt; !previous)}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>LessonView</code> omistaa tilan ja välittää sen lapselle propsina. Lapsi ei voi muuttaa tilaa suoraan, vaan kutsuu vanhemman antamaa callbackia. Tämä on Reactin <strong>yksisuuntainen datavirta</strong>: data kulkee alas propsien kautta ja tapahtumat ylös callbackien kautta.</p>
+<h3 id="35-johdettu-tila">3.5 Johdettu tila</h3>
+<p>Jos jokin arvo voidaan laskea olemassa olevasta tilasta, sitä ei kannata tallentaa erilliseen <code>useState</code>-muuttujaan. Sellainen arvo on <strong>johdettu tila</strong> (<em>derived state</em>).</p>
+<pre><code>// Huono: kaksi totuuden lähdettä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const [lessonCount, setLessonCount] = useState(0);
+
+// Parempi: lasketaan renderöinnin yhteydessä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const lessonCount = lessons.length;
+</code></pre>
+<p>Sama koskee suoritusprosenttia. Backend palauttaa <code>completion_percentage</code>-kentän, joten frontend voi näyttää sen suoraan. Jos prosentti laskettaisiin uudelleen myös frontendissä, syntyisi riski, että kaksi lukua ovat eri mieltä.</p>
+<h3 id="36-lomakkeen-kontrolloitu-komponentti">3.6 Lomakkeen kontrolloitu komponentti</h3>
+<p><strong>Kontrolloitu komponentti</strong> (<em>controlled component</em>) tarkoittaa, että lomakekentän arvo tulee Reactin tilasta ja muutokset viedään takaisin tilaan.</p>
+<pre><code>function SearchBox() {
+    const [query, setQuery] = useState("");
+
+    return (
+        &lt;input
+            type="search"
+            value={query}
+            onChange={(event) =&gt; setQuery(event.target.value)}
+            placeholder="Etsi oppituntia..."
+        /&gt;
+    );
+}
+</code></pre>
+<p>Näin tilan ja käyttöliittymän välillä on yksi totuuden lähde. Voit esimerkiksi tyhjentää kentän asettamalla <code>setQuery("")</code>.</p>
+<hr />
+<h2 id="4-sivuvaikutukset-ja-useeffect">4. Sivuvaikutukset ja <code>useEffect</code></h2>
+<h3 id="41-mika-on-sivuvaikutus">4.1 Mikä on sivuvaikutus?</h3>
+<p><strong>Sivuvaikutus</strong> (<em>side effect</em>) on toiminto, joka vaikuttaa komponentin ulkopuolelle. Tyypillisiä sivuvaikutuksia ovat verkkopyyntö, ajastin, selaimen <code>localStorage</code> ja DOM-manipulaatio. Reactissa sivuvaikutukset hoidetaan <code>useEffect</code>-hookilla.</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function Clock() {
+    const [time, setTime] = useState(new Date().toLocaleTimeString());
+
+    useEffect(() =&gt; {
+        const timerId = window.setInterval(() =&gt; {
+            setTime(new Date().toLocaleTimeString());
+        }, 1000);
+
+        return () =&gt; {
+            window.clearInterval(timerId);
+        };
+    }, []);
+
+    return &lt;p&gt;Kello: {time}&lt;/p&gt;;
+}
+</code></pre>
+<p><code>useEffect</code> saa kaksi argumenttia: efekti-funktion ja <strong>dependency arrayn</strong>. Efekti suoritetaan renderöinnin jälkeen. Jos dependency array on tyhjä, efekti suoritetaan vain kerran komponentin ilmestyessä.</p>
+<h3 id="42-siivousfunktio">4.2 Siivousfunktio</h3>
+<p>Efekti voi palauttaa <strong>siivousfunktion</strong> (<em>cleanup function</em>). React kutsuu sitä, kun komponentti poistetaan tai kun efekti suoritetaan uudelleen. Siivous on tärkeä erityisesti verkkopyynnöissä ja ajastimissa.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        const response = await fetch("http://localhost:8000/api/courses", {
+            signal: controller.signal,
+        });
+
+        const data = await response.json();
+        setCourses(data);
+    }
+
+    load();
+
+    return () =&gt; {
+        controller.abort();
+    };
+}, []);
+</code></pre>
+<p><code>AbortController</code> keskeyttää käynnissä olevan pyynnön, jos komponentti poistetaan ennen kuin vastaus saapuu. Ilman siivousta React voi yrittää päivittää jo poistetun komponentin tilaa.</p>
+<h3 id="43-dependency-array">4.3 Dependency array</h3>
+<p>Dependency array kertoo Reactille, mistä arvoista efekti riippuu. Jos jokin riippuvuus muuttuu, efekti suoritetaan uudelleen.</p>
+<pre><code>useEffect(() =&gt; {
+    async function loadLesson() {
+        const lesson = await fetchJson&lt;LessonDetail&gt;(
+            `/api/courses/${courseId}/lessons/${lessonId}?lang=${language}`
+        );
+        setLesson(lesson);
+    }
+
+    loadLesson();
+}, [courseId, lessonId, language]);
+</code></pre>
+<p>Jos dependency array jätetään pois kokonaan, efekti suoritetaan jokaisen renderöinnin jälkeen. Se johtaa helposti loputtomaan silmukkaan, jos efekti päivittää tilaa.</p>
+<pre><code>// Varo: tämä voi aiheuttaa loputtoman silmukan
+useEffect(() =&gt; {
+    setCount(count + 1);
+});
+</code></pre>
+<h3 id="44-react-strictmode-ja-kaksinkertainen-suoritus">4.4 React StrictMode ja kaksinkertainen suoritus</h3>
+<p>Kehitysympäristössä React voi suorittaa efektin kahdesti <code>StrictMode</code>-tilan vuoksi. Tarkoitus on paljastaa virheelliset sivuvaikutukset. Tuotantoversiossa efekti suoritetaan vain kerran. Jos efekti näyttää toimivan väärin vain kehityksessä, syy on usein puuttuva siivousfunktio tai muu epäpuhdas sivuvaikutus.</p>
+<h3 id="45-milloin-useeffect-hookia-ei-tarvita">4.5 Milloin <code>useEffect</code>-hookia ei tarvita?</h3>
+<p><code>useEffect</code>-hookia ei tarvita johdetun datan laskemiseen. Jos arvo voidaan laskea renderöinnin aikana, se kannattaa laskea suoraan.</p>
+<pre><code>// Turha efekti
+const [fullTitle, setFullTitle] = useState("");
+useEffect(() =&gt; {
+    setFullTitle(`${course.title} – ${lesson.title}`);
+}, [course, lesson]);
+
+// Parempi: lasketaan suoraan
+const fullTitle = `${course.title} – ${lesson.title}`;
+</code></pre>
+<p>Myöskään tapahtumankäsittelijöitä ei tarvitse kääriä <code>useEffect</code>-hookiin. Ne ovat suoria käyttäjän toimintoja.</p>
+<hr />
+<h2 id="5-datan-hakeminen-ja-tilan-hallinta">5. Datan hakeminen ja tilan hallinta</h2>
+<h3 id="51-latauksen-kolme-tilaa">5.1 Latauksen kolme tilaa</h3>
+<p>Verkkopyynnöllä on aina vähintään kolme mahdollista tilaa: lataus kesken, onnistuminen ja virhe. Hyvä komponentti näyttää käyttäjälle, missä tilassa ollaan.</p>
+<pre><code>type LoadState = "loading" | "success" | "error";
+
+function CourseList() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Tämä on jo melko pitkä komponentti. Seuraavaksi erotamme datan haun omaksi <strong>custom hookiksi</strong>.</p>
+<h3 id="52-custom-hook">5.2 Custom hook</h3>
+<p><strong>Custom hook</strong> on funktio, jonka nimi alkaa <code>use</code>-etuliitteellä ja joka käyttää muita hookeja. Sen avulla monimutkainen logiikka voidaan paketoida uudelleenkäytettäväksi.</p>
+<pre><code>function useCourses() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    return { courses, state, errorMessage };
+}
+</code></pre>
+<p>Komponentti voi nyt keskittyä esittämiseen.</p>
+<pre><code>function CourseList() {
+    const { courses, state, errorMessage } = useCourses();
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Custom hookit ovat hyvä tapa pitää komponentit pieninä. Samaa hookia voidaan käyttää useassa paikassa, ja sen testaaminen on helpompaa kuin koko sivun testaaminen.</p>
+<h3 id="53-kilpajuoksu-ja-vanhentuneet-vastaukset">5.3 Kilpajuoksu ja vanhentuneet vastaukset</h3>
+<p>Jos käyttäjä vaihtaa kieltä nopeasti, edellinen pyyntö voi valmistua myöhemmin kuin uusi. Silloin vanha vastaus voi ylikirjoittaa uuden. Tämän estämiseen voidaan käyttää <code>AbortController</code>-oliota tai vertaamalla pyynnön tunnistetta.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        try {
+            const response = await fetch(
+                `http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=${language}`,
+                { signal: controller.signal }
+            );
+            const data = (await response.json()) as LessonDetail;
+            setLesson(data);
+        } catch (error) {
+            if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                return;
+            }
+            setErrorMessage("Oppitunnin lataaminen epäonnistui.");
+        }
+    }
+
+    load();
+
+    return () =&gt; controller.abort();
+}, [language]);
+</code></pre>
+<p>Kun <code>language</code> muuttuu, React suorittaa siivousfunktion ja keskeyttää edellisen pyynnön ennen uuden aloittamista. Näin vanhentunut vastaus ei pääse päivittämään tilaa.</p>
+<h3 id="54-edistymisen-paivittaminen">5.4 Edistymisen päivittäminen</h3>
+<p>Kun käyttäjä merkitsee oppitunnin suoritetuksi, frontend lähettää POST-pyynnön ja päivittää tilan vastauksen perusteella.</p>
+<pre><code>function useLessonProgress(courseId: string, lessonId: string) {
+    const [progress, setProgress] = useState&lt;CourseProgress | null&gt;(null);
+    const [isSaving, setIsSaving] = useState(false);
+
+    async function markCompleted() {
+        try {
+            setIsSaving(true);
+            const response = await fetch(
+                `http://localhost:8000/api/progress/${courseId}/${lessonId}`,
+                { method: "POST" }
+            );
+
+            if (!response.ok) {
+                throw new Error(`Merkintä epäonnistui: ${response.status}`);
+            }
+
+            const data = (await response.json()) as CourseProgress;
+            setProgress(data);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return { progress, isSaving, markCompleted };
+}
+</code></pre>
+<p>Tässä <code>isSaving</code> estää sen, että käyttäjä painaa painiketta useita kertoja nopeasti. Voit käyttää sitä painikkeen <code>disabled</code>-attribuutissa.</p>
+<pre><code>&lt;button
+    type="button"
+    onClick={markCompleted}
+    disabled={isSaving}
+&gt;
+    {isSaving ? "Tallennetaan..." : "Merkitse suoritetuksi"}
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2 id="6-lohko-renderoija-miten-oppitunnin-sisalto-esitetaan">6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?</h2>
+<h3 id="61-backendin-lohkorakenne">6.1 Backendin lohkorakenne</h3>
+<p>Backend palauttaa oppitunnin <code>blocks</code>-taulukkona. Jokaisella lohkolla on <code>id</code>, <code>type</code> ja tyypistä riippuvat kentät. Luennon 3.1 tyyppi näyttää tältä:</p>
+<pre><code>interface ContentBlock {
+    id: string;
+    type: string;
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
+}
+</code></pre>
+<p>Nykyinen backend tukee lohkoja <code>heading</code>, <code>paragraph</code>, <code>table</code> ja <code>callout</code>. Kuva- ja videolohkot lisätään, kun sisältöön tuodaan mediaa. Renderöijä kannattaa suunnitella niin, että uuden lohkotyypin lisääminen on helppoa.</p>
+<h3 id="62-paarenderoija">6.2 Päärenderöijä</h3>
+<p>Päärenderöijä käy läpi lohkot ja valitsee jokaiselle oman komponentin.</p>
+<pre><code>function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
+    return (
+        &lt;div className="lesson-blocks"&gt;
+            {blocks.map((block) =&gt; (
+                &lt;BlockRenderer key={block.id} block={block} /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+
+function BlockRenderer({ block }: { block: ContentBlock }) {
+    switch (block.type) {
+        case "heading":
+            return &lt;HeadingBlock block={block} /&gt;;
+        case "paragraph":
+            return &lt;ParagraphBlock block={block} /&gt;;
+        case "table":
+            return &lt;TableBlock block={block} /&gt;;
+        case "callout":
+            return &lt;CalloutBlock block={block} /&gt;;
+        case "image":
+            return &lt;ImageBlock block={block} /&gt;;
+        case "video":
+            return &lt;VideoBlock block={block} /&gt;;
+        default:
+            return null;
+    }
+}
+</code></pre>
+<p><code>switch</code>-rakenne on selkeä, koska jokainen lohkotyyppi käsitellään omassa haarassaan. Tuntematon tyyppi palauttaa <code>null</code>, jolloin sovellus ei kaadu, vaikka backendissä olisi uusi lohkotyyppi, jota frontend ei vielä tunne.</p>
+<h3 id="63-otsikko-ja-kappalelohkot">6.3 Otsikko- ja kappalelohkot</h3>
+<pre><code>function HeadingBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    if (block.level === 3) {
+        return &lt;h3&gt;{block.text}&lt;/h3&gt;;
+    }
+
+    return &lt;h2&gt;{block.text}&lt;/h2&gt;;
+}
+
+function ParagraphBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    return &lt;p&gt;{block.text}&lt;/p&gt;;
+}
+</code></pre>
+<p>Otsikkotaso kannattaa rajata tunnettuihin arvoihin. Jos backendistä tulee <code>level: 7</code>, se ei ole kelvollinen HTML-otsikko. Tässä vaiheessa yksinkertainen <code>h2</code>/<code>h3</code>-jako riittää.</p>
+<h3 id="64-taulukkolohko">6.4 Taulukkolohko</h3>
+<pre><code>function TableBlock({ block }: { block: ContentBlock }) {
+    if (!block.headers || !block.rows) {
+        return null;
+    }
+
+    return (
+        &lt;div className="table-wrapper"&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        {block.headers.map((header) =&gt; (
+                            &lt;th key={header}&gt;{header}&lt;/th&gt;
+                        ))}
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    {block.rows.map((row, rowIndex) =&gt; (
+                        &lt;tr key={rowIndex}&gt;
+                            {row.map((cell, cellIndex) =&gt; (
+                                &lt;td key={cellIndex}&gt;{cell}&lt;/td&gt;
+                            ))}
+                        &lt;/tr&gt;
+                    ))}
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Taulukon soluilla ei ole yksilöllisiä tunnisteita, joten indeksien käyttäminen <code>key</code>-arvona on tässä hyväksyttävää, koska taulukon rakenne ei muutu dynaamisesti. Jos taulukkoon lisätään rivejä tai sarakkeita reaaliajassa, kannattaa siirtyä vakaisiin tunnisteisiin.</p>
+<h3 id="65-vinkkilaatikkolohko">6.5 Vinkkilaatikkolohko</h3>
+<pre><code>function CalloutBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    const variant = block.variant ?? "info";
+
+    return (
+        &lt;aside className={`callout callout-${variant}`}&gt;
+            {block.title &amp;&amp; &lt;strong&gt;{block.title}&lt;/strong&gt;}
+            &lt;p&gt;{block.text}&lt;/p&gt;
+        &lt;/aside&gt;
+    );
+}
+</code></pre>
+<p><code>variant</code>-arvo kannattaa validoida, jos se tulee suoraan backendistä. Muuten CSS-luokka voi sisältää odottamattomia merkkejä. Tässä vaiheessa oletamme, että backend tuottaa vain tunnettuja arvoja, kuten <code>tip</code>, <code>warning</code> ja <code>info</code>.</p>
+<h3 id="66-kuva-ja-videolohkot">6.6 Kuva- ja videolohkot</h3>
+<p>Kuvalohko tarvitsee <code>src</code>- ja <code>alt</code>-kentät. <code>alt</code>-teksti on pakollinen saavutettavuuden vuoksi: ruudunlukija lukee sen, jos kuva ei lataudu tai käyttäjä ei näe sitä.</p>
+<pre><code>function ImageBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;figure&gt;
+            &lt;img src={src} alt={block.title ?? "Oppitunnin kuva"} /&gt;
+            {block.title &amp;&amp; &lt;figcaption&gt;{block.title}&lt;/figcaption&gt;}
+        &lt;/figure&gt;
+    );
+}
+</code></pre>
+<p>Videolohko käyttää selaimen omaa <code>&lt;video&gt;</code>-elementtiä. <code>controls</code>-attribuutti näyttää käyttäjälle toistopainikkeet.</p>
+<pre><code>function VideoBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;video controls preload="metadata"&gt;
+            &lt;source src={src} /&gt;
+            Selaimesi ei tue videon toistamista.
+        &lt;/video&gt;
+    );
+}
+</code></pre>
+<p>Next.js:ssä kuville on oma <code>next/image</code>-komponentti, joka optimoi kuvat ja lataa ne oikeassa koossa. Palaamme siihen Moduulissa 3.3. Tässä vaiheessa tavallinen <code>img</code>-elementti on opetuksellisesti selkeämpi.</p>
+<h3 id="67-miksi-lohko-renderoija-kannattaa-erottaa">6.7 Miksi lohko-renderöijä kannattaa erottaa?</h3>
+<p>Jos kaikki lohkotyypit kirjoitettaisiin yhteen suureen komponenttiin, koodi paisuisi nopeasti. Erilliset komponentit tekevät seuraavista asioista helpompia:</p>
+<ol>
+<li>Uuden lohkotyypin lisääminen.</li>
+<li>Yksittäisen lohkon testaaminen.</li>
+<li>Lohkon ulkoasun muuttaminen koskematta muihin lohkoihin.</li>
+<li>Virheellisen datan käsitteleminen lohkon sisällä.</li>
+</ol>
+<p>Tämä on <strong>yhden vastuun periaate</strong> (<em>Single Responsibility Principle</em>): jokainen komponentti vastaa yhdestä asiasta.</p>
+<hr />
+<h2 id="7-kurssin-etusivu-ja-edistyminen">7. Kurssin etusivu ja edistyminen</h2>
+<h3 id="71-kurssikortti">7.1 Kurssikortti</h3>
+<p>Kurssilista voidaan rakentaa <code>CourseCard</code>-komponenteista. Jokainen kortti saa omat propsinsa ja tietää vain omat tietonsa.</p>
+<pre><code>function CourseGrid({ courses }: { courses: CourseManifest[] }) {
+    return (
+        &lt;div className="course-grid"&gt;
+            {courses.map((course) =&gt; (
+                &lt;CourseCard
+                    key={course.course_id}
+                    courseId={course.course_id}
+                    title={course.titles.fi}
+                    description={course.descriptions.fi}
+                    lessonCount={course.modules.reduce(
+                        (total, module) =&gt; total + module.lessons.length,
+                        0
+                    )}
+                /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>reduce</code> laskee kurssin oppituntien kokonaismäärän moduuleista. Se on johdettu arvo, jota ei tarvitse tallentaa tilaan.</p>
+<h3 id="72-moduulilista-ja-oppituntilinkit">7.2 Moduulilista ja oppituntilinkit</h3>
+<pre><code>function ModuleList({ modules }: { modules: ModuleInfo[] }) {
+    return (
+        &lt;div className="module-list"&gt;
+            {modules.map((module) =&gt; (
+                &lt;section key={module.module_id}&gt;
+                    &lt;h2&gt;{module.titles.fi}&lt;/h2&gt;
+                    &lt;ul&gt;
+                        {module.lessons.map((lesson) =&gt; (
+                            &lt;li key={lesson.lesson_id}&gt;
+                                &lt;a href={`/lessons/${lesson.lesson_id}`}&gt;
+                                    {lesson.titles.fi}
+                                &lt;/a&gt;
+                            &lt;/li&gt;
+                        ))}
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Next.js:ssä sisäinen navigaatio kannattaa tehdä <code>Link</code>-komponentilla, joka mahdollistaa nopean asiakaspuolen navigaation. Palaamme siihen Moduulissa 3.3.</p>
+<h3 id="73-edistymispalkki">7.3 Edistymispalkki</h3>
+<p>Edistymispalkki on hyvä esimerkki puhtaasta esityskomponentista. Se ei omista tilaa, vaan saa prosentin propsina.</p>
+<pre><code>type ProgressBarProps = {
+    percentage: number;
+};
+
+function ProgressBar({ percentage }: ProgressBarProps) {
+    const safePercentage = Math.min(100, Math.max(0, percentage));
+
+    return (
+        &lt;div
+            className="progress-bar"
+            role="progressbar"
+            aria-valuenow={safePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+        &gt;
+            &lt;div
+                className="progress-bar__fill"
+                style={{ width: `${safePercentage}%` }}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>Math.min</code> ja <code>Math.max</code> rajaavat arvon välille 0–100. Vaikka backend lupaa oikean prosentin, puolustava ohjelmointi estää visuaaliset ylilyönnit.</p>
+<h3 id="74-suoritettujen-oppituntien-nayttaminen">7.4 Suoritettujen oppituntien näyttäminen</h3>
+<p>Kun tiedämme suoritetut oppitunnit, voimme merkitä ne listassa.</p>
+<pre><code>function LessonRow({
+    lesson,
+    isCompleted,
+}: {
+    lesson: LessonReference;
+    isCompleted: boolean;
+}) {
+    return (
+        &lt;li className={isCompleted ? "lesson-row lesson-row--completed" : "lesson-row"}&gt;
+            &lt;span aria-hidden="true"&gt;{isCompleted ? "✓" : "○"}&lt;/span&gt;
+            &lt;span&gt;{lesson.titles.fi}&lt;/span&gt;
+            &lt;span&gt;{lesson.estimated_minutes} min&lt;/span&gt;
+        &lt;/li&gt;
+    );
+}
+</code></pre>
+<p>Pelkkä väri tai symboli ei riitä kertomaan tilaa. Siksi mukana on myös tekstuaalinen tieto tai <code>aria</code>-attribuutti. Saavutettavuus kannattaa pitää mielessä alusta asti, ei vasta lopuksi.</p>
+<hr />
+<h2 id="8-komponenttien-suunnitteluperiaatteet">8. Komponenttien suunnitteluperiaatteet</h2>
+<h3 id="81-yksi-vastuu">8.1 Yksi vastuu</h3>
+<p>Jokaisen komponentin tulisi vastata yhdestä loogisesta asiasta. <code>CourseCard</code> esittää kurssikortin. <code>ProgressBar</code> esittää edistymispalkin. <code>LessonBlocks</code> renderöi lohkot. Jos komponentti alkaa tehdä liian montaa asiaa, se kannattaa pilkkoa.</p>
+<h3 id="82-esitys-ja-sailiokomponentit">8.2 Esitys- ja säiliökomponentit</h3>
+<p><strong>Esityskomponentti</strong> (<em>presentational component</em>) saa datan propsina ja näyttää sen. <strong>Säiliökomponentti</strong> (<em>container component</em>) hakee datan ja välittää sen esityskomponentille.</p>
+<pre><code>// Esityskomponentti
+function CourseTitle({ title }: { title: string }) {
+    return &lt;h1&gt;{title}&lt;/h1&gt;;
+}
+
+// Säiliökomponentti
+function CourseTitleContainer({ courseId }: { courseId: string }) {
+    const [title, setTitle] = useState("");
+
+    useEffect(() =&gt; {
+        async function load() {
+            const course = await fetchJson&lt;CourseManifest&gt;(
+                `/api/courses/${courseId}`
+            );
+            setTitle(course.titles.fi);
+        }
+
+        load();
+    }, [courseId]);
+
+    return &lt;CourseTitle title={title} /&gt;;
+}
+</code></pre>
+<p>Tämä jako helpottaa testaamista: esityskomponentille riittää antaa propsit, eikä verkkopyyntöjä tarvita.</p>
+<h3 id="83-data-alas-tapahtumat-ylos">8.3 Data alas, tapahtumat ylös</h3>
+<p>Reactin datavirta on yksisuuntainen. Vanhempi välittää dataa lapselle propsina. Lapsi ilmoittaa tapahtumista callbackilla. Näin tila pysyy hallittuna ja ennustettavana.</p>
+<pre><code>function Parent() {
+    const [selectedLesson, setSelectedLesson] = useState&lt;string | null&gt;(null);
+
+    return (
+        &lt;LessonPicker
+            selectedLesson={selectedLesson}
+            onSelect={setSelectedLesson}
+        /&gt;
+    );
+}
+
+function LessonPicker({
+    selectedLesson,
+    onSelect,
+}: {
+    selectedLesson: string | null;
+    onSelect: (lessonId: string) =&gt; void;
+}) {
+    return (
+        &lt;button type="button" onClick={() =&gt; onSelect("01-01")}&gt;
+            {selectedLesson ?? "Valitse oppitunti"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3 id="84-koostaminen-perinnan-sijaan">8.4 Koostaminen perinnän sijaan</h3>
+<p>Reactissa ei käytetä luokkien perintää käyttöliittymän rakentamiseen. Sen sijaan komponentteja koostetaan: pieniä komponentteja yhdistetään suuremmiksi.</p>
+<pre><code>function LessonPage() {
+    return (
+        &lt;Layout&gt;
+            &lt;LessonHeader /&gt;
+            &lt;LessonBlocks blocks={[]} /&gt;
+            &lt;LessonFooter /&gt;
+        &lt;/Layout&gt;
+    );
+}
+</code></pre>
+<p><code>Layout</code> voi ympäröidä minkä tahansa sisällön. Se ei tiedä, mitä lapsia sillä on. Tämä tekee siitä joustavan.</p>
+<h3 id="85-milloin-optimoida">8.5 Milloin optimoida?</h3>
+<p>React on nopea, eikä pieniä komponentteja tarvitse optimoida etukäteen. <code>React.memo</code>, <code>useMemo</code> ja <code>useCallback</code> ovat työkaluja, joita käytetään vasta kun on mitattu suorituskykyongelma. Ennenaikainen optimointi tekee koodista vaikealukuisempaa ilman takeita hyödystä.</p>
+<hr />
+<h2 id="9-saavutettavuuden-perusteet">9. Saavutettavuuden perusteet</h2>
+<p>Käyttöliittymän täytyy toimia myös näppäimistöllä ja ruudunlukijalla. Seuraavat periaatteet ovat suoraan sovellettavissa meidän komponentteihimme.</p>
+<ol>
+<li>Käytä oikeita HTML-elementtejä: <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>.</li>
+<li>Anna jokaiselle kuvalle mielekäs <code>alt</code>-teksti.</li>
+<li>Käytä <code>aria-label</code>-attribuuttia, jos painikkeessa on vain kuvake.</li>
+<li>Varmista, että kontrasti riittää sekä vaaleassa että tummassa teemassa.</li>
+<li>Älä poista näkyvää kohdistusta (<em>focus outline</em>) ilman korvaavaa tyyliä.</li>
+<li>Testaa näppäimistöllä: <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code> ja välilyönti.</li>
+</ol>
+<p>Esimerkki kuvakepainikkeesta:</p>
+<pre><code>&lt;button type="button" aria-label="Avaa asetukset"&gt;
+    &lt;SettingsIcon aria-hidden="true" /&gt;
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2 id="10-yleisimmat-virheet">10. Yleisimmät virheet</h2>
+<h3 id="101-tilan-mutatointi">10.1 Tilan mutatointi</h3>
+<p>Väärin:</p>
+<pre><code>lessons.push(newLesson);
+setLessons(lessons);
+</code></pre>
+<p>Oikein:</p>
+<pre><code>setLessons((previous) =&gt; [...previous, newLesson]);
+</code></pre>
+<h3 id="102-puuttuva-key">10.2 Puuttuva <code>key</code></h3>
+<p>Väärin:</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<p>Oikein:</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<h3 id="103-indeksin-kayttaminen-key-arvona">10.3 Indeksin käyttäminen <code>key</code>-arvona</h3>
+<p>Indeksiä voi käyttää vain, jos lista on täysin staattinen. Jos alkioita lisätään, poistetaan tai järjestetään uudelleen, indeksi voi yhdistää väärän tilan väärään alkioon.</p>
+<h3 id="104-loputon-useeffect-silmukka">10.4 Loputon <code>useEffect</code>-silmukka</h3>
+<p>Jos efekti päivittää tilaa ja dependency array sisältää päivitettävän tilan, efekti voi suorittua loputtomasti. Tarkista aina, mitkä arvot efekti todella tarvitsee.</p>
+<h3 id="105-vanhentunut-tila-setterissa">10.5 Vanhentunut tila setterissä</h3>
+<p>Jos uusi tila riippuu edellisestä, käytä updater-funktiota.</p>
+<pre><code>setCount((previous) =&gt; previous + 1);
+</code></pre>
+<h3 id="106-johdetun-tilan-tallentaminen">10.6 Johdetun tilan tallentaminen</h3>
+<p>Älä tallenna erikseen sellaista arvoa, joka voidaan laskea olemassa olevasta datasta. Se lisää synkronointivirheiden riskiä.</p>
+<h3 id="107-verkkopyynnon-siivouksen-unohtaminen">10.7 Verkkopyynnön siivouksen unohtaminen</h3>
+<p>Käytä <code>AbortController</code>-oliota ja palauta siivousfunktio <code>useEffect</code>-hookista. Muuten komponentti voi yrittää päivittää tilaansa sen jälkeen, kun se on jo poistettu.</p>
+<hr />
+<h2 id="11-yhteenveto-tarkeimmista-kasitteista">11. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Komponentti</td>
+<td style="text-align: left;">Uudelleenkäytettävä käyttöliittymän pala</td>
+<td style="text-align: left;"><code>CourseCard</code>, <code>LessonBlocks</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">Syntaksi käyttöliittymän kuvaamiseen</td>
+<td style="text-align: left;"><code>&lt;h1&gt;{title}&lt;/h1&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Komponentin sisään tuleva data</td>
+<td style="text-align: left;"><code>courseId</code>, <code>isCompleted</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tila</td>
+<td style="text-align: left;">Komponentin oma muuttuva data</td>
+<td style="text-align: left;"><code>language</code>, <code>isSaving</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Tilan luominen ja päivittäminen</td>
+<td style="text-align: left;"><code>const [language, setLanguage] = useState("fi")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Sivuvaikutusten suorittaminen</td>
+<td style="text-align: left;">Kurssien hakeminen backendista</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Uudelleenkäytettävä hook-logiikka</td>
+<td style="text-align: left;"><code>useCourses</code>, <code>useLessonProgress</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Listan alkion yksilöiminen</td>
+<td style="text-align: left;"><code>key={lesson.lesson_id}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Tilan nostaminen yhteiseen vanhempaan</td>
+<td style="text-align: left;">Kieli ja teema</td>
+</tr>
+<tr>
+<td style="text-align: left;">Johdettu tila</td>
+<td style="text-align: left;">Tila, joka lasketaan muusta datasta</td>
+<td style="text-align: left;">Oppituntien määrä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-kertauskysymykset-ja-mallivastaukset">12. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-mika-on-react-komponentti">Kysymys 1: Mikä on React-komponentti?</h3>
+<p><strong>Mallivastaus:</strong> React-komponentti on funktio, joka palauttaa JSX:ää eli kuvauksen käyttöliittymän osasta. Komponentin nimi alkaa isolla kirjaimella, ja sitä käytetään ikään kuin se olisi HTML-elementti. Komponentti voi vastaanottaa propsina dataa ja ylläpitää omaa tilaansa. Komponentit voidaan koostaa suuremmiksi kokonaisuuksiksi, mikä tekee käyttöliittymästä uudelleenkäytettävän ja helposti ylläpidettävän.</p>
+<h3 id="kysymys-2-mita-jsx-tarkoittaa-ja-miksi-class-attribuutin-tilalla-kaytetaan-classname-attribuuttia">Kysymys 2: Mitä JSX tarkoittaa ja miksi <code>class</code>-attribuutin tilalla käytetään <code>className</code>-attribuuttia?</h3>
+<p><strong>Mallivastaus:</strong> JSX on JavaScriptin laajennus, joka näyttää HTML:ltä mutta käännetään JavaScript-funktiokutsuiksi. <code>class</code> on JavaScriptin varattu sana, joten React käyttää sen sijaan <code>className</code>-attribuuttia. Vastaavasti tapahtumankäsittelijät kirjoitetaan camelCase-muodossa, kuten <code>onClick</code>. JSX:ssä JavaScript-lausekkeet sijoitetaan aaltosulkeisiin, ja komponentin täytyy palauttaa yksi juurielementti tai fragmentti.</p>
+<h3 id="kysymys-3-miksi-listan-alkioilla-taytyy-olla-key-attribuutti">Kysymys 3: Miksi listan alkioilla täytyy olla <code>key</code>-attribuutti?</h3>
+<p><strong>Mallivastaus:</strong> <code>key</code> auttaa Reactia tunnistamaan, mikä listan alkio on mikä päivitysten yhteydessä. Ilman <code>key</code>-attribuuttia React voi yhdistää väärän tilan väärään alkioon, kun lista muuttuu. <code>key</code>-arvon täytyy olla vakaa ja yksilöllinen, esimerkiksi <code>lesson_id</code>. Taulukon indeksiä ei kannata käyttää, jos lista voi järjestyä uudelleen.</p>
+<h3 id="kysymys-4-mita-propsit-ovat-ja-voiko-niita-muuttaa">Kysymys 4: Mitä propsit ovat ja voiko niitä muuttaa?</h3>
+<p><strong>Mallivastaus:</strong> Propsit ovat komponentin sisään tulevia arvoja, jotka välitetään komponentille sen käyttöpaikassa. Ne ovat vain luku -tyyppisiä, eli komponentti ei saa muuttaa niitä. Jos komponentin täytyy muuttaa dataa, sen täytyy kutsua vanhemman antamaa callback-funktiota tai päivittää omaa tilaansa. Tämä yksisuuntainen datavirta tekee sovelluksen tilasta ennustettavaa.</p>
+<h3 id="kysymys-5-mita-usestate-tekee">Kysymys 5: Mitä <code>useState</code> tekee?</h3>
+<p><strong>Mallivastaus:</strong> <code>useState</code> luo komponentille tilan ja palauttaa taulukon, jossa on nykyinen arvo ja setter-funktio. Kun setteriä kutsutaan uudella arvolla, React renderöi komponentin uudelleen ja päivittää käyttöliittymän. <code>useState</code>-hookia kutsutaan aina komponentin ylimmällä tasolla, ei ehtolauseiden tai silmukoiden sisällä.</p>
+<h3 id="kysymys-6-miksi-tilaa-ei-saa-muuttaa-suoraan">Kysymys 6: Miksi tilaa ei saa muuttaa suoraan?</h3>
+<p><strong>Mallivastaus:</strong> React vertaa vanhaa ja uutta tilaa viittauksien perusteella. Jos muutat samaa taulukkoa tai oliota suoraan, viittaus pysyy samana eikä React välttämättä huomaa muutosta. Siksi tilasta pitää luoda uusi kopio esimerkiksi spread-operaattorilla ja asettaa se setterillä. Muuttumattomuus tekee myös muutosten seuraamisesta ja testaamisesta helpompaa.</p>
+<h3 id="kysymys-7-mita-eroa-on-setcountcount-1-ja-setcountprevious-previous-1-kutsuilla">Kysymys 7: Mitä eroa on <code>setCount(count + 1)</code>- ja <code>setCount((previous) =&gt; previous + 1)</code> -kutsuilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>setCount(count + 1)</code> käyttää renderöinnin aikana nähtyä <code>count</code>-arvoa, joka voi olla vanhentunut, jos päivityksiä tehdään useita peräkkäin. <code>setCount((previous) =&gt; previous + 1)</code> käyttää aina tuoreinta edellistä arvoa, koska React antaa sen updater-funktiolle. Siksi updater-muoto on turvallisempi silloin, kun uusi tila riippuu edellisestä tilasta.</p>
+<h3 id="kysymys-8-milloin-useeffect-suoritetaan-ja-mita-dependency-array-tekee">Kysymys 8: Milloin <code>useEffect</code> suoritetaan ja mitä dependency array tekee?</h3>
+<p><strong>Mallivastaus:</strong> <code>useEffect</code> suoritetaan renderöinnin jälkeen. Dependency array kertoo, mistä arvoista efekti riippuu. Jos jokin riippuvuus muuttuu, efekti suoritetaan uudelleen. Tyhjä dependency array tarkoittaa, että efekti suoritetaan vain kerran komponentin ilmestyessä. Jos dependency array jätetään pois, efekti suoritetaan jokaisen renderöinnin jälkeen, mikä voi johtaa loputtomaan silmukkaan.</p>
+<h3 id="kysymys-9-miksi-useeffect-siivousfunktio-on-tarkea-fetch-pyynnossa">Kysymys 9: Miksi <code>useEffect</code>-siivousfunktio on tärkeä fetch-pyynnössä?</h3>
+<p><strong>Mallivastaus:</strong> Siivousfunktio suoritetaan, kun komponentti poistetaan tai efekti suoritetaan uudelleen. Fetch-pyynnössä siivousfunktio voi keskeyttää käynnissä olevan pyynnön <code>AbortController</code>-olion avulla. Ilman siivousta vanhentunut vastaus voi saapua sen jälkeen, kun komponentti on jo poistettu tai käyttäjä on vaihtanut toiseen oppituntiin. Siivous estää turhat tilapäivitykset ja kilpajuoksutilanteet.</p>
+<h3 id="kysymys-10-mita-tarkoittaa-lifting-state-up">Kysymys 10: Mitä tarkoittaa "lifting state up"?</h3>
+<p><strong>Mallivastaus:</strong> Se tarkoittaa, että jaettu tila siirretään lähimpään yhteiseen vanhempaan komponenttiin. Vanhempi omistaa tilan ja välittää sen lapsille propsina. Lapset ilmoittavat muutoksista callback-funktioilla. Näin vältetään tilan monistaminen useaan paikkaan ja pidetään datavirta yksisuuntaisena.</p>
+<h3 id="kysymys-11-miksi-johdettua-tilaa-ei-kannata-tallentaa-omaan-usestate-muuttujaan">Kysymys 11: Miksi johdettua tilaa ei kannata tallentaa omaan <code>useState</code>-muuttujaan?</h3>
+<p><strong>Mallivastaus:</strong> Johdettu tila voidaan laskea olemassa olevasta datasta renderöinnin aikana. Jos se tallennetaan erikseen, syntyy kaksi totuuden lähdettä, jotka voivat mennä epäsynkroniin. Esimerkiksi oppituntien määrä voidaan laskea <code>lessons.length</code>-lausekkeella, eikä sitä tarvitse päivittää erikseen jokaisen lisäyksen ja poiston yhteydessä.</p>
+<h3 id="kysymys-12-miten-lohko-renderoija-kannattaa-rakentaa-jotta-uusia-lohkotyyppeja-on-helppo-lisata">Kysymys 12: Miten lohko-renderöijä kannattaa rakentaa, jotta uusia lohkotyyppejä on helppo lisätä?</h3>
+<p><strong>Mallivastaus:</strong> Lohko-renderöijä kannattaa jakaa pieneen pääkomponenttiin ja lohkokohtaisiin komponentteihin. Pääkomponentti käy läpi <code>blocks</code>-taulukon ja valitsee <code>switch</code>-rakenteella oikean komponentin. Jokainen lohkokomponentti vastaa yhdestä lohkotyypistä ja käsittelee oman datansa puuttumisen turvallisesti. Uuden lohkotyypin lisääminen vaatii silloin vain uuden <code>case</code>-haaran ja uuden komponentin, eikä koko renderöijää tarvitse kirjoittaa uudelleen.</p>
+<hr />
+<h2 id="13-sanasto">13. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">React</td>
+<td style="text-align: left;">JavaScript-kirjasto käyttöliittymien rakentamiseen komponenteista</td>
+</tr>
+<tr>
+<td style="text-align: left;">Komponentti</td>
+<td style="text-align: left;">Uudelleenkäytettävä käyttöliittymän osa</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">Syntaksi, jolla käyttöliittymä kuvataan JavaScriptin seassa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Komponentin sisään tuleva data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tila (<em>state</em>)</td>
+<td style="text-align: left;">Komponentin oma muuttuva data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hook</td>
+<td style="text-align: left;">Reactin funktio, jolla komponentti saa lisäominaisuuksia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Hook tilan luomiseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Hook sivuvaikutusten suorittamiseen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Itse kirjoitettu hook, joka alkaa <code>use</code>-etuliitteellä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Renderöinti</td>
+<td style="text-align: left;">Prosessi, jossa React laskee käyttöliittymän uuden tilan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Listan alkion yksilöivä attribuutti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Tilan siirtäminen yhteiseen vanhempaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Johdettu tila</td>
+<td style="text-align: left;">Muusta datasta laskettava arvo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kontrolloitu komponentti</td>
+<td style="text-align: left;">Lomakekenttä, jonka arvo tulee Reactin tilasta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Saavutettavuus (<em>accessibility</em>)</td>
+<td style="text-align: left;">Käyttöliittymän toimivuus myös apuvälineillä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-seuraava-askel">14. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi Reactin komponentit, propsit, tilan, sivuvaikutukset ja lohko-renderöijän. Seuraavassa moduulissa (3.3) siirrymme Next.js:ään: miten sivut ja reitit rakennetaan, miten <code>Link</code>-komponentti toimii ja miten kielivalinta kannattaa toteuttaa.</p>
+<p>Ennen seuraavaa moduulia kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Osaat kirjoittaa funktiokomponentin ja käyttää propsia.</li>
+<li>Ymmärrät, miten <code>useState</code> ja <code>useEffect</code> toimivat.</li>
+<li>Osaat renderöidä listan <code>map</code>-metodilla ja antaa jokaiselle alkiolle <code>key</code>-attribuutin.</li>
+<li>Osaat jakaa lohko-renderöijän pienempiin komponentteihin.</li>
+<li>Ymmärrät, miksi tilaa ei saa muuttaa suoraan ja miksi johdettua tilaa ei tallenneta erikseen.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../01-javascript-ja-typescript-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 3.1 JavaScript &amp; TypeScript">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            3.1 JavaScript & TypeScript
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../03-nextjs-reititys-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 3.3 Next.js &amp; reititys">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            3.3 Next.js & reititys
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

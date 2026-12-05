@@ -1,0 +1,3041 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22/">
+      
+      
+        <link rel="prev" href="../03-rest-paatepisteet-ja-pytest-luento/">
+      
+      
+        <link rel="next" href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>2.2b Toteutussuunnitelma (Moduuli 2.2) - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#toteutussuunnitelma-moduuli-22-rest-paatepisteet-tiedostonkasittely-pytest" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.2b Toteutussuunnitelma (Moduuli 2.2)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-suunnitellut-tiedostot-ja-muutokset" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Suunnitellut tiedostot ja muutokset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-suunnitellut-tiedostot-ja-muutokset" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Suunnitellut tiedostot ja muutokset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="toteutussuunnitelma-moduuli-22-rest-paatepisteet-tiedostonkasittely-pytest">Toteutussuunnitelma – Moduuli 2.2 (REST-päätepisteet, tiedostonkäsittely &amp; <code>pytest</code>)</h1>
+<h2 id="1-tavoite">1. Tavoite</h2>
+<p>Laajennetaan <code>backend/</code>-palvelin tukemaan yksittäisen kurssin ja oppitunnin hakua kielivalinnalla (<code>?lang=fi/en</code>), edistymisen tallennusta ja peruutusta paikalliseen <code>data/progress.json</code>-tiedostoon sekä automaattisia <code>pytest</code>-testejä.</p>
+<h2 id="2-suunnitellut-tiedostot-ja-muutokset">2. Suunnitellut tiedostot ja muutokset</h2>
+<ol>
+<li><code>backend/schemas.py</code>: Lisätään tarvittavat Pydantic-mallit oppitunnin sisällölle, lohkoille ja edistymistiedoille (suomenkielisin selittävin kommentein).</li>
+<li><code>backend/main.py</code>: Lisätään reitit kurssin hakuun, oppitunnin hakuun kieliparamentrilla (<code>lang</code>), <code>404 Not Found</code> -virheenkäsittelyyn sekä edistymisen hakuun, tallennukseen (<code>POST</code>) ja poistoon (<code>DELETE</code>).</li>
+<li><code>backend/tests/test_api.py</code>: Luodaan <code>pytest</code>-testitiedosto, jolla varmistetaan rajapintojen toiminta, <code>404</code>-tilakoodi olemattomalle oppitunnille sekä edistymisen tallennus ja poisto.</li>
+</ol>
+<h2 id="3-hyvaksymiskriteerit">3. Hyväksymiskriteerit</h2>
+<ol>
+<li>Palvelin käynnistyy osoitteessa <code>http://localhost:8000</code> ja avaa Swagger UI -dokumentaation osoitteessa <code>http://localhost:8000/docs</code>.</li>
+<li>Oppitunnin haku palauttaa sisällön halutulla kielellä (<code>?lang=fi</code> / <code>?lang=en</code>) tai <code>404 Not Found</code>, jos tunnusta ei löydy.</li>
+<li>Edistyminen tallentuu pysyvästi <code>data/progress.json</code>-tiedostoon ja voidaan myös poistaa.</li>
+<li><code>pytest</code> ajaa testit läpi ilman virheitä.</li>
+</ol>
+<hr />
+<h1 id="toteutus">Toteutus</h1>
+<p>Siirrytään Moduulin 2.2 toteutukseen (backend/schemas.py, backend/main.py ja backend/tests/test_api.py). Rakennamme nämä niin, että ne tukevat kurssin ja oppitunnin hakua kielivalinnalla (?lang=fi/en), edistymisen tallennusta ja poistoa (progress.json) sekä automaattisia pytest-testejä.</p>
+<h2 id="1-tietomallit-backendschemaspy">1. Tietomallit: backend/schemas.py</h2>
+<p>Tämä tiedosto määrittelee Pydantic-mallit, joiden avulla FastAPI varmistaa datan rakenteen ja tyypit.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan Pythonin tyypitystyökalut listojen, sanakirjojen ja valinnaisten kenttien määrittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="c1"># Tuodaan Pydanticista BaseModel-perusluokka tietomallien (skeemojen) luomista varten</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+
+<span class="c1"># Määrittelee yhden sisältölohkon (otsikko, kappale, taulukko tai vinkkilaatikko) rakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ContentBlock</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Lohkon yksilöllinen tunniste, esimerkiksi &quot;b1&quot;</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Lohkon tyyppi, esimerkiksi &quot;heading&quot;, &quot;paragraph&quot;, &quot;table&quot; tai &quot;callout&quot;</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Varsinainen tekstisisältö; valinnainen, koska kaikissa lohkoissa ei ole pelkkää tekstiä</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Otsikkotaso (esimerkiksi 2), käytetään tyypillisesti otsikkolohkoissa</span>
+    <span class="n">level</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Taulukon sarakeotsikot listana, käytetään taulukkolohkoissa</span>
+    <span class="n">headers</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Taulukon rivit (lista listoista), käytetään taulukkolohkoissa</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Vinkkilaatikon tyyli, esimerkiksi &quot;tip&quot; tai &quot;info&quot;</span>
+    <span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Vinkkilaatikon oma otsikko</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="c1"># Määrittelee yhden oppituntitiedoston kokonaisrakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessonDocument</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Oppitunnin yksilöllinen tunniste, esimerkiksi &quot;01-01&quot;</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Oppitunnin kieli, esimerkiksi &quot;fi&quot; tai &quot;en&quot;</span>
+    <span class="n">language</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Oppitunnin otsikko</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Arvioitu kesto minuutteina</span>
+    <span class="n">estimated_minutes</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># Oppitunnin sisältölohkot listana</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ContentBlock</span><span class="p">]</span>
+
+
+<span class="c1"># Määrittelee yhden kurssin opiskeluedistymisen rakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CourseProgress</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Kurssin tunniste, esimerkiksi &quot;fast-english-b1-c2&quot;</span>
+    <span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Lista suoritettujen oppituntien tunnisteista, esimerkiksi [&quot;01-01&quot;]</span>
+    <span class="n">completed_lessons</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Viimeksi avattu oppitunti (&quot;Jatka siitä mihin jäit&quot; -toimintoa varten)</span>
+    <span class="n">last_accessed_lesson</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Suoritettujen oppituntien prosenttiosuus (0.0 - 100.0)</span>
+    <span class="n">completion_percentage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+</code></pre></div>
+<h3 id="1-paivitetty-backendschemaspy-kokonaisuudessaan-sisaltaen-aikaisemmat-tehdyt-osiot">1. Päivitetty backend/schemas.py kokonaisuudessaan, sisältäen aikaisemmat tehdyt osiot</h3>
+<p><strong>Mitä edelliselle <code>schemas.py</code>-tiedostolle tehdään?</strong></p>
+<p>Alkuperäisessä <code>schemas.py</code>-tiedostossa on jo hyvä pohja (<code>ContentBlock</code>, <code>LessonDetail</code>, <code>LessonReference</code>, <code>ModuleInfo</code>, <code>CourseManifest</code>, <code>UserPreferences</code>, <code>CourseProgress</code>, <code>ProgressData</code>). Moduulissa 2.2 sitä täydennetään ja yhdenmukaistetaan seuraavasti:</p>
+<ol>
+<li><strong>Säilytetään ja tarkennetaan olemassa olevat mallit</strong></li>
+</ol>
+<p><code>ContentBlock</code>, <code>LessonDetail</code>, <code>CourseManifest</code>, <code>UserPreferences</code>, <code>CourseProgress</code> ja <code>ProgressData</code> pidetään mukana, jotta kurssien ja oppituntien validointi toimii edelleen.</p>
+<ol>
+<li><strong>Täydennetään edistymisen ja vastauksen mallit</strong></li>
+</ol>
+<p>Varmistetaan, että <code>CourseProgress</code> tai erillinen vastausmalli tukee edistymisen haku-, tallennus- (<code>POST</code>) ja poisto- (<code>DELETE</code>) toimintoja.</p>
+<p>Esimerkkejä tarvittavista kentistä:</p>
+<ul>
+<li><code>completed_lessons</code></li>
+<li><code>last_accessed_lesson</code></li>
+<li><code>preferred_course_language</code></li>
+<li>
+<p><code>completion_percentage</code></p>
+</li>
+<li>
+<p><strong>Lisätään aloittelijalle sopivat selittävät kommentit</strong></p>
+</li>
+</ul>
+<p>Jokaisen koodilohkon ja kentän yhteydessä säilytetään ja täydennetään suomenkieliset selittävät kommentit. Säännön mukaisesti kommentteja ei lisätä <code>.json</code>-tiedostoihin, mutta tähän <code>.py</code>-tiedostoon niitä voidaan ja kannattaa lisätä.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan Pythonin tyypitystyökalut listojen, sanakirjojen ja valinnaisten kenttien määrittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="c1"># Tuodaan Pydanticista BaseModel-perusluokka tietomallien (skeemojen) rakentamista varten</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+
+<span class="c1"># --- 1. YKSITTÄISEN OPPITUNNIN SISÄLTÖLOHKOT ---</span>
+
+<span class="c1"># Määrittelee yhden sisältölohkon (otsikko, kappale, taulukko, vinkkilaatikko jne.) rakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ContentBlock</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Lohkon yksilöllinen tunniste, esimerkiksi &quot;b1&quot;</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Lohkon tyyppi: &quot;heading&quot;, &quot;paragraph&quot;, &quot;table&quot; tai &quot;callout&quot;</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Varsinainen tekstisisältö (valinnainen, esimerkiksi taulukolla ei ole tätä)</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Otsikkotaso (esimerkiksi 2 -&gt; H2), käytetään &quot;heading&quot;-lohkoissa</span>
+    <span class="n">level</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Taulukon sarakeotsikot listana, käytetään &quot;table&quot;-lohkoissa</span>
+    <span class="n">headers</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Taulukon rivit (lista listoista), käytetään &quot;table&quot;-lohkoissa</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Vinkkilaatikon tyyli (esimerkiksi &quot;tip&quot;), käytetään &quot;callout&quot;-lohkoissa</span>
+    <span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Vinkkilaatikon oma otsikko</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="c1"># Määrittelee yksittäisen kielikohtaisen oppituntitiedoston rakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessonDetail</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Oppitunnin tunniste, esimerkiksi &quot;01-01&quot;</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Oppitunnin kielikoodi, esimerkiksi &quot;fi&quot; tai &quot;en&quot;</span>
+    <span class="n">language</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Oppitunnin otsikko valitulla kielellä</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Arvioitu opiskeluaika minuutteina (kokonaisluku)</span>
+    <span class="n">estimated_minutes</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># Lista oppitunnin sisältölohkoista oikeassa järjestyksessä</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ContentBlock</span><span class="p">]</span>
+
+
+<span class="c1"># --- 2. KURSSIN YLEISRAKENTEEN TIETOMALLIT (course.json) ---</span>
+
+<span class="c1"># Määrittelee oppitunnin viitetiedot kurssin yleiskartassa (course.json)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessonReference</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Oppitunnin tunniste, esimerkiksi &quot;01-01&quot;</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Järjestysnumero moduulin sisällä</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># Käännetyt otsikot sanakirjana, esimerkiksi {&quot;fi&quot;: &quot;...&quot;, &quot;en&quot;: &quot;...&quot;}</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Polut kielikohtaisiin JSON-tiedostoihin, esimerkiksi {&quot;fi&quot;: &quot;...&quot;}</span>
+    <span class="n">files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Arvioitu kesto minuutteina</span>
+    <span class="n">estimated_minutes</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="c1"># Määrittelee yhden kurssimoduulin rakenteen course.json-tiedostossa</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModuleInfo</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Moduulin tunniste, esimerkiksi &quot;01-perusrakenteet&quot;</span>
+    <span class="n">module_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Moduulin järjestysnumero kurssissa</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># Moduulin nimet eri kielillä</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Lista moduuliin kuuluvista oppitunneista</span>
+    <span class="n">lessons</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">LessonReference</span><span class="p">]</span>
+
+
+<span class="c1"># Määrittelee koko kurssin pääasetustiedoston (course.json) rakenteen</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CourseManifest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Kurssin yksilöllinen tunniste, esimerkiksi &quot;fast-english-b1-c2&quot;</span>
+    <span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Lista tuetuista kielistä, esimerkiksi [&quot;fi&quot;, &quot;en&quot;]</span>
+    <span class="n">available_languages</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Kurssin oletuskieli, esimerkiksi &quot;fi&quot;</span>
+    <span class="n">default_language</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1"># Kurssin otsikot eri kielillä</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Kurssin kuvaukset eri kielillä</span>
+    <span class="n">descriptions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Kurssin kokonaiskesto tunteina</span>
+    <span class="n">estimated_hours</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="c1"># Lista kurssin moduuleista</span>
+    <span class="n">modules</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ModuleInfo</span><span class="p">]</span>
+
+
+<span class="c1"># --- 3. KÄYTTÄJÄN ASETUKSET JA EDISTYMINEN (data/progress.json) ---</span>
+
+<span class="c1"># Käyttäjän yleiset käyttöliittymäasetukset</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserPreferences</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Käyttöliittymän kieli (&quot;fi&quot; tai &quot;en&quot;)</span>
+    <span class="n">ui_language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;fi&quot;</span>
+    <span class="c1"># Ulkoasuteema (&quot;light&quot; tai &quot;dark&quot;)</span>
+    <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;light&quot;</span>
+
+
+<span class="c1"># Yhden kurssin tallennettu edistyminen ja kielivalinta</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CourseProgress</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Käyttäjän valitsema opiskelukieli tälle kurssille</span>
+    <span class="n">preferred_course_language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;fi&quot;</span>
+    <span class="c1"># Lista suoritettujen oppituntien tunnisteista, esimerkiksi [&quot;01-01&quot;]</span>
+    <span class="n">completed_lessons</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="c1"># Viimeksi avattu tai päivitetty oppitunti</span>
+    <span class="n">last_accessed_lesson</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># Kurssin suoritusprosentti (0.0 - 100.0)</span>
+    <span class="n">completion_percentage</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+
+<span class="c1"># Koko data/progress.json-tiedoston ylätason rakenne</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProgressData</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="c1"># Käyttäjän yleiset asetukset</span>
+    <span class="n">preferences</span><span class="p">:</span> <span class="n">UserPreferences</span> <span class="o">=</span> <span class="n">UserPreferences</span><span class="p">()</span>
+    <span class="c1"># Kurssikohtaiset edistymistiedot kurssin ID:llä avainnettuna</span>
+    <span class="n">courses</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CourseProgress</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</code></pre></div>
+<h3 id="paivitetty-backendmainpy-kokonaisuudessaan-sisaltaen-aikaisemmat-tehdyt-osiot">Päivitetty backend/main.py kokonaisuudessaan, sisältäen aikaisemmat tehdyt osiot</h3>
+<p>Mitä edelliselle <code>main.py</code>-tiedostolle tehdään?</p>
+<p>Alkuperäisessä <code>main.py</code>-tiedostossa on jo <code>/api/health</code>- ja <code>/api/courses</code>-päätepisteet sekä CORS-asetukset. Moduulissa 2.2 sitä laajennetaan seuraavasti:</p>
+<ol>
+<li>
+<p><strong>Säilytetään olemassa olevat päätepisteet</strong></p>
+</li>
+<li>
+<p><code>GET /api/health</code> jatkaa toimintaansa ennallaan.</p>
+</li>
+<li>
+<p><code>GET /api/courses</code> jatkaa toimintaansa ennallaan.</p>
+</li>
+<li>
+<p><strong>Lisätään yksittäisen kurssin haku</strong></p>
+</li>
+<li>
+<p><code>GET /api/courses/{course_id}</code> palauttaa yhden kurssin tiedot.</p>
+</li>
+<li>
+<p>Jos kurssia ei löydy, palautetaan <code>404 Not Found</code>.</p>
+</li>
+<li>
+<p><strong>Lisätään oppitunnin haku kieliparametrilla</strong></p>
+</li>
+<li>
+<p><code>GET /api/courses/{course_id}/lessons/{lesson_id}?lang=fi</code></p>
+</li>
+<li>Oletuskielenä käytetään kurssin oletuskieltä tai <code>"fi"</code>.</li>
+<li>Reitti hakee ja palauttaa oppitunnin JSON-sisällön valitulla kielellä.</li>
+<li>
+<p>Jos kurssia, oppituntia tai kieliversiota ei löydy, palautetaan <code>404 Not Found</code>.</p>
+</li>
+<li>
+<p><strong>Lisätään edistymisen luku, tallennus ja poisto (<code>data/progress.json</code>)</strong></p>
+</li>
+</ol>
+<p>Seuraavat REST-päätepisteet käsittelevät käyttäjän opintojen etenemistä:</p>
+<ul>
+<li>
+<p><code>GET /api/progress/{course_id}</code></p>
+<ul>
+<li>Lukee tallennetun edistymistiedon.</li>
+</ul>
+</li>
+<li>
+<p><code>POST /api/progress/{course_id}/{lesson_id}</code></p>
+<ul>
+<li>Merkitsee oppitunnin suoritetuksi.</li>
+<li>Palauttaa <code>404</code>, jos kurssia tai oppituntia ei löydy.</li>
+<li>Kirjoittaa muutoksen tiedostoon <code>data/progress.json</code>.</li>
+</ul>
+</li>
+<li>
+<p><code>DELETE /api/progress/{course_id}/{lesson_id}</code></p>
+<ul>
+<li>Poistaa suoritusmerkinnän.</li>
+<li>Palauttaa <code>404</code>, jos kurssia tai oppituntia ei löydy.</li>
+<li>Kirjoittaa päivitetyn tilan takaisin tiedostoon <code>data/progress.json</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Siistitään osoitteet ja kommentit</strong></p>
+</li>
+<li>
+<p>Käytetään kehitysympäristössä <code>localhost</code>-osoitteita portteineen:</p>
+<ul>
+<li><code>http://localhost:3000</code></li>
+<li><code>http://localhost:8000</code></li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan Pythonin sisäänrakennettu json-kirjasto JSON-tiedostojen lukemiseen ja kirjoittamiseen</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="c1"># Tuodaan Path-työkalu, jolla tiedostopolut toimivat siististi kaikissa käyttöjärjestelmissä</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Tuodaan tyypitystyökalut listojen, sanakirjojen ja valinnaisten arvojen määrittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="c1"># Tuodaan FastAPI-pääluokka, HTTPException ja Query-kyselyparametri</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span><span class="p">,</span> <span class="n">Query</span>
+
+<span class="c1"># Tuodaan CORS-väliohjelmisto, jotta selain (http://localhost:3000) saa ottaa yhteyttä palvelimeen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.middleware.cors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORSMiddleware</span>
+
+<span class="c1"># Tuodaan omat Pydantic-tietomallit tiedostosta schemas.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">CourseManifest</span><span class="p">,</span> <span class="n">CourseProgress</span><span class="p">,</span> <span class="n">LessonDetail</span>
+
+<span class="c1"># Luodaan FastAPI-sovellus ja annetaan sille nimi, kuvaus ja versio /docs-sivua varten</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Learning Platform API&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Modulaarisen oppimisalustan REST API -rajapinta&quot;</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.2.0&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Sallitaan HTTP-pyynnöt paikallisista kehitysympäristöistä (http://localhost:3000 ja http://localhost:8000)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;http://localhost:3000&quot;</span><span class="p">,</span> <span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">],</span>
+    <span class="n">allow_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="c1"># Määritellään projektin juurikansio suhteessa tähän main.py-tiedostoon (backend/ -&gt; juuri)</span>
+<span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+
+<span class="c1"># Määritellään polut kurssipakettien kansioon ja tallennetun edistymisen tiedostoon</span>
+<span class="n">CONTENT_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">&quot;content-modules&quot;</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">&quot;data&quot;</span>
+<span class="n">PROGRESS_FILE</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;progress.json&quot;</span>
+
+
+<span class="c1"># Apufunktio, joka lukee JSON-tiedoston levyltä ja palauttaa 404-virheen, jos sitä ei löydy</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_json_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">not_found_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="c1"># Tarkistetaan, että tiedosto on olemassa ennen lukemista</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="n">not_found_message</span><span class="p">)</span>
+    <span class="c1"># Avataan tiedosto UTF-8-merkistöllä, jotta ääkköset (ä, ö) toimivat oikein</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+
+
+<span class="c1"># Apufunktio, joka lukee progress.json-tiedoston tai palauttaa oletusrakenteen</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_progress_data</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="c1"># Luodaan data/-kansio tarvittaessa</span>
+    <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Jos progress.json-tiedostoa ei ole vielä luotu, palautetaan tyhjä pohjarakenne</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">PROGRESS_FILE</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">&quot;preferences&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;ui_language&quot;</span><span class="p">:</span> <span class="s2">&quot;fi&quot;</span><span class="p">,</span> <span class="s2">&quot;theme&quot;</span><span class="p">:</span> <span class="s2">&quot;light&quot;</span><span class="p">},</span>
+            <span class="s2">&quot;courses&quot;</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="p">}</span>
+    <span class="c1"># Luetaan olemassa oleva progress.json-tiedosto levyltä</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">PROGRESS_FILE</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+    <span class="c1"># Varmistetaan, että &quot;courses&quot;-avain löytyy sanakirjasta</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;courses&quot;</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="k">return</span> <span class="n">data</span>
+
+
+<span class="c1"># Apufunktio, joka tallentaa päivitetyn edistymisrakenteen pysyvästi progress.json-tiedostoon</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_progress_data</span><span class="p">(</span><span class="n">progress_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># Varmistetaan, että data/-kansio on olemassa</span>
+    <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Kirjoitetaan JSON sisennettynä (indent=2) UTF-8-muodossa</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">PROGRESS_FILE</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">progress_data</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="c1"># Apufunktio, joka laskee kurssin kaikkien oppituntien yhteismäärän</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_course_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1"># Käydään läpi kaikki kurssin moduulit ja lasketaan niiden oppitunnit</span>
+    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;modules&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lessons&quot;</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="c1"># Apufunktio, joka laskee suoritusprosentin turvallisesti ilman nollalla jakoa</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_completion_percentage</span><span class="p">(</span><span class="n">completed_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="c1"># Jos oppitunteja on 0, palautetaan suoraan 0.0</span>
+    <span class="k">if</span> <span class="n">total_count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="c1"># Lasketaan prosenttiosuus yhden desimaalin tarkkuudella</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">((</span><span class="n">completed_count</span> <span class="o">/</span> <span class="n">total_count</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="c1"># Tarkistaa, että taustapalvelin on käynnissä ja löytää kurssikansion</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/health&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;FastAPI-taustapalvelin toimii!&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;content_dir_exists&quot;</span><span class="p">:</span> <span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span>
+    <span class="p">}</span>
+
+
+<span class="c1"># Lukee kaikki content-modules/-kansiosta löytyvät kurssit ja tarkistaa ne Pydanticilla</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/courses&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">List</span><span class="p">[</span><span class="n">CourseManifest</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_all_courses</span><span class="p">():</span>
+    <span class="c1"># Jos kurssikansiota ei löydy levyltä, palautetaan selkeä 404-virhe</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span>
+            <span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span>
+            <span class="n">detail</span><span class="o">=</span><span class="s2">&quot;Kurssikansiota (content-modules) ei löytynyt.&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">courses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CourseManifest</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Käydään läpi kaikki alikansiot content-modules/-kansiossa aakkosjärjestyksessä</span>
+    <span class="k">for</span> <span class="n">course_folder</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
+        <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">course_folder</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+        <span class="k">if</span> <span class="n">course_folder</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="n">manifest_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">raw_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+                <span class="n">manifest_path</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">&quot;Kurssin &#39;</span><span class="si">{</span><span class="n">course_folder</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; course.json-tiedostoa ei löytynyt.&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="c1"># Pydantic tarkistaa JSON-datan rakenteen ja muuntaa sen CourseManifest-objektiksi</span>
+            <span class="n">validated_course</span> <span class="o">=</span> <span class="n">CourseManifest</span><span class="p">(</span><span class="o">**</span><span class="n">raw_data</span><span class="p">)</span>
+            <span class="n">courses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">validated_course</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">courses</span>
+
+
+<span class="c1"># Hakee yksittäisen kurssin tiedot tunnisteen perusteella</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/courses/</span><span class="si">{course_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseManifest</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_course</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">raw_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">manifest_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Kurssia &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">CourseManifest</span><span class="p">(</span><span class="o">**</span><span class="n">raw_data</span><span class="p">)</span>
+
+
+<span class="c1"># Hakee yksittäisen oppitunnin sisällön kielivalinnalla (?lang=fi/en)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/courses/</span><span class="si">{course_id}</span><span class="s2">/lessons/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">LessonDetail</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_lesson</span><span class="p">(</span>
+    <span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Query</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Opetuskieli, esim. &#39;fi&#39; tai &#39;en&#39;&quot;</span><span class="p">),</span>
+<span class="p">):</span>
+    <span class="c1"># Haetaan ensin kurssin perustiedot course.json-tiedostosta</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">manifest_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Kurssia &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Valitaan pyydetty kieli tai kurssin oletuskieli</span>
+    <span class="n">selected_lang</span> <span class="o">=</span> <span class="n">lang</span> <span class="ow">or</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Etsitään oppitunti kurssin moduuleista</span>
+    <span class="n">found_lesson</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;modules&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="k">for</span> <span class="n">lesson</span> <span class="ow">in</span> <span class="n">module</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lessons&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">lesson</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lesson_id&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">lesson_id</span><span class="p">:</span>
+                <span class="n">found_lesson</span> <span class="o">=</span> <span class="n">lesson</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">found_lesson</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="c1"># Jos oppituntia ei löydy kurssista, palautetaan 404 Not Found</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">found_lesson</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span>
+            <span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span>
+            <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Oppituntia &#39;</span><span class="si">{</span><span class="n">lesson_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt kurssista &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Haetaan oppitunnin kielikohtainen tiedostopolku</span>
+    <span class="n">lesson_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">found_lesson</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;files&quot;</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">relative_file</span> <span class="o">=</span> <span class="n">lesson_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">selected_lang</span><span class="p">)</span>
+
+    <span class="c1"># Jos pyydetylle kielelle ei ole tiedostoa, palautetaan 404 Not Found</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">relative_file</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span>
+            <span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span>
+            <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Oppitunnille &#39;</span><span class="si">{</span><span class="n">lesson_id</span><span class="si">}</span><span class="s2">&#39; ei ole sisältöä kielellä &#39;</span><span class="si">{</span><span class="n">selected_lang</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Luetaan oppitunnin JSON-tiedosto ja validoidaan se LessonDetail-mallilla</span>
+    <span class="n">lesson_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="n">relative_file</span>
+    <span class="n">lesson_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">lesson_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Oppituntitiedostoa &#39;</span><span class="si">{</span><span class="n">relative_file</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">LessonDetail</span><span class="p">(</span><span class="o">**</span><span class="n">lesson_data</span><span class="p">)</span>
+
+
+<span class="c1"># Hakee opiskelijan edistymisen tietylle kurssille</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_course_progress</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">manifest_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Kurssia &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_course_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">progress_store</span> <span class="o">=</span> <span class="n">read_progress_data</span><span class="p">()</span>
+    <span class="n">course_entry</span> <span class="o">=</span> <span class="n">progress_store</span><span class="p">[</span><span class="s2">&quot;courses&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">:</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">),</span>
+            <span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">,</span> <span class="p">[])</span>
+
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">preferred_course_language</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">,</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">),</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_completion_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># Merkitsee oppitunnin suoritetuksi ja tallentaa muutoksen progress.json-tiedostoon</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mark_lesson_completed</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">manifest_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Kurssia &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_course_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">progress_store</span> <span class="o">=</span> <span class="n">read_progress_data</span><span class="p">()</span>
+    <span class="n">course_entry</span> <span class="o">=</span> <span class="n">progress_store</span><span class="p">[</span><span class="s2">&quot;courses&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">:</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">),</span>
+            <span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Lisätään oppitunti suoritettujen listaan, jos se ei ole siellä vielä</span>
+    <span class="k">if</span> <span class="n">lesson_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]:</span>
+        <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lesson_id</span><span class="p">)</span>
+
+    <span class="c1"># Päivitetään viimeksi käsitelty oppitunti</span>
+    <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lesson_id</span>
+
+    <span class="c1"># Tallennetaan päivitetty tila pysyvästi levylle</span>
+    <span class="n">write_progress_data</span><span class="p">(</span><span class="n">progress_store</span><span class="p">)</span>
+
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">preferred_course_language</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">,</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">),</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_completion_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># Poistaa oppitunnin suoritusmerkinnän ja tallentaa päivitetyn tilan progress.json-tiedostoon</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">unmark_lesson_completed</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">read_json_file</span><span class="p">(</span>
+        <span class="n">manifest_path</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">&quot;Kurssia &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt.&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_course_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">progress_store</span> <span class="o">=</span> <span class="n">read_progress_data</span><span class="p">()</span>
+    <span class="n">course_entry</span> <span class="o">=</span> <span class="n">progress_store</span><span class="p">[</span><span class="s2">&quot;courses&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">:</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">),</span>
+            <span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Poistetaan oppitunti suoritettujen listasta, jos se löytyy sieltä</span>
+    <span class="k">if</span> <span class="n">lesson_id</span> <span class="ow">in</span> <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]:</span>
+        <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">lesson_id</span><span class="p">)</span>
+
+    <span class="c1"># Tallennetaan päivitetty tila pysyvästi levylle</span>
+    <span class="n">write_progress_data</span><span class="p">(</span><span class="n">progress_store</span><span class="p">)</span>
+
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_entry</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">preferred_course_language</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">&quot;preferred_course_language&quot;</span><span class="p">,</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">),</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_completion_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="3-automaattitestit-backendteststest_apipy">3. Automaattitestit: backend/tests/test_api.py</h2>
+<p>Tämä tiedosto testaa TestClient-luokan avulla terveystarkistuksen, oppitunnin haun eri kielillä (?lang=fi ja ?lang=en), 404-tilakoodin olemattomalle oppitunnille sekä edistymisen tallennuksen (POST) ja poiston (DELETE).</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan json-moduuli JSON-tiedostojen lukemiseen ja kirjoittamiseen</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="c1"># Tuodaan Path-luokka käyttöjärjestelmästä riippumattomaan polkujen käsittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Tuodaan typing-tyypit listojen ja sanakirjojen kuvaamiseen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="c1"># Tuodaan FastAPI-sovellusluokka, HTTPException-virheluokka ja Query-kyselyparametri</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span><span class="p">,</span> <span class="n">Query</span>
+
+<span class="c1"># Tuodaan CORSMiddleware, jotta selaimen frontend (esimerkiksi localhost:3000) voi kutsua rajapintaa</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.middleware.cors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORSMiddleware</span>
+
+<span class="c1"># Tuodaan omat Pydantic-tietomallit schemas.py-tiedostosta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">CourseProgress</span><span class="p">,</span> <span class="n">LessonDocument</span>
+
+<span class="c1"># Luodaan FastAPI-sovellusinstanssi ja annetaan sille nimi sekä versio</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Learning Platform API&quot;</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="s2">&quot;0.2.0&quot;</span><span class="p">)</span>
+
+<span class="c1"># Sallitaan pyynnöt paikallisista kehitysympäristöistä (frontend ja Swagger UI)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;http://localhost:3000&quot;</span><span class="p">,</span> <span class="s2">&quot;http://localhost:8000&quot;</span><span class="p">],</span>
+    <span class="n">allow_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="c1"># Määritetään projektin juurikansio backend/-kansiosta katsottuna (00-learning-platform-app/)</span>
+<span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+
+<span class="c1"># Määritetään kansiot kurssimateriaaleille ja tallennetulle edistymiselle</span>
+<span class="n">CONTENT_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">&quot;content-modules&quot;</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">&quot;data&quot;</span>
+<span class="n">PROGRESS_FILE</span> <span class="o">=</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="s2">&quot;progress.json&quot;</span>
+
+
+<span class="c1"># Apufunktio, joka lukee JSON-tiedoston levyltä ja palauttaa sen Python-rakenteena</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_json_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="c1"># Tarkistetaan, että tiedosto on olemassa ennen lukemista</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Tiedostoa ei löytynyt: </span><span class="si">{</span><span class="n">file_path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="c1"># Avataan tiedosto UTF-8-merkistöllä ja jäsennetään JSON-sisältö</span>
+    <span class="k">with</span> <span class="n">file_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+
+<span class="c1"># Apufunktio, joka lukee progress.json-tiedoston tai luo tyhjän pohjan, jos tiedostoa ei vielä ole</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_progress_store</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+    <span class="c1"># Varmistetaan, että data/-kansio on olemassa</span>
+    <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Jos progress.json puuttuu, palautetaan tyhjä sanakirja</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">PROGRESS_FILE</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="c1"># Luetaan olemassa oleva edistymistiedosto levyltä</span>
+    <span class="k">with</span> <span class="n">PROGRESS_FILE</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+
+<span class="c1"># Apufunktio, joka tallentaa päivitetyn edistymissanakirjan pysyvästi progress.json-tiedostoon</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_progress_store</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># Varmistetaan, että data/-kansio on olemassa</span>
+    <span class="n">DATA_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Kirjoitetaan JSON sisennettynä (indent=2) UTF-8-muodossa</span>
+    <span class="k">with</span> <span class="n">PROGRESS_FILE</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="c1"># Apufunktio, joka laskee kurssin oppituntien kokonaismäärän course.json-tiedostosta</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_total_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1"># Käydään läpi kaikki kurssin moduulit ja lasketaan niiden oppitunnit yhteen</span>
+    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;modules&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">module</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lessons&quot;</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="c1"># Apufunktio, joka laskee edistymisprosentin turvallisesti ilman nollalla jakoa</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_percentage</span><span class="p">(</span><span class="n">completed_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="c1"># Jos kurssissa ei ole oppitunteja, vältetään nollalla jako palauttamalla 0.0</span>
+    <span class="k">if</span> <span class="n">total_count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="c1"># Lasketaan prosenttiosuus yhden desimaalin tarkkuudella</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">((</span><span class="n">completed_count</span> <span class="o">/</span> <span class="n">total_count</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="c1"># Terveystarkistusreitti, jolla varmistetaan palvelimen käynnissäolo</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/health&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;status&quot;</span><span class="p">:</span> <span class="s2">&quot;ok&quot;</span><span class="p">,</span> <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;learning-platform-api&quot;</span><span class="p">}</span>
+
+
+<span class="c1"># Palauttaa kurssin metatiedot ja rakenteen course.json-tiedostosta</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/courses/</span><span class="si">{course_id}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_course</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">course_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="k">return</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+
+
+<span class="c1"># Hakee yksittäisen oppitunnin sisällön polkuparametreilla ja kyselyparametrilla (?lang=fi/en)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/courses/</span><span class="si">{course_id}</span><span class="s2">/lessons/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">LessonDocument</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_lesson</span><span class="p">(</span>
+    <span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lang</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Query</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Opetuskieli, esim. &#39;fi&#39; tai &#39;en&#39;&quot;</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LessonDocument</span><span class="p">:</span>
+    <span class="c1"># Haetaan ensin kurssin perustiedot</span>
+    <span class="n">course_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+
+    <span class="c1"># Valitaan pyydetty kieli tai kurssin oletuskieli</span>
+    <span class="n">selected_lang</span> <span class="o">=</span> <span class="n">lang</span> <span class="ow">or</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default_language&quot;</span><span class="p">,</span> <span class="s2">&quot;fi&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Etsitään pyydetty oppitunti kurssin moduuleista</span>
+    <span class="n">target_lesson</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="n">course_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;modules&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+        <span class="k">for</span> <span class="n">lesson</span> <span class="ow">in</span> <span class="n">module</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lessons&quot;</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">lesson</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lesson_id&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">lesson_id</span><span class="p">:</span>
+                <span class="n">target_lesson</span> <span class="o">=</span> <span class="n">lesson</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">target_lesson</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="c1"># Jos oppituntia ei löydy kurssista, palautetaan selkeä 404 Not Found -virhe</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">target_lesson</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span>
+            <span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span>
+            <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Oppituntia &#39;</span><span class="si">{</span><span class="n">lesson_id</span><span class="si">}</span><span class="s2">&#39; ei löytynyt kurssista &#39;</span><span class="si">{</span><span class="n">course_id</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Haetaan oppitunnin kielikohtainen tiedostopolku</span>
+    <span class="n">lesson_files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_lesson</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;files&quot;</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">relative_lesson_path</span> <span class="o">=</span> <span class="n">lesson_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">selected_lang</span><span class="p">)</span>
+
+    <span class="c1"># Jos valitulle kielelle ei ole tiedostoa, palautetaan 404 Not Found</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">relative_lesson_path</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span>
+            <span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span>
+            <span class="n">detail</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Oppitunnille &#39;</span><span class="si">{</span><span class="n">lesson_id</span><span class="si">}</span><span class="s2">&#39; ei ole sisältöä kielellä &#39;</span><span class="si">{</span><span class="n">selected_lang</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Luetaan oppitunnin JSON-tiedosto ja validoidaan se LessonDocument-mallilla</span>
+    <span class="n">lesson_full_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="n">relative_lesson_path</span>
+    <span class="n">lesson_data</span> <span class="o">=</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">lesson_full_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">LessonDocument</span><span class="p">(</span><span class="o">**</span><span class="n">lesson_data</span><span class="p">)</span>
+
+
+<span class="c1"># Hakee opiskelijan edistymisen tietylle kurssille</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_progress</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CourseProgress</span><span class="p">:</span>
+    <span class="n">course_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_total_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">store</span> <span class="o">=</span> <span class="n">load_progress_store</span><span class="p">()</span>
+    <span class="n">course_record</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">course_id</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">,</span> <span class="p">[])</span>
+
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="o">=</span><span class="n">course_id</span><span class="p">,</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">),</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># Merkitsee oppitunnin suoritetuksi ja tallentaa muutoksen progress.json-tiedostoon</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mark_lesson_completed</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CourseProgress</span><span class="p">:</span>
+    <span class="n">course_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_total_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">store</span> <span class="o">=</span> <span class="n">load_progress_store</span><span class="p">()</span>
+    <span class="n">course_record</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Lisätään oppitunti suoritettujen listaan, jos se ei ole siellä jo</span>
+    <span class="k">if</span> <span class="n">lesson_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]:</span>
+        <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lesson_id</span><span class="p">)</span>
+
+    <span class="c1"># Päivitetään viimeksi käsitelty oppitunti</span>
+    <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lesson_id</span>
+
+    <span class="c1"># Tallennetaan päivitetty tila pysyvästi levylle</span>
+    <span class="n">save_progress_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="o">=</span><span class="n">course_id</span><span class="p">,</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">],</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># Poistaa oppitunnin suoritusmerkinnän ja tallentaa päivitetyn tilan progress.json-tiedostoon</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">&quot;/api/progress/</span><span class="si">{course_id}</span><span class="s2">/</span><span class="si">{lesson_id}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">CourseProgress</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">unmark_lesson_completed</span><span class="p">(</span><span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CourseProgress</span><span class="p">:</span>
+    <span class="n">course_path</span> <span class="o">=</span> <span class="n">CONTENT_DIR</span> <span class="o">/</span> <span class="n">course_id</span> <span class="o">/</span> <span class="s2">&quot;course.json&quot;</span>
+    <span class="n">course_data</span> <span class="o">=</span> <span class="n">load_json_file</span><span class="p">(</span><span class="n">course_path</span><span class="p">)</span>
+    <span class="n">total_lessons</span> <span class="o">=</span> <span class="n">count_total_lessons</span><span class="p">(</span><span class="n">course_data</span><span class="p">)</span>
+
+    <span class="n">store</span> <span class="o">=</span> <span class="n">load_progress_store</span><span class="p">()</span>
+    <span class="n">course_record</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Poistetaan oppitunti suoritettujen listasta, jos se löytyy sieltä</span>
+    <span class="k">if</span> <span class="n">lesson_id</span> <span class="ow">in</span> <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]:</span>
+        <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">lesson_id</span><span class="p">)</span>
+
+    <span class="c1"># Tallennetaan päivitetty tila pysyvästi levylle</span>
+    <span class="n">save_progress_store</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+
+    <span class="n">completed</span> <span class="o">=</span> <span class="n">course_record</span><span class="p">[</span><span class="s2">&quot;completed_lessons&quot;</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">CourseProgress</span><span class="p">(</span>
+        <span class="n">course_id</span><span class="o">=</span><span class="n">course_id</span><span class="p">,</span>
+        <span class="n">completed_lessons</span><span class="o">=</span><span class="n">completed</span><span class="p">,</span>
+        <span class="n">last_accessed_lesson</span><span class="o">=</span><span class="n">course_record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;last_accessed_lesson&quot;</span><span class="p">),</span>
+        <span class="n">completion_percentage</span><span class="o">=</span><span class="n">calculate_percentage</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="n">total_lessons</span><span class="p">),</span>
+    <span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="palvelimen-kaynnistaminen-selain-ja-pytest-testaus">Palvelimen käynnistäminen, selain- ja pytest-testaus</h2>
+<h1 id="1-tarkista-kansio-ja-virtuaaliymparisto-venv">1. Tarkista kansio ja virtuaaliympäristö (<code>venv</code>)</h1>
+<p>Ennen komentoja varmista, missä kansiossa terminaali on ja onko virtuaaliympäristö päällä.</p>
+<ol>
+<li>
+<p>Avaa terminaali (esimerkiksi VS Codessa).</p>
+</li>
+<li>
+<p>Siirry <code>backend/</code>-kansioon (esimerkiksi <code>00-learning-platform-app/backend</code>):</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+</code></pre></div>
+<ol>
+<li>Tarkista, näkyykö rivin alussa <code>(venv)</code>. Jos ei näy, aktivoi virtuaaliympäristö:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>venv/Scripts/activate
+</code></pre></div>
+<ol>
+<li>Jos käytät Windowsin PowerShelliä ja <code>source</code> ei toimi, aktivoi ympäristö näin:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<h1 id="2-tarkista-portit-ja-kaynnista-fastapi-palvelin-uvicorn">2. Tarkista portit ja käynnistä FastAPI-palvelin (<code>uvicorn</code>)</h1>
+<p>Uvicorn käynnistää FastAPI-sovelluksesi ja kuuntelee oletuksena porttia <code>8000</code> (<code>http://localhost:8000</code>). Jos dokumentaation MkDocs-palvelin on käynnissä samassa portissa <code>8000</code>, ne menevät päällekkäin. Käynnistä tarvittaessa MkDocs omaan porttiinsa (<code>http://localhost:8001</code>) komennolla <code>mkdocs serve -a localhost:8001</code>.</p>
+<ol>
+<li>
+<p>Varmista, että olet <code>backend/</code>-kansiossa ja <code>(venv)</code> on aktiivinen.</p>
+</li>
+<li>
+<p>Käynnistä FastAPI-palvelin komennolla:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>uvicorn<span class="w"> </span>main:app<span class="w"> </span>--reload
+</code></pre></div>
+<ol>
+<li>Odota, kunnes lokiin ilmestyy <code>Application startup complete.</code></li>
+</ol>
+<p>Palvelin jää nyt käynnissä kuuntelemaan pyyntöjä (kursori jää odottamaan, eikä se ole jumissa). Pidä tämä terminaali auki selaintestauksen ajan.</p>
+<h1 id="3-testaa-rajapinta-selaimessa-localhost">3. Testaa rajapinta selaimessa (<code>localhost</code>)</h1>
+<p>Kun Uvicorn on käynnissä, avaa verkkoselain ja testaa reitit käyttämällä <code>localhost</code>-osoitetta ja porttia <code>8000</code>.</p>
+<ol>
+<li>Avaa interaktiivinen Swagger UI -dokumentaatio osoitteessa:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>http://localhost:8000/docs
+</code></pre></div>
+<ol>
+<li>
+<p>Avaa listasta <code>GET /api/courses</code>, klikkaa <strong>Try it out</strong> ja sitten <strong>Execute</strong>.</p>
+</li>
+<li>
+<p>Varmista, että vastauskoodi on <code>200</code> ja näet kurssisi tiedot.</p>
+</li>
+<li>
+<p>Testaa myös oppitunnin haku kielivalinnalla:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=fi
+</code></pre></div>
+<p>tai</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=en
+</code></pre></div>
+<ol>
+<li>Kun olet valmis selaintestien kanssa, palaa palvelinterminaaliin ja pysäytä Uvicorn painamalla:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Ctrl + C
+</code></pre></div>
+<h1 id="4-aja-automaattitestit-pytest">4. Aja automaattitestit (<code>pytest</code>)</h1>
+<p>Seuraavaksi ajetaan olemassa oleva <code>tests/test_api.py</code>-tiedosto <code>pytest</code>-työkalulla.</p>
+<ol>
+<li>
+<p>Varmista terminaalissa, että olet <code>backend/</code>-kansiossa ja <code>(venv)</code> on aktiivinen (jos Uvicorn oli samassa ikkunassa, sen pitäisi nyt olla pysäytettynä <code>Ctrl + C</code>:llä).</p>
+</li>
+<li>
+<p>Aja testit komennolla:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code>pytest
+</code></pre></div>
+<ol>
+<li>Tarkista terminaalista, että testit menevät läpi ilman virheitä.</li>
+</ol>
+<h1 id="api-testauksen-perusteet-fastapi-pytest">API-testauksen perusteet (FastAPI + pytest)</h1>
+<h2 id="1-miksi-api-testeja-kirjoitetaan">1. Miksi API-testejä kirjoitetaan?</h2>
+<ul>
+<li>Manuaalinen testaaminen (<code>curl</code>, selain) on hidasta ja altista inhimillisille virheille koodin tai kansiorakenteen muuttuessa.</li>
+<li>Automaattiset testit (<code>pytest</code>) ajavat tarkistukset nopeasti ja toistettavasti, jotta muutokset eivät riko olemassa olevaa toimintaa huomaamatta.</li>
+<li><code>TestClient</code> simuloi HTTP-pyyntöjä (<code>GET</code>, <code>POST</code>, <code>DELETE</code>) suoraan FastAPI-sovellusta vasten ilman, että erillistä palvelinprosessia (<code>uvicorn</code>) tarvitsee käynnistää testien ajaksi.</li>
+</ul>
+<h2 id="2-mita-test_apipy-tiedoston-eri-osat-tekevat">2. Mitä <code>test_api.py</code>-tiedoston eri osat tekevät?</h2>
+<ul>
+<li><strong><code>sys.path</code> ja <code>Path(__file__).resolve().parent.parent</code></strong>: Varmistaa, että <code>backend/</code>-kansio löytyy Pythonin hakupolusta (<code>main.py</code> on tuotavissa), riippumatta siitä, mistä hakemistosta <code>pytest</code> käynnistetään.</li>
+<li><strong><code>test_health_endpoint()</code></strong>: Varmistaa perusterveydentilan (<code>/api/health</code> -&gt; <code>200 OK</code>), jotta perusreititys ja sovelluksen käynnistys on todennettu.</li>
+<li><strong><code>test_get_lesson_with_language_query()</code></strong>: Testaa saman oppitunnin (<code>01-01</code>) hakua kieliparametreilla (<code>?lang=fi</code> ja <code>?lang=en</code>) ja varmistaa, että molemmat palauttavat oikean <code>language</code>-arvon sekä toimivat yhteen tiedostopolkujen ja JSON-sisällön kanssa.</li>
+<li><strong><code>test_get_nonexistent_lesson_returns_404()</code></strong>: Varmistaa virhe- ja reunatapauksen käsittelyn (<code>404 Not Found</code>), kun haetaan olematonta oppituntia.</li>
+<li><strong><code>test_progress_post_and_delete()</code></strong>: Testaa tilaa muuttavia pyyntöjä (<code>POST</code> lisää suorituksen, <code>DELETE</code> poistaa sen) ja palauttaa tilan lopuksi, jotta testi ei jätä ylimääräistä testidataa.</li>
+</ul>
+<h2 id="3-miksi-httpx-tarvitaan-miten-se-asennetaan-ja-mita-varoitukset-tarkoittavat">3. Miksi <code>httpx</code> tarvitaan, miten se asennetaan ja mitä varoitukset tarkoittavat?</h2>
+<ul>
+<li><code>TestClient</code> tarvitsee taustalle <code>httpx</code>-kirjaston voidakseen lähettää testipyyntöjä. Jos <code>httpx</code> puuttuu virtuaaliympäristöstä (<code>venv</code>), <code>pytest</code> pysähtyy keräysvaiheessa (<code>ERROR collecting</code>).</li>
+</ul>
+<p><strong>Asennusohje (virtuaaliympäristön ollessa aktiivinen):</strong>
+1. Siirry <code>backend/</code>-kansioon ja varmista, että <code>(venv)</code> on käytössä.
+2. Asenna <code>httpx</code> komennolla:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>httpx
+</code></pre></div>
+<ol>
+<li>
+<p>Varmista asennus ajamalla testit:
+pytest -v</p>
+</li>
+<li>
+<p>'StarletteDeprecationWarning': Kyseessä on varoitus tulevasta muutoksesta, ei virhe. Nykyinen koodi toimii sillä normaalisti, ja varoituksen voi jättää tässä vaiheessa huomiotta.</p>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../03-rest-paatepisteet-ja-pytest-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 2.2 REST-päätepisteet, tiedostonkäsittely &amp; pytest">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 3.1 JavaScript &amp; TypeScript">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            3.1 JavaScript & TypeScript
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

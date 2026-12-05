@@ -1,0 +1,3350 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento/">
+      
+      
+        <link rel="prev" href="../04-toteutussuunnitelma-f7/">
+      
+      
+        <link rel="next" href="../05-cicd-putket-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>4.4 Robot Framework & avainsanapohjainen testaus - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-44-robot-framework-avainsanapohjainen-testiautomaatio" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.4 Robot Framework & avainsanapohjainen testaus
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-samaan-asiaan-tarvitaan-toinenkin-tyokalu" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi samaan asiaan tarvitaan toinenkin työkalu?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mika-robot-framework-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Mikä Robot Framework on?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-avainsanapohjainen-ajattelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Avainsanapohjainen ajattelu
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-asennus-ja-projektin-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Asennus ja projektin rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ensimmainen-testi" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Ensimmäinen testi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-avainsanat-kaytannossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Avainsanat käytännössä
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Avainsanat käytännössä">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kirjaston-avainsana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kirjaston avainsana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kayttajan-avainsana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Käyttäjän avainsana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setup-ja-teardown-avainsanat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setup- ja teardown-avainsanat
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-muuttujat-ja-parametrit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Muuttujat ja parametrit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-resurssitiedostot-ja-uudelleenkaytto" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Resurssitiedostot ja uudelleenkäyttö
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-selainautomaatio-browser-kirjastolla" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Selainautomaatio Browser-kirjastolla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-projektin-testitapaukset-robot-frameworkilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Projektin testitapaukset Robot Frameworkilla
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Projektin testitapaukset Robot Frameworkilla">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tc-01-kurssikirjaston-lataus" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-01 Kurssikirjaston lataus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-02-kurssin-etusivun-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-02 Kurssin etusivun yhteenveto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-03-moduuli-ja-sivupalkkinavigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-03 Moduuli- ja sivupalkkinavigaatio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-04-lohkopohjaisen-sisallon-esitys" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-04 Lohkopohjaisen sisällön esitys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-05-suorituksen-kuittaus-ja-pysyvyys" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-05 Suorituksen kuittaus ja pysyvyys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-06-kielivalinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-06 Kielivalinta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-07-vaalea-ja-tumma-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-07 Vaalea ja tumma tila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virhepolut" class="md-nav__link">
+    <span class="md-ellipsis">
+      Virhepolut
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-raportit-ja-debuggaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Raportit ja debuggaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ci-putki" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. CI-putki
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-playwright-vai-robot-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Playwright vai Robot Framework?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Yhteenveto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mita-avainsanapohjainen-testaus-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mitä avainsanapohjainen testaus tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-eroa-on-kirjaston-avainsanalla-ja-kayttajan-avainsanalla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä eroa on kirjaston avainsanalla ja käyttäjän avainsanalla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-mita-suite-setup-ja-test-setup-tekevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Mitä Suite Setup ja Test Setup tekevät?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-miksi-testidata-pitaa-nollata-myos-robot-frameworkissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Miksi testidata pitää nollata myös Robot Frameworkissa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miten-robot-frameworkissa-odotetaan-elementin-ilmestymista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miten Robot Frameworkissa odotetaan elementin ilmestymistä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mita-loghtml-ja-reporthtml-sisaltavat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mitä log.html ja report.html sisältävät?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-resurssitiedosto-kannattaa-ottaa-kayttoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi resurssitiedosto kannattaa ottaa käyttöön?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-eroa-on-get-by-role-ja-get-by-text-avainsanoilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä eroa on Get By Role- ja Get By Text -avainsanoilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-robot-framework-sopii-erityisen-hyvin-testausorganisaatioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi Robot Framework sopii erityisen hyvin testausorganisaatioon?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miksi-tassa-projektissa-paadyttiin-playwrightiin-eika-robot-frameworkiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miksi tässä projektissa päädyttiin Playwrightiin eikä Robot Frameworkiin?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-mita-riskeja-avainsanapohjaiseen-testaukseen-liittyy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Mitä riskejä avainsanapohjaiseen testaukseen liittyy?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-mita-seuraavaksi-kannattaa-opiskella-testiautomaatiosta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Mitä seuraavaksi kannattaa opiskella testiautomaatiosta?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-samaan-asiaan-tarvitaan-toinenkin-tyokalu" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi samaan asiaan tarvitaan toinenkin työkalu?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mika-robot-framework-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Mikä Robot Framework on?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-avainsanapohjainen-ajattelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Avainsanapohjainen ajattelu
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-asennus-ja-projektin-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Asennus ja projektin rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ensimmainen-testi" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Ensimmäinen testi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-avainsanat-kaytannossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Avainsanat käytännössä
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Avainsanat käytännössä">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kirjaston-avainsana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kirjaston avainsana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kayttajan-avainsana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Käyttäjän avainsana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setup-ja-teardown-avainsanat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setup- ja teardown-avainsanat
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-muuttujat-ja-parametrit" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Muuttujat ja parametrit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-resurssitiedostot-ja-uudelleenkaytto" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Resurssitiedostot ja uudelleenkäyttö
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-selainautomaatio-browser-kirjastolla" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Selainautomaatio Browser-kirjastolla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-projektin-testitapaukset-robot-frameworkilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Projektin testitapaukset Robot Frameworkilla
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Projektin testitapaukset Robot Frameworkilla">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tc-01-kurssikirjaston-lataus" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-01 Kurssikirjaston lataus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-02-kurssin-etusivun-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-02 Kurssin etusivun yhteenveto
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-03-moduuli-ja-sivupalkkinavigaatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-03 Moduuli- ja sivupalkkinavigaatio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-04-lohkopohjaisen-sisallon-esitys" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-04 Lohkopohjaisen sisällön esitys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-05-suorituksen-kuittaus-ja-pysyvyys" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-05 Suorituksen kuittaus ja pysyvyys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-06-kielivalinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-06 Kielivalinta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-07-vaalea-ja-tumma-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-07 Vaalea ja tumma tila
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virhepolut" class="md-nav__link">
+    <span class="md-ellipsis">
+      Virhepolut
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-raportit-ja-debuggaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Raportit ja debuggaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ci-putki" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. CI-putki
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-playwright-vai-robot-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Playwright vai Robot Framework?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Yhteenveto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-mita-avainsanapohjainen-testaus-tarkoittaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Mitä avainsanapohjainen testaus tarkoittaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-eroa-on-kirjaston-avainsanalla-ja-kayttajan-avainsanalla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä eroa on kirjaston avainsanalla ja käyttäjän avainsanalla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-mita-suite-setup-ja-test-setup-tekevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Mitä Suite Setup ja Test Setup tekevät?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-miksi-testidata-pitaa-nollata-myos-robot-frameworkissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Miksi testidata pitää nollata myös Robot Frameworkissa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miten-robot-frameworkissa-odotetaan-elementin-ilmestymista" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miten Robot Frameworkissa odotetaan elementin ilmestymistä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mita-loghtml-ja-reporthtml-sisaltavat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mitä log.html ja report.html sisältävät?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-resurssitiedosto-kannattaa-ottaa-kayttoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi resurssitiedosto kannattaa ottaa käyttöön?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-eroa-on-get-by-role-ja-get-by-text-avainsanoilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä eroa on Get By Role- ja Get By Text -avainsanoilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miksi-robot-framework-sopii-erityisen-hyvin-testausorganisaatioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miksi Robot Framework sopii erityisen hyvin testausorganisaatioon?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miksi-tassa-projektissa-paadyttiin-playwrightiin-eika-robot-frameworkiin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miksi tässä projektissa päädyttiin Playwrightiin eikä Robot Frameworkiin?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-mita-riskeja-avainsanapohjaiseen-testaukseen-liittyy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Mitä riskejä avainsanapohjaiseen testaukseen liittyy?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-mita-seuraavaksi-kannattaa-opiskella-testiautomaatiosta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Mitä seuraavaksi kannattaa opiskella testiautomaatiosta?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-44-robot-framework-avainsanapohjainen-testiautomaatio">Luento 4.4: Robot Framework &amp; avainsanapohjainen testiautomaatio</h1>
+<ul>
+<li><strong>Moduuli:</strong> 4. DevOps, testiautomaatio ja AI</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Sama käyttöliittymäketju kuin Playwright-testeissä (TC-01…TC-07), mutta testit kirjoitetaan avainsanoilla ja ajetaan Python-ympäristössä. Esimerkit käyttävät samoja reittejä, locatoreita ja testidataa kuin F7-vaiheen Playwright-testit.</li>
+<li><strong>Edellytys:</strong> Luento 4.3 (E2E-testaus &amp; Playwright), <code>pytest</code>-perusteet luvusta 2.2 sekä toimiva frontend ja backend.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-samaan-asiaan-tarvitaan-toinenkin-tyokalu">1. Johdanto: Miksi samaan asiaan tarvitaan toinenkin työkalu?</h2>
+<p>Edellisessä luvussa automatisoimme sovelluksen tärkeimmät käyttäjäpolut Playwrightilla. Testit ovat TypeScriptiä, ne asennetaan Noden kautta ja ne ajetaan <code>npm run test:e2e</code> -komennolla. Ratkaisu on nykyaikainen ja sopii hyvin tähän projektiin, jossa frontend on jo Node-ympäristössä.</p>
+<p>Miksi siis opetella vielä <strong>Robot Framework</strong>? Syitä on kolme.</p>
+<p>Ensimmäinen syy on työelämä. Robot Framework on suomalainen avoimen lähdekoodin testiautomaatiotyökalu, jota käytetään erittäin laajasti suomalaisissa ICT-yrityksissä, erityisesti testaus- ja laatuorganisaatioissa. Monessa työpaikassa sama testisarja on kirjoitettu juuri Robot Frameworkilla, ja osaaminen on suoraan hyödyllistä.</p>
+<p>Toinen syy on <strong>avainsanapohjaisuus</strong> (<em>Keyword-Driven Testing</em>). Robot Frameworkissa testi voidaan kirjoittaa lähes luonnollisella kielellä:</p>
+<pre><code>Avaa kurssikirjasto
+Varmista että kurssi näkyy    Fast English
+</code></pre>
+<p>Testirivi ei ole funktiokutsu vaan avainsana ja sen argumentit. Tämä tekee testeistä luettavia myös niille, jotka eivät kirjoita ohjelmakoodia. Tuoteomistaja, testaaja ja kehittäjä voivat keskustella samasta testistä ilman, että jokaisen täytyy osata TypeScriptiä.</p>
+<p>Kolmas syy on <strong>monipuolisuus</strong>. Sama työkalu voi testata selainta, REST-rajapintaa, tietokantaa ja jopa SSH-yhteyksiä. Playwright on erikoistunut selaimeen, kun taas Robot Framework on kehys, jonka päälle eri kirjastot tuovat kyvykkyyksiä. Tässä luvussa keskitymme selaintestaukseen, mutta samat periaatteet laajenevat muihin testitasoihin.</p>
+<p>Tärkeä huomio: emme korvaa Playwright-testejä Robot Frameworkilla. Opimme toisen tavan tehdä sama asia ja ymmärrämme, milloin mikäkin työkalu kannattaa valita. Oikeassa projektissa valitaan yksi pääasiallinen työkalu, ei molempia samaan tarkoitukseen.</p>
+<hr />
+<h2 id="2-mika-robot-framework-on">2. Mikä Robot Framework on?</h2>
+<p>Robot Framework on Pythonilla toteutettu testiautomaatiokehys. Se ei itsessään osaa klikata selainta eikä lähettää HTTP-pyyntöjä. Se lukee testitiedoston, tulkitsee avainsanat ja kutsuu niitä kirjastoista, jotka on otettu käyttöön.</p>
+<p>Arkkitehtuuri on kerroksittainen:</p>
+<pre class="mermaid"><code>graph TD
+    A["Testitiedosto (.robot) – avainsanat ja data"] --&gt; B["Robot Framework -ajaja"]
+    B --&gt; C["Kirjastot: Browser, Requests, Database"]
+    C --&gt; D["Testattava järjestelmä: selain, API, tietokanta"]
+    B --&gt; E["Raportit: output.xml, log.html, report.html"]</code></pre>
+<p>Testitiedosto on tekstiä, yleensä <code>.robot</code>-päätteinen. Se koostuu osioista, joilla on kiinteät nimet:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osio</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>*** Settings ***</code></td>
+<td style="text-align: left;">Kirjastot, resurssit, setup- ja teardown-avainsanat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Variables ***</code></td>
+<td style="text-align: left;">Testeissä käytettävät muuttujat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Test Cases ***</code></td>
+<td style="text-align: left;">Yksittäiset testitapaukset</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Keywords ***</code></td>
+<td style="text-align: left;">Itse määritellyt avainsanat eli uudelleenkäytettävät toiminnot</td>
+</tr>
+</tbody>
+</table>
+<p>Robot Framework ei vaadi ohjelmointikielen syntaksia. Sisennykset ja välilyönnit ovat merkityksellisiä, mutta aaltosulkeita, puolipisteitä tai tyyppimäärittelyjä ei tarvita. Tämä on sekä vahvuus että heikkous: testi on helppo lukea, mutta monimutkainen logiikka kannattaa silti kirjoittaa Python-kirjastoon.</p>
+<hr />
+<h2 id="3-avainsanapohjainen-ajattelu">3. Avainsanapohjainen ajattelu</h2>
+<p>Avainsana (<em>Keyword</em>) on nimetty toiminto. Sillä voi olla argumentteja, ja se voi palauttaa arvon. Avainsanoja on kolmea tasoa.</p>
+<p><strong>Kirjaston avainsanat</strong> tulevat valmiista kirjastosta. Esimerkiksi Browser-kirjasto tarjoaa avainsanan <code>Click</code>, joka klikkaa elementtiä.</p>
+<p><strong>Resurssitiedoston avainsanat</strong> ovat projektin omia yleiskäyttöisiä toimintoja, kuten <code>Avaa kurssikirjasto</code>. Ne kirjoitetaan <code>*** Keywords ***</code> -osioon ja niitä voi käyttää useassa testitiedostossa.</p>
+<p><strong>Testitapauksen avainsanat</strong> ovat yksittäisen testin askeleita. Ne kertovat lukijalle, mitä testi tekee, eivät miten se tehdään teknisesti.</p>
+<p>Hyvä avainsana nimeää liiketoiminnan toiminnon, ei teknistä yksityiskohtaa. Vertaa kahta vaihtoehtoa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Huono avainsana</th>
+<th style="text-align: left;">Hyvä avainsana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Klikkaa div:n kolmatta linkkiä</code></td>
+<td style="text-align: left;"><code>Avaa kurssi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Odota 2000 ms</code></td>
+<td style="text-align: left;"><code>Odota että kurssi latautuu</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Syötä input-kenttään arvo</code></td>
+<td style="text-align: left;"><code>Kirjaudu sisään</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kun avainsanat on nimetty käyttäjän kielellä, testi toimii dokumentaationa. Uusi kehittäjä voi lukea testin ja ymmärtää, mitä sovelluksen pitää tehdä, vaikka ei tuntisi selainautomaation tekniikkaa.</p>
+<hr />
+<h2 id="4-asennus-ja-projektin-rakenne">4. Asennus ja projektin rakenne</h2>
+<p>Robot Framework asennetaan Python-ympäristöön. Selaintestaukseen tarvitaan erillinen kirjasto. Tässä luvussa käytämme <strong>Browser</strong>-kirjastoa, koska se perustuu Playwrightiin ja tukee samoja nykyaikaisia locatoreita kuin edellisen luvun testit.</p>
+<p>Asennus virtuaaliympäristöön:</p>
+<pre><code>pip install robotframework robotframework-browser
+rfbrowser init
+</code></pre>
+<p>Ensimmäinen komento asentaa ajajan ja Browser-kirjaston. Toinen komento lataa kirjaston tarvitsemat selainajurit. <code>rfbrowser init</code> tarvitsee Node-ympäristön, koska Browser-kirjasto käyttää Playwrightia taustalla.</p>
+<p>Testikansio kannattaa pitää erillään sovelluksen koodista. Tässä projektissa luonteva paikka on sovellusrepositorion juuressa:</p>
+<pre><code>robot-tests/
+  resources/
+    common.resource        # Yhteiset avainsanat ja muuttujat
+    course.resource        # Kurssiin liittyvät avainsanat
+  tests/
+    library.robot          # TC-01
+    course.robot           # TC-02 ja TC-03
+    lesson.robot           # TC-04 ja TC-05
+    preferences.robot      # TC-06 ja TC-07
+  results/                 # Raportit (ei versionhallintaan)
+</code></pre>
+<p>Nimeäminen noudattaa samaa logiikkaa kuin Playwright-testeissä: tiedosto kertoo aiheen, ei testitapauksen numeroa. Jokaisen testin nimi alkaa tunnisteella, esimerkiksi <code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen</code>.</p>
+<hr />
+<h2 id="5-ensimmainen-testi">5. Ensimmäinen testi</h2>
+<p>Alla on pienin mahdollinen selaintesti. Se avaa kurssikirjaston ja tarkistaa, että otsikko ja kurssikortti näkyvät.</p>
+<pre><code>*** Settings ***
+Library    Browser
+
+Suite Setup       New Browser    chromium    headless=True
+Test Setup        New Page    ${BASE_URL}
+Test Teardown     Close Page
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>Rivi kerrallaan:</p>
+<ol>
+<li><code>Library Browser</code> ottaa Browser-kirjaston käyttöön.</li>
+<li><code>Suite Setup</code> käynnistää selaimen kerran koko testisarjalle.</li>
+<li><code>Test Setup</code> avaa jokaiselle testille uuden sivun. Tämä eristää testit toisistaan.</li>
+<li><code>Test Teardown</code> sulkee sivun testin jälkeen, vaikka testi epäonnistuisi.</li>
+<li><code>Get By Role</code> hakee elementin roolin ja saavutettavan nimen perusteella, aivan kuten Playwrightissa.</li>
+<li><code>Wait For Elements State</code> odottaa, että elementti on näkyvissä. Erillistä <code>Sleep</code>-kutsua ei tarvita.</li>
+</ol>
+<p>Huomaa, että <code>Get By Role</code> palauttaa locatorin, joka tallennetaan muuttujaan <code>${heading}</code>. Tämän jälkeen sama locator voidaan antaa toiselle avainsanalle. Muuttujan nimi kirjoitetaan aaltosulkeisiin ja <code>$</code>-merkillä.</p>
+<hr />
+<h2 id="6-avainsanat-kaytannossa">6. Avainsanat käytännössä</h2>
+<p>Robot Frameworkissa on kolme tapaa määritellä avainsanoja. Ymmärrämme ne parhaiten esimerkin kautta.</p>
+<h3 id="kirjaston-avainsana">Kirjaston avainsana</h3>
+<p>Valmis avainsana tulee kirjastosta. <code>Go To</code> navigoi osoitteeseen, <code>Click</code> klikkaa ja <code>Get Text</code> lukee tekstin.</p>
+<pre><code>Click    ${button}
+${text}=    Get Text    ${heading}
+</code></pre>
+<h3 id="kayttajan-avainsana">Käyttäjän avainsana</h3>
+<p>Käyttäjän avainsana kirjoitetaan <code>*** Keywords ***</code> -osioon. Se voi sisältää useita askeleita ja argumentteja.</p>
+<pre><code>*** Keywords ***
+Avaa kurssi
+    [Arguments]    ${course_id}
+    Go To    ${BASE_URL}/courses/${course_id}
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<p>Avainsanaa kutsutaan testissä yhdellä rivillä:</p>
+<pre><code>Avaa kurssi    fast-english-b1-c2
+</code></pre>
+<p>Tämä on avainsanapohjaisuuden ydin: testi kuvaa toiminnon, ja avainsana toteuttaa yksityiskohdat. Kun kurssin avaamisen tapa muuttuu, muutos tehdään yhteen paikkaan.</p>
+<h3 id="setup-ja-teardown-avainsanat">Setup- ja teardown-avainsanat</h3>
+<p>Setup ajetaan ennen testiä ja teardown sen jälkeen. Niillä varmistetaan, että lähtötila on aina sama ja että testi siivoaa jälkensä.</p>
+<pre><code>*** Settings ***
+Test Setup       Nollaa edistyminen
+Test Teardown    Nollaa edistyminen
+</code></pre>
+<p>Tässä <code>Nollaa edistyminen</code> on oma avainsana, joka kutsuu backendin <code>DELETE</code>-reittiä. Seuraavassa luvussa näemme, miten se toteutetaan.</p>
+<hr />
+<h2 id="7-muuttujat-ja-parametrit">7. Muuttujat ja parametrit</h2>
+<p>Muuttujat tekevät testeistä siirrettäviä. Osoitetta, kurssin tunnistetta ja oppitunnin tunnistetta ei pidä kirjoittaa jokaiseen testiin käsin.</p>
+<pre><code>*** Variables ***
+${BASE_URL}       http://localhost:3000
+${API_URL}        http://localhost:8100
+${COURSE_ID}      fast-english-b1-c2
+${LESSON_ID}      01-01
+</code></pre>
+<p>Muuttujia voi yhdistää merkkijonoihin:</p>
+<pre><code>Go To    ${BASE_URL}/courses/${COURSE_ID}
+</code></pre>
+<p>Komentoriviltä muuttujan voi ylikirjoittaa:</p>
+<pre><code>robot --variable BASE_URL:http://localhost:3001 tests/
+</code></pre>
+<p>Tämä on hyödyllistä CI-ympäristössä, jossa osoite voi poiketa paikallisesta. Sama testi toimii sekä kehittäjän koneella että putkessa ilman koodimuutosta.</p>
+<p>Robot Frameworkissa on myös sisäänrakennettuja muuttujia, kuten <code>${TEST NAME}</code>, <code>${OUTPUT DIR}</code> ja <code>${TEMPDIR}</code>. Ne ovat hyödyllisiä raporttien ja tiedostopolkujen käsittelyssä.</p>
+<hr />
+<h2 id="8-resurssitiedostot-ja-uudelleenkaytto">8. Resurssitiedostot ja uudelleenkäyttö</h2>
+<p>Kun sama avainsana tarvitaan useassa testitiedostossa, se kannattaa siirtää <strong>resurssitiedostoon</strong> (<em>Resource File</em>). Resurssitiedosto on <code>.resource</code>-päätteinen tiedosto, jossa on <code>*** Settings ***</code>, <code>*** Variables ***</code> ja <code>*** Keywords ***</code> -osiot, mutta ei testitapauksia.</p>
+<p>Yhteiset asetukset ja avainsanat:</p>
+<pre><code>*** Settings ***
+Library    Browser
+Library    RequestsLibrary
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+${API_URL}     http://localhost:8100
+
+*** Keywords ***
+Avaa kurssikirjasto
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+
+Nollaa edistyminen
+    [Arguments]    ${course_id}    ${lesson_id}
+    ${response}=    DELETE On Session
+    ...    api
+    ...    /api/progress/${course_id}/${lesson_id}
+    ...    expected_status=any
+    Should Be True    ${response.status_code} in [200, 404]
+</code></pre>
+<p>Testitiedostossa luodaan istunto kerran ennen testejä:</p>
+<pre><code>*** Settings ***
+Resource    ../resources/common.resource
+Suite Setup    Create Session    api    ${API_URL}
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>Huomaa <code>...</code>-jatkorivi. Pitkä avainsanakutsu voidaan jakaa usealle riville, kun rivit alkavat kolmella pisteellä. Tämä parantaa luettavuutta erityisesti silloin, kun mukana on paljon argumentteja.</p>
+<hr />
+<h2 id="9-selainautomaatio-browser-kirjastolla">9. Selainautomaatio Browser-kirjastolla</h2>
+<p>Browser-kirjasto tuo Robot Frameworkiin Playwrightin ominaisuudet. Tärkeimmät avainsanat ovat:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Avainsana</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>New Browser</code></td>
+<td style="text-align: left;">Käynnistää selaimen (chromium, firefox, webkit)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>New Page</code></td>
+<td style="text-align: left;">Avaa uuden sivun ja siirtyy osoitteeseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Go To</code></td>
+<td style="text-align: left;">Navigoi osoitteeseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Role</code></td>
+<td style="text-align: left;">Hakee elementin roolin ja nimen perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Text</code></td>
+<td style="text-align: left;">Hakee elementin tekstin perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Label</code></td>
+<td style="text-align: left;">Hakee lomakekentän labelin perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Click</code></td>
+<td style="text-align: left;">Klikkaa elementtiä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Fill Text</code></td>
+<td style="text-align: left;">Kirjoittaa tekstiä kenttään</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get Text</code></td>
+<td style="text-align: left;">Lukee elementin tekstin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Wait For Elements State</code></td>
+<td style="text-align: left;">Odottaa elementin tilaa (visible, hidden, enabled)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Reload</code></td>
+<td style="text-align: left;">Päivittää sivun</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Take Screenshot</code></td>
+<td style="text-align: left;">Tallentaa kuvakaappauksen</td>
+</tr>
+</tbody>
+</table>
+<p>Browser-kirjasto tukee myös Playwrightin selektorimerkintää. Esimerkiksi:</p>
+<pre><code>Wait For Elements State    role=heading[name="Kurssikirjasto"]    visible
+</code></pre>
+<p>Molemmat tavat ovat sallittuja. <code>Get By Role</code> on luettavampi, mutta selektorimerkintä on kätevä silloin, kun locator annetaan suoraan avainsanalle ilman välimuuttujaa.</p>
+<p>Tärkeä ero Playwrightiin verrattuna on se, että Robot Frameworkissa testit ovat dataa, eivät koodia. Siksi monimutkainen logiikka — silmukat, ehtolauseet ja laskenta — kannattaa kirjoittaa Python-kirjastoon tai käyttää Robot Frameworkin omia ohjausrakenteita harkiten. Testin pitäisi pysyä luettavana.</p>
+<hr />
+<h2 id="10-projektin-testitapaukset-robot-frameworkilla">10. Projektin testitapaukset Robot Frameworkilla</h2>
+<p>Seuraavassa on sama sisältö kuin F7-vaiheen Playwright-testeissä, mutta avainsanamuodossa. Tarkoitus ei ole kopioida kaikkea tuotantoon vaan näyttää, miten testitapaus muuttuu toisella työkalulla.</p>
+<h3 id="tc-01-kurssikirjaston-lataus">TC-01 Kurssikirjaston lataus</h3>
+<pre><code>*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<h3 id="tc-02-kurssin-etusivun-yhteenveto">TC-02 Kurssin etusivun yhteenveto</h3>
+<pre><code>TC-02 Kurssin etusivu näyttää moduulit
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Click    ${card}
+    ${modules}=    Get By Role    heading    name=Moduulit
+    Wait For Elements State    ${modules}    visible
+    ${module}=    Get By Role    heading    name=1. Lauseen perusrakenteet ja sanajärjestys
+    Wait For Elements State    ${module}    visible
+</code></pre>
+<h3 id="tc-03-moduuli-ja-sivupalkkinavigaatio">TC-03 Moduuli- ja sivupalkkinavigaatio</h3>
+<pre><code>TC-03 Moduulivälilehti avaa oppitunnin
+    Go To    ${BASE_URL}/courses/${COURSE_ID}
+    ${lesson}=    Get By Role    link    name=Sanajärjestys
+    Click    ${lesson}
+    ${tab}=    Get Element
+    ...    nav[aria-label="Moduulit"] &gt;&gt; role=link[name="1. Lauseen perusrakenteet ja sanajärjestys"]
+    Wait For Elements State    ${tab}    visible
+    ${current}=    Get Attribute    ${tab}    aria-current
+    Should Be Equal    ${current}    page
+</code></pre>
+<p>Huomaa <code>&gt;&gt;</code>-merkintä. Se ketjuttaa kahta selektoria: ensin etsitään navigaatio nimeltä <code>Moduulit</code>, sitten sen sisältä linkki. Tämä on hyödyllistä silloin, kun sama nimi esiintyy useassa paikassa — täsmälleen sama ongelma, joka korjattiin Playwright-testissä.</p>
+<h3 id="tc-04-lohkopohjaisen-sisallon-esitys">TC-04 Lohkopohjaisen sisällön esitys</h3>
+<pre><code>TC-04 Oppitunnin lohkot renderöityvät
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}?lang=en
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+    ${table}=    Get By Role    table
+    Wait For Elements State    ${table}    visible
+    ${callout}=    Get By Text    Key Rule
+    Wait For Elements State    ${callout}    visible
+</code></pre>
+<h3 id="tc-05-suorituksen-kuittaus-ja-pysyvyys">TC-05 Suorituksen kuittaus ja pysyvyys</h3>
+<pre><code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen
+    Nollaa edistyminen    ${COURSE_ID}    ${LESSON_ID}
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}
+    ${mark}=    Get By Role    button    name=Merkitse suoritetuksi
+    Click    ${mark}
+    ${unmark}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark}    visible
+    Reload
+    ${unmark_after}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark_after}    visible
+</code></pre>
+<p>Testin lopuksi edistyminen nollataan uudelleen. Tämä voidaan tehdä <code>Test Teardown</code> -asetuksella, jolloin jokainen testi siivoaa jälkensä riippumatta siitä, onnistuiko se.</p>
+<h3 id="tc-06-kielivalinta">TC-06 Kielivalinta</h3>
+<pre><code>TC-06 Käyttöliittymän kieli vaihtuu
+    Avaa kurssikirjasto
+    ${english}=    Get By Role    button    name=EN
+    Click    ${english}
+    ${heading}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading}    visible
+    Reload
+    ${heading_after}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading_after}    visible
+</code></pre>
+<h3 id="tc-07-vaalea-ja-tumma-tila">TC-07 Vaalea ja tumma tila</h3>
+<pre><code>TC-07 Teema vaihtuu ja säilyy
+    Avaa kurssikirjasto
+    ${before}=    Get Attribute    html    class
+    ${toggle}=    Get By Role    button    name=Vaihda vaalea tai tumma teema
+    Click    ${toggle}
+    ${after}=    Get Attribute    html    class
+    Should Not Be Equal    ${before}    ${after}
+    Reload
+    ${after_reload}=    Get Attribute    html    class
+    Should Be Equal    ${after}    ${after_reload}
+</code></pre>
+<p>Teematesti ei oleta vaaleaa lähtötilaa. Se vertaa luokkaa ennen klikkausta ja sen jälkeen, aivan kuten Playwright-versiossa. Tämä tekee testistä riippumattoman käyttöjärjestelmän teema-asetuksista.</p>
+<h3 id="virhepolut">Virhepolut</h3>
+<pre><code>E2E-08 Olematon kurssi näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/olematon-kurssi
+    ${heading}=    Get By Role    heading    name=Kurssia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+
+E2E-09 Olematon oppitunti näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/99-99
+    ${heading}=    Get By Role    heading    name=Oppituntia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<hr />
+<h2 id="11-raportit-ja-debuggaaminen">11. Raportit ja debuggaaminen</h2>
+<p>Robot Framework tuottaa jokaisesta ajosta kolme tiedostoa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Sisältö</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>output.xml</code></td>
+<td style="text-align: left;">Koneellisesti luettava raakadata jokaisesta avainsanakutsusta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>log.html</code></td>
+<td style="text-align: left;">Yksityiskohtainen loki, jossa näkyy jokainen askel ja sen tulos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>report.html</code></td>
+<td style="text-align: left;">Tiivis yhteenveto: montako testiä meni läpi, montako epäonnistui ja miksi</td>
+</tr>
+</tbody>
+</table>
+<p>Raportit syntyvät <code>--outputdir</code>-asetuksella annettuun kansioon:</p>
+<pre><code>robot --outputdir results tests/
+</code></pre>
+<p>Kun testi epäonnistuu, avaa <code>report.html</code> ja siirry siitä <code>log.html</code>-näkymään. Loki näyttää jokaisen avainsanan, argumentit, keston ja virheilmoituksen. Se on Robot Frameworkin tärkein debug-työkalu.</p>
+<p>Hyödyllisiä komentoja:</p>
+<pre><code>robot --include smoke tests/
+robot --exclude slow tests/
+robot --loglevel DEBUG --outputdir results tests/
+robot --variable BROWSER:firefox tests/
+</code></pre>
+<p>Tags-merkinnöillä voidaan valita ajettavat testit. Esimerkiksi savutestit merkitään <code>[Tags] smoke</code> ja hitaat testit <code>[Tags] slow</code>. CI:ssä ajetaan yleensä ensin savutestit ja vasta niiden jälkeen koko sarja.</p>
+<p>Browser-kirjasto tallentaa epäonnistuneesta testistä kuvakaappauksen ja trace-tiedoston, jos asetukset on määritelty. Ne löytyvät <code>output.xml</code>-tiedoston viittaamista poluista.</p>
+<hr />
+<h2 id="12-ci-putki">12. CI-putki</h2>
+<p>Robot Framework sopii CI-putkeen samalla tavalla kuin <code>pytest</code>. Työnkulku asentaa riippuvuudet, käynnistää palvelimet, ajaa testit ja tallentaa raportit.</p>
+<p>Alla on yksinkertaistettu GitHub Actions -esimerkki. Palvelinten käynnistys on tässä esitetty komentorivillä, koska Robot Framework ei käynnistä niitä automaattisesti kuten Playwrightin <code>webServer</code>.</p>
+<pre><code>name: Robot Framework tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    robot:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - run: pip install -r backend/requirements.txt
+            - run: pip install robotframework robotframework-browser
+            - run: rfbrowser init chromium
+            - run: npm ci
+              working-directory: frontend
+            - name: Käynnistä palvelimet
+              run: |
+                  cd backend
+                  python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  cd ../frontend
+                  NEXT_PUBLIC_API_BASE_URL=http://localhost:8100 npm run dev &amp;
+                  sleep 10
+            - run: robot --outputdir results robot-tests/tests
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: robot-results
+                  path: robot-tests/results/
+</code></pre>
+<p>Huomioita:</p>
+<ol>
+<li><code>sleep 10</code> on yksinkertainen tapa odottaa palvelinten käynnistymistä. Tuotantokelpoisempi ratkaisu on odottaa <code>GET /api/health</code> -reitin vastausta silmukassa.</li>
+<li>Taustaprosessit (<code>&amp;</code>) pitää pysäyttää työn lopussa, muuten CI-ajo voi jäädä roikkumaan.</li>
+<li>Raportit tallennetaan aina, myös epäonnistuneesta ajosta.</li>
+<li>Salaisuudet ja ympäristömuuttujat kuuluvat GitHubin salaisuuksiin, ei työnkulkuun.</li>
+</ol>
+<hr />
+<h2 id="13-playwright-vai-robot-framework">13. Playwright vai Robot Framework?</h2>
+<p>Molemmat työkalut osaavat selainautomaation. Valinta riippuu projektista, tiimistä ja siitä, mitä halutaan optimoida.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Näkökulma</th>
+<th style="text-align: left;">Playwright</th>
+<th style="text-align: left;">Robot Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kieli</td>
+<td style="text-align: left;">TypeScript / JavaScript</td>
+<td style="text-align: left;">Avainsanat + Python</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oppimiskynnys</td>
+<td style="text-align: left;">Kohtalainen, jos JS on tuttu</td>
+<td style="text-align: left;">Matala testaajalle, korkeampi ohjelmoijalle</td>
+</tr>
+<tr>
+<td style="text-align: left;">Selaintuki</td>
+<td style="text-align: left;">Chromium, Firefox, WebKit</td>
+<td style="text-align: left;">Browser-kirjaston kautta samat</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locatorit</td>
+<td style="text-align: left;">Erinomaiset, auto-waiting</td>
+<td style="text-align: left;">Browser-kirjasto tukee samoja</td>
+</tr>
+<tr>
+<td style="text-align: left;">API-testaus</td>
+<td style="text-align: left;"><code>request</code>-konteksti</td>
+<td style="text-align: left;">RequestsLibrary</td>
+</tr>
+<tr>
+<td style="text-align: left;">Raportit</td>
+<td style="text-align: left;">HTML-raportti, trace viewer</td>
+<td style="text-align: left;"><code>log.html</code>, <code>report.html</code>, <code>output.xml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CI-integraatio</td>
+<td style="text-align: left;">Erinomainen</td>
+<td style="text-align: left;">Erinomainen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Työelämän käyttö Suomessa</td>
+<td style="text-align: left;">Kasvava</td>
+<td style="text-align: left;">Erittäin laaja</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parhaimmillaan</td>
+<td style="text-align: left;">Frontend-painotteinen tuotetiimi</td>
+<td style="text-align: left;">Testausorganisaatio, monitasoinen automaatio</td>
+</tr>
+</tbody>
+</table>
+<p>Tähän projektiin Playwright on luonteva valinta, koska frontend on jo TypeScriptiä ja testit asuvat samassa npm-ympäristössä. Robot Framework on erinomainen vaihtoehto silloin, kun testaajat eivät kirjoita ohjelmakoodia tai kun samalla kehyksellä halutaan testata selainta, API:a ja tietokantaa.</p>
+<p>Tärkeintä ei ole työkalun nimi vaan testien laatu: selkeät nimet, vakaa testidata, hyvät locatorit ja nopea palaute. Työkalu on vaihdettavissa, testausajattelu ei.</p>
+<hr />
+<h2 id="14-yhteenveto">14. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>Robot Framework on Python-pohjainen testiautomaatiokehys, joka perustuu avainsanoihin.</li>
+<li>Avainsana on nimetty toiminto, joka voi tulla kirjastosta tai olla itse määritelty.</li>
+<li>Testitiedosto koostuu <code>Settings</code>-, <code>Variables</code>-, <code>Test Cases</code>- ja <code>Keywords</code>-osioista.</li>
+<li>Browser-kirjasto tuo Playwrightin selainautomaation Robot Frameworkiin.</li>
+<li>Resurssitiedostot mahdollistavat avainsanojen ja muuttujien uudelleenkäytön.</li>
+<li>Muuttujat ja komentorivin <code>--variable</code>-asetukset tekevät testeistä siirrettäviä.</li>
+<li><code>log.html</code> ja <code>report.html</code> ovat tärkeimmät debug- ja raportointityökalut.</li>
+<li>CI-putki voi ajaa Robot Framework -testit samalla tavalla kuin muutkin testit.</li>
+<li>Playwright ja Robot Framework eivät sulje toisiaan pois; valinta tehdään projektin tarpeiden mukaan.</li>
+</ol>
+<hr />
+<h2 id="15-kertauskysymykset-ja-mallivastaukset">15. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-mita-avainsanapohjainen-testaus-tarkoittaa">Kysymys 1: Mitä avainsanapohjainen testaus tarkoittaa?</h3>
+<p><strong>Mallivastaus:</strong> Siinä testi kirjoitetaan nimettyinä toimintoina eikä teknisinä funktiokutsuina. Esimerkiksi <code>Avaa kurssi</code> on avainsana, jonka sisällä voi olla useita selainkomentoja. Testi kuvaa, mitä tehdään, ja avainsana toteuttaa, miten se tehdään. Tämä tekee testeistä luettavia myös henkilöille, jotka eivät osaa ohjelmoida.</p>
+<h3 id="kysymys-2-mita-eroa-on-kirjaston-avainsanalla-ja-kayttajan-avainsanalla">Kysymys 2: Mitä eroa on kirjaston avainsanalla ja käyttäjän avainsanalla?</h3>
+<p><strong>Mallivastaus:</strong> Kirjaston avainsana tulee valmiista kirjastosta, esimerkiksi Browser-kirjaston <code>Click</code>. Käyttäjän avainsana määritellään itse <code>*** Keywords ***</code> -osiossa, ja se voi koota useita kirjaston avainsanoja yhdeksi liiketoimintatason toiminnoksi. Käyttäjän avainsana parantaa luettavuutta ja vähentää toistoa.</p>
+<h3 id="kysymys-3-mita-suite-setup-ja-test-setup-tekevat">Kysymys 3: Mitä <code>Suite Setup</code> ja <code>Test Setup</code> tekevät?</h3>
+<p><strong>Mallivastaus:</strong> <code>Suite Setup</code> ajetaan kerran ennen koko testisarjaa, esimerkiksi selaimen käynnistämiseen. <code>Test Setup</code> ajetaan ennen jokaista testiä, esimerkiksi uuden sivun avaamiseen tai lähtötilan nollaamiseen. Vastaavasti <code>Suite Teardown</code> ja <code>Test Teardown</code> ajetaan lopuksi. Näin varmistetaan, että jokainen testi alkaa tunnetusta tilasta.</p>
+<h3 id="kysymys-4-miksi-testidata-pitaa-nollata-myos-robot-frameworkissa">Kysymys 4: Miksi testidata pitää nollata myös Robot Frameworkissa?</h3>
+<p><strong>Mallivastaus:</strong> Koska testit muuttavat sovelluksen tilaa. Jos edistymismerkintä jää edellisestä ajosta, seuraava testi voi alkaa eri tilasta ja antaa väärän tuloksen. Nollaus voidaan tehdä <code>Test Setup</code>- tai <code>Test Teardown</code>-avainsanalla, joka kutsuu backendin <code>DELETE</code>-reittiä. Sama periaate oli käytössä Playwright-testeissä.</p>
+<h3 id="kysymys-5-miten-robot-frameworkissa-odotetaan-elementin-ilmestymista">Kysymys 5: Miten Robot Frameworkissa odotetaan elementin ilmestymistä?</h3>
+<p><strong>Mallivastaus:</strong> Käytetään <code>Wait For Elements State</code> -avainsanaa, joka odottaa annettua tilaa, esimerkiksi <code>visible</code>. Se odottaa automaattisesti, kunnes ehto täyttyy tai aikakatkaisu umpeutuu. Erillistä <code>Sleep</code>-kutsua ei pidä käyttää, koska se hidastaa testiä ja tekee siitä epävarman.</p>
+<h3 id="kysymys-6-mita-loghtml-ja-reporthtml-sisaltavat">Kysymys 6: Mitä <code>log.html</code> ja <code>report.html</code> sisältävät?</h3>
+<p><strong>Mallivastaus:</strong> <code>report.html</code> on tiivis yhteenveto testiajosta: montako testiä meni läpi, montako epäonnistui ja mikä oli kokonaiskesto. <code>log.html</code> on yksityiskohtainen loki, joka näyttää jokaisen avainsanakutsun, argumentit, keston ja virheilmoituksen. Debuggauksessa aloitetaan yleensä reportista ja siirrytään sieltä logiin.</p>
+<h3 id="kysymys-7-miksi-resurssitiedosto-kannattaa-ottaa-kayttoon">Kysymys 7: Miksi resurssitiedosto kannattaa ottaa käyttöön?</h3>
+<p><strong>Mallivastaus:</strong> Koska se poistaa toistoa. Kun yhteinen avainsana, kuten <code>Avaa kurssikirjasto</code>, on yhdessä paikassa, sen muuttaminen ei vaadi jokaisen testitiedoston muokkaamista. Resurssitiedosto toimii myös dokumentaationa projektin testikielestä: siitä näkee, mitä avainsanoja tiimi käyttää.</p>
+<h3 id="kysymys-8-mita-eroa-on-get-by-role-ja-get-by-text-avainsanoilla">Kysymys 8: Mitä eroa on <code>Get By Role</code>- ja <code>Get By Text</code> -avainsanoilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>Get By Role</code> hakee elementin saavutettavuusroolin ja nimen perusteella, esimerkiksi painikkeen nimeltä <code>Seuraava</code>. Se on vakaa ja kertoo samalla elementin semanttisen merkityksen. <code>Get By Text</code> hakee elementin näkyvän tekstin perusteella, mikä on kätevää staattiselle sisällölle mutta hauraampaa, koska teksti voi muuttua käännöksen tai muotoilun myötä.</p>
+<h3 id="kysymys-9-miksi-robot-framework-sopii-erityisen-hyvin-testausorganisaatioon">Kysymys 9: Miksi Robot Framework sopii erityisen hyvin testausorganisaatioon?</h3>
+<p><strong>Mallivastaus:</strong> Koska testit ovat avainsanoja ja dataa, eivät ohjelmakoodia. Testaaja voi kirjoittaa ja ylläpitää testejä ilman syvällistä JavaScript- tai Python-osaamista. Samalla kehys tukee monia testitasoja ja tuottaa valmiit raportit. Suomessa Robot Framework on laajasti käytössä, joten osaamiselle on suoraa kysyntää.</p>
+<h3 id="kysymys-10-miksi-tassa-projektissa-paadyttiin-playwrightiin-eika-robot-frameworkiin">Kysymys 10: Miksi tässä projektissa päädyttiin Playwrightiin eikä Robot Frameworkiin?</h3>
+<p><strong>Mallivastaus:</strong> Koska frontend on TypeScriptiä ja testit haluttiin samaan Node-ympäristöön kuin sovellus. Playwrightin <code>webServer</code> käynnistää palvelimet automaattisesti, trace viewer antaa tarkan debug-näkymän ja testit ovat versiohallinnassa samassa repossa frontendin kanssa. Robot Framework on edelleen hyvä vaihtoehto, mutta tässä projektissa Playwright oli yksinkertaisin valinta.</p>
+<h3 id="kysymys-11-mita-riskeja-avainsanapohjaiseen-testaukseen-liittyy">Kysymys 11: Mitä riskejä avainsanapohjaiseen testaukseen liittyy?</h3>
+<p><strong>Mallivastaus:</strong> Jos avainsanoja tehdään liikaa ja liian pienistä asioista, testikielestä tulee vaikealukuinen ja ylläpidettävä. Toinen riski on piilottaa monimutkainen logiikka avainsanojen sisään, jolloin vian paikantaminen vaikeutuu. Siksi avainsanojen pitää kuvata liiketoiminnan toimintoja, ei yksittäisiä klikkauksia, ja monimutkainen logiikka kannattaa pitää Python-kirjastossa.</p>
+<h3 id="kysymys-12-mita-seuraavaksi-kannattaa-opiskella-testiautomaatiosta">Kysymys 12: Mitä seuraavaksi kannattaa opiskella testiautomaatiosta?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa syventää API-testautta (Postman ja RequestsLibrary), CI/CD-putkien rakentamista sekä testidatan hallintaa. Lisäksi kannattaa opiskella visuaalista regressiotestausta ja suorituskykytestausta, koska ne täydentävät toiminnallista E2E-testautta. Tärkeintä on ymmärtää, että testaus on jatkuva prosessi, ei yksittäinen työkalu.</p>
+<hr />
+<h2 id="16-seuraava-askel">16. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi kaksi erilaista tapaa automatisoida selaintestaus: Playwrightin koodipohjaisen mallin ja Robot Frameworkin avainsanapohjaisen mallin. Molemmat perustuvat samoihin periaatteisiin: vakaisiin locatoreihin, eristettyyn testidataan ja automaattiseen odottamiseen.</p>
+<p>Seuraavaksi siirrymme kohti julkaisua ja CI/CD-putken viimeistelyä. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../04-toteutussuunnitelma-f7/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 4.3b Toteutussuunnitelma (F7)">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            4.3b Toteutussuunnitelma (F7)
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../05-cicd-putket-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 4.5 GitHub Actions &amp; GitLab CI/CD">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            4.5 GitHub Actions & GitLab CI/CD
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

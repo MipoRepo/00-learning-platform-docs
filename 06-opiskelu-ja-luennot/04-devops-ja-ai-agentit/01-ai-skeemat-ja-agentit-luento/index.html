@@ -1,0 +1,2885 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/">
+      
+      
+        <link rel="prev" href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/">
+      
+      
+        <link rel="next" href="../02-postman-api-testaus-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>4.1 AI-skeemat & agentit - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-41-ai-skeemat-agentit-kurssisisallon-tuotannossa" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.1 AI-skeemat & agentit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-mihin-ai-agenttia-tarvitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Mihin AI-agenttia tarvitaan?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mita-kielimalli-osaa-ja-mita-se-ei-osaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Mitä kielimalli osaa ja mitä se ei osaa?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kurssisisallon-skeema" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Kurssisisällön skeema
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-promptin-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Promptin rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rakenteellinen-ulostulo-ja-json-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rakenteellinen ulostulo ja JSON-tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validointisilmukka" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validointisilmukka
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-mika-tekee-tyokalusta-agentin" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Mikä tekee työkalusta agentin?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-generaattoriputki-talle-projektille" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Generaattoriputki tälle projektille
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-esimerkki-validointi-pythonilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Esimerkki: validointi Pythonilla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kaannosten-generointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Käännösten generointi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-laadunvarmistus-kone-ja-ihminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Laadunvarmistus: kone ja ihminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tietoturva-tekijanoikeudet-ja-kustannukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Tietoturva, tekijänoikeudet ja kustannukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Yhteenveto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-pelkka-kielimalli-ei-riita-kurssisisallon-tuotantoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi pelkkä kielimalli ei riitä kurssisisällön tuotantoon?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-eroa-on-syntaktisella-ja-semanttisella-validoinnilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä eroa on syntaktisella ja semanttisella validoinnilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-promptti-kannattaa-pitaa-versiohallinnassa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi promptti kannattaa pitää versiohallinnassa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-rakenteellinen-ulostulo-tarkoittaa-ja-mita-se-ei-takaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä rakenteellinen ulostulo tarkoittaa ja mitä se ei takaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miksi-validointisilmukassa-pitaa-olla-rajallinen-maara-yrityksia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miksi validointisilmukassa pitää olla rajallinen määrä yrityksiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mika-ero-on-agentilla-ja-kiintealla-putkella" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mikä ero on agentilla ja kiinteällä putkella?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-kaannos-pitaa-tehda-hyvaksytysta-lahteesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi käännös pitää tehdä hyväksytystä lähteestä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-automaattiset-portit-tarkistavat-ja-mita-ihmiselle-jaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä automaattiset portit tarkistavat ja mitä ihmiselle jää?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miten-prompt-injection-voidaan-estaa-agenttityokalussa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miten prompt injection voidaan estää agenttityökalussa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miksi-ai-ei-ole-taman-sovelluksen-ajonaikainen-riippuvuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miksi AI ei ole tämän sovelluksen ajonaikainen riippuvuus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-mita-riskeja-ai-generoituun-sisaltoon-liittyy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Mitä riskejä AI-generoituun sisältöön liittyy?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-mita-seuraavaksi-kannattaa-tehda-ai-sisaltoputkelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Mitä seuraavaksi kannattaa tehdä AI-sisältöputkelle?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-mihin-ai-agenttia-tarvitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Mihin AI-agenttia tarvitaan?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mita-kielimalli-osaa-ja-mita-se-ei-osaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Mitä kielimalli osaa ja mitä se ei osaa?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kurssisisallon-skeema" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Kurssisisällön skeema
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-promptin-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Promptin rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rakenteellinen-ulostulo-ja-json-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rakenteellinen ulostulo ja JSON-tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validointisilmukka" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validointisilmukka
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-mika-tekee-tyokalusta-agentin" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Mikä tekee työkalusta agentin?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-generaattoriputki-talle-projektille" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Generaattoriputki tälle projektille
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-esimerkki-validointi-pythonilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Esimerkki: validointi Pythonilla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kaannosten-generointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Käännösten generointi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-laadunvarmistus-kone-ja-ihminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Laadunvarmistus: kone ja ihminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tietoturva-tekijanoikeudet-ja-kustannukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Tietoturva, tekijänoikeudet ja kustannukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Yhteenveto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-pelkka-kielimalli-ei-riita-kurssisisallon-tuotantoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi pelkkä kielimalli ei riitä kurssisisällön tuotantoon?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mita-eroa-on-syntaktisella-ja-semanttisella-validoinnilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mitä eroa on syntaktisella ja semanttisella validoinnilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-promptti-kannattaa-pitaa-versiohallinnassa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi promptti kannattaa pitää versiohallinnassa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-rakenteellinen-ulostulo-tarkoittaa-ja-mita-se-ei-takaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä rakenteellinen ulostulo tarkoittaa ja mitä se ei takaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miksi-validointisilmukassa-pitaa-olla-rajallinen-maara-yrityksia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miksi validointisilmukassa pitää olla rajallinen määrä yrityksiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mika-ero-on-agentilla-ja-kiintealla-putkella" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mikä ero on agentilla ja kiinteällä putkella?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-kaannos-pitaa-tehda-hyvaksytysta-lahteesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi käännös pitää tehdä hyväksytystä lähteestä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-automaattiset-portit-tarkistavat-ja-mita-ihmiselle-jaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä automaattiset portit tarkistavat ja mitä ihmiselle jää?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-miten-prompt-injection-voidaan-estaa-agenttityokalussa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Miten prompt injection voidaan estää agenttityökalussa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-miksi-ai-ei-ole-taman-sovelluksen-ajonaikainen-riippuvuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Miksi AI ei ole tämän sovelluksen ajonaikainen riippuvuus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-mita-riskeja-ai-generoituun-sisaltoon-liittyy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Mitä riskejä AI-generoituun sisältöön liittyy?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-mita-seuraavaksi-kannattaa-tehda-ai-sisaltoputkelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Mitä seuraavaksi kannattaa tehdä AI-sisältöputkelle?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-41-ai-skeemat-agentit-kurssisisallon-tuotannossa">Luento 4.1: AI-skeemat &amp; agentit kurssisisällön tuotannossa</h1>
+<ul>
+<li><strong>Moduuli:</strong> 4. DevOps, testiautomaatio ja AI</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssipakettien <code>content-modules/</code> tuottaminen ja kääntäminen: <code>course.json</code>, kielikohtaiset oppituntitiedostot, lohkorakenne ja Pydantic-validointi. AI ei ole sovelluksen ajonaikainen riippuvuus, vaan sisältötehtaan työkalu.</li>
+<li><strong>Edellytys:</strong> Luennot 1.2 (JSON &amp; REST API), 2.1 (FastAPI &amp; Pydantic) ja 2.2 (skeemojen validointi). Lisäksi on hyvä tuntea Git-työnkulku luvusta 1.1.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-mihin-ai-agenttia-tarvitaan">1. Johdanto: Mihin AI-agenttia tarvitaan?</h2>
+<p>Oppimisalustan arkkitehtuuri erottaa kaksi asiaa: <strong>sovellusmoottorin</strong> ja <strong>sisällön</strong>. Moottori osaa renderöidä otsikoita, kappaleita, taulukoita ja vinkkilaatikoita, laskea edistymistä ja tallentaa tilan. Sisältö puolestaan tulee <code>content-modules/</code>-kansiosta JSON-tiedostoina.</p>
+<p>Sisällön tuottaminen on hidasta käsityötä. Yksi kurssi voi sisältää kymmeniä oppitunteja kahdella kielellä. Jokainen oppitunti pitää kirjoittaa, jäsentää lohkoiksi, kääntää ja tarkistaa. Tässä työssä <strong>suuri kielimalli</strong> (<em>Large Language Model, LLM</em>) voi auttaa merkittävästi: se osaa tuottaa tekstiä, ehdottaa taulukoita, tiivistää ja kääntää.</p>
+<p>Pelkkä chat-ikkunassa kirjoitettu pyyntö ei kuitenkaan riitä. Jos malli tuottaa vapaamuotoista tekstiä, jokainen tiedosto pitää siivota käsin. Jos malli keksii kenttiä, joita skeema ei tunne, sovellus ei osaa lukea tiedostoa. Siksi tarvitaan <strong>skeema</strong>, <strong>validointi</strong> ja <strong>agentti</strong>, joka osaa toimia näiden rajojen sisällä.</p>
+<p>Tässä luennossa rakennamme ajatusmallin siitä, miten AI-agentti tuottaa kurssisisältöä turvallisesti: ihminen määrittelee rakenteen ja hyväksyy lopputuloksen, kone hoitaa toistotyön ja tarkistaa muodon. Tavoite ei ole korvata opettajaa vaan poistaa tylsä osa työstä.</p>
+<hr />
+<h2 id="2-mita-kielimalli-osaa-ja-mita-se-ei-osaa">2. Mitä kielimalli osaa ja mitä se ei osaa?</h2>
+<p>Kielimalli ennustaa seuraavaa tokenia eli tekstinpätkää. Se on erittäin hyvä tuottamaan sujuvaa tekstiä, muotoilemaan taulukoita ja kääntämään. Se ei kuitenkaan ole tietokanta, laskin eikä totuuden lähde.</p>
+<p>Tämä johtaa kolmeen tärkeään seuraukseen.</p>
+<p><strong>Malli voi hallusinoida</strong> (<em>hallucinate</em>). Se voi keksiä lähteen, tilaston tai kielioppisäännön, joka kuulostaa uskottavalta mutta on väärä. Siksi sisältö pitää tarkistaa, erityisesti faktaväitteet.</p>
+<p><strong>Malli ei ole deterministinen.</strong> Sama pyyntö voi tuottaa eri vastauksen eri kerroilla. Tämä on hyvä luovassa työssä mutta huono testauksessa. Siksi rakennetta ei saa jättää mallin vastuulle, vaan se pakotetaan skeemalla.</p>
+<p><strong>Malli ei tunne projektin sääntöjä.</strong> Se ei tiedä, että <code>lesson_id</code> on muotoa <code>01-01</code>, että <code>files</code>-kenttä osoittaa kieliversioihin tai että lohkon <code>type</code> saa olla vain tiettyjä arvoja. Nämä säännöt pitää kertoa promptissa ja tarkistaa koodilla.</p>
+<p>Hyvä työnjako on seuraava: malli hoitaa kielen ja ideoinnin, koodi hoitaa rakenteen ja validoinnin, ihminen hoitaa hyväksymisen.</p>
+<hr />
+<h2 id="3-kurssisisallon-skeema">3. Kurssisisällön skeema</h2>
+<p>Ennen kuin pyydämme mallilta mitään, meidän pitää tietää, miltä valmis tiedosto näyttää. Kurssipaketti koostuu kahdesta tasosta.</p>
+<p><strong>Kurssin manifesti</strong> <code>course.json</code> kertoo kurssin metatiedot, moduulit ja oppituntien viitteet:</p>
+<pre><code>{
+  "course_id": "fast-english-b1-c2",
+  "available_languages": ["fi", "en"],
+  "default_language": "fi",
+  "titles": {
+    "fi": "Fast English (B1 → C2)",
+    "en": "Fast English (B1 → C2)"
+  },
+  "descriptions": {
+    "fi": "Kattava englannin teho-ohjelma.",
+    "en": "A comprehensive English program."
+  },
+  "estimated_hours": 36,
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "1. Lauseen perusrakenteet ja sanajärjestys",
+        "en": "1. Core Sentence Structures &amp; Word Order"
+      },
+      "lessons": [
+        {
+          "lesson_id": "01-01",
+          "order": 1,
+          "titles": {
+            "fi": "1.1 Sanajärjestys (SVOMPT)",
+            "en": "1.1 Word Order (SVOMPT)"
+          },
+          "files": {
+            "fi": "fi/01-perusrakenteet/01-01-sanajarjestys.json",
+            "en": "en/01-basic-structures/01-01-word-order.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p><strong>Oppituntitiedosto</strong> sisältää varsinaisen sisällön lohkoina:</p>
+<pre><code>{
+  "lesson_id": "01-01",
+  "language": "fi",
+  "title": "1.1 Sanajärjestys (SVOMPT)",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Englannin perussanajärjestys",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Englannissa peruslauseen sanajärjestys on yleensä subjekti + verbi + objekti."
+    }
+  ]
+}
+</code></pre>
+<p>Skeema määrittelee sallitut kentät ja tyypit. Projektissa se on kirjoitettu Pydantic-malleina tiedostoon <code>backend/schemas.py</code>. Pydantic ei ole pelkkä dokumentaatio: se validoi JSONin ja hylkää virheellisen rakenteen.</p>
+<p>Skeeman voi johtaa myös JSON Schemaksi:</p>
+<pre><code>from schemas import LessonDetail
+
+schema = LessonDetail.model_json_schema()
+</code></pre>
+<p>Tätä skeemaa voidaan näyttää mallille tai työkalulle, joka tukee rakenteellista ulostuloa (<em>Structured Outputs</em>). Tällöin malli ei saa vapaasti keksiä kenttiä, vaan sen vastaus pakotetaan skeeman muotoon.</p>
+<hr />
+<h2 id="4-promptin-rakenne">4. Promptin rakenne</h2>
+<p>Hyvä promptti ei ole taikaloitsu vaan jäsennelty tehtäväkuvaus. Se kannattaa jakaa viiteen osaan.</p>
+<p><strong>Rooli ja tavoite.</strong> Kerro, mikä malli on ja mitä siltä halutaan. Esimerkiksi: "Olet kieltenopetuksen sisältösuunnittelija. Tuota yksi oppitunti JSON-muodossa."</p>
+<p><strong>Konteksti.</strong> Kerro kohdeyleisö, taso, kieli ja kurssin tyyli. "Oppijat ovat B1-tasolla, kurssi on suomeksi ja esimerkkilauseet ovat englanniksi."</p>
+<p><strong>Rakenne.</strong> Anna skeema tai esimerkki valmiista tiedostosta. Malli jäljittelee mielellään annettua muotoa.</p>
+<p><strong>Rajoitteet.</strong> Kerro, mitä ei saa tehdä. "Älä lisää kenttiä, joita skeemassa ei ole. Älä käytä HTML:ää. Älä keksi lähteitä."</p>
+<p><strong>Laatukriteerit.</strong> Kerro, milloin vastaus on hyvä. "Jokaisessa taulukossa on otsikot ja vähintään kaksi riviä. Vinkkilaatikko sisältää yhden konkreettisen säännön."</p>
+<p>Esimerkki järjestelmäviestistä:</p>
+<pre><code>Olet kieltenopetuksen sisältösuunnittelija.
+Tuotat oppimateriaalia JSON-muodossa annetun skeeman mukaisesti.
+Et koskaan lisää kenttiä, joita skeemassa ei ole.
+Et keksi lähteitä etkä tilastoja.
+Vastaa vain JSONilla, ilman selittävää tekstiä.
+</code></pre>
+<p>Käytännössä promptti kannattaa pitää versiohallinnassa. Kun sisältöä tuotetaan uudelleen, sama promptti tuottaa samankaltaisen tuloksen. Promptin muutos on silloin dokumentoitu muutos, ei muistinvarainen kokeilu.</p>
+<hr />
+<h2 id="5-rakenteellinen-ulostulo-ja-json-tila">5. Rakenteellinen ulostulo ja JSON-tila</h2>
+<p>Kielimallit voivat tuottaa JSONia kahdella tavalla. Ensimmäinen on <strong>vapaa muoto</strong>: pyydät JSONia ja toivot parasta. Toinen on <strong>rakenteellinen ulostulo</strong>: annat skeeman, ja malli tai sen rajapinta pakottaa vastauksen skeeman mukaiseksi.</p>
+<p>Rakenteellinen ulostulo on selvästi luotettavampi. Se ei kuitenkaan poista validointia. Rajapinta voi taata, että JSON on syntaktisesti kelvollista ja kentät ovat oikeaa tyyppiä, mutta se ei takaa, että sisältö on hyvää tai että liiketoimintasäännöt täyttyvät.</p>
+<p>Siksi tarvitaan kaksi porttia:</p>
+<ol>
+<li><strong>Syntaktinen portti:</strong> onko vastaus kelvollista JSONia?</li>
+<li><strong>Semanttinen portti:</strong> läpäiseekö se Pydantic-validoinnin ja projektin omat säännöt?</li>
+</ol>
+<p>Esimerkki semanttisesta säännöstä: <code>lesson_id</code>-kentän pitää vastata manifestin viitettä ja <code>language</code>-kentän pitää olla yksi kurssin kielistä. Pydantic tarkistaa tyypit, mutta nämä ristiriidat vaativat omaa koodia.</p>
+<hr />
+<h2 id="6-validointisilmukka">6. Validointisilmukka</h2>
+<p>Pelkkä "generoi ja tallenna" on huono malli. Parempi on <strong>validointisilmukka</strong> (<em>Validation Loop</em>): generoi, tarkista, korjaa ja tarkista uudelleen. Vasta hyväksytty tulos kirjoitetaan levylle.</p>
+<pre class="mermaid"><code>graph TD
+    A["Prompt + skeema"] --&gt; B["Malli generoi JSONin"]
+    B --&gt; C{"Onko JSON kelvollinen?"}
+    C --&gt;|"Ei"| D["Palauta virhe mallille"]
+    D --&gt; B
+    C --&gt;|"Kyllä"| E{"Läpäiseekö Pydantic-validoinnin?"}
+    E --&gt;|"Ei"| D
+    E --&gt;|"Kyllä"| F{"Läpäiseekö projektin säännöt?"}
+    F --&gt;|"Ei"| D
+    F --&gt;|"Kyllä"| G["Tallenna luonnos"]
+    G --&gt; H["Ihmisen tarkistus"]</code></pre>
+<p>Silmukalla on kolme tärkeää ominaisuutta.</p>
+<p><strong>Rajallinen määrä yrityksiä.</strong> Älä anna silmukan pyöriä ikuisesti. Esimerkiksi kolme yritystä riittää; sen jälkeen tehtävä merkitään epäonnistuneeksi ja ihminen katsoo sen.</p>
+<p><strong>Virheilmoitus mukana.</strong> Kun palautat virheen mallille, kerro täsmällisesti, mikä kenttä ja mikä sääntö rikkoutui. "Kenttä <code>blocks[2].level</code> puuttuu" on paljon hyödyllisempi kuin "JSON oli väärin".</p>
+<p><strong>Ei suoraa kirjoitusta tuotantoon.</strong> Malli kirjoittaa luonnoksen (<code>drafts/</code>), ei lopullista kurssihakemistoa. Ihminen hyväksyy ja siirtää tiedoston <code>content-modules/</code>-kansioon.</p>
+<hr />
+<h2 id="7-mika-tekee-tyokalusta-agentin">7. Mikä tekee työkalusta agentin?</h2>
+<p>Termi <strong>agentti</strong> on muodikas, mutta sillä on melko tarkka merkitys. Agentti on järjestelmä, joka voi havainnoida ympäristöä, tehdä päätöksiä ja käyttää työkaluja tavoitteen saavuttamiseksi. Pelkkä kielimalli ei ole agentti, koska se ei voi toimia itsenäisesti.</p>
+<p>Agentilla on tyypillisesti neljä osaa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa</th>
+<th style="text-align: left;">Tehtävä</th>
+<th style="text-align: left;">Esimerkki tässä projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tavoite</td>
+<td style="text-align: left;">Mitä pitää saada aikaan</td>
+<td style="text-align: left;">"Tuota oppitunti 01-02 molemmilla kielillä"</td>
+</tr>
+<tr>
+<td style="text-align: left;">Työkalut</td>
+<td style="text-align: left;">Mitä agentti voi tehdä</td>
+<td style="text-align: left;">Lue skeema, validoi JSON, kirjoita luonnos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Muisti</td>
+<td style="text-align: left;">Mitä se muistaa</td>
+<td style="text-align: left;">Aiemmat virheet, hyväksytyt esimerkit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Päätöksenteko</td>
+<td style="text-align: left;">Miten se valitsee seuraavan askeleen</td>
+<td style="text-align: left;">"Validoi ensin, korjaa sitten"</td>
+</tr>
+</tbody>
+</table>
+<p>Tässä projektissa agentti ei tarvitse olla monimutkainen. Yksinkertaisin hyödyllinen agentti on <strong>putki</strong>, jossa on kiinteät vaiheet: lue manifesti, generoi oppitunti, validoi, korjaa, tallenna luonnos. Tämä on itse asiassa luotettavampi kuin avoin agentti, joka päättää itse, mitä tekee seuraavaksi.</p>
+<p>Avoin agentti sopii tutkimiseen ja epäselviin tehtäviin. Kiinteä putki sopii tuotantoon, koska se on ennustettava, testattava ja halpa ajaa.</p>
+<hr />
+<h2 id="8-generaattoriputki-talle-projektille">8. Generaattoriputki tälle projektille</h2>
+<p>Alla on ehdotettu putki, joka tuottaa yhden oppitunnin molemmilla kielillä. Se ei ole vielä osa sovelluksen ajonaikaista koodia, vaan erillinen sisältötyökalu.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant H as "Ihminen"
+    participant O as "Orkestraattori"
+    participant M as "Kielimalli"
+    participant V as "Validaattori"
+    participant F as "Tiedostot"
+
+    H-&gt;&gt;O: "Tuota oppitunti 01-02"
+    O-&gt;&gt;F: "Lue course.json ja skeema"
+    F--&gt;&gt;O: "Manifesti + Pydantic-skeema"
+    O-&gt;&gt;M: "Prompt + skeema + esimerkki"
+    M--&gt;&gt;O: "JSON-luonnos (fi)"
+    O-&gt;&gt;V: "Validoi luonnos"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;M: "Käännä hyväksytty sisältö englanniksi"
+    M--&gt;&gt;O: "JSON-luonnos (en)"
+    O-&gt;&gt;V: "Validoi käännös ja kieliversioiden vastaavuus"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;F: "Kirjoita drafts/-kansioon"
+    F--&gt;&gt;H: "Luonnokset tarkistettavaksi"</code></pre>
+<p>Putkessa on tärkeää, että käännös tehdään <strong>hyväksytystä lähteestä</strong>, ei suoraan alkuperäisestä ideasta. Muuten suomen- ja englanninkieliset versiot voivat kertoa eri asian. Käännösvaiheessa tarkistetaan myös, että lohkojen määrä ja tyypit vastaavat toisiaan.</p>
+<hr />
+<h2 id="9-esimerkki-validointi-pythonilla">9. Esimerkki: validointi Pythonilla</h2>
+<p>Seuraava esimerkki näyttää, miten generoitu luonnos validoidaan ennen tallennusta. Koodi on tarkoituksella yksinkertainen ja havainnollistava.</p>
+<pre><code>import json
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from schemas import LessonDetail
+
+# Luetaan mallin tuottama JSON tekstitiedostosta.
+def load_draft(path: Path) -&gt; dict:
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+# Validoidaan rakenne ja tarkistetaan projektin omat säännöt.
+def validate_draft(draft: dict, expected_lesson_id: str,
+                   expected_language: str) -&gt; list[str]:
+    errors: list[str] = []
+
+    try:
+        lesson = LessonDetail(**draft)
+    except ValidationError as error:
+        # Pydantic kertoo tarkasti, mikä kenttä ja sääntö rikkoutui.
+        return [str(item) for item in error.errors()]
+
+    if lesson.lesson_id != expected_lesson_id:
+        errors.append(
+            f"lesson_id: odotettiin {expected_lesson_id}, "
+            f"saatiin {lesson.lesson_id}"
+        )
+
+    if lesson.language != expected_language:
+        errors.append(
+            f"language: odotettiin {expected_language}, "
+            f"saatiin {lesson.language}"
+        )
+
+    # Jokaisella lohkolla pitää olla yksilöllinen id.
+    block_ids = [block.id for block in lesson.blocks]
+    if len(block_ids) != len(set(block_ids)):
+        errors.append("blocks: lohkojen id-arvot eivät ole yksilöllisiä")
+
+    return errors
+
+# Vasta kun virhelista on tyhjä, luonnos hyväksytään.
+draft = load_draft(Path("drafts/01-02.fi.json"))
+problems = validate_draft(draft, "01-02", "fi")
+
+if problems:
+    print("Luonnos hylättiin:")
+    for problem in problems:
+        print("-", problem)
+else:
+    print("Luonnos hyväksyttiin tarkistettavaksi.")
+</code></pre>
+<p>Tässä on kolme opetusta. Ensimmäinen: Pydantic hoitaa tyyppien ja pakollisten kenttien tarkistuksen. Toinen: projektin omat säännöt (tunnisteet, kieliversiot, yksilölliset lohkot) kirjoitetaan erikseen, koska ne eivät ole pelkkiä tyyppejä. Kolmas: virheet kerätään listaan ja palautetaan sellaisessa muodossa, että ne voidaan antaa takaisin mallille korjattavaksi.</p>
+<hr />
+<h2 id="10-kaannosten-generointi">10. Käännösten generointi</h2>
+<p>Kurssi on kaksikielinen. Käännös ei ole pelkkä tekstin vaihto, vaan koko sisältörakenne pitää säilyttää. Jos suomenkielisessä versiossa on taulukko ja vinkkilaatikko, englanninkielisessä pitää olla samat lohkot samassa järjestyksessä.</p>
+<p>Hyvä käännöspromptti sisältää seuraavat ohjeet:</p>
+<ol>
+<li>Käännä jokainen tekstikenttä, myös taulukon solut ja vinkin otsikko.</li>
+<li>Älä lisää, poista tai järjestä lohkoja uudelleen.</li>
+<li>Säilytä <code>id</code>-arvot ja <code>type</code>-kentät ennallaan.</li>
+<li>Käännä <code>title</code> ja <code>estimated_minutes</code>-kenttä säilyttäen sen arvo.</li>
+<li>Palauta vain JSONia.</li>
+</ol>
+<p>Käännöksen jälkeen tehdään <strong>rakennevertailu</strong>: lohkojen määrä, tyypit ja id-arvot pitää olla samat kuin lähteessä. Tämä on halpa ja tehokas tarkistus, joka estää yleisimmän virheen: mallin tekemän ylimääräisen lohkon tai puuttuvan taulukon.</p>
+<hr />
+<h2 id="11-laadunvarmistus-kone-ja-ihminen">11. Laadunvarmistus: kone ja ihminen</h2>
+<p>AI-generoidun sisällön laadunvarmistus ei ole yksi tarkistus vaan kerros portteja.</p>
+<p><strong>Automaattiset portit</strong> ovat nopeita ja toistettavia:</p>
+<ol>
+<li>JSON on syntaktisesti kelvollista.</li>
+<li>Pydantic hyväksyy rakenteen.</li>
+<li><code>lesson_id</code> ja <code>language</code> vastaavat manifestia.</li>
+<li>Lohkojen <code>id</code>-arvot ovat yksilöllisiä.</li>
+<li>Kieliversioiden lohkorakenne vastaa toisiaan.</li>
+<li>Tiedostopolut ovat olemassa ja niihin viitataan oikein.</li>
+</ol>
+<p><strong>Ihmisen portit</strong> ovat hitaita mutta välttämättömiä:</p>
+<ol>
+<li>Kielellinen sujuvuus ja oikeakielisyys.</li>
+<li>Faktaväitteiden oikeellisuus.</li>
+<li>Pedagoginen järkevyys: eteneekö oppitunti loogisesti.</li>
+<li>Kohdeyleisön taso: sopiiko sisältö B1-oppijalle.</li>
+<li>Tyylin yhtenäisyys muiden oppituntien kanssa.</li>
+</ol>
+<p>Automaatio ei korvaa ihmistä, mutta se vapauttaa ihmisen keskittymään juuri näihin asioihin. Kone tarkistaa muodon, ihminen tarkistaa merkityksen.</p>
+<hr />
+<h2 id="12-tietoturva-tekijanoikeudet-ja-kustannukset">12. Tietoturva, tekijänoikeudet ja kustannukset</h2>
+<p>AI-työkaluun liittyy riskejä, jotka pitää tiedostaa ennen kuin sitä käytetään tuotannossa.</p>
+<p><strong>Tekijänoikeudet.</strong> Mallin tuottama teksti voi muistuttaa olemassa olevaa materiaalia. Siksi sisältö tarkistetaan ja tarvittaessa muokataan. Lähteitä ei kopioida sellaisenaan.</p>
+<p><strong>Tietosuoja.</strong> Älä syötä malleihin henkilötietoja, salaisuuksia tai julkaisematonta liiketoimintadataa, ellet tiedä, miten palvelu käsittelee dataa. Tässä projektissa syötteet ovat julkista kurssimateriaalia ja skeemoja.</p>
+<p><strong>Prompt injection.</strong> Jos mallille annetaan ulkopuolista tekstiä, esimerkiksi web-sivun sisältöä, siinä voi olla piilotettuja ohjeita. Siksi agentin työkalut pitää rajata: sillä ei saa olla pääsyä tiedostoihin tai komentoihin, joita tehtävä ei vaadi.</p>
+<p><strong>Kustannukset.</strong> Projektin tavoite on 0 euron infrastruktuuri. Sisällön generointi on offline-työtä, joten se ei lisää sovelluksen ajonaikaisia kustannuksia. Generointiin voidaan käyttää ilmaisia tai paikallisia malleja, ja valmis sisältö commitoidaan repositorioon. Sovellus ei siis tarvitse AI-palvelua toimiakseen.</p>
+<p><strong>Toistettavuus.</strong> Tallenna promptti, mallin nimi, parametrit ja luonnoksen versio. Kun sisältöä joskus päivitetään, tiedetään, miten se on tuotettu.</p>
+<hr />
+<h2 id="13-yhteenveto">13. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>Kielimalli on hyvä tuottamaan kieltä mutta huono takaamaan rakennetta ja totuutta.</li>
+<li>Skeema määrittelee sallitut kentät, tyypit ja rakenteen.</li>
+<li>Promptti kannattaa jakaa rooliin, kontekstiin, rakenteeseen, rajoitteisiin ja laatukriteereihin.</li>
+<li>Rakenteellinen ulostulo vähentää virheitä mutta ei korvaa validointia.</li>
+<li>Validointisilmukka generoi, tarkistaa, korjaa ja tallentaa vasta hyväksytyn tuloksen.</li>
+<li>Agentti eroaa mallista siten, että sillä on tavoite, työkalut, muisti ja päätöksenteko.</li>
+<li>Kiinteä putki on tuotannossa luotettavampi kuin avoin agentti.</li>
+<li>Käännös tehdään hyväksytystä lähteestä ja sen rakenne vertaillaan.</li>
+<li>Automaattiset portit tarkistavat muodon, ihminen tarkistaa merkityksen.</li>
+<li>AI on sisältötehtaan työkalu, ei sovelluksen ajonaikainen riippuvuus.</li>
+</ol>
+<hr />
+<h2 id="14-kertauskysymykset-ja-mallivastaukset">14. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-miksi-pelkka-kielimalli-ei-riita-kurssisisallon-tuotantoon">Kysymys 1: Miksi pelkkä kielimalli ei riitä kurssisisällön tuotantoon?</h3>
+<p><strong>Mallivastaus:</strong> Koska kielimalli tuottaa vapaamuotoista tekstiä eikä tunne projektin skeemaa. Se voi keksiä kenttiä, unohtaa pakollisia tietoja, hallusinoida faktoja ja tuottaa eri rakenteen joka kerralla. Tarvitaan skeema, validointi ja ihmisen tarkistus, jotta lopputulos on yhdenmukainen ja turvallinen.</p>
+<h3 id="kysymys-2-mita-eroa-on-syntaktisella-ja-semanttisella-validoinnilla">Kysymys 2: Mitä eroa on syntaktisella ja semanttisella validoinnilla?</h3>
+<p><strong>Mallivastaus:</strong> Syntaktinen validointi tarkistaa, että teksti on kelvollista JSONia ja että kentät ovat oikeaa tyyppiä. Semanttinen validointi tarkistaa merkityksen ja liiketoimintasäännöt, esimerkiksi että <code>lesson_id</code> vastaa manifestia, kieliversiot ovat olemassa ja lohkojen id-arvot ovat yksilöllisiä. Molemmat tarvitaan.</p>
+<h3 id="kysymys-3-miksi-promptti-kannattaa-pitaa-versiohallinnassa">Kysymys 3: Miksi promptti kannattaa pitää versiohallinnassa?</h3>
+<p><strong>Mallivastaus:</strong> Koska promptti on osa tuotantoprosessia. Kun sama promptti ja sama malli tuottavat sisältöä, tulokset ovat vertailukelpoisia. Jos prompttia muutetaan, muutos on nähtävissä ja dokumentoitavissa. Ilman versiohallintaa kukaan ei tiedä, millä ohjeella jokin tiedosto on tuotettu.</p>
+<h3 id="kysymys-4-mita-rakenteellinen-ulostulo-tarkoittaa-ja-mita-se-ei-takaa">Kysymys 4: Mitä rakenteellinen ulostulo tarkoittaa ja mitä se ei takaa?</h3>
+<p><strong>Mallivastaus:</strong> Rakenteellisessa ulostulossa mallille annetaan skeema, ja rajapinta pakottaa vastauksen sen muotoon. Se takaa yleensä sen, että JSON on syntaktisesti kelvollista ja kentät ovat oikeaa tyyppiä. Se ei takaa sisällön oikeellisuutta, kielen laatua eikä sitä, että projektin omat säännöt täyttyvät.</p>
+<h3 id="kysymys-5-miksi-validointisilmukassa-pitaa-olla-rajallinen-maara-yrityksia">Kysymys 5: Miksi validointisilmukassa pitää olla rajallinen määrä yrityksiä?</h3>
+<p><strong>Mallivastaus:</strong> Koska muuten järjestelmä voi jäädä ikuiseen korjausyritykseen, jos malli ei osaa korjata virhettä. Rajallinen määrä yrityksiä takaa, että tehtävä joko onnistuu tai siirtyy ihmiselle. Samalla estetään turha laskenta ja kustannusten kasvu.</p>
+<h3 id="kysymys-6-mika-ero-on-agentilla-ja-kiintealla-putkella">Kysymys 6: Mikä ero on agentilla ja kiinteällä putkella?</h3>
+<p><strong>Mallivastaus:</strong> Agentti voi itse päättää, mitä työkalua ja askelta se käyttää seuraavaksi. Kiinteä putki taas etenee ennalta määritellyssä järjestyksessä. Tuotannossa kiinteä putki on usein luotettavampi, koska se on ennustettava ja testattava. Agentti sopii paremmin tutkimiseen ja epäselviin tehtäviin.</p>
+<h3 id="kysymys-7-miksi-kaannos-pitaa-tehda-hyvaksytysta-lahteesta">Kysymys 7: Miksi käännös pitää tehdä hyväksytystä lähteestä?</h3>
+<p><strong>Mallivastaus:</strong> Koska muuten suomen- ja englanninkieliset versiot voivat kertoa eri asian. Jos molemmat versiot generoidaan erikseen samasta ideasta, toinen voi sisältää taulukon ja toinen ei, tai esimerkit voivat poiketa toisistaan. Hyväksytystä lähteestä kääntäminen ja rakennevertailu pitävät kieliversiot yhdenmukaisina.</p>
+<h3 id="kysymys-8-mita-automaattiset-portit-tarkistavat-ja-mita-ihmiselle-jaa">Kysymys 8: Mitä automaattiset portit tarkistavat ja mitä ihmiselle jää?</h3>
+<p><strong>Mallivastaus:</strong> Automaattiset portit tarkistavat JSONin syntaksin, Pydantic-rakenteen, tunnisteet, kieliversioiden vastaavuuden ja tiedostopolut. Ihmiselle jää kielellinen sujuvuus, faktaväitteiden oikeellisuus, pedagoginen järkevyys, kohdeyleisön taso ja tyylin yhtenäisyys. Automaatio ei korvaa merkityksen arviointia.</p>
+<h3 id="kysymys-9-miten-prompt-injection-voidaan-estaa-agenttityokalussa">Kysymys 9: Miten prompt injection voidaan estää agenttityökalussa?</h3>
+<p><strong>Mallivastaus:</strong> Rajataan agentin työkalut ja oikeudet minimiin. Agentille annetaan vain ne tiedostot ja komennot, joita tehtävä vaatii. Ulkopuolista tekstiä kohdellaan datana, ei ohjeina. Lisäksi tarkistetaan, mitä agentti yrittää tehdä, ja estetään kirjoitukset tuotantokansioihin ilman ihmisen hyväksyntää.</p>
+<h3 id="kysymys-10-miksi-ai-ei-ole-taman-sovelluksen-ajonaikainen-riippuvuus">Kysymys 10: Miksi AI ei ole tämän sovelluksen ajonaikainen riippuvuus?</h3>
+<p><strong>Mallivastaus:</strong> Koska sovellus lukee valmista JSON-sisältöä <code>content-modules/</code>-kansiosta eikä kutsu AI-palvelua käyttäjän pyynnöstä. AI on offline-työkalu, jolla sisältöä tuotetaan ja käännetään. Tämä tekee sovelluksesta halvan, nopean ja toimivan myös ilman verkkoyhteyttä tai AI-palvelun tilausta.</p>
+<h3 id="kysymys-11-mita-riskeja-ai-generoituun-sisaltoon-liittyy">Kysymys 11: Mitä riskejä AI-generoituun sisältöön liittyy?</h3>
+<p><strong>Mallivastaus:</strong> Hallusinointi eli keksityt faktat, tekijänoikeusongelmat, tietosuojariskit, tyylin epäjohdonmukaisuus ja mallin taipumus tuottaa eri rakenne joka kerralla. Näitä hallitaan validoinnilla, lähteiden tarkistuksella, ihmisen hyväksynnällä ja vakioidulla promptilla.</p>
+<h3 id="kysymys-12-mita-seuraavaksi-kannattaa-tehda-ai-sisaltoputkelle">Kysymys 12: Mitä seuraavaksi kannattaa tehdä AI-sisältöputkelle?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa määritellä tarkka skeema ja esimerkkioppitunti, kirjoittaa validointiskripti ja kokeilla generaatiota yhteen oppituntiin. Kun putki toimii yhdellä oppitunnilla, sitä voidaan laajentaa koko moduuliin. Tämän jälkeen kannattaa automatisoida validointi osaksi CI-putkea ja dokumentoida promptien versiot.</p>
+<hr />
+<h2 id="15-seuraava-askel">15. Seuraava askel</h2>
+<p>AI-skeemojen ja agenttien perusta on nyt hallussa: tiedämme, miten malli rajataan skeemalla, miten luonnos validoidaan ja miten ihminen pidetään mukana hyväksynnässä.</p>
+<p>Seuraavaksi siirrymme moduuliin 4.2 eli API-testaukseen Postmanilla. Siinä opimme testaamaan FastAPI-rajapinnan reittejä systemaattisesti ja viemään samat pyynnöt osaksi CI-putkea. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+<p>Käytännön prompti- ja JSON-pohjat sekä tarkistuslista ovat ohjeessa <a href="../../../03-arkkitehtuuri/sisallon-luonti/">Sisällön luonti</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 3.5 Toteutussuunnitelma (Frontend)">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            3.5 Toteutussuunnitelma (Frontend)
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../02-postman-api-testaus-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 4.2 API-testaus: Postman">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            4.2 API-testaus: Postman
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

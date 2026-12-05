@@ -1,0 +1,2970 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/">
+      
+      
+        <link rel="prev" href="../03-playwright-e2e-testaus-luento/">
+      
+      
+        <link rel="next" href="../04-robot-framework-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>4.3b Toteutussuunnitelma (F7) - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#toteutussuunnitelma-vaihe-f7-playwright-e2e-testaus" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.3b Toteutussuunnitelma (F7)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-laajuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Laajuus
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Laajuus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mukana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mukana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ei-mukana-tassa-vaiheessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ei mukana tässä vaiheessa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-arkkitehtuuri-ja-tiedostorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Arkkitehtuuri ja tiedostorakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Arkkitehtuuri ja tiedostorakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testidatan-eristaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testidatan eristäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-playwright-konfiguraatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Playwright-konfiguraatio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-testitapaukset-ja-niiden-automatisointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Testitapaukset ja niiden automatisointi
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Testitapaukset ja niiden automatisointi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tc-01-kurssikirjaston-lataus-libraryspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-01 Kurssikirjaston lataus (library.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-02-kurssin-etusivun-yhteenveto-coursespects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-02 Kurssin etusivun yhteenveto (course.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-03-moduuli-ja-sivupalkkinavigaatio-coursespects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-03 Moduuli- ja sivupalkkinavigaatio (course.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-04-lohkopohjaisen-sisallon-esitys-lessonspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-04 Lohkopohjaisen sisällön esitys (lesson.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-05-suorituksen-kuittaus-ja-pysyvyys-lessonspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-05 Suorituksen kuittaus ja pysyvyys (lesson.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-06-kielivalinta-preferencesspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-06 Kielivalinta (preferences.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-07-vaalea-ja-tumma-tila-preferencesspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-07 Vaalea ja tumma tila (preferences.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virhepolut-not-foundspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Virhepolut (not-found.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Yhteenveto
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-komennot-ja-raportit" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Komennot ja raportit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-ci-putki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. CI-putki
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-toteutusjarjestys" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Toteutusjärjestys
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-riskit-ja-niiden-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Riskit ja niiden hallinta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-dokumentaation-paivitykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Dokumentaation päivitykset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-toteutuksen-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Toteutuksen tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-laajuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Laajuus
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Laajuus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mukana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mukana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ei-mukana-tassa-vaiheessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ei mukana tässä vaiheessa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-arkkitehtuuri-ja-tiedostorakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Arkkitehtuuri ja tiedostorakenne
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Arkkitehtuuri ja tiedostorakenne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testidatan-eristaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testidatan eristäminen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-playwright-konfiguraatio" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Playwright-konfiguraatio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-testitapaukset-ja-niiden-automatisointi" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Testitapaukset ja niiden automatisointi
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Testitapaukset ja niiden automatisointi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tc-01-kurssikirjaston-lataus-libraryspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-01 Kurssikirjaston lataus (library.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-02-kurssin-etusivun-yhteenveto-coursespects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-02 Kurssin etusivun yhteenveto (course.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-03-moduuli-ja-sivupalkkinavigaatio-coursespects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-03 Moduuli- ja sivupalkkinavigaatio (course.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-04-lohkopohjaisen-sisallon-esitys-lessonspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-04 Lohkopohjaisen sisällön esitys (lesson.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-05-suorituksen-kuittaus-ja-pysyvyys-lessonspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-05 Suorituksen kuittaus ja pysyvyys (lesson.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-06-kielivalinta-preferencesspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-06 Kielivalinta (preferences.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tc-07-vaalea-ja-tumma-tila-preferencesspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      TC-07 Vaalea ja tumma tila (preferences.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virhepolut-not-foundspects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Virhepolut (not-found.spec.ts)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yhteenveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Yhteenveto
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-komennot-ja-raportit" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Komennot ja raportit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-ci-putki" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. CI-putki
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-toteutusjarjestys" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Toteutusjärjestys
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-riskit-ja-niiden-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Riskit ja niiden hallinta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-dokumentaation-paivitykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Dokumentaation päivitykset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-toteutuksen-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Toteutuksen tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="toteutussuunnitelma-vaihe-f7-playwright-e2e-testaus">Toteutussuunnitelma – Vaihe F7 (Playwright E2E -testaus)</h1>
+<h2 id="1-tavoite">1. Tavoite</h2>
+<p>Automatisoidaan F6-vaiheessa manuaalisesti läpikäydyt käyttöliittymäpolut (TC-01…TC-07) Playwright-testeillä, eristetään testidata oikeasta <code>data/progress.json</code>-tiedostosta ja liitetään testiajo osaksi projektin komentoja ja CI-putkea.</p>
+<p>Tavoitteena ei ole kattaa koko sovellusta E2E-testeillä vaan luoda luotettava <strong>savutesti</strong> (<em>smoke test</em>) seitsemälle kriittiselle käyttäjäpolulle sekä kahdelle virhepolulle. Yksityiskohtainen logiikka testataan edelleen <code>pytest</code>-testeillä.</p>
+<h2 id="2-laajuus">2. Laajuus</h2>
+<h3 id="mukana">Mukana</h3>
+<ol>
+<li>Playwrightin asennus frontend-projektiin ja <code>playwright.config.ts</code>-tiedosto.</li>
+<li>Testidatahakemiston eristäminen ympäristömuuttujalla.</li>
+<li>TC-01…TC-07 -testit omiin <code>*.spec.ts</code>-tiedostoihin jaettuna.</li>
+<li>Kaksi virhepolkutestiä: olematon kurssi ja olematon oppitunti.</li>
+<li>Apufunktio edistymisen nollaamiseen API-kutsulla.</li>
+<li><code>npm run test:e2e</code>-, <code>test:e2e:ui</code>- ja <code>test:e2e:report</code>-komennot.</li>
+<li>GitHub Actions -työnkulku E2E-testeille.</li>
+<li>Dokumentaation päivitys: testitapaukset, testausraportti, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h3 id="ei-mukana-tassa-vaiheessa">Ei mukana tässä vaiheessa</h3>
+<ol>
+<li>Visuaalinen regressiotestaus (<em>visual regression</em>).</li>
+<li>Firefox- ja WebKit-selainten rinnakkaiset projektit.</li>
+<li>Mobiilinäkymän erilliset testit.</li>
+<li>Suorituskykytestit (Lighthouse ajetaan edelleen erikseen).</li>
+<li>Backendin omien testien siirtäminen Playwrightin alle.</li>
+</ol>
+<p>Nämä voidaan toteuttaa myöhemmin vaiheessa F8 tai osana v2.0-julkaisua.</p>
+<h2 id="3-arkkitehtuuri-ja-tiedostorakenne">3. Arkkitehtuuri ja tiedostorakenne</h2>
+<p>Testit sijoitetaan frontend-projektin alle, koska Playwright asennetaan sinne ja se käyttää samaa Node-ympäristöä.</p>
+<pre><code>frontend/
+  playwright.config.ts          # Testiajon asetukset
+  tests/
+    library.spec.ts             # TC-01
+    course.spec.ts              # TC-02, TC-03
+    lesson.spec.ts              # TC-04, TC-05
+    preferences.spec.ts         # TC-06, TC-07
+    not-found.spec.ts           # Virhepolut
+    support/
+      progress.ts               # API-apufunktiot testidatan nollaamiseen
+  playwright-report/            # HTML-raportti (ei versionhallintaan)
+  test-results/                 # Trace- ja kuvakaappaustiedostot (ei versionhallintaan)
+</code></pre>
+<p>Testit jaetaan aiheen mukaan, ei testitapauksen numeron mukaan. Näin tiedosto pysyy luettavana myös silloin, kun testejä lisätään. Jokaisen testin otsikkoon kirjoitetaan testitapauksen tunniste, esimerkiksi <code>test("TC-05: suoritusmerkintä säilyy päivityksen jälkeen", ...)</code>.</p>
+<h3 id="testidatan-eristaminen">Testidatan eristäminen</h3>
+<p>Nykyinen backend lukee ja kirjoittaa aina tiedostoa <code>data/progress.json</code>. E2E-testit eivät saa muuttaa tätä tiedostoa, koska se on kehittäjän oikea paikallinen tila ja sen muuttuminen tekisi testeistä epäjohdonmukaisia.</p>
+<p>Ratkaisu on pieni backend-muutos: datahakemisto luetaan ympäristömuuttujasta, jonka oletusarvo on nykyinen polku.</p>
+<pre><code># backend/main.py
+import os
+from pathlib import Path
+
+# Datahakemisto voidaan ohittaa ympäristömuuttujalla.
+# Oletusarvo säilyttää nykyisen käyttäytymisen.
+DATA_DIR = Path(
+    os.environ.get(
+        "LEARNING_PLATFORM_DATA_DIR",
+        str(BASE_DIR / "data"),
+    )
+)
+</code></pre>
+<p>Playwrightin <code>webServer</code> käynnistää backendin omalla datahakemistolla:</p>
+<pre><code>env: {
+    LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+}
+</code></pre>
+<p>Hakemisto lisätään <code>.gitignore</code>-tiedostoon. Näin testiajo ei koske oikeaan <code>progress.json</code>-tiedostoon lainkaan.</p>
+<p>Lisäksi jokainen edistymistä käsittelevä testi nollaa lähtötilan eksplisiittisesti. Se tehdään <code>tests/support/progress.ts</code>-tiedoston apufunktiolla, joka kutsuu backendin <code>DELETE</code>-reittiä. Funktio on idempotentti: 404-vastaus ei ole virhe, koska merkintää ei silloin ollut.</p>
+<pre><code>// tests/support/progress.ts
+import { APIRequestContext } from "@playwright/test";
+
+// Backend pyörii E2E-ajossa portissa 8100.
+const API_URL = "http://localhost:8100";
+
+// Poistaa oppitunnin suoritusmerkinnän ennen testiä.
+// 404 on hyväksyttävä: silloin merkintää ei ollut valmiiksi.
+export async function resetLessonProgress(
+    request: APIRequestContext,
+    courseId: string,
+    lessonId: string,
+): Promise&lt;void&gt; {
+    const response = await request.delete(
+        `${API_URL}/api/progress/${courseId}/${lessonId}`,
+    );
+
+    if (response.status() !== 200 &amp;&amp; response.status() !== 404) {
+        throw new Error(
+            `Edistymisen nollaus epäonnistui: ${response.status()}`,
+        );
+    }
+}
+</code></pre>
+<h2 id="4-playwright-konfiguraatio">4. Playwright-konfiguraatio</h2>
+<p>Konfiguraatio käynnistää sekä backendin että frontendin. Frontend saa backendin osoitteen ympäristömuuttujasta, jotta testiajo ei ole riippuvainen <code>.env.local</code>-tiedostosta.</p>
+<pre><code>import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+    testDir: "./tests",
+    fullyParallel: false,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : undefined,
+    reporter: [["html", { open: "never" }], ["list"]],
+    use: {
+        baseURL: "http://localhost:3000",
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+        video: "retain-on-failure",
+    },
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+        },
+    ],
+    webServer: [
+        {
+            command:
+                "../venv/Scripts/python.exe -m uvicorn main:app --host localhost --port 8100",
+            cwd: "../backend",
+            url: "http://localhost:8100/api/health",
+            reuseExistingServer: !process.env.CI,
+            timeout: 60_000,
+            env: {
+                LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+            },
+        },
+        {
+            command: "npm run dev",
+            url: "http://localhost:3000",
+            reuseExistingServer: !process.env.CI,
+            timeout: 120_000,
+            env: {
+                NEXT_PUBLIC_API_BASE_URL: "http://localhost:8100",
+            },
+        },
+    ],
+});
+</code></pre>
+<p>Perustelut tärkeimmille valinnoille:</p>
+<ol>
+<li><code>workers: 1</code> CI:ssä, koska testit jakavat saman backend-instanssin ja saman datahakemiston. Rinnakkaisuus voidaan ottaa käyttöön myöhemmin, kun jokainen työntekijä saa oman datahakemistonsa.</li>
+<li><code>retries: 2</code> vain CI:ssä. Paikallisesti epävakaa testi pitää nähdä heti, ei peittää uudelleenyrityksellä.</li>
+<li><code>trace: "on-first-retry"</code> antaa täyden debug-nauhoituksen ilman, että jokainen ajo tuottaa suuria tiedostoja.</li>
+<li><code>reuseExistingServer</code> säästää aikaa paikallisessa kehityksessä, mutta CI:ssä käynnistetään aina puhtaat palvelimet.</li>
+</ol>
+<h2 id="5-testitapaukset-ja-niiden-automatisointi">5. Testitapaukset ja niiden automatisointi</h2>
+<p>Alla on jokaisen testin tarkka tarkoitus, lähtötila ja odotettu lopputulos. Locatorit rakennetaan roolin ja saavutettavan nimen varaan, kuten luennot 4.3 ohjeistavat.</p>
+<h3 id="tc-01-kurssikirjaston-lataus-libraryspects">TC-01 Kurssikirjaston lataus (<code>library.spec.ts</code>)</h3>
+<p>Testi avaa <code>/</code>, odottaa otsikkoa <code>Kurssikirjasto</code> ja varmistaa, että kurssikortti <code>Fast English</code> näkyy linkkinä. Testi ei tarkista kortin ulkoasua vaan sen, että data tuli backendistä ja renderöityi.</p>
+<h3 id="tc-02-kurssin-etusivun-yhteenveto-coursespects">TC-02 Kurssin etusivun yhteenveto (<code>course.spec.ts</code>)</h3>
+<p>Testi klikkaa kurssikorttia ja varmistaa, että osoite on <code>/courses/fast-english-b1-c2</code>, otsikko <code>Moduulit</code> näkyy ja moduulin otsikko <code>1. Lauseen perusrakenteet ja sanajärjestys</code> on listassa.</p>
+<h3 id="tc-03-moduuli-ja-sivupalkkinavigaatio-coursespects">TC-03 Moduuli- ja sivupalkkinavigaatio (<code>course.spec.ts</code>)</h3>
+<p>Testi avaa kurssin etusivun, klikkaa oppituntilinkkiä ja varmistaa, että osoite vaihtuu oppituntiin <code>/lessons/01-01</code>. Tämän jälkeen varmistetaan, että navigaation <code>Moduulit</code> sisällä oleva moduulivälilehti on merkitty aktiiviseksi (<code>aria-current="page"</code>) ja että sivupalkin oppituntilinkki <code>Sanajärjestys</code> on näkyvissä.</p>
+<h3 id="tc-04-lohkopohjaisen-sisallon-esitys-lessonspects">TC-04 Lohkopohjaisen sisällön esitys (<code>lesson.spec.ts</code>)</h3>
+<p>Testi avaa englanninkielisen oppitunnin <code>?lang=en</code>, jossa on otsikko-, kappale-, taulukko- ja vinkkilaatikkolohko. Testi varmistaa, että sisältöalueella <code>#main-content</code> on <code>h1</code>-otsikko, taulukko ja teksti <code>Key Rule</code>. Näin varmistetaan, että lohkot renderöityvät oikeassa järjestyksessä ja oikealla kielellä.</p>
+<h3 id="tc-05-suorituksen-kuittaus-ja-pysyvyys-lessonspects">TC-05 Suorituksen kuittaus ja pysyvyys (<code>lesson.spec.ts</code>)</h3>
+<p>Testi nollaa edistymisen, avaa oppitunnin, klikkaa <code>Merkitse suoritetuksi</code>, odottaa painikkeen vaihtumista tekstiksi <code>Poista suoritusmerkintä</code>, päivittää sivun ja varmistaa, että tila säilyi. Lopuksi tila nollataan uudelleen, jotta testi ei jätä jälkeä.</p>
+<h3 id="tc-06-kielivalinta-preferencesspects">TC-06 Kielivalinta (<code>preferences.spec.ts</code>)</h3>
+<p>Testi vaihtaa käyttöliittymän kielen painikkeella <code>EN</code> ja varmistaa, että otsikko vaihtuu muotoon <code>Course Library</code>. Testi tarkistaa myös, että valinta säilyy sivun päivityksen jälkeen <code>localStorage</code>-muistin ansiosta.</p>
+<h3 id="tc-07-vaalea-ja-tumma-tila-preferencesspects">TC-07 Vaalea ja tumma tila (<code>preferences.spec.ts</code>)</h3>
+<p>Testi lukee <code>html</code>-elementin nykyisen tilan, klikkaa teemakytkintä ja varmistaa, että tila vaihtui vastakkaiseksi. Tämän jälkeen sivu päivitetään ja tila tarkistetaan uudelleen. Testi ei oleta vaaleaa lähtötilaa, koska käyttöjärjestelmä voi pyytää tummaa teemaa.</p>
+<h3 id="virhepolut-not-foundspects">Virhepolut (<code>not-found.spec.ts</code>)</h3>
+<p>Testi 1: avaa olematon kurssi <code>/courses/olematon-kurssi</code> ja varmistaa, että sivu näyttää tekstin <code>Kurssia ei löytynyt</code> ja linkin takaisin kurssikirjastoon.</p>
+<p>Testi 2: avaa olematon oppitunti <code>/courses/fast-english-b1-c2/lessons/99-99</code> ja varmistaa, että sivu näyttää tekstin <code>Oppituntia ei löytynyt</code>.</p>
+<p>Molemmat testit varmistavat, että Next.js:n <code>not-found.tsx</code>-tiedostot ja backendin 404-vastaukset keskustelevat oikein.</p>
+<h3 id="yhteenveto">Yhteenveto</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Testin ydin</th>
+<th style="text-align: left;">Tila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01</td>
+<td style="text-align: left;"><code>library.spec.ts</code></td>
+<td style="text-align: left;">Kurssikirjasto renderöi kurssin</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Kurssin etusivu ja moduulit</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Moduulivälilehti ja sivupalkki</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Sisältölohkot ja kieliversio</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Suoritusmerkintä ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Käyttöliittymän kieli ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Teema ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-08</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon kurssi</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-09</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon oppitunti</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+</tbody>
+</table>
+<p>Yhteensä yhdeksän testiä.</p>
+<h2 id="6-komennot-ja-raportit">6. Komennot ja raportit</h2>
+<p><code>frontend/package.json</code>-tiedostoon lisätään kolme komentoa:</p>
+<pre><code>"test:e2e": "playwright test",
+"test:e2e:ui": "playwright test --ui",
+"test:e2e:report": "playwright show-report"
+</code></pre>
+<p>Normaali ajo:</p>
+<pre><code>npm run test:e2e
+</code></pre>
+<p>Interaktiivinen debug-ajo:</p>
+<pre><code>npm run test:e2e:ui
+</code></pre>
+<p>HTML-raportin avaaminen:</p>
+<pre><code>npm run test:e2e:report
+</code></pre>
+<p>Raportit ja trace-tiedostot jäävät versionhallinnan ulkopuolelle. <code>.gitignore</code>-tiedostoon lisätään:</p>
+<pre><code>.e2e-data/
+playwright-report/
+test-results/
+</code></pre>
+<h2 id="7-ci-putki">7. CI-putki</h2>
+<p>Sovellusrepositorioon lisätään <code>.github/workflows/e2e.yml</code>. Työnkulku ajetaan jokaisesta <code>main</code>-haaran pushista ja jokaisesta pull requestista.</p>
+<pre><code>name: E2E tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    e2e:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - name: Asenna Python-riippuvuudet
+              run: pip install -r backend/requirements.txt
+            - name: Asenna frontend-riippuvuudet
+              run: npm ci
+              working-directory: frontend
+            - name: Asenna Playwright-selain
+              run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - name: Aja E2E-testit
+              run: npm run test:e2e
+              working-directory: frontend
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+</code></pre>
+<p>Huomioita:</p>
+<ol>
+<li><code>webServer</code>-komento käyttää Windows-polkaa <code>../venv/Scripts/python.exe</code>. CI:ssä käytetään Linuxia, joten konfiguraatioon tarvitaan alusta valinta: Windowsilla <code>venv/Scripts/python.exe</code>, muilla <code>venv/bin/python</code>. Tämä tehdään pienellä apufunktiolla konfiguraatiotiedostossa.</li>
+<li>Backendin riippuvuudet asennetaan järjestelmän Pythoniin, ei virtuaaliympäristöön, jotta CI-komento pysyy yksinkertaisena.</li>
+<li>Raportti ladataan aina, myös epäonnistuneesta ajosta.</li>
+</ol>
+<h2 id="8-hyvaksymiskriteerit">8. Hyväksymiskriteerit</h2>
+<p>Vaihe F7 on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li><code>npm run test:e2e</code> ajaa yhdeksän testiä ja kaikki menevät läpi.</li>
+<li>Testit menevät läpi myös toisella peräkkäisellä ajolla ilman käsin tehtyjä siivouksia.</li>
+<li>Oikean <code>data/progress.json</code>-tiedoston SHA-256-tiiviste ei muutu testiajon aikana.</li>
+<li>Testiajo ei vaadi, että kehittäjä käynnistää palvelimet käsin.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät edelleen läpi.</li>
+<li>HTML-raportti syntyy ja trace-tiedosto tallentuu epäonnistuneesta testistä.</li>
+<li>CI-työnkulku on versionhallinnassa ja sen rakenne on tarkistettu.</li>
+<li>Dokumentaatio on päivitetty: testitapaukset, testausraportti, README ja osaamismatriisi.</li>
+</ol>
+<h2 id="9-toteutusjarjestys">9. Toteutusjärjestys</h2>
+<p>Vaihe jaetaan viiteen pienempään osaan, jotta jokainen muutos on tarkistettavissa erikseen.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1</td>
+<td style="text-align: left;">Playwright-asennus, konfiguraatio ja datahakemiston eristys</td>
+<td style="text-align: left;"><code>npx playwright test --list</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2</td>
+<td style="text-align: left;">TC-01…TC-04</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3</td>
+<td style="text-align: left;">TC-05…TC-07 ja virhepolut</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4</td>
+<td style="text-align: left;">Komennot, <code>.gitignore</code>, CI-työnkulku</td>
+<td style="text-align: left;"><code>npm run test:e2e</code> kahdesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5</td>
+<td style="text-align: left;">Dokumentaatio ja loppuraportti</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>, traceability</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisen osavaiheen jälkeen ajetaan testit ja tarkistetaan, ettei mikään aiempi testi hajonnut. Näin vika paikantuu pieneen muutokseen eikä koko vaiheen loppuun.</p>
+<h2 id="10-riskit-ja-niiden-hallinta">10. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Next.js:n ensimmäinen käännös kestää yli aikakatkaisun</td>
+<td style="text-align: left;">Testi epäonnistuu turhaan</td>
+<td style="text-align: left;"><code>webServer.timeout</code> 120 s ja <code>reuseExistingServer</code> paikallisesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testi muuttaa oikeaa <code>progress.json</code>-tiedostoa</td>
+<td style="text-align: left;">Kehittäjän tila katoaa</td>
+<td style="text-align: left;">Erillinen <code>LEARNING_PLATFORM_DATA_DIR</code> ja tiivisteen tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locator hajoaa käännöksen mukana</td>
+<td style="text-align: left;">Testi ei löydä elementtiä</td>
+<td style="text-align: left;">Rooli ja vakaa nimi; kielikytkimessä <code>exact: true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti 8100 on varattu</td>
+<td style="text-align: left;">Palvelin ei käynnisty</td>
+<td style="text-align: left;">Ennen ajoa tarkistetaan portti; CI:ssä puhdas ympäristö</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rinnakkaiset testit törmäävät samaan dataan</td>
+<td style="text-align: left;">Satunnaiset epäonnistumiset</td>
+<td style="text-align: left;"><code>workers: 1</code> E2E-ajossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI ja Windows eroavat poluissa</td>
+<td style="text-align: left;">CI ei käynnisty</td>
+<td style="text-align: left;">Alustakohtainen Python-polku konfiguraatiossa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-dokumentaation-paivitykset">11. Dokumentaation päivitykset</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: uusi alaosio "Automaattiset E2E-testit (Playwright)" ja taulukko TC-01…TC-07 + E2E-08…E2E-09.</li>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: F7-tulokset, testiajon kesto ja havainnot.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: osaamismatriisin rivi 4.3 → 🟢 ja tarkastuspisteen päivitys.</li>
+<li><code>docs/todo.md</code>: F7 valmiiksi ja seuraava vaihe näkyviin.</li>
+<li>Sovellusrepositorion <code>README.md</code>: E2E-testien ajaminen ja vaadittavat palvelimet.</li>
+<li><code>mkdocs.yml</code>: tämän suunnitelman lisääminen naviin.</li>
+</ol>
+<h2 id="12-toteutuksen-tila">12. Toteutuksen tila</h2>
+<p>Suunnitelma toteutettiin 2.12.2026. Kaikki hyväksymiskriteerit täyttyvät.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1 Asennus, konfiguraatio ja datan eristys</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>@playwright/test</code> asennettu, Chromium asennettu</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2 TC-01…TC-04</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testit läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3 TC-05…TC-07 ja virhepolut</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testit läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4 Komennot, <code>.gitignore</code> ja CI</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">9/9 kahdesti, noin 10 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5 Dokumentaatio</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testitapaukset, raportti, README, TODO</td>
+</tr>
+</tbody>
+</table>
+<p>Toteutuksen aikana korjattiin kaksi oletusta: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella, ja moduulin otsikko tarkennettiin vastaamaan <code>course.json</code>-tiedostoa. Lisäksi teematesti muutettiin vertaamaan tilaa ennen ja jälkeen klikkauksen, jotta käyttöjärjestelmän tumma teema ei riko testiä.</p>
+<h2 id="13-seuraava-askel">13. Seuraava askel</h2>
+<p>Kun tämä suunnitelma on hyväksytty, aloitetaan osavaiheesta F7.1: Playwrightin asennus, konfiguraatio ja testidatan eristys. Ennen koodausta varmistetaan, että backendin nykyiset 16 <code>pytest</code>-testiä menevät läpi, jotta lähtötila on todistetusti ehjä.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../03-playwright-e2e-testaus-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 4.3 E2E-testaus: Playwright">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            4.3 E2E-testaus: Playwright
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../04-robot-framework-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 4.4 Robot Framework &amp; avainsanapohjainen testaus">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            4.4 Robot Framework & avainsanapohjainen testaus
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

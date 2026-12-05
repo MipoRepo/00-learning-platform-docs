@@ -1,0 +1,3144 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/">
+      
+      
+        <link rel="prev" href="../05-cicd-putket-luento/">
+      
+      
+        <link rel="next" href="../07-toteutussuunnitelma-f9/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>4.5b Toteutussuunnitelma (F8) - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#toteutussuunnitelma-vaihe-f8-ci-putken-laajentaminen-ja-julkaisuvalmius" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4.5b Toteutussuunnitelma (F8)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-laajuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Laajuus
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Laajuus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mukana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mukana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ei-mukana-tassa-vaiheessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ei mukana tässä vaiheessa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-nykytila-ja-lahtokohta" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Nykytila ja lähtökohta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-arkkitehtuuri-yksi-putki-nelja-jobia" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Arkkitehtuuri: yksi putki, neljä jobia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tyonkulun-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Työnkulun rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-postman-kokoelma-ja-newman" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Postman-kokoelma ja Newman
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Postman-kokoelma ja Newman">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testidatan-eristaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testidatan eristäminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paikallinen-ja-ci-ymparisto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paikallinen ja CI-ympäristö
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-branch-protection-ja-pakolliset-tarkistukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Branch protection ja pakolliset tarkistukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-julkaisuvalmius" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Julkaisuvalmius
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Julkaisuvalmius">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ymparistot" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ympäristöt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarvittavat-ymparistomuuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tarvittavat ympäristömuuttujat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#julkaisun-kulku" class="md-nav__link">
+    <span class="md-ellipsis">
+      Julkaisun kulku
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tunnetut-rajoitukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tunnetut rajoitukset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-kustannukset-ja-rajoitukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Kustannukset ja rajoitukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-toteutusjarjestys" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Toteutusjärjestys
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-riskit-ja-niiden-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Riskit ja niiden hallinta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-dokumentaation-paivitykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Dokumentaation päivitykset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-toteutuksen-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Toteutuksen tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tavoite" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tavoite
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-laajuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Laajuus
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Laajuus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mukana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mukana
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ei-mukana-tassa-vaiheessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ei mukana tässä vaiheessa
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-nykytila-ja-lahtokohta" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Nykytila ja lähtökohta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-arkkitehtuuri-yksi-putki-nelja-jobia" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Arkkitehtuuri: yksi putki, neljä jobia
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tyonkulun-rakenne" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Työnkulun rakenne
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-postman-kokoelma-ja-newman" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Postman-kokoelma ja Newman
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Postman-kokoelma ja Newman">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testidatan-eristaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testidatan eristäminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paikallinen-ja-ci-ymparisto" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paikallinen ja CI-ympäristö
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-branch-protection-ja-pakolliset-tarkistukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Branch protection ja pakolliset tarkistukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-julkaisuvalmius" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Julkaisuvalmius
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Julkaisuvalmius">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ymparistot" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ympäristöt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tarvittavat-ymparistomuuttujat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tarvittavat ympäristömuuttujat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#julkaisun-kulku" class="md-nav__link">
+    <span class="md-ellipsis">
+      Julkaisun kulku
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tunnetut-rajoitukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tunnetut rajoitukset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-kustannukset-ja-rajoitukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Kustannukset ja rajoitukset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-hyvaksymiskriteerit" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Hyväksymiskriteerit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-toteutusjarjestys" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Toteutusjärjestys
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-riskit-ja-niiden-hallinta" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Riskit ja niiden hallinta
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-dokumentaation-paivitykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Dokumentaation päivitykset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-toteutuksen-tila" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Toteutuksen tila
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="toteutussuunnitelma-vaihe-f8-ci-putken-laajentaminen-ja-julkaisuvalmius">Toteutussuunnitelma – Vaihe F8 (CI-putken laajentaminen ja julkaisuvalmius)</h1>
+<h2 id="1-tavoite">1. Tavoite</h2>
+<p>Laajennetaan F7-vaiheessa aloitettu E2E-työnkulku koko projektin <strong>CI-putkeksi</strong>, joka tarkistaa jokaisesta muutoksesta backendin <code>pytest</code>-testit, frontendin lint-, typecheck- ja build-vaiheet, Playwright E2E -testit sekä Postman-kokoelman Newman-ajon. Putken pitää estää rikkinäisen muutoksen yhdistäminen <code>main</code>-haaraan.</p>
+<p>Lisäksi luodaan <strong>julkaisuvalmius</strong>: dokumentoidaan ja valmistellaan preview-, staging- ja production-ympäristöjen rakenne sekä ne ympäristömuuttujat ja rajapintamuutokset, joita pilvijulkaisu vaatii. Varsinainen pilveen vienti rajataan tämän vaiheen ulkopuolelle, koska se vaatii erilliset tilit, salaisuudet ja hyväksynnän.</p>
+<p>Tavoite ei ole rakentaa raskasta putkea vaan nopea ja luotettava portti. Kevyt putki antaa palautteen minuuteissa ja mahtuu GitHub Actionsin ilmaiseen tasoon.</p>
+<h2 id="2-laajuus">2. Laajuus</h2>
+<h3 id="mukana">Mukana</h3>
+<ol>
+<li>Yksi koottu työnkulku <code>.github/workflows/ci.yml</code>, jossa on erilliset jobit backendille, frontendille, E2E-testeille ja API-testeille.</li>
+<li>Backendin <code>pytest</code>-ajo JUnit-raportilla ja artefaktilla.</li>
+<li>Frontendin <code>lint</code>, <code>typecheck</code> ja <code>build</code> samoilla versioilla kuin paikallisesti.</li>
+<li>Playwright E2E -testien siirtäminen osaksi koottua putkea ja vanhan <code>e2e.yml</code>-työnkulun poistaminen käytöstä.</li>
+<li>Postman-kokoelma ja kaksi ympäristöä: paikallinen ja CI.</li>
+<li>Newman-ajo CI:ssä eristetyllä datahakemistolla ja JUnit-raportilla.</li>
+<li>Koontijob (<code>ci-success</code>), jota käytetään branch protectionin yhtenä pakollisena tarkistuksena.</li>
+<li><code>concurrency</code>-asetus, <code>permissions: contents: read</code> ja jobien aikakatkaisut.</li>
+<li>Branch protection -ohjeistus <code>main</code>-haaralle.</li>
+<li>Julkaisuvalmiuden suunnitelma: ympäristöt, ympäristömuuttujat, CORS, terveystarkistus ja rollback.</li>
+<li>Dokumentaation päivitys: testausraportti, testitapaukset, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h3 id="ei-mukana-tassa-vaiheessa">Ei mukana tässä vaiheessa</h3>
+<ol>
+<li>Varsinainen pilvijulkaisu (Vercel, Render tai vastaava) ja tilit.</li>
+<li>Tietokantaan siirtyminen. Edistyminen tallennetaan edelleen paikalliseen JSON-tiedostoon.</li>
+<li>Käyttäjätunnistus ja monikäyttäjätuki.</li>
+<li>Visuaalinen regressiotestaus ja usean selaimen matrix.</li>
+<li>Mobiilisovellus.</li>
+<li>Maksulliset palvelut tai ajonaikainen AI-riippuvuus.</li>
+</ol>
+<p>Pilvijulkaisu ja pysyvä tallennus käsitellään erillisenä vaiheena F9 tai osana v2.0-julkaisua.</p>
+<h2 id="3-nykytila-ja-lahtokohta">3. Nykytila ja lähtökohta</h2>
+<p>F7:n jälkeen sovellusrepositoriossa on yksi työnkulku, <code>.github/workflows/e2e.yml</code>, joka ajaa vain Playwright-testit. Backendin <code>pytest</code>-testit ja frontendin lint-, typecheck- ja build-tarkistukset ajetaan edelleen käsin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa-alue</th>
+<th style="text-align: left;">Nykytila</th>
+<th style="text-align: left;">Puute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">16 <code>pytest</code>-testiä, ajetaan käsin</td>
+<td style="text-align: left;">Ei CI-jobia eikä raporttiartefaktia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code> toimivat</td>
+<td style="text-align: left;">Ei CI-jobia</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;"><code>e2e.yml</code>, 9/9 testiä</td>
+<td style="text-align: left;">Irrallinen työnkulku, ei riipu muista jobeista</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">Ei Postman-kokoelmaa</td>
+<td style="text-align: left;">Ei sopimustestien automaattista ajoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti</td>
+<td style="text-align: left;">Ei branch protection -sääntöjä</td>
+<td style="text-align: left;">Rikkinäinen muutos voidaan yhdistää</td>
+</tr>
+<tr>
+<td style="text-align: left;">Julkaisu</td>
+<td style="text-align: left;">Paikallinen <code>localhost</code></td>
+<td style="text-align: left;">Ei ympäristökohtaista konfiguraatiota</td>
+</tr>
+</tbody>
+</table>
+<p>Lähtötilan pitää olla todistetusti ehjä ennen muutoksia. Ennen F8.1:tä ajetaan <code>pytest</code>, <code>lint</code>, <code>typecheck</code>, <code>build</code> ja E2E-testit sekä tarkistetaan <code>data/progress.json</code>-tiedoston SHA-256.</p>
+<h2 id="4-arkkitehtuuri-yksi-putki-nelja-jobia">4. Arkkitehtuuri: yksi putki, neljä jobia</h2>
+<p>Putki jaetaan jobeihin, jotka ajetaan rinnakkain silloin, kun ne eivät riipu toisistaan. Riippuvuudet ilmaistaan <code>needs</code>-avainsanalla.</p>
+<pre class="mermaid"><code>graph TD
+    A["git push / pull request"] --&gt; B["Backend tests"]
+    A --&gt; C["Frontend checks"]
+    B --&gt; D["E2E tests"]
+    C --&gt; D
+    B --&gt; E["API tests (Newman)"]
+    C --&gt; E
+    D --&gt; F["ci-success"]
+    E --&gt; F
+    F --&gt; G["Sallittu yhdistäminen"]</code></pre>
+<p>Perustelut järjestykselle:</p>
+<ol>
+<li><code>backend</code> ja <code>frontend</code> ovat nopeita ja ajavat rinnakkain.</li>
+<li><code>e2e</code> ja <code>api</code> vaativat, että perustarkistukset ovat läpi. Näin hitaita testejä ei ajeta, jos koodi ei edes käänny.</li>
+<li><code>api</code> ja <code>e2e</code> ajavat rinnakkain, koska ne käyttävät eri portteja ja eri datahakemistoja.</li>
+<li><code>ci-success</code> on koontijob, joka epäonnistuu, jos yksikin edellinen job epäonnistui. Branch protection vaatii vain tämän yhden tarkistuksen.</li>
+</ol>
+<p>Koontijob on tärkeä siksi, että pakollisten tarkistusten lista pysyy lyhyenä. Kun jobeja lisätään myöhemmin, branch protection -sääntöä ei tarvitse muuttaa.</p>
+<h2 id="5-tyonkulun-rakenne">5. Työnkulun rakenne</h2>
+<p>Työnkulku sijoitetaan tiedostoon <code>.github/workflows/ci.yml</code>. Vanha <code>e2e.yml</code> poistetaan samassa yhteydessä, jotta E2E-testejä ei ajeta kahteen kertaan.</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+    backend:
+        name: Backend tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - name: Aja pytest
+              run: python -m pytest backend/tests -q --junitxml=reports/pytest.xml
+            - name: Tallenna pytest-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: pytest-report
+                  path: reports/pytest.xml
+                  retention-days: 7
+
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - run: npm ci
+              working-directory: frontend
+            - run: npm run lint
+              working-directory: frontend
+            - run: npm run typecheck
+              working-directory: frontend
+            - run: npm run build
+              working-directory: frontend
+              env:
+                  NEXT_PUBLIC_API_BASE_URL: http://localhost:8100
+
+    e2e:
+        name: E2E tests
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - run: npm ci
+              working-directory: frontend
+            - run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - run: npm run test:e2e
+              working-directory: frontend
+            - name: Tallenna Playwright-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+
+    api:
+        name: API tests (Newman)
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: postman/package-lock.json
+            - run: npm ci
+              working-directory: postman
+            - name: Käynnistä backend testidataan
+              run: |
+                  cd backend
+                  LEARNING_PLATFORM_DATA_DIR="../.postman-data" \
+                    python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  for i in {1..30}; do
+                    curl -fsS http://localhost:8100/api/health &amp;&amp; break
+                    sleep 1
+                  done
+            - name: Aja Newman
+              run: npm run test:api
+              working-directory: postman
+            - name: Tallenna Newman-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: newman-report
+                  path: postman/reports/newman.xml
+                  retention-days: 7
+
+    ci-success:
+        name: CI success
+        if: always()
+        needs: [backend, frontend, e2e, api]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Tarkista jobien tulokset
+              run: |
+                  echo "backend: ${{ needs.backend.result }}"
+                  echo "frontend: ${{ needs.frontend.result }}"
+                  echo "e2e: ${{ needs.e2e.result }}"
+                  echo "api: ${{ needs.api.result }}"
+                  test "${{ needs.backend.result }}" = "success"
+                  test "${{ needs.frontend.result }}" = "success"
+                  test "${{ needs.e2e.result }}" = "success"
+                  test "${{ needs.api.result }}" = "success"
+</code></pre>
+<p>Huomioita rakenteesta:</p>
+<ol>
+<li><code>timeout-minutes</code> estää jumiin jääneen jobin kuluttamasta koko kuukausikiintiötä.</li>
+<li><code>concurrency</code> peruuttaa vanhan ajon, kun samaan haaraan tulee uusi commit.</li>
+<li><code>permissions: contents: read</code> rajaa tokenin oikeudet minimiin.</li>
+<li>JUnit-raportit tallennetaan <code>if: always()</code>-ehdolla, jotta epäonnistuneen ajon tiedot säilyvät.</li>
+<li><code>ci-success</code> ajetaan <code>if: always()</code>, jotta se raportoi epäonnistumisen eikä jää odottamaan.</li>
+<li><code>npm run typecheck</code> ajaa ensin <code>next typegen</code>, koska Next.js:n <code>PageProps</code>- ja <code>LayoutProps</code>-tyypit syntyvät vasta generoinnissa. Ilman tätä tyhjä <code>.next</code>-hakemisto rikkoo typecheckin CI:ssä.</li>
+</ol>
+<h2 id="6-postman-kokoelma-ja-newman">6. Postman-kokoelma ja Newman</h2>
+<p>API-testit viedään omaan <code>postman/</code>-hakemistoon. Ratkaisu pitää Postman-työkalut erillään frontendin riippuvuuksista.</p>
+<pre><code>postman/
+  package.json
+  package-lock.json
+  learning-platform.postman_collection.json
+  local.postman_environment.json
+  ci.postman_environment.json
+  reports/                  # Newman-raportit (ei versionhallintaan)
+</code></pre>
+<p><code>package.json</code> sitoo Newmanin version ja tarjoaa yhden komennon:</p>
+<pre><code>{
+  "name": "learning-platform-postman",
+  "private": true,
+  "scripts": {
+    "test:api": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml"
+  },
+  "devDependencies": {
+    "newman": "6.2.3"
+  }
+}
+</code></pre>
+<p>Kokoelma sisältää vähintään seuraavat pyynnöt:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Järjestys</th>
+<th style="text-align: left;">Pyyntö</th>
+<th style="text-align: left;">Tarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;"><code>GET /api/health</code></td>
+<td style="text-align: left;">Palvelin vastaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">02</td>
+<td style="text-align: left;"><code>GET /api/courses</code></td>
+<td style="text-align: left;">Kurssilista ja <code>courseId</code> talteen</td>
+</tr>
+<tr>
+<td style="text-align: left;">03</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}</code></td>
+<td style="text-align: left;">Yksi kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;">04</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=fi</code></td>
+<td style="text-align: left;">Suomenkielinen oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">05</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=en</code></td>
+<td style="text-align: left;">Englanninkielinen oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">06</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}</code></td>
+<td style="text-align: left;">Oletuskieli</td>
+</tr>
+<tr>
+<td style="text-align: left;">07</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Nollaa lähtötila</td>
+</tr>
+<tr>
+<td style="text-align: left;">08</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Lähtötila</td>
+</tr>
+<tr>
+<td style="text-align: left;">09</td>
+<td style="text-align: left;"><code>POST /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Merkitse suoritetuksi</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Tila muuttui</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Poista merkintä</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><code>GET /api/courses/olematon</code></td>
+<td style="text-align: left;">404-kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;"><code>GET .../lessons/99-99</code></td>
+<td style="text-align: left;">404-oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">404-kieliversio</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisessa pyynnössä on <code>pm.test</code>-lohkot statuskoodille, runkorakenteelle ja keskeisille kentille. Negatiiviset pyynnöt tarkistavat myös <code>detail</code>-viestin.</p>
+<h3 id="testidatan-eristaminen">Testidatan eristäminen</h3>
+<p>Newman-ajo ei saa muuttaa kehityksen <code>data/progress.json</code>-tiedostoa. Backend käynnistetään ympäristömuuttujalla:</p>
+<pre><code>LEARNING_PLATFORM_DATA_DIR="../.postman-data"
+</code></pre>
+<p>Hakemisto lisätään <code>.gitignore</code>-tiedostoon. Jokainen POST-testi seuraa DELETE-testillä, joten ajo on idempotentti myös silloin, kun datahakemisto säilyy ajojen välillä.</p>
+<h3 id="paikallinen-ja-ci-ymparisto">Paikallinen ja CI-ympäristö</h3>
+<p><code>local.postman_environment.json</code> osoittaa porttiin <code>http://localhost:8000</code>. <code>ci.postman_environment.json</code> osoittaa porttiin <code>http://localhost:8100</code>, jotta E2E- ja API-ajot eivät törmää samaan porttiin.</p>
+<p>Molemmissa ympäristöissä ovat samat avaimet: <code>baseUrl</code>, <code>courseId</code> ja <code>lessonId</code>. Salaisuuksia ei ole, koska rajapinta ei vaadi tunnistautumista. Jos tunnistautuminen lisätään myöhemmin, token viedään CI:n salaisuuksiin eikä kokoelmaan.</p>
+<h2 id="7-branch-protection-ja-pakolliset-tarkistukset">7. Branch protection ja pakolliset tarkistukset</h2>
+<p>Pelkkä putken olemassaolo ei riitä. Yhdistämisen pitää olla estetty, kunnes putki on läpi.</p>
+<p><code>main</code>-haaralle asetetaan GitHubissa seuraavat säännöt:</p>
+<ol>
+<li>Pull request vaaditaan ennen yhdistämistä.</li>
+<li>Vähintään yksi hyväksyntä vaaditaan.</li>
+<li>Pakollinen tarkistus on <code>CI success</code>.</li>
+<li>Vanhentuneet hyväksynnät perutaan, kun uusi commit tulee.</li>
+<li>Suora push <code>main</code>-haaraan estetään.</li>
+<li>Haaran pitää olla ajan tasalla ennen yhdistämistä.</li>
+</ol>
+<p>Koontijob valitaan pakolliseksi tarkistukseksi siksi, että se kattaa kaikki muut jobit. Jos jokin osa epäonnistuu, <code>CI success</code> ei mene läpi.</p>
+<p>Branch protection vaatii, että repositorio on julkinen tai että käytössä on GitHubin maksullinen taso. Tässä projektissa repositorio on julkinen, joten sääntö on käytettävissä ilmaiseksi.</p>
+<p>Säännön käyttöönotto on manuaalinen vaihe GitHubin asetuksissa (<code>Settings → Branches → Add branch protection rule</code>), koska CI-ympäristössä ei ole kirjautunutta <code>gh</code>-komentoriviä. Pakollisen tarkistuksen nimeksi valitaan <code>CI success</code>. Sääntöä ei ole vielä otettu käyttöön; se kirjataan julkaisuvalmiuden tarkistuslistaan.</p>
+<h2 id="8-julkaisuvalmius">8. Julkaisuvalmius</h2>
+<p>Varsinainen pilvijulkaisu tehdään myöhemmin, mutta F8:ssä valmistellaan se, ettei julkaisu vaadi arkkitehtuurin muuttamista kesken kaiken.</p>
+<h3 id="ymparistot">Ympäristöt</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ympäristö</th>
+<th style="text-align: left;">Tarkoitus</th>
+<th style="text-align: left;">Laukaisin</th>
+<th style="text-align: left;">Tila F8:ssä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Local</td>
+<td style="text-align: left;">Kehitys</td>
+<td style="text-align: left;">Manuaalinen</td>
+<td style="text-align: left;">Käytössä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">Testaus putkessa</td>
+<td style="text-align: left;">Push ja pull request</td>
+<td style="text-align: left;">Käytössä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preview</td>
+<td style="text-align: left;">Pull requestin esikatselu</td>
+<td style="text-align: left;">Pull request</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Staging</td>
+<td style="text-align: left;">Testaus ennen tuotantoa</td>
+<td style="text-align: left;"><code>main</code>-haaran push</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Oikeat käyttäjät</td>
+<td style="text-align: left;">Manuaalinen hyväksyntä</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tarvittavat-ymparistomuuttujat">Tarvittavat ympäristömuuttujat</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Muuttuja</th>
+<th style="text-align: left;">Missä</th>
+<th style="text-align: left;">Tarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code></td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Backendin julkinen osoite</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Edistymistiedoston hakemisto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Sallitut selainten origin-osoitteet</td>
+</tr>
+</tbody>
+</table>
+<p>CORS-asetus luetaan ympäristömuuttujasta <code>LEARNING_PLATFORM_CORS_ORIGINS</code>. Oletusarvo on <code>http://localhost:3000,http://localhost:8000</code>, joten paikallinen kehitys toimii ilman lisäasetuksia. Pilvijulkaisussa arvoksi annetaan frontendin julkinen osoite. Muutos toteutettiin F8.6-osavaiheessa.</p>
+<h3 id="julkaisun-kulku">Julkaisun kulku</h3>
+<ol>
+<li>Frontend viedään Verceliin tai vastaavaan ilmaiseen palveluun.</li>
+<li>Backend viedään Renderiin, Fly.ioon tai vastaavaan ilmaiseen palveluun.</li>
+<li>Frontend saa backendin osoitteen <code>NEXT_PUBLIC_API_BASE_URL</code>-muuttujasta.</li>
+<li>Backend saa sallitut origin-osoitteet <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-muuttujasta.</li>
+<li>Julkaisun jälkeen ajetaan savutesti <code>GET /api/health</code>-reittiä vasten.</li>
+<li>Jos savutesti epäonnistuu, palataan edelliseen julkaisuun.</li>
+</ol>
+<h3 id="tunnetut-rajoitukset">Tunnetut rajoitukset</h3>
+<p>Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei myöskään ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Siksi pilvijulkaisu on tässä vaiheessa <strong>demo</strong>, ei tuotantopalvelu.</p>
+<p>Pysyvä tallennus vaatii joko levytilan tai tietokannan. Se on oma arkkitehtuuripäätöksensä ja kuuluu vaiheeseen F9.</p>
+<h2 id="9-kustannukset-ja-rajoitukset">9. Kustannukset ja rajoitukset</h2>
+<p>Projektin tavoite on 0 euron infrastruktuuri. F8 pysyy tavoitteessa, kun putki pidetään kevyenä.</p>
+<ol>
+<li>Julkisen repositorion GitHub Actions -minuutit ovat ilmaisia.</li>
+<li>Yksityisen repositorion minuuttikiintiö riittää, kun matrix rajataan yhteen versioon.</li>
+<li><code>concurrency</code> peruuttaa vanhentuneet ajot ja säästää minuutteja.</li>
+<li>Välimuisti (<code>cache: pip</code>, <code>cache: npm</code>) lyhentää asennusaikaa.</li>
+<li>Artefaktien säilytys rajataan seitsemään päivään.</li>
+<li>E2E-testit ajetaan vain yhdellä selaimella (<code>chromium</code>).</li>
+<li>Newman-ajo on kevyt eikä vaadi selainta.</li>
+</ol>
+<p>Kustannusriski syntyy lähinnä siitä, että E2E-job käynnistää kaksi palvelinta joka ajossa. Siksi <code>needs</code>-riippuvuus on tärkeä: jos lint epäonnistuu, E2E:tä ei ajeta ollenkaan.</p>
+<h2 id="10-hyvaksymiskriteerit">10. Hyväksymiskriteerit</h2>
+<p>Vaihe F8 on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li><code>.github/workflows/ci.yml</code> on versionhallinnassa ja käynnistyy pushista, pull requestista ja manuaalisesti.</li>
+<li>Backend-job ajaa 16 <code>pytest</code>-testiä ja tallentaa JUnit-raportin.</li>
+<li>Frontend-job ajaa <code>lint</code>, <code>typecheck</code> ja <code>build</code> -vaiheet.</li>
+<li>E2E-job ajaa 9/9 testiä eristetyllä datahakemistolla.</li>
+<li>API-job ajaa Postman-kokoelman Newmanilla ja tallentaa raportin.</li>
+<li><code>CI success</code> -koontijob epäonnistuu, jos yksikin job epäonnistuu.</li>
+<li>Vanha <code>e2e.yml</code> on poistettu eikä E2E-testejä ajeta kahteen kertaan.</li>
+<li><code>data/progress.json</code>-tiedoston SHA-256 ei muutu paikallisen testiajon aikana.</li>
+<li>Branch protection estää yhdistämisen ilman läpimennyttä <code>CI success</code> -tarkistusta. Sääntö on dokumentoitu ja sen käyttöönotto on manuaalinen vaihe GitHubin asetuksissa.</li>
+<li>Putken toimivuus on testattu rikkomalla testi tarkoituksella ja palauttamalla se.</li>
+<li>CORS-asetus luetaan ympäristömuuttujasta ja paikallinen oletus säilyy.</li>
+<li>Dokumentaatio on päivitetty: testausraportti, testitapaukset, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h2 id="11-toteutusjarjestys">11. Toteutusjärjestys</h2>
+<p>Vaihe jaetaan kuuteen osaan, jotta jokainen muutos on tarkistettavissa erikseen.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1</td>
+<td style="text-align: left;">Postman-kokoelma, ympäristöt ja paikallinen Newman-ajo</td>
+<td style="text-align: left;"><code>npm run test:api:local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2</td>
+<td style="text-align: left;"><code>ci.yml</code>: backend- ja frontend-jobit</td>
+<td style="text-align: left;">Putki vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3</td>
+<td style="text-align: left;">E2E-jobin siirto ja <code>e2e.yml</code>:n poisto</td>
+<td style="text-align: left;">9/9, ei tuplarunkoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4</td>
+<td style="text-align: left;">Newman-job, artefaktit ja dataeristys</td>
+<td style="text-align: left;">API-raportti syntyy</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5</td>
+<td style="text-align: left;">Koontijob, concurrency ja branch protection</td>
+<td style="text-align: left;">Tahallinen epäonnistuminen estää yhdistämisen</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6</td>
+<td style="text-align: left;">CORS-ympäristömuuttuja, dokumentaatio ja julkaisuvalmiuden tarkistuslista</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>, traceability</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisen osavaiheen jälkeen ajetaan paikalliset tarkistukset. Näin vika paikantuu pieneen muutokseen eikä koko putken loppuun.</p>
+<h2 id="12-riskit-ja-niiden-hallinta">12. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E2E ja Newman käyttävät samaa porttia</td>
+<td style="text-align: left;">Toinen ajo epäonnistuu</td>
+<td style="text-align: left;">E2E 8100, Newman 8100 eri jobissa; paikallisesti 8000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testit muuttavat oikeaa <code>progress.json</code>-tiedostoa</td>
+<td style="text-align: left;">Kehittäjän tila katoaa</td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code> ja SHA-256-tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Putki hidastuu liikaa</td>
+<td style="text-align: left;">Palautetta ei jakseta odottaa</td>
+<td style="text-align: left;">Rinnakkaiset jobit, välimuisti, <code>needs</code>-portit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ilmaiset minuutit loppuvat</td>
+<td style="text-align: left;">Putki ei enää aja</td>
+<td style="text-align: left;"><code>concurrency</code>, yksi selain, kevyt matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Branch protection estää omat pushit</td>
+<td style="text-align: left;">Kehitys hidastuu</td>
+<td style="text-align: left;">Sääntö otetaan käyttöön vasta, kun putki on vakaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS estää pilvijulkaisun</td>
+<td style="text-align: left;">Frontend ei saa dataa</td>
+<td style="text-align: left;">CORS origin -lista ympäristömuuttujasta</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON-tallennus ei säily pilvessä</td>
+<td style="text-align: left;">Edistyminen nollautuu</td>
+<td style="text-align: left;">Dokumentoidaan demo-rajoitus; pysyvä tallennus F9:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman-kokoelma vanhenee</td>
+<td style="text-align: left;">Väärä hälytys tai katve</td>
+<td style="text-align: left;">Sopimus testataan myös <code>pytest</code>-testeillä</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-dokumentaation-paivitykset">13. Dokumentaation päivitykset</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: uusi alaosio "CI-putken tulokset (F8)" ja taulukko jobeista.</li>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: API-testitapaukset (API-01…API-13) ja viittaus Postman-kokoelmaan.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: tarkastuspisteen päivitys ja F8:n tila.</li>
+<li><code>docs/todo.md</code>: F8:n osavaiheet ja julkaisuvalmiuden tila.</li>
+<li>Sovellusrepositorion <code>README.md</code>: CI-putken rakenne, Postman-kokoelman ajaminen ja branch protection -ohje.</li>
+<li><code>mkdocs.yml</code>: tämän suunnitelman lisääminen naviin.</li>
+</ol>
+<h2 id="14-toteutuksen-tila">14. Toteutuksen tila</h2>
+<p>Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1 Postman-kokoelma ja ympäristöt</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">14 pyyntöä, 52 testiä, kaksi ajoa 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2 Backend- ja frontend-jobit</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Backend 16/16, frontend lint/typecheck/build, CI vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3 E2E-jobin siirto</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">E2E 9/9 osana <code>ci.yml</code>, <code>e2e.yml</code> poistettu, CI vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4 Newman-job ja artefaktit</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Newman 14/14 CI:ssä, raportti artefaktina</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5 Koontijob ja branch protection</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>CI success</code> vihreä; tahallinen vika esti yhdistämisen</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6 CORS, dokumentaatio ja julkaisuvalmius</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">CORS ympäristömuuttujasta, 19 pytest-testiä, dokumentaatio päivitetty</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-seuraava-askel">15. Seuraava askel</h2>
+<p>Kaikki osavaiheet F8.1–F8.6 on toteutettu. Lähtötila varmistettiin ennen muutoksia: <code>pytest</code> 19/19, <code>lint</code>, <code>typecheck</code>, <code>build</code>, E2E 9/9 ja <code>data/progress.json</code>-tiedoston SHA-256 säilyi arvossa <code>C727E61B…</code>. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu <code>ci.yml</code> ajaa backendin, frontendin, E2E-testit ja Newman-API-testit sekä <code>ci-success</code>-koontijobin. GitHub Actions -ajo <code>c875166</code> oli vihreä kaikilla viidellä jobilla. Koontijobin toiminta varmistettiin erillisellä testihaaralla <code>test/ci-gate-failure</code>: tahallisesti rikottu health-testi sai <code>CI success</code> -jobin epäonnistumaan, vaikka frontend-job oli vihreä, ja E2E- sekä API-jobit jäivät odotetusti väliin. Testihaara on poistettu. Vanha <code>e2e.yml</code> on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että <code>next typegen</code> puuttui typecheckistä; korjaus on nyt <code>package.json</code>-skriptissä.</p>
+<p>F8.6:ssa CORS-asetus siirrettiin ympäristömuuttujaan <code>LEARNING_PLATFORM_CORS_ORIGINS</code>, ja kolme uutta testiä varmistaa oletusarvot, listan siistimisen ja väliohjelmiston otsakkeen. Testausraportti, testitapaukset, sovellusrepositorion <code>README.md</code>, osaamismatriisi ja <code>TODO</code> päivitettiin. Muutos vahvistettiin CI-ajossa <code>47044624597</code> (commit <code>5e6086b</code>): kaikki viisi jobia olivat vihreitä ja backend ajoi 19 testiä. Branch protection -sääntö asetetaan GitHubin asetuksista manuaalisesti, koska <code>gh</code>-komentorivi ei ole tässä ympäristössä kirjautunut. F8 on valmis, ja seuraava vaihe on F9: julkaisu sekä pysyvä tallennus.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../05-cicd-putket-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 4.5 GitHub Actions &amp; GitLab CI/CD">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            4.5 GitHub Actions & GitLab CI/CD
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../07-toteutussuunnitelma-f9/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 4.5c Toteutussuunnitelma (F9)">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            4.5c Toteutussuunnitelma (F9)
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

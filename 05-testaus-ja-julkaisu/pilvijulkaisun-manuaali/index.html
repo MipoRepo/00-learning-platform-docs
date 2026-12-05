@@ -1,0 +1,3020 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/">
+      
+      
+        <link rel="prev" href="../julkaisu/">
+      
+      
+        <link rel="next" href="../../06-opiskelu-ja-luennot/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>Pilvijulkaisun manuaali - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pilvijulkaisun-manuaali-cloud-deployment-manual" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pilvijulkaisun manuaali
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../06-opiskelu-ja-luennot/" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-yhteiset-valmistelut" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Yhteiset valmistelut
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vaihtoehto-a-supabase-render-vercel" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Vaihtoehto A: Supabase + Render + Vercel
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Vaihtoehto A: Supabase + Render + Vercel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-supabase-tietokanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Supabase-tietokanta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-render-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Render-backend
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-vercel-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Vercel-frontend
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-cors-asetus-ja-lopputarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 CORS-asetus ja lopputarkistus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vaihtoehdon-a-hyvaksymislista" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Vaihtoehdon A hyväksymislista
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-vaihtoehto-b-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Vaihtoehto B: AWS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Vaihtoehto B: AWS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-tilin-turvallisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Tilin turvallisuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-budjetti-ja-halytykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Budjetti ja hälytykset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tietokanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Tietokanta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-backend-aws-app-runnerissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Backend AWS App Runnerissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-frontend-aws-amplifyssa" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Frontend AWS Amplifyssa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-purku-ja-kustannusten-tarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Purku ja kustannusten tarkistus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-vaihtoehto-c-azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Vaihtoehto C: Azure
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Vaihtoehto C: Azure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-budjetti" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Budjetti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-resurssiryhma" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Resurssiryhmä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-postgresql-flexible-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 PostgreSQL Flexible Server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-backend-azure-container-appsissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Backend Azure Container Appsissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-frontend-azuressa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Frontend Azuressa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-purku-ja-kustannusten-tarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Purku ja kustannusten tarkistus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-julkaisun-kirjaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Julkaisun kirjaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-turvallisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Turvallisuus
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-mita-agentti-voi-tehda-puolestasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Mitä agentti voi tehdä puolestasi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pika-aloitus-vaihtoehto-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Pika-aloitus: vaihtoehto A
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../06-opiskelu-ja-luennot/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-yhteiset-valmistelut" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Yhteiset valmistelut
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vaihtoehto-a-supabase-render-vercel" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Vaihtoehto A: Supabase + Render + Vercel
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Vaihtoehto A: Supabase + Render + Vercel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-supabase-tietokanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Supabase-tietokanta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-render-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Render-backend
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-vercel-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Vercel-frontend
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-cors-asetus-ja-lopputarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 CORS-asetus ja lopputarkistus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vaihtoehdon-a-hyvaksymislista" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Vaihtoehdon A hyväksymislista
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-vaihtoehto-b-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Vaihtoehto B: AWS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Vaihtoehto B: AWS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-tilin-turvallisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Tilin turvallisuus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-budjetti-ja-halytykset" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Budjetti ja hälytykset
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tietokanta" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Tietokanta
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-backend-aws-app-runnerissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Backend AWS App Runnerissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-frontend-aws-amplifyssa" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Frontend AWS Amplifyssa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-purku-ja-kustannusten-tarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Purku ja kustannusten tarkistus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-vaihtoehto-c-azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Vaihtoehto C: Azure
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Vaihtoehto C: Azure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-budjetti" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Budjetti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-resurssiryhma" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Resurssiryhmä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-postgresql-flexible-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 PostgreSQL Flexible Server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-backend-azure-container-appsissa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Backend Azure Container Appsissa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-frontend-azuressa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Frontend Azuressa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-purku-ja-kustannusten-tarkistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Purku ja kustannusten tarkistus
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-julkaisun-kirjaaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Julkaisun kirjaaminen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-turvallisuus" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Turvallisuus
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-mita-agentti-voi-tehda-puolestasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Mitä agentti voi tehdä puolestasi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pika-aloitus-vaihtoehto-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Pika-aloitus: vaihtoehto A
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="pilvijulkaisun-manuaali-cloud-deployment-manual">Pilvijulkaisun manuaali (<em>Cloud Deployment Manual</em>)</h1>
+<p>Tämä manuaali antaa klikkauskohtaiset ohjeet oppimisalustan julkaisemiseen. Ensisijainen polku on <strong>Supabase → Render → Vercel</strong>, joka pysyy 0 euron budjetissa. Lopussa ovat AWS- ja Azure-varavaihtoehdot.</p>
+<p>Manuaali on tehty käsin tehtävää julkaisua varten. Tekoälyagentti ei voi luoda tilejä, hyväksyä käyttöehtoja eikä syöttää salasanoja puolestasi. Agentti voi sen sijaan tarkistaa konfiguraatiot, ajaa savutestin julkista osoitetta vasten ja kirjata tulokset dokumentaatioon.</p>
+<p><strong>Tärkeä sääntö:</strong> älä koskaan liitä salasanoja, tietokannan yhteysosoitetta tai API-avaimia chattiin, sähköpostiin tai git-commitin. Käytä salasananhallintaa. Jos salaisuus vuotaa, vaihda se heti.</p>
+<hr />
+<h2 id="1-yhteiset-valmistelut">1. Yhteiset valmistelut</h2>
+<p>Tee nämä ennen kuin avaat pilvipalvelujen sivut.</p>
+<ol>
+<li>Varmista, että sinulla on GitHub-tili ja pääsy repositorioon <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Varmista, että <code>main</code>-haaran CI on vihreä.</li>
+<li>Valitse julkaisuvaihtoehto: A (suositus), B tai C.</li>
+<li>Avaa salasananhallinta ja luo merkintä <code>learning-platform-demo</code>.</li>
+<li>Valitse projektin nimeksi esimerkiksi <code>learning-platform-demo</code>. Sama nimi helpottaa palvelujen löytämistä.</li>
+<li>Valitse alueeksi Eurooppa, esimerkiksi Frankfurt (<code>eu-central-1</code>) tai lähin sallittu alue.</li>
+<li>Pidä kirjaa keräämistäsi arvoista kohdan 5 taulukkoon.</li>
+</ol>
+<p>Kerättävät arvot:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arvo</th>
+<th style="text-align: left;">Mistä se tulee</th>
+<th style="text-align: left;">Salainen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tietokannan yhteysosoite</td>
+<td style="text-align: left;">Supabase, AWS RDS tai Azure PostgreSQL</td>
+<td style="text-align: left;">Kyllä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokannan salasana</td>
+<td style="text-align: left;">Tietokannan luonti</td>
+<td style="text-align: left;">Kyllä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin julkinen URL</td>
+<td style="text-align: left;">Render, AWS App Runner tai Azure Container Apps</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontendin julkinen URL</td>
+<td style="text-align: left;">Vercel, AWS Amplify tai Azure</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Julkaisupäivä ja versio</td>
+<td style="text-align: left;">Git-tag ja kalenteri</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutestin tulos</td>
+<td style="text-align: left;"><code>scripts/smoke_test.py</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-vaihtoehto-a-supabase-render-vercel">2. Vaihtoehto A: Supabase + Render + Vercel</h2>
+<p>Tämä on ensisijainen polku. Järjestys on tärkeä: tietokanta luodaan ensin, backend toiseksi ja frontend vasta, kun backendin osoite on tiedossa.</p>
+<h3 id="21-supabase-tietokanta">2.1 Supabase-tietokanta</h3>
+<ol>
+<li>Avaa <code>https://supabase.com</code> ja valitse <code>Start your project</code>.</li>
+<li>Kirjaudu GitHub-tilillä.</li>
+<li>Valitse <code>New project</code>.</li>
+<li>Valitse organisaatio. Jos sinulla ei ole organisaatiota, Supabase luo sellaisen.</li>
+<li>Anna projektin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Anna tietokannan salasanaksi vähintään 24 merkin satunnainen salasana. Valitse <code>Generate a password</code> ja kopioi salasana salasananhallintaan.</li>
+<li>Valitse alueeksi <code>Central EU (Frankfurt)</code> tai lähin Euroopan alue.</li>
+<li>Valitse suunnitelmaksi <code>Free</code>.</li>
+<li>Valitse <code>Create new project</code> ja odota 2–3 minuuttia, että projekti valmistuu.</li>
+<li>Avaa projektin asetukset ja valitse <code>Database</code>.</li>
+<li>Etsi <code>Connection string</code> ja valitse <code>URI</code>-välilehti.</li>
+<li>Valitse <strong>Session pooler</strong> -yhteys. Se toimii IPv4-osoitteella ja sopii Renderin kaltaiselle pitkäkestoiselle palvelimelle.</li>
+<li>Kopioi yhteysosoite. Se näyttää suunnilleen tältä:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>postgresql://postgres.&lt;project-ref&gt;:&lt;salasana&gt;@aws-0-eu-central-1.pooler.supabase.com:5432/postgres
+</code></pre></div>
+<ol>
+<li>Korvaa <code>[YOUR-PASSWORD]</code> tai vastaava kohta oikealla salasanalla.</li>
+<li>Varmista, että osoitteen lopussa on <code>?sslmode=require</code>. Jos sitä ei ole, lisää se.</li>
+<li>Tallenna valmis osoite salasananhallintaan nimellä <code>LEARNING_PLATFORM_DATABASE_URL</code>.</li>
+</ol>
+<p>Tietokantaan ei tarvitse ajaa SQL-komentoja käsin. Backend luo taulut ensimmäisellä yhteydellä. Voit tarkistaa yhteyden Supabasen <code>SQL Editor</code> -näkymässä komennolla:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>Taulut ilmestyvät vasta, kun backend on käynnistynyt ensimmäisen kerran.</p>
+<p>Jos et löydä <code>Session pooler</code> -vaihtoehtoa, valitse <code>Direct connection</code> ja käytä annettua osoitetta. Jos yhteys epäonnistuu Renderistä, palaa takaisin ja kokeile pooler-osoitetta.</p>
+<h3 id="22-render-backend">2.2 Render-backend</h3>
+<ol>
+<li>Avaa <code>https://render.com</code> ja valitse <code>Get Started</code>.</li>
+<li>Kirjaudu GitHub-tilillä ja salli Renderille pääsy repositorioon.</li>
+<li>Valitse ylhäällä <code>New +</code> ja sitten <code>Blueprint</code>.</li>
+<li>Yhdistä repositorio <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Valitse haaraksi <code>main</code>.</li>
+<li>Anna blueprintille nimi <code>learning-platform-demo</code> ja valitse <code>Apply</code>.</li>
+<li>Render lukee <code>render.yaml</code>-tiedoston ja luo palvelun <code>learning-platform-backend</code>.</li>
+<li>Kun Render kysyy salaisuuksia, täytä <code>LEARNING_PLATFORM_DATABASE_URL</code>-kenttään Supabasen koko yhteysosoite.</li>
+<li>Täytä <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-kenttään väliaikaisesti <code>http://localhost:3000</code>. Päivitä se Vercelin osoitteeseen kohdassa 2.4.</li>
+<li>Valitse instanssityypiksi <code>Free</code> ja alueeksi Frankfurt tai lähin Euroopan alue.</li>
+<li>Vahvista luonti ja odota ensimmäistä buildia. Docker-kuvan rakentaminen kestää muutaman minuutin.</li>
+<li>Avaa palvelun <code>Logs</code>-näkymä. Onnistunut käynnistys näyttää rivin, jossa lukee <code>Uvicorn running on http://0.0.0.0:8000</code>.</li>
+<li>Kopioi palvelun julkinen osoite muodossa <code>https://learning-platform-backend.onrender.com</code>.</li>
+<li>Avaa selaimessa <code>https://&lt;backend-url&gt;/api/health</code>.</li>
+<li>Varmista, että vastaus on <code>{"status":"ok","storage":"postgres"}</code>.</li>
+</ol>
+<p>Jos health-vastaus ei tule, tarkista seuraavat asiat:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Build epäonnistuu</td>
+<td style="text-align: left;"><code>Logs</code>-välilehden ensimmäinen virherivi ja <code>Dockerfile</code>-polku</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage</code> on <code>sqlite</code></td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code> puuttuu tai on väärä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokantavirhe</td>
+<td style="text-align: left;">Yhteysosoite, salasana ja <code>?sslmode=require</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Health aikakatkaisee</td>
+<td style="text-align: left;">Free-tason kylmäkäynnistys; odota 60 sekuntia ja yritä uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;">502 tai 503</td>
+<td style="text-align: left;">Palvelu ei ole vielä käynnistynyt; seuraa <code>Logs</code>-näkymää</td>
+</tr>
+</tbody>
+</table>
+<p>Renderin ilmainen palvelu sammuu noin 15 minuutin käyttämättömyyden jälkeen. Ensimmäinen pyyntö herättää sen, ja kylmäkäynnistys voi kestää noin minuutin.</p>
+<h3 id="23-vercel-frontend">2.3 Vercel-frontend</h3>
+<ol>
+<li>Avaa <code>https://vercel.com</code> ja valitse <code>Sign Up</code>.</li>
+<li>Kirjaudu GitHub-tilillä.</li>
+<li>Valitse <code>Add New</code> ja sitten <code>Project</code>.</li>
+<li>Etsi repositorio <code>MipoRepo/learning-platform-app</code> ja valitse <code>Import</code>.</li>
+<li>Anna projektin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Valitse <code>Framework Preset</code> -kohdaksi <code>Next.js</code>.</li>
+<li>Avaa <code>Root Directory</code> ja valitse <code>frontend</code>.</li>
+<li>Jätä <code>Build Command</code>, <code>Output Directory</code> ja <code>Install Command</code> oletusarvoihin.</li>
+<li>Avaa <code>Environment Variables</code>.</li>
+<li>Lisää muuttuja <code>NEXT_PUBLIC_API_BASE_URL</code> ja arvoksi Renderin backendin osoite ilman lopun vinoviivaa.</li>
+<li>Valitse ympäristöiksi vähintään <code>Production</code>. Voit valita myös <code>Preview</code>.</li>
+<li>Valitse <code>Deploy</code> ja odota, että build valmistuu.</li>
+<li>Kopioi tuotannon osoite muodossa <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Avaa osoite selaimessa. Etusivun pitäisi näyttää kurssikirjasto.</li>
+</ol>
+<p>Next.js upottaa <code>NEXT_PUBLIC_</code>-alkuiset muuttujat koodiin build-vaiheessa. Jos muutat backendin osoitetta myöhemmin, käy <code>Deployments</code>-näkymässä ja valitse <code>Redeploy</code>, jotta uusi arvo tulee mukaan.</p>
+<p>Jos sivu näyttää tyhjää tai verkkopyyntö epäonnistuu:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">404 etusivulla</td>
+<td style="text-align: left;"><code>Root Directory</code> ei ole <code>frontend</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Failed to fetch</code></td>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code> puuttuu tai on väärä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS-virhe konsolissa</td>
+<td style="text-align: left;">Renderin <code>LEARNING_PLATFORM_CORS_ORIGINS</code> ei vastaa Vercelin osoitetta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vanha backend-osoite</td>
+<td style="text-align: left;">Tee uusi deploy, pelkkä ympäristömuuttujan muutos ei riitä</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-cors-asetus-ja-lopputarkistus">2.4 CORS-asetus ja lopputarkistus</h3>
+<ol>
+<li>Palaa Renderiin ja avaa palvelu <code>learning-platform-backend</code>.</li>
+<li>Valitse <code>Environment</code>.</li>
+<li>Muuta <code>LEARNING_PLATFORM_CORS_ORIGINS</code> arvoksi Vercelin tuotanto-osoite, esimerkiksi <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Älä lisää loppuun vinoviivaa. Useita osoitteita voi erottaa pilkulla.</li>
+<li>Tallenna muutos.</li>
+<li>Valitse <code>Manual Deploy</code> ja <code>Deploy latest commit</code>, jotta uusi ympäristömuuttuja tulee voimaan.</li>
+<li>Odota, että health-vastaus on jälleen <code>ok</code>.</li>
+<li>Avaa Vercelin sivu uudelleen ja avaa selaimen kehittäjätyökalut.</li>
+<li>Valitse <code>Network</code>-välilehti ja lataa sivu uudelleen.</li>
+<li>Varmista, että <code>/api/courses</code>-pyyntö palauttaa tilan <code>200</code> eikä konsolissa ole CORS-virhettä.</li>
+<li>Merkitse yksi oppitunti suoritetuksi.</li>
+<li>Päivitä sivu ja varmista, että merkintä säilyy.</li>
+<li>Aja savutesti backendin osoitetta vasten.</li>
+</ol>
+<p>Savutesti PowerShellissä:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_test</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-base-url</span> <span class="n">https</span><span class="p">://</span><span class="n">learning-platform-backend</span><span class="p">.</span><span class="n">onrender</span><span class="p">.</span><span class="n">com</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">60</span>
+</code></pre></div>
+<p>Odotettu tulostus:</p>
+<div class="highlight"><pre><span></span><code>OK: GET /api/health - status=ok, storage=postgres
+OK: GET /api/courses - HTTP 200, kursseja 1
+OK: GET /api/progress/{course_id} - HTTP 200, kurssi fast-english-b1-c2
+Savutesti onnistui
+</code></pre></div>
+<h3 id="25-vaihtoehdon-a-hyvaksymislista">2.5 Vaihtoehdon A hyväksymislista</h3>
+<ol>
+<li>Supabase-projekti on käynnissä ja yhteysosoite on tallennettu.</li>
+<li>Renderin backend vastaa <code>/api/health</code>-reitillä ja <code>storage</code> on <code>postgres</code>.</li>
+<li>Vercelin frontend näyttää kurssikirjaston.</li>
+<li>CORS sallii Vercelin osoitteen.</li>
+<li>Oppitunnin suoritusmerkintä säilyy sivun päivityksen jälkeen.</li>
+<li>Savutesti on vihreä.</li>
+<li>Julkaisu on kirjattu versiolokiin.</li>
+</ol>
+<hr />
+<h2 id="3-vaihtoehto-b-aws">3. Vaihtoehto B: AWS</h2>
+<p>AWS sopii opiskeluun, mutta ei ole pysyvästi ilmainen. 100 dollarin krediitit ovat määräaikaisia. Ota budjettihälytykset käyttöön ennen ensimmäistä resurssia.</p>
+<h3 id="31-tilin-turvallisuus">3.1 Tilin turvallisuus</h3>
+<ol>
+<li>Luo AWS-tili ja kirjaudu konsoliin.</li>
+<li>Ota root-käyttäjälle monivaiheinen tunnistautuminen (<code>MFA</code>) käyttöön.</li>
+<li>Luo IAM-käyttäjä, jolla on vähintään <code>AdministratorAccess</code> tätä demoa varten.</li>
+<li>Älä käytä root-käyttäjää päivittäiseen työhön.</li>
+<li>Ota käyttöön budjetti kohdan 3.2 mukaisesti.</li>
+</ol>
+<h3 id="32-budjetti-ja-halytykset">3.2 Budjetti ja hälytykset</h3>
+<ol>
+<li>Avaa <code>Billing and Cost Management</code>.</li>
+<li>Valitse <code>Budgets</code> ja <code>Create budget</code>.</li>
+<li>Valitse <code>Use a template</code> ja <code>Zero-Spend Budget</code> tai <code>Monthly cost budget</code>.</li>
+<li>Anna budjetin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Aseta kuukausibudjetiksi <code>1</code> dollari ensimmäistä hälytystä varten.</li>
+<li>Lisää sähköpostiosoite, johon hälytys lähetetään.</li>
+<li>Luo toinen budjetti 5 dollarille ja kolmas 10 dollarille, jos haluat porrastetut hälytykset.</li>
+<li>Merkitse kaikki resurssit tunnisteilla <code>project=learning-platform</code> ja <code>environment=demo</code>.</li>
+</ol>
+<h3 id="33-tietokanta">3.3 Tietokanta</h3>
+<p>Suositus: käytä myös AWS-vaihtoehdossa Supabasen ilmaista PostgreSQL:ää. Silloin vältät RDS-instanssin, VPC-konfiguraation ja jatkuvan laskutuksen. Tämä on sallittua, koska tietokanta on ulkoinen palvelu eikä sido julkaisua yhteen pilveen.</p>
+<p>Jos haluat käyttää RDS:ää:</p>
+<ol>
+<li>Avaa <code>RDS</code> ja valitse <code>Create database</code>.</li>
+<li>Valitse <code>Standard create</code> ja tietokantamoottoriksi <code>PostgreSQL</code>.</li>
+<li>Valitse versioksi PostgreSQL 16.</li>
+<li>Valitse <code>Templates</code>-kohdasta <code>Free tier</code>, jos tilisi on oikeutettu siihen.</li>
+<li>Anna instanssin nimeksi <code>learning-platform-db</code>.</li>
+<li>Anna pääkäyttäjän nimeksi <code>lpadmin</code>.</li>
+<li>Valitse <code>Auto generate a password</code> ja tallenna salasana heti.</li>
+<li>Valitse instanssikooksi <code>db.t4g.micro</code> tai <code>db.t3.micro</code>.</li>
+<li>Aseta tallennustilaksi 20 GiB ja poista automaattinen skaalaus käytöstä.</li>
+<li>Valitse oletus-VPC ja salli julkinen pääsy vain, jos ymmärrät tietoturvariskin. Muussa tapauksessa käytä App Runnerin VPC-yhdistintä.</li>
+<li>Rajaa turvaryhmän portti 5432 mahdollisimman tarkasti.</li>
+<li>Kopioi yhteysosoite ja lisää loppuun <code>?sslmode=require</code>.</li>
+</ol>
+<p>RDS:n free tier on määräaikainen. Tarkista ajantasaiset ehdot ennen käyttöönottoa.</p>
+<h3 id="34-backend-aws-app-runnerissa">3.4 Backend AWS App Runnerissa</h3>
+<p>Helpoin tapa on rakentaa Docker-kuva Amazon ECR:ään ja käynnistää se App Runnerissa. Tarvitset AWS CLI:n ja Dockerin.</p>
+<ol>
+<li>Luo ECR-repositorio:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="n">create-repository</span> <span class="p">-</span><span class="n">-repository-name</span> <span class="n">learning-platform-backend</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span>
+</code></pre></div>
+<ol>
+<li>Kirjaudu Dockeriin ECR-osoitteella. Korvaa <code>&lt;ACCOUNT_ID&gt;</code> omalla tilinumerollasi:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="nb">get-login</span><span class="n">-password</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span> <span class="p">|</span> <span class="n">docker</span> <span class="n">login</span> <span class="p">-</span><span class="n">-username</span> <span class="n">AWS</span> <span class="p">-</span><span class="n">-password-stdin</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span>
+</code></pre></div>
+<ol>
+<li>Rakenna ja työnnä kuva:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="n">-t</span> <span class="n">learning-platform-backend</span> <span class="p">.</span>
+<span class="n">docker</span> <span class="n">tag</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+<span class="n">docker</span> <span class="n">push</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+</code></pre></div>
+<ol>
+<li>Avaa <code>App Runner</code> ja valitse <code>Create service</code>.</li>
+<li>Valitse lähteeksi <code>Container registry</code> ja <code>Amazon ECR</code>.</li>
+<li>Valitse juuri työnnetty kuva ja tagi <code>latest</code>.</li>
+<li>Valitse <code>Deployment settings</code> -kohdasta <code>Manual</code>.</li>
+<li>Aseta palvelun portiksi <code>8000</code>.</li>
+<li>Aseta health check -poluksi <code>/api/health</code>.</li>
+<li>Lisää ympäristömuuttujat <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> ja <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Valitse pienin sallittu instanssikoko.</li>
+<li>Luo palvelu ja kopioi julkinen URL.</li>
+<li>Aja savutesti samalla tavalla kuin vaihtoehdossa A.</li>
+</ol>
+<h3 id="35-frontend-aws-amplifyssa">3.5 Frontend AWS Amplifyssa</h3>
+<ol>
+<li>Avaa <code>AWS Amplify</code>.</li>
+<li>Valitse <code>New app</code> ja <code>Host web app</code>.</li>
+<li>Yhdistä GitHub ja valitse repositorio <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Valitse haaraksi <code>main</code>.</li>
+<li>Aseta monorepon juurihakemistoksi <code>frontend</code>.</li>
+<li>Valitse kehykseksi <code>Next.js</code>.</li>
+<li>Anna ympäristömuuttujaksi <code>NEXT_PUBLIC_API_BASE_URL</code> App Runnerin osoite.</li>
+<li>Tallenna ja käynnistä deploy.</li>
+<li>Kopioi Amplifyn julkinen URL.</li>
+<li>Päivitä App Runnerin CORS-asetus Amplifyn osoitteeseen.</li>
+<li>Aja savutesti ja tarkista selaimessa yksi suoritusmerkintä.</li>
+</ol>
+<h3 id="36-purku-ja-kustannusten-tarkistus">3.6 Purku ja kustannusten tarkistus</h3>
+<ol>
+<li>Pysäytä App Runner -palvelu, kun demoa ei käytetä.</li>
+<li>Poista RDS-instanssi tai pysäytä se.</li>
+<li>Poista ECR-kuvat, joita et enää tarvitse.</li>
+<li>Tarkista <code>Billing</code>-näkymä seuraavana päivänä.</li>
+<li>Kirjaa purkamispäivä ja säilytä tiedot dokumentaatiossa.</li>
+</ol>
+<hr />
+<h2 id="4-vaihtoehto-c-azure">4. Vaihtoehto C: Azure</h2>
+<p>Azure sopii, jos haluat harjoitella portaalin kautta tehtävää pilvikonfiguraatiota. 100 dollarin krediitit ovat määräaikaisia.</p>
+<h3 id="41-budjetti">4.1 Budjetti</h3>
+<ol>
+<li>Avaa <code>Cost Management + Billing</code>.</li>
+<li>Valitse <code>Budgets</code> ja <code>Add</code>.</li>
+<li>Anna budjetin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Aseta kuukausirajaksi <code>1</code> euro tai dollari.</li>
+<li>Lisää hälytys sähköpostiin.</li>
+<li>Merkitse resurssit tunnisteilla <code>project=learning-platform</code> ja <code>environment=demo</code>.</li>
+</ol>
+<h3 id="42-resurssiryhma">4.2 Resurssiryhmä</h3>
+<ol>
+<li>Avaa <code>Resource groups</code> ja valitse <code>Create</code>.</li>
+<li>Anna nimeksi <code>rg-learning-platform-demo</code>.</li>
+<li>Valitse alueeksi <code>West Europe</code> tai lähin Euroopan alue.</li>
+<li>Valitse <code>Review + create</code> ja sitten <code>Create</code>.</li>
+</ol>
+<h3 id="43-postgresql-flexible-server">4.3 PostgreSQL Flexible Server</h3>
+<ol>
+<li>Avaa <code>Azure Database for PostgreSQL flexible servers</code> ja valitse <code>Create</code>.</li>
+<li>Valitse resurssiryhmä <code>rg-learning-platform-demo</code>.</li>
+<li>Anna palvelimen nimeksi <code>learning-platform-db</code>.</li>
+<li>Valitse alueeksi sama kuin resurssiryhmässä.</li>
+<li>Valitse versioksi PostgreSQL 16.</li>
+<li>Valitse työkuormaksi <code>Development</code>.</li>
+<li>Valitse suorituskykyluokaksi <code>Burstable B1ms</code>.</li>
+<li>Aseta tallennustilaksi 32 GiB.</li>
+<li>Anna pääkäyttäjän nimi ja vahva salasana. Tallenna salasana.</li>
+<li>Valitse <code>Networking</code>-välilehdeltä <code>Public access</code>.</li>
+<li>Salli pääsy Azure-palveluista ja lisää oma IP-osoitteesi.</li>
+<li>Luo palvelin ja kopioi yhteysosoite.</li>
+<li>Lisää osoitteen loppuun <code>?sslmode=require</code>.</li>
+</ol>
+<h3 id="44-backend-azure-container-appsissa">4.4 Backend Azure Container Appsissa</h3>
+<p>Helpoin tapa ilman paikallista Dockeria on rakentaa kuva Azure Container Registryn (ACR) avulla.</p>
+<ol>
+<li>Luo Container Registry:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-resource-group</span> <span class="n">rg-learning-platform-demo</span> <span class="p">-</span><span class="n">-name</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-sku</span> <span class="n">Basic</span> <span class="p">-</span><span class="n">-location</span> <span class="n">westeurope</span>
+</code></pre></div>
+<ol>
+<li>Rakenna kuva pilvessä ACR Tasks -toiminnolla:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">build</span> <span class="p">-</span><span class="n">-registry</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-image</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">.</span>
+</code></pre></div>
+<ol>
+<li>Avaa <code>Container Apps</code> ja valitse <code>Create</code>.</li>
+<li>Valitse <code>Consumption</code>-suunnitelma.</li>
+<li>Anna nimeksi <code>learning-platform-backend</code>.</li>
+<li>Valitse resurssiryhmä ja alue.</li>
+<li>Valitse kuvaksi ACR:n <code>learning-platform-backend:latest</code>.</li>
+<li>Ota ingress käyttöön ja aseta kohdeportiksi <code>8000</code>.</li>
+<li>Lisää ympäristömuuttujat <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> ja <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Aseta health probe -poluksi <code>/api/health</code>.</li>
+<li>Luo sovellus ja kopioi julkinen URL.</li>
+<li>Aja savutesti.</li>
+</ol>
+<h3 id="45-frontend-azuressa">4.5 Frontend Azuressa</h3>
+<p>Azure Static Web Apps tukee Next.js:ää rajoitetusti. Jos sovellus tarvitsee palvelinpuolen renderöintiä, käytä Azure App Serviceä (Linux, Node 22) Static Web Appsin sijaan.</p>
+<p>Static Web Apps -polku:</p>
+<ol>
+<li>Avaa <code>Static Web Apps</code> ja valitse <code>Create</code>.</li>
+<li>Valitse suunnitelmaksi <code>Free</code>.</li>
+<li>Yhdistä GitHub-repositorio ja valitse <code>main</code>.</li>
+<li>Aseta sovelluksen sijainniksi <code>frontend</code>.</li>
+<li>Valitse kehykseksi <code>Next.js</code>.</li>
+<li>Anna <code>NEXT_PUBLIC_API_BASE_URL</code>-ympäristömuuttuja.</li>
+<li>Luo sovellus ja odota GitHub Actions -deployta.</li>
+<li>Kopioi julkinen URL ja päivitä backendin CORS.</li>
+</ol>
+<p>Jos Next.js:n dynaaminen renderöinti ei toimi Static Web Appsissa, vaihda App Serviceen:</p>
+<ol>
+<li>Luo <code>Web App</code>, valitse <code>Code</code> ja <code>Node 22 LTS</code>.</li>
+<li>Valitse <code>Linux</code> ja mahdollisuuksien mukaan ilmainen <code>F1</code>-taso.</li>
+<li>Aseta startup-komennoksi <code>npm start</code>.</li>
+<li>Aseta <code>NEXT_PUBLIC_API_BASE_URL</code> build-aikaiseksi asetukseksi.</li>
+<li>Julkaise GitHub Actionsilla tai Azure CLI:llä.</li>
+</ol>
+<h3 id="46-purku-ja-kustannusten-tarkistus">4.6 Purku ja kustannusten tarkistus</h3>
+<ol>
+<li>Poista Container App, kun demoa ei käytetä.</li>
+<li>Pysäytä tai poista PostgreSQL Flexible Server.</li>
+<li>Poista ACR, jos et tarvitse kuvia.</li>
+<li>Tarkista <code>Cost Management</code> -näkymä seuraavana päivänä.</li>
+<li>Kirjaa purkamispäivä.</li>
+</ol>
+<hr />
+<h2 id="5-julkaisun-kirjaaminen">5. Julkaisun kirjaaminen</h2>
+<p>Täytä tämä taulukko jokaisesta julkaisusta. Älä kirjoita salaisuuksia taulukkoon.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kenttä</th>
+<th style="text-align: left;">Arvo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Päivämäärä</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Versio ja git-tag</td>
+<td style="text-align: left;"><code>v1.0.0-rc.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Commit</td>
+<td style="text-align: left;"><code>b292f49</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaihtoehto</td>
+<td style="text-align: left;">A / B / C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontendin URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokannan alue</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutestin tulos</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rollback tarpeen</td>
+<td style="text-align: left;">Kyllä / Ei</td>
+</tr>
+</tbody>
+</table>
+<p>Kun julkaisu on onnistunut, luo lopullinen versiotagi:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">tag</span> <span class="n">-a</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span> <span class="n">-m</span> <span class="s2">&quot;First cloud release&quot;</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div>
+<hr />
+<h2 id="6-turvallisuus">6. Turvallisuus</h2>
+<ol>
+<li>Älä commitoi <code>.env</code>-tiedostoa.</li>
+<li>Älä liitä tietokannan yhteysosoitetta chattiin tai sähköpostiin.</li>
+<li>Käytä vähintään 24 merkin satunnaista tietokantasalasanaa.</li>
+<li>Pidä PostgreSQL-yhteydessä <code>sslmode=require</code>.</li>
+<li>Rajaa CORS vain julkaistuun frontend-osoitteeseen.</li>
+<li>Älä laita demoon henkilötietoja.</li>
+<li>Jos salaisuus vuotaa, vaihda salasana ja käynnistä palvelu uudelleen.</li>
+<li>Poista tai pysäytä laskutettavat resurssit demon jälkeen.</li>
+</ol>
+<hr />
+<h2 id="7-mita-agentti-voi-tehda-puolestasi">7. Mitä agentti voi tehdä puolestasi</h2>
+<p>Agentti voi tehdä seuraavat asiat, kun kerrot julkiset URL-osoitteet ja tulokset ilman salaisuuksia:</p>
+<ol>
+<li>Tarkistaa <code>render.yaml</code>- ja <code>.env.example</code>-tiedostojen yhdenmukaisuuden.</li>
+<li>Ajaa savutestin julkista backendia vasten.</li>
+<li>Tulkita health- ja virhevastauksia.</li>
+<li>Päivittää julkaisulokin ja versiotagin dokumentaatioon.</li>
+<li>Korjata CORS- tai konfiguraatiovirheitä koodista.</li>
+</ol>
+<p>Agentti ei voi luoda tilejä, hyväksyä käyttöehtoja, syöttää maksutietoja eikä lukea salasanoja.</p>
+<hr />
+<h2 id="8-pika-aloitus-vaihtoehto-a">8. Pika-aloitus: vaihtoehto A</h2>
+<ol>
+<li>Luo Supabase-projekti ja kopioi Session pooler -yhteysosoite.</li>
+<li>Lisää osoitteeseen <code>?sslmode=require</code>.</li>
+<li>Luo Renderissä Blueprint repositoriosta.</li>
+<li>Syötä <code>LEARNING_PLATFORM_DATABASE_URL</code> ja väliaikainen CORS-arvo.</li>
+<li>Odota, että <code>/api/health</code> palauttaa <code>storage=postgres</code>.</li>
+<li>Luo Vercel-projekti, valitse juurihakemistoksi <code>frontend</code>.</li>
+<li>Aseta <code>NEXT_PUBLIC_API_BASE_URL</code> Renderin osoitteeseen.</li>
+<li>Päivitä Renderin CORS Vercelin osoitteeseen ja deployaa uudelleen.</li>
+<li>Aja savutesti.</li>
+<li>Kirjaa julkaisu ja luo <code>v1.0.0</code>-tagi.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../julkaisu/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: Julkaisuohje ja rollback">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            Julkaisuohje ja rollback
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../../06-opiskelu-ja-luennot/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 6. Opiskelu ja luennot (Learning Hub &amp; Skill Matrix)">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            6. Opiskelu ja luennot (Learning Hub & Skill Matrix)
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

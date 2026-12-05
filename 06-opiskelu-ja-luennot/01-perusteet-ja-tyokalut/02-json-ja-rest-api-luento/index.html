@@ -1,0 +1,2586 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/">
+      
+      
+        <link rel="prev" href="../01-git-ja-terminali-luento/">
+      
+      
+        <link rel="next" href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>1.2 JSON & REST API - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-12-json-rest-api" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.2 JSON & REST API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-kahden-eri-ohjelmointikielen-pitaa-oppia-puhumaan-samaa-kielta" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi kahden eri ohjelmointikielen pitää oppia puhumaan samaa kieltä?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-json-javascript-object-notation-tiedon-yhteinen-muoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. JSON (JavaScript Object Notation) – Tiedon yhteinen muoto
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. JSON (JavaScript Object Notation) – Tiedon yhteinen muoto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mika-json-oikeastaan-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mikä JSON oikeastaan on?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miten-json-rakentuu-avainarvo-parit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten JSON rakentuu? (Avain–arvo-parit)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jsonin-viisi-perustietotyyppia" class="md-nav__link">
+    <span class="md-ellipsis">
+      JSONin viisi perustietotyyppiä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaytannon-esimerkki-omasta-oppimisalustastamme" class="md-nav__link">
+    <span class="md-ellipsis">
+      Käytännön esimerkki omasta oppimisalustastamme
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aloittelijan-yleisimmat-json-virheet-varo-naita" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aloittelijan yleisimmät JSON-virheet (Varo näitä!)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-nelja-yleisinta-tapaa-muuntaa-massadataa-json-muotoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Neljä yleisintä tapaa muuntaa massadataa JSON-muotoon
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-rest-api-miten-frontend-ja-backend-keskustelevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. REST API – Miten Frontend ja Backend keskustelevat?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. REST API – Miten Frontend ja Backend keskustelevat?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ravintolavertaus-nain-rest-api-toimii-kaytannossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ravintolavertaus: Näin REST API toimii käytännössä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-metodit-mita-haluamme-tehda-datalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP-metodit – Mitä haluamme tehdä datalle?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-tilakoodit-status-codes-miten-palvelin-vastaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP-tilakoodit (Status Codes) – Miten palvelin vastaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#osoitteen-rakenne-endpoint-ja-query-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Osoitteen rakenne (Endpoint ja Query Parameter)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sovelluksemme-keskeiset-rest-rajapinnat-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sovelluksemme keskeiset REST-rajapinnat (Endpoints)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-kertauskysymykset-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Kertauskysymykset (Self-Check)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Kertauskysymykset (Self-Check)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mallivastaukset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/01-javascript-ja-typescript-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-frontend-react-nextjs/05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-kahden-eri-ohjelmointikielen-pitaa-oppia-puhumaan-samaa-kielta" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi kahden eri ohjelmointikielen pitää oppia puhumaan samaa kieltä?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-json-javascript-object-notation-tiedon-yhteinen-muoto" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. JSON (JavaScript Object Notation) – Tiedon yhteinen muoto
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. JSON (JavaScript Object Notation) – Tiedon yhteinen muoto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mika-json-oikeastaan-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mikä JSON oikeastaan on?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miten-json-rakentuu-avainarvo-parit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten JSON rakentuu? (Avain–arvo-parit)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jsonin-viisi-perustietotyyppia" class="md-nav__link">
+    <span class="md-ellipsis">
+      JSONin viisi perustietotyyppiä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaytannon-esimerkki-omasta-oppimisalustastamme" class="md-nav__link">
+    <span class="md-ellipsis">
+      Käytännön esimerkki omasta oppimisalustastamme
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aloittelijan-yleisimmat-json-virheet-varo-naita" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aloittelijan yleisimmät JSON-virheet (Varo näitä!)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-nelja-yleisinta-tapaa-muuntaa-massadataa-json-muotoon" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Neljä yleisintä tapaa muuntaa massadataa JSON-muotoon
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-rest-api-miten-frontend-ja-backend-keskustelevat" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. REST API – Miten Frontend ja Backend keskustelevat?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. REST API – Miten Frontend ja Backend keskustelevat?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ravintolavertaus-nain-rest-api-toimii-kaytannossa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ravintolavertaus: Näin REST API toimii käytännössä
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-metodit-mita-haluamme-tehda-datalle" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP-metodit – Mitä haluamme tehdä datalle?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-tilakoodit-status-codes-miten-palvelin-vastaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP-tilakoodit (Status Codes) – Miten palvelin vastaa?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#osoitteen-rakenne-endpoint-ja-query-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Osoitteen rakenne (Endpoint ja Query Parameter)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sovelluksemme-keskeiset-rest-rajapinnat-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sovelluksemme keskeiset REST-rajapinnat (Endpoints)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-kertauskysymykset-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Kertauskysymykset (Self-Check)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Kertauskysymykset (Self-Check)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mallivastaukset
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-12-json-rest-api">Luento 1.2: JSON &amp; REST API</h1>
+<ul>
+<li><strong>Moduuli:</strong> 1. Perusteet ja työkalut</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssipakettien tietorakenne (<code>course.json</code>, <code>lesson.json</code>), käyttäjän edistymisen tallennus (<code>progress.json</code>) sekä Next.js-käyttöliittymän ja Python FastAPI -taustapalvelimen välinen tiedonsiirto.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-kahden-eri-ohjelmointikielen-pitaa-oppia-puhumaan-samaa-kielta">1. Johdanto: Miksi kahden eri ohjelmointikielen pitää oppia puhumaan samaa kieltä?</h2>
+<p>Kun rakennamme oppimisalustasovellustamme (<code>00-learning-platform-app</code>), se jakautuu kahteen itsenäiseen osaan:
+1. <strong>Käyttöliittymä (<em>Frontend</em>):</strong> Pyörii käyttäjän selaimessa ja on kirjoitettu <strong>TypeScriptillä (React / Next.js)</strong>. Sen tehtävä on piirtää painikkeet, tekstit, taulukot ja edistymispalkit ruudulle.
+2. <strong>Taustajärjestelmä (<em>Backend</em>):</strong> Pyörii palvelimella ja on kirjoitettu <strong>Pythonilla (FastAPI)</strong>. Sen tehtävä on lukea kurssitiedostot levyltä, tarkistaa niiden oikeellisuus ja tallentaa käyttäjän edistyminen.</p>
+<p>Tässä syntyy perustavanlaatuinen haaste: <strong>Python ja TypeScript ovat eri ohjelmointikieliä.</strong> Pythonin sanakirja (<em>dictionary</em>) ja TypeScriptin olio (<em>object</em>) eivät ymmärrä toisiaan suoraan sellaisinaan. Tarvitsemme väliin yhteisen, universaalin "kirjekuoren", jota molemmat kielet osaavat lukea ja kirjoittaa virheettä. Tämä yhteinen kieli on <strong>JSON</strong>, ja tapa, jolla näitä kirjekuoria lähetetään selaimen ja palvelimen välillä, on <strong>REST API</strong>.</p>
+<hr />
+<h2 id="2-json-javascript-object-notation-tiedon-yhteinen-muoto">2. JSON (<em>JavaScript Object Notation</em>) – Tiedon yhteinen muoto</h2>
+<h3 id="mika-json-oikeastaan-on">Mikä JSON oikeastaan on?</h3>
+<p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) on täysin tavallista tekstiä, joka on jäsennelty tiukkojen mutta helppolukuisten sääntöjen mukaan. Vaikka sen nimessä on sana <em>JavaScript</em>, se on nykyään koko IT-alan yleisin tiedonsiirtomuoto: Python, TypeScript, C#, Java ja tietokannat osaavat kaikki käsitellä sitä suoraan.</p>
+<p>Meidän sovelluksessamme JSON on kaiken datan selkäranka:</p>
+<ul>
+<li>Kurssin yleiset tiedot ja moduulilista tallennetaan tiedostoon <strong><code>course.json</code></strong>.</li>
+<li>Jokainen yksittäinen oppitunti (otsikot, tekstikappaleet, taulukot, kuvat ja videot) tallennetaan omaan tiedostoonsa, esimerkiksi <strong><code>01-01-sanajarjestys.json</code></strong>.</li>
+<li>Käyttäjän omat asetukset (vaalea/tumma tila) ja suoritetut oppitunnit tallennetaan tiedostoon <strong><code>progress.json</code></strong>.</li>
+</ul>
+<h3 id="miten-json-rakentuu-avainarvo-parit">Miten JSON rakentuu? (Avain–arvo-parit)</h3>
+<p>JSONin ydinajatus on <strong>avain–arvo-pari (<em>Key-Value Pair</em>)</strong> – aivan kuten sanakirjassa tai yhteystietokortissa:</p>
+<ul>
+<li>Vasemmalla puolella on <strong>avain</strong> (kentän nimi, aina lainausmerkeissä <code>"..."</code>).</li>
+<li>Keskellä on <strong>kaksoispiste</strong> (<code>:</code>).</li>
+<li>Oikealla puolella on <strong>arvo</strong> (varsinainen tieto).</li>
+</ul>
+<p>Esimerkki yhdestä avain–arvo-parista:
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;lesson_title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.1 Sanajärjestys (SVOMPT)&quot;</span>
+</code></pre></div></p>
+<h3 id="jsonin-viisi-perustietotyyppia">JSONin viisi perustietotyyppiä</h3>
+<p>Jotta tietokone osaa käsitellä tietoa oikein (esimerkiksi laskea yhteen opiskeluminuutteja tai käydä läpi listaa), JSON erottelee viisi perustietotyyppiä:</p>
+<ol>
+<li>
+<p><strong>Merkkijono (<em>String</em>):</strong> Tavallista tekstiä. Kirjoitetaan <strong>aina kaksoislainausmerkkien sisään</strong>. 
+<strong>Esimerkki:</strong> <code>"course_id": "fast-english-b1-c2"</code></p>
+</li>
+<li>
+<p><strong>Numero (<em>Number</em>):</strong> Kokonaisluku tai desimaaliluku (desimaalierottimena käytetään aina pistettä, ei pilkkua). Kirjoitetaan <strong>ilman lainausmerkkejä</strong>, jotta ohjelma voi laskea sillä. 
+<strong>Esimerkki:</strong> <code>"estimated_minutes": 45</code></p>
+</li>
+<li>
+<p><strong>Totuusarvo (<em>Boolean</em>):</strong> Kyllä/ei-tieto, joka voi saada vain kaksi arvoa: <code>true</code> (tosi) tai <code>false</code> (epätosi). Kirjoitetaan aina pienillä kirjaimilla ja ilman lainausmerkkejä. 
+<strong>Esimerkki:</strong> <code>"is_completed": true</code></p>
+</li>
+<li>
+<p><strong>Lista / Taulukko (<em>Array</em>):</strong> Järjestetty joukko peräkkäisiä asioita. Merkitään <strong>hakasulkeilla <code>[ ... ]</code></strong>, ja alkiot erotetaan toisistaan pilkulla. 
+<strong>Esimerkki:</strong> <code>"available_languages": ["fi", "en"]</code></p>
+</li>
+<li>
+<p><strong>Objekti (<em>Object</em>):</strong> Kokonaisuus, joka niputtaa useita avain–arvo-pareja yhteen. Merkitään <strong>aaltosulkeilla <code>{ ... }</code></strong>. Objekteja voi laittaa sisäkkäin niin monta tasoa kuin tarvitaan.</p>
+</li>
+</ol>
+<h3 id="kaytannon-esimerkki-omasta-oppimisalustastamme">Käytännön esimerkki omasta oppimisalustastamme</h3>
+<p>Katsotaan, miltä pala oikeaa kurssitiedostoa (<code>course.json</code>) näyttää, kun kaikki viisi tietotyyppiä yhdistetään:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;course_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fast-english-b1-c2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Fast English from B1 to C2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;available_languages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;fi&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;en&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;estimated_hours&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;is_published&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;first_module&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;module_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mod-01&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;order&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="aloittelijan-yleisimmat-json-virheet-varo-naita">Aloittelijan yleisimmät JSON-virheet (Varo näitä!)</h3>
+<p>JSON on erittäin tarkka syntaksistaan. Jos yksikin merkki on väärin, koko tiedoston lukeminen kaatuu virheilmoitukseen:</p>
+<ul>
+<li><strong>Ylimääräinen pilkku (<em>Trailing Comma</em>):</strong> Listan tai objektin <strong>viimeisen</strong> rivin perässä ei saa koskaan olla pilkkua. (Esimerkiksi yllä rivin <code>"order": 1</code> perässä ei ole pilkkua, koska se on lohkon viimeinen rivi.)</li>
+<li><strong>Yksinkertaiset lainausmerkit:</strong> JSON hyväksyy vain kaksoislainausmerkit (<code>"teksti"</code>), ei yksinkertaisia heittomerkkejä (<code>'teksti'</code>).</li>
+<li><strong>Kommentit:</strong> JSON-tiedostoon ei voi kirjoittaa <code>//</code>- tai <code>#</code>-kommentteja.</li>
+</ul>
+<hr />
+<h3 id="21-nelja-yleisinta-tapaa-muuntaa-massadataa-json-muotoon">2.1 Neljä yleisintä tapaa muuntaa massadataa JSON-muotoon</h3>
+<p>Tosielämässä mittavia datamääriä ei koskaan kirjoiteta käsin, vaan ne muunnetaan JSON-muotoon automaattisilla ohjelmakoodiskripteillä (<em>ETL-putkilla</em>), tietokantaohjelmistoilla tai tekoälyavusteisilla jäsentimillä (<em>Structured Outputs</em>). Kun dataa on satoja tai miljoonia rivejä, ihminen määrittelee vain kerran "muuntokoneen" säännöt, ja tietokone tekee varsinaisen muunnoksen sekunneissa.</p>
+<ol>
+<li>
+<p><strong>Ohjelmalliset muuntoskriptit (Python / ETL-putket):</strong> Kun olemassa oleva opetusmateriaali tai muu data on esimerkiksi Excelissä, CSV-taulukoissa, Word-tiedostoissa tai Markdown-dokumenteissa, kehittäjät kirjoittavat pienen Python-skriptin, joka lukee lähdetiedoston rivi riviltä ja sylkee ulos valmiit <code>.json</code>-tiedostot.
+<strong>Esimerkki:</strong> Jos opettajalla on 500 englannin sanaston riviä Excelissä, 20 rivin Python-skripti (<code>csv</code>- ja <code>json</code>-kirjastot) muuttaa ne sekunnin murto-osassa valmiiksi <code>01-02-sanasto.json</code>-oppituntitiedostoksi ilman yhtäkään kirjoitusvirhettä.</p>
+</li>
+<li>
+<p><strong>Tietokannat ja ORM-kirjastot (Suorat tietokantakyselyt):</strong> Suurissa verkkopalveluissa, joissa on kymmeniätuhansia käyttäjiä ja tuhansia oppitunteja, tieto asuu pysyvästi tietokannassa (esimerkiksi PostgreSQL tai MongoDB). Kun selain lähettää <code>GET</code>-pyynnön, Backend (kuten FastAPI) hakee tiedot tietokannasta ja muuntaa ne lennossa JSON-muotoon (<em>Serialization</em>) juuri ennen kuin vastaus lähetetään selaimelle.
+<strong>Esimerkki:</strong> Modernit tietokannat (kuten PostgreSQL <code>JSONB</code>-kentät) osaavat myös tallentaa ja hakea miljoonia JSON-objekteja suoraan sellaisinaan.</p>
+</li>
+<li>
+<p><strong>Rakenteinen tekoälyjäsennys (<em>LLM Structured Outputs</em>):</strong> Kun lähdemateriaali on vapaamuotoista tekstiä (esimerkiksi vanhoja luentomuistiinpanoja, PDF-kirjoja tai raakatekstiä ilman valmista taulukkorakennetta), käytetään nykyään tekoälymalleja yhdessä tiukan JSON-skeeman (Pydantic) kanssa. Tekoälylle annetaan raakateksti sekä tarkka malli, ja se pakotetaan palauttamaan vastaus 100 % validina JSON-datana.
+<strong>Esimerkki:</strong> Voit syöttää vanhan vapaamuotoisen luentomuistiinpanon Python-skriptille, joka pyytää tekoälyä jakamaan tekstin otsikko-, kappale- ja taulukkolohkoiksi täsmälleen oppimisalustamme JSON-rakenteen mukaisesti.</p>
+</li>
+<li>
+<p><strong>Hajautetut tiedonkäsittelykoneet (<em>Big Data</em> ja <em>JSON Lines</em>):</strong> Kun dataa on teratavuja (esimerkiksi miljardeja lokirivejä tai anturidataa), yksittäinen jätti-JSON-tiedosto kaataisi tietokoneen keskusmuistin, koska koko tiedosto pitäisi lukea muistiin kerralla. Ratkaisuna käytetään <code>JSONL</code>-muotoa (<em>JSON Lines</em>), jossa jokainen rivi on oma itsenäinen JSON-objektinsa ilman ympäröivää <code>[ ... ]</code>-listaa.
+<strong>Esimerkki:</strong> Apache Spark, DuckDB ja pilvipalveluiden tiedonkäsittelyputket käsittelevät miljoonia <code>JSONL</code>-rivejä sekunnissa yksi rivi kerrallaan.</p>
+</li>
+</ol>
+<hr />
+<h2 id="3-rest-api-miten-frontend-ja-backend-keskustelevat">3. REST API – Miten Frontend ja Backend keskustelevat?</h2>
+<p>Kun meillä on data siististi JSON-muodossa palvelimen levyllä, miten käyttäjän selain saa sen näkyviin? Tähän tarvitaan <strong>API</strong> (<em>Application Programming Interface</em>, ohjelmointirajapinta) ja tarkemmin <strong>REST API</strong> (<em>Representational State Transfer</em>).</p>
+<h3 id="ravintolavertaus-nain-rest-api-toimii-kaytannossa">Ravintolavertaus: Näin REST API toimii käytännössä</h3>
+<p>Ajattele ravintolaa:</p>
+<ul>
+<li><strong>Sinä (Käyttäjä selaimessa / Next.js Frontend)</strong> istut pöydässä ja haluat annoksen (esimerkiksi oppitunnin <em>1.1 Sanajärjestys</em>). Et voi kävellä suoraan keittiöön penkomaan kattiloita.</li>
+<li><strong>Keittiö (Python FastAPI Backend)</strong> valmistaa annoksen ja hakee raaka-aineet varastosta (<code>content-modules/</code>-kansiosta).</li>
+<li><strong>Tarjoilija (REST API)</strong> kulkee pöydän ja keittiön väliä: vie tilauksesi (<em>HTTP Request</em>) keittiöön ja tuo valmiin annoksen (<em>HTTP Response</em>, joka sisältää JSON-datan) pöytääsi.</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant FE as "Next.js Frontend (Selain)"
+    participant BE as "Python FastAPI Backend (Palvelin)"
+
+    FE-&gt;&gt;BE: "1. HTTP-pyyntö: GET /api/courses"
+    Note right of BE: "Lukee course.json-tiedostot levyltä"
+    BE--&gt;&gt;FE: "2. HTTP-vastaus: 200 OK + JSON-lista kursseista"
+
+    FE-&gt;&gt;BE: "3. HTTP-pyyntö: POST /api/progress/fast-english/01-01"
+    Note right of BE: "Tallentaa suorituksen progress.json-tiedostoon"
+    BE--&gt;&gt;FE: "4. HTTP-vastaus: 201 Created + päivitetty edistyminen"</code></pre>
+<h3 id="http-metodit-mita-haluamme-tehda-datalle">HTTP-metodit – Mitä haluamme tehdä datalle?</h3>
+<p>Jokaiseen API-pyyntöön liittyy <strong>HTTP-metodi</strong> (verbi), joka kertoo palvelimelle, millaisesta toimenpiteestä on kyse:</p>
+<ol>
+<li><strong><code>GET</code> (Hae / Lue):</strong> Pyytää palvelimelta tietoa muuttamatta mitään. Esimerkiksi kun avaat kurssisivun, selain lähettää <code>GET</code>-pyynnön.</li>
+<li><strong><code>POST</code> (Luo / Lähetä uutta):</strong> Lähettää palvelimelle uutta tietoa tallennettavaksi. Esimerkiksi kun klikkaat <em>"Merkitse oppitunti suoritetuksi"</em>, selain lähettää <code>POST</code>-pyynnön.</li>
+<li><strong><code>PUT</code> / <code>PATCH</code> (Päivitä / Muokkaa):</strong> Muuttaa jo olemassa olevaa tietoa. (<code>PUT</code> korvaa koko kohteen, <code>PATCH</code> muuttaa vain yksittäisen kentän, kuten asetuksen <code>"theme": "dark"</code>.)</li>
+<li><strong><code>DELETE</code> (Poista):</strong> Poistaa tiedon. Esimerkiksi jos painat <em>"Peru suoritusmerkintä"</em>, selain lähettää <code>DELETE</code>-pyynnön.</li>
+</ol>
+<h3 id="http-tilakoodit-status-codes-miten-palvelin-vastaa">HTTP-tilakoodit (<em>Status Codes</em>) – Miten palvelin vastaa?</h3>
+<p>Palvelin liittää jokaiseen vastaukseensa kolminumeroisen <strong>tilakoodin</strong>, josta selain tietää heti, onnistuiko pyyntö vai menikö jotain pieleen:</p>
+<ul>
+<li><strong><code>200 OK</code>:</strong> Kaikki meni täydellisesti, ja pyydetty JSON-data on mukana vastauksessa.</li>
+<li><strong><code>201 Created</code>:</strong> Uusi merkintä (esimerkiksi oppitunnin suoritustieto) luotiin ja tallennettiin onnistuneesti.</li>
+<li><strong><code>404 Not Found</code>:</strong> Pyydettyä osoitetta, kurssia tai oppituntia ei ole olemassa palvelimella.</li>
+<li><strong><code>422 Unprocessable Entity</code>:</strong> Selain lähetti palvelimelle virheellistä tai puutteellista JSON-dataa, joka ei läpäissyt Pythonin Pydantic-tarkistusta.</li>
+<li><strong><code>500 Internal Server Error</code>:</strong> Palvelimen omassa Python-koodissa tapahtui odottamaton virhe.</li>
+</ul>
+<h3 id="osoitteen-rakenne-endpoint-ja-query-parameter">Osoitteen rakenne (<em>Endpoint</em> ja <em>Query Parameter</em>)</h3>
+<p>REST API -osoite eli <strong>päätepiste (<em>Endpoint</em>)</strong> rakennetaan loogiseksi poluksi. Esimerkiksi:
+<code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi</code></p>
+<p>Puretaan tämä osoite osiin:
+* <code>/api/courses/</code> = Kertoo, että käsittelemme kursseja.
+* <code>fast-english-b1-c2</code> = Polkuparametri (<em>Path Parameter</em>), joka yksilöi tarkan kurssin.
+* <code>/lessons/01-01</code> = Yksilöi kyseisen kurssin oppitunnin <code>01-01</code>.
+* <code>?lang=fi</code> = Kyselyparametri (<em>Query Parameter</em>, alkaa aina <code>?</code>-merkillä), jolla selain kertoo suodattimen tai lisätoiveen: <em>"Anna tämän oppitunnin suomenkielinen versio."</em></p>
+<h3 id="sovelluksemme-keskeiset-rest-rajapinnat-endpoints">Sovelluksemme keskeiset REST-rajapinnat (<em>Endpoints</em>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">HTTP-metodi</th>
+<th style="text-align: left;">Osoite (<em>Endpoint</em>)</th>
+<th style="text-align: left;">Tehtävä sovelluksessa</th>
+<th style="text-align: left;">Vastauksen tilakoodi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">Hakee kaikki <code>content-modules/</code>-kansion kurssit päänäkymään</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">Hakee yhden kurssin moduulit ja yhteenvedon</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}?lang=fi</code></td>
+<td style="text-align: left;">Hakee yksittäisen oppitunnin lohkot valitulla kielellä</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Merkitsee oppitunnin suoritetuksi <code>progress.json</code>-tiedostoon</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>201 Created</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Peruu oppitunnin suoritusmerkinnän</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-kertauskysymykset-self-check">4. Kertauskysymykset (<em>Self-Check</em>)</h2>
+<p>Testaa ymmärrystäsi pohtimalla näitä kolmea kysymystä ennen käytännön toteutukseen siirtymistä:</p>
+<ol>
+<li><strong>Syntaksi:</strong> Miksi seuraava JSON-pätkä aiheuttaa virheen?
+   <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;lesson_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;01-01&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;estimated_minutes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li>
+<p><strong>HTTP-metodit:</strong> Jos käyttäjä haluaa <strong>perua</strong> oppitunnin suoritusmerkinnän, mitä HTTP-metodia selain käyttää? Entä kun hän <strong>avaa</strong> oppitunnin luettavaksi?</p>
+</li>
+<li>
+<p><strong>Parametrit:</strong> Mikä ero on osoitteen osilla <code>fast-english-b1-c2</code> ja <code>?lang=en</code> pyynnössä <code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=en</code>?</p>
+</li>
+</ol>
+<h3 id="mallivastaukset">Mallivastaukset</h3>
+<ol>
+<li>
+<p><strong>Syntaksi:</strong> Rivin <code>"estimated_minutes": 45,</code> lopussa on <strong>ylimääräinen pilkku (<em>Trailing Comma</em>)</strong>. JSON-sääntöjen mukaan objektin viimeisen rivin jälkeen ei saa olla pilkkua.</p>
+</li>
+<li>
+<p><strong>HTTP-metodit:</strong> Suoritusmerkinnän perumiseen käytetään <strong><code>DELETE</code></strong>-metodia (koska poistetaan olemassa oleva suoritusmerkintä). Oppitunnin avaamiseen luettavaksi käytetään <strong><code>GET</code></strong>-metodia (koska vain haetaan tietoa muuttamatta mitään).</p>
+</li>
+<li>
+<p><strong>Parametrit:</strong></p>
+</li>
+<li><code>fast-english-b1-c2</code> on <strong>polkuparametri (<em>Path Parameter</em>)</strong>, joka kuuluu kiinteästi osoitepolkuun ja yksilöi <strong>mikä resurssi</strong> (tarkka kurssi) haetaan.</li>
+<li><code>?lang=en</code> on <strong>kyselyparametri (<em>Query Parameter</em>)</strong>, joka lisätään osoitteen perään <code>?</code>-merkillä ja toimii suodattimena tai valintana: se kertoo <strong>missä muodossa tai kielellä</strong> (englanniksi) kyseinen oppitunti halutaan hakea.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../01-git-ja-terminali-luento/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 1.1 Git, GitHub &amp; Terminaali">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            1.1 Git, GitHub & Terminaali
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 2.1 Python-ympäristö, FastAPI &amp; Pydantic">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            2.1 Python-ympäristö, FastAPI & Pydantic
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>

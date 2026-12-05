@@ -1,0 +1,4148 @@
+
+<!doctype html>
+<html lang="fi" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Universaalin oppimisalustan ohjelmistotuotantodokumentaatio">
+      
+      
+      
+        <link rel="canonical" href="https://miporepo.github.io/00-learning-platform-docs/06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento/">
+      
+      
+        <link rel="prev" href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/">
+      
+      
+        <link rel="next" href="../02-react-komponentit-ja-tila-luento/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>3.1 JavaScript & TypeScript - Projektinhallinta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#luento-31-javascript-typescript" class="md-skip">
+          Hyppää sisältöön
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Ylätunniste">
+    <a href="../../.." title="Projektinhallinta" class="md-header__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Projektinhallinta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.1 JavaScript & TypeScript
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda tummaan tilaan"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Vaihda tummaan tilaan" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Vaihda vaaleaan tilaan"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Vaihda vaaleaan tilaan" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hae" placeholder="Hae" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Haku">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Tyhjää" aria-label="Tyhjää" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Aloitetaan hakua
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Välilehdet" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Etusivu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../todo/" class="md-tabs__link">
+        
+  
+    
+  
+  Tehtävälista (TODO)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01-vaatimusmaarittely/" class="md-tabs__link">
+          
+  
+    
+  
+  1. Vaatimusmäärittely
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02-projektisuunnitelma/" class="md-tabs__link">
+          
+  
+    
+  
+  2. Projektisuunnitelma
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03-arkkitehtuuri/" class="md-tabs__link">
+          
+  
+    
+  
+  3. Arkkitehtuuri
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04-kayttoliittyma-ux/" class="md-tabs__link">
+          
+  
+    
+  
+  4. Käyttöliittymä ja UX
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05-testaus-ja-julkaisu/" class="md-tabs__link">
+          
+  
+    
+  
+  5. Testaus ja julkaisu
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+    
+  
+  6. Toteutus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../07-kaytto-ja-asennus/" class="md-tabs__link">
+          
+  
+    
+  
+  7. Käyttö ja asennus
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigaatio" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Projektinhallinta" class="md-nav__button md-logo" aria-label="Projektinhallinta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Projektinhallinta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MipoRepo/learning-platform-app" title="Mene repositoryyn" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MipoRepo/learning-platform-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Etusivu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../todo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tehtävälista (TODO)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../01-vaatimusmaarittely/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    1. Vaatimusmäärittely
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            1. Vaatimusmäärittely
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ei-toiminnalliset vaatimukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../01-vaatimusmaarittely/kayttajatarinat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttäjätarinat (User Stories)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../02-projektisuunnitelma/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    2. Projektisuunnitelma
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            2. Projektisuunnitelma
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/vaiheet-ja-aikataulu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vaiheet ja aikataulu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../02-projektisuunnitelma/riskienhallinta/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Riskienhallinta
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../03-arkkitehtuuri/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    3. Arkkitehtuuri
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            3. Arkkitehtuuri
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/teknologiavalinnat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Teknologiavalinnat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/tietomalli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tietomalli
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../03-arkkitehtuuri/sisallon-luonti/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sisällön luonti
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../04-kayttoliittyma-ux/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    4. Käyttöliittymä ja UX
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            4. Käyttöliittymä ja UX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../04-kayttoliittyma-ux/rautalankamallit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wireframes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../05-testaus-ja-julkaisu/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    5. Testaus ja julkaisu
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            5. Testaus ja julkaisu
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/testitapaukset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testitapaukset
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/julkaisu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Julkaisuohje ja rollback
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilvijulkaisun manuaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    6. Toteutus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            6. Toteutus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    1. Perusteet ja työkalut
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            1. Perusteet ja työkalut
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/01-git-ja-terminali-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.1 Git, GitHub & Terminaali
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    1.2 JSON & REST API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    2. Backend ja REST API
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            2. Backend ja REST API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/01-python-fastapi-ja-pydantic-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1 Python-ympäristö, FastAPI & Pydantic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/02-toteutussuunnitelma-v01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.1b Toteutussuunnitelma (Backend v0.1.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2 REST-päätepisteet, tiedostonkäsittely & pytest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2.2b Toteutussuunnitelma (Moduuli 2.2)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    3. Frontend (Next.js, React & TypeScript)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            3. Frontend (Next.js, React & TypeScript)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    3.1 JavaScript & TypeScript
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-frontend-alkaa-javascriptista-ja-typescriptista" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi frontend alkaa JavaScriptistä ja TypeScriptistä?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi frontend alkaa JavaScriptistä ja TypeScriptistä?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mita-tassa-luennossa-opitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mitä tässä luennossa opitaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miten-palaset-liittyvat-toisiinsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten palaset liittyvät toisiinsa?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-javascriptin-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. JavaScriptin perusteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. JavaScriptin perusteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-missa-javascript-suoritetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Missä JavaScript suoritetaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-muuttujat-const-let-ja-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Muuttujat: const, let ja var
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-perustietotyypit-ja-typeof" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Perustietotyypit ja typeof
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-merkkijonot-ja-mallimerkkijonot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Merkkijonot ja mallimerkkijonot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vertailu-ja-totuusarvot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Vertailu ja totuusarvot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-funktiot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Funktiot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-objektit-ja-taulukot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Objektit ja taulukot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-destrukturointi-ja-spread-operaattori" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 Destrukturointi ja spread-operaattori
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-taulukon-metodit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 Taulukon metodit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-moduulit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 Moduulit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-virheenkasittely" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 Virheenkäsittely
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-asynkronisuus-promise-ja-asyncawait" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 Asynkronisuus: Promise ja async/await
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#213-fetch-ja-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.13 fetch ja JSON
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#214-muuttumattomuus-ja-puhtaat-funktiot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.14 Muuttumattomuus ja puhtaat funktiot
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-typescript" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. TypeScript
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. TypeScript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-miksi-typescript" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Miksi TypeScript?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-asennus-ja-tsconfigjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Asennus ja tsconfig.json
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tyypin-paattely" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Tyypin päättely
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-perustyypit-ja-taulukot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Perustyypit ja taulukot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-type-ja-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 type ja interface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-union-literaali-ja-valinnaiset-tyypit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Union-, literaali- ja valinnaiset tyypit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-funktioiden-tyypitys" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Funktioiden tyypitys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-generics" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Generics
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-tyypin-kaventaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9 Tyypin kaventaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-any-unknown-ja-never" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.10 any, unknown ja never
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-hyotytyypit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.11 Hyötytyypit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#312-tyypit-vastaamaan-backendin-skeemoja" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.12 Tyypit vastaamaan backendin skeemoja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#313-tyypitetty-fetch-apufunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.13 Tyypitetty fetch-apufunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#314-esimerkki-kurssilistan-hakeminen-ja-suodattaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.14 Esimerkki: kurssilistan hakeminen ja suodattaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#315-esimerkki-edistymisen-merkitseminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.15 Esimerkki: edistymisen merkitseminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#316-react-komponenttien-tyypitys-esikatselu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.16 React-komponenttien tyypitys (esikatselu)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tyokalut-ja-tyonkulku" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Työkalut ja työnkulku
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Työkalut ja työnkulku">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-packagejson-ja-npm-skriptit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 package.json ja npm-skriptit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-koodin-laatu-eslint-ja-prettier" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Koodin laatu: ESLint ja Prettier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-virheenjaljitys-selaimessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Virheenjäljitys selaimessa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-testauksen-esikatselu" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Testauksen esikatselu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-typescriptia-kaytetaan-vaikka-selain-ymmartaa-vain-javascriptia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi TypeScriptiä käytetään, vaikka selain ymmärtää vain JavaScriptiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mika-ero-on-let-ja-const-muuttujilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mikä ero on let- ja const-muuttujilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-on-turvallisempi-kuin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi === on turvallisempi kuin ==?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-eroa-on-map-ja-foreach-metodeilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä eroa on map- ja forEach-metodeilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miten-asyncawait-liittyy-promiseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miten async/await liittyy Promiseen?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mita-fetch-funktio-palauttaa-ja-miten-virheet-kasitellaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mitä fetch-funktio palauttaa ja miten virheet käsitellään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-responseok-tarkistetaan-ennen-responsejson-kutsua" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi response.ok tarkistetaan ennen response.json()-kutsua?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-tarkoittaa-etta-typescriptin-tyypit-poistetaan-suorituksen-aikana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä tarkoittaa, että TypeScriptin tyypit poistetaan suorituksen aikana?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-milloin-kaytetaan-interface-ja-milloin-type-maarittelya" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Milloin käytetään interface- ja milloin type-määrittelyä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-mita-eroa-on-any-ja-unknown-tyypeilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Mitä eroa on any- ja unknown-tyypeillä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miten-tyypitetaan-api-vastaus-joka-sisaltaa-listan-kursseja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miten tyypitetään API-vastaus, joka sisältää listan kursseja?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miksi-as-tyyppivaite-ei-korvaa-ajonaikaista-validointia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miksi as-tyyppiväite ei korvaa ajonaikaista validointia?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-react-komponentit-ja-tila-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.2 React-komponentit & tila
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-nextjs-reititys-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.3 Next.js & reititys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-css-ja-tailwind-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.4 CSS & Tailwind CSS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-toteutussuunnitelma-frontend/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    3.5 Toteutussuunnitelma (Frontend)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    4. DevOps, testiautomaatio ja AI
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            4. DevOps, testiautomaatio ja AI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.1 AI-skeemat & agentit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/02-postman-api-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.2 API-testaus: Postman
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3 E2E-testaus: Playwright
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.3b Toteutussuunnitelma (F7)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/04-robot-framework-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.4 Robot Framework & avainsanapohjainen testaus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/05-cicd-putket-luento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5 GitHub Actions & GitLab CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5b Toteutussuunnitelma (F8)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    4.5c Toteutussuunnitelma (F9)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../07-kaytto-ja-asennus/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    7. Käyttö ja asennus
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            7. Käyttö ja asennus
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/asennus/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Asennus
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../07-kaytto-ja-asennus/kaytto/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Käyttö
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisällysluettelo">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisällysluettelo
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-johdanto-miksi-frontend-alkaa-javascriptista-ja-typescriptista" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Johdanto: Miksi frontend alkaa JavaScriptistä ja TypeScriptistä?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Johdanto: Miksi frontend alkaa JavaScriptistä ja TypeScriptistä?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mita-tassa-luennossa-opitaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mitä tässä luennossa opitaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miten-palaset-liittyvat-toisiinsa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Miten palaset liittyvät toisiinsa?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-javascriptin-perusteet" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. JavaScriptin perusteet
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. JavaScriptin perusteet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-missa-javascript-suoritetaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Missä JavaScript suoritetaan?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-muuttujat-const-let-ja-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Muuttujat: const, let ja var
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-perustietotyypit-ja-typeof" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Perustietotyypit ja typeof
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-merkkijonot-ja-mallimerkkijonot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Merkkijonot ja mallimerkkijonot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vertailu-ja-totuusarvot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Vertailu ja totuusarvot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-funktiot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Funktiot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-objektit-ja-taulukot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Objektit ja taulukot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-destrukturointi-ja-spread-operaattori" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 Destrukturointi ja spread-operaattori
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-taulukon-metodit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 Taulukon metodit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-moduulit" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 Moduulit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-virheenkasittely" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 Virheenkäsittely
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-asynkronisuus-promise-ja-asyncawait" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 Asynkronisuus: Promise ja async/await
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#213-fetch-ja-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.13 fetch ja JSON
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#214-muuttumattomuus-ja-puhtaat-funktiot" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.14 Muuttumattomuus ja puhtaat funktiot
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-typescript" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. TypeScript
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. TypeScript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-miksi-typescript" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Miksi TypeScript?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-asennus-ja-tsconfigjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Asennus ja tsconfig.json
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-tyypin-paattely" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Tyypin päättely
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-perustyypit-ja-taulukot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Perustyypit ja taulukot
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-type-ja-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 type ja interface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-union-literaali-ja-valinnaiset-tyypit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Union-, literaali- ja valinnaiset tyypit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-funktioiden-tyypitys" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Funktioiden tyypitys
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-generics" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Generics
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-tyypin-kaventaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9 Tyypin kaventaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#310-any-unknown-ja-never" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.10 any, unknown ja never
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#311-hyotytyypit" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.11 Hyötytyypit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#312-tyypit-vastaamaan-backendin-skeemoja" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.12 Tyypit vastaamaan backendin skeemoja
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#313-tyypitetty-fetch-apufunktio" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.13 Tyypitetty fetch-apufunktio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#314-esimerkki-kurssilistan-hakeminen-ja-suodattaminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.14 Esimerkki: kurssilistan hakeminen ja suodattaminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#315-esimerkki-edistymisen-merkitseminen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.15 Esimerkki: edistymisen merkitseminen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#316-react-komponenttien-tyypitys-esikatselu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.16 React-komponenttien tyypitys (esikatselu)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tyokalut-ja-tyonkulku" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Työkalut ja työnkulku
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Työkalut ja työnkulku">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-packagejson-ja-npm-skriptit" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 package.json ja npm-skriptit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-koodin-laatu-eslint-ja-prettier" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Koodin laatu: ESLint ja Prettier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-virheenjaljitys-selaimessa" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Virheenjäljitys selaimessa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-testauksen-esikatselu" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Testauksen esikatselu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-yhteenveto-tarkeimmista-kasitteista" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Yhteenveto tärkeimmistä käsitteistä
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kertauskysymykset-ja-mallivastaukset" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Kertauskysymykset ja mallivastaukset
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Kertauskysymykset ja mallivastaukset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-1-miksi-typescriptia-kaytetaan-vaikka-selain-ymmartaa-vain-javascriptia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 1: Miksi TypeScriptiä käytetään, vaikka selain ymmärtää vain JavaScriptiä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-2-mika-ero-on-let-ja-const-muuttujilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 2: Mikä ero on let- ja const-muuttujilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-3-miksi-on-turvallisempi-kuin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 3: Miksi === on turvallisempi kuin ==?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-4-mita-eroa-on-map-ja-foreach-metodeilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 4: Mitä eroa on map- ja forEach-metodeilla?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-5-miten-asyncawait-liittyy-promiseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 5: Miten async/await liittyy Promiseen?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-6-mita-fetch-funktio-palauttaa-ja-miten-virheet-kasitellaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 6: Mitä fetch-funktio palauttaa ja miten virheet käsitellään?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-7-miksi-responseok-tarkistetaan-ennen-responsejson-kutsua" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 7: Miksi response.ok tarkistetaan ennen response.json()-kutsua?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-8-mita-tarkoittaa-etta-typescriptin-tyypit-poistetaan-suorituksen-aikana" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 8: Mitä tarkoittaa, että TypeScriptin tyypit poistetaan suorituksen aikana?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-9-milloin-kaytetaan-interface-ja-milloin-type-maarittelya" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 9: Milloin käytetään interface- ja milloin type-määrittelyä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-10-mita-eroa-on-any-ja-unknown-tyypeilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 10: Mitä eroa on any- ja unknown-tyypeillä?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-11-miten-tyypitetaan-api-vastaus-joka-sisaltaa-listan-kursseja" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 11: Miten tyypitetään API-vastaus, joka sisältää listan kursseja?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kysymys-12-miksi-as-tyyppivaite-ei-korvaa-ajonaikaista-validointia" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kysymys 12: Miksi as-tyyppiväite ei korvaa ajonaikaista validointia?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sanasto" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Sanasto
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-seuraava-askel" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Seuraava askel
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="luento-31-javascript-typescript">Luento 3.1: JavaScript &amp; TypeScript</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Käyttöliittymän sovelluslogiikka, API-vastausten tyypitys, kurssi- ja oppituntitietojen käsittely sekä edistymisen näyttäminen.</li>
+<li><strong>Edellytys:</strong> Luennot 1.2 (JSON &amp; REST API) ja 2.2 (REST-päätepisteet, tiedostonkäsittely &amp; <code>pytest</code>). Backend v0.2.0 toimii osoitteessa <code>http://localhost:8000</code>.</li>
+</ul>
+<hr />
+<h2 id="1-johdanto-miksi-frontend-alkaa-javascriptista-ja-typescriptista">1. Johdanto: Miksi frontend alkaa JavaScriptistä ja TypeScriptistä?</h2>
+<p>Backend on nyt valmis ensimmäiseen versioonsa. Se osaa listata kurssit, hakea yksittäisen oppitunnin kielivalinnalla ja tallentaa käyttäjän edistymisen tiedostoon <code>data/progress.json</code>. Seuraava suuri askel on rakentaa käyttöliittymä, jonka kautta opiskelija voi selata kursseja, lukea oppitunteja ja merkitä niitä suoritetuiksi.</p>
+<p>Selain ei kuitenkaan ymmärrä Pythonia eikä Reactia. Selain ymmärtää <strong>JavaScriptiä</strong>. React, Next.js ja Tailwind CSS ovat työkaluja, jotka tuottavat tai käyttävät JavaScriptiä. Siksi frontendin opiskelu alkaa kielen perusteista, ei suoraan komponenteista.</p>
+<p><strong>TypeScript</strong> on JavaScriptin laajennus, joka lisää kieleen staattiset tyypit. TypeScript käännetään ennen suoritusta tavalliseksi JavaScriptiksi, jota selain osaa ajaa. Tyypit eivät siis jää elämään selaimessa, mutta ne auttavat meitä löytämään virheet jo ennen kuin sovellus avataan selaimessa.</p>
+<p>Tässä luennossa opimme juuri sen verran JavaScriptiä ja TypeScriptiä, että pystymme seuraavassa moduulissa rakentamaan React-komponentteja ja myöhemmin kutsumaan omaa FastAPI-backendiamme tyyppiturvallisesti.</p>
+<h3 id="mita-tassa-luennossa-opitaan">Mitä tässä luennossa opitaan?</h3>
+<ol>
+<li>JavaScriptin perusrakenteet: muuttujat, funktiot, objektit, taulukot ja moduulit.</li>
+<li>Asynkroninen ohjelmointi: <code>Promise</code>, <code>async</code>/<code>await</code> ja <code>fetch</code>.</li>
+<li>TypeScriptin tyypit, <code>interface</code>- ja <code>type</code>-määrittelyt sekä tyypin kaventaminen.</li>
+<li>API-vastausten tyypittäminen backendin Pydantic-skeemojen mukaisesti.</li>
+<li>Tyyppiturvallisen <code>fetch</code>-apufunktion rakentaminen.</li>
+<li>Yleisimpien virheiden välttäminen ja hyvät käytännöt.</li>
+</ol>
+<h3 id="miten-palaset-liittyvat-toisiinsa">Miten palaset liittyvät toisiinsa?</h3>
+<pre class="mermaid"><code>flowchart LR
+    "Kehittäjä kirjoittaa TypeScriptiä" --&gt;|"tsc-kääntäjä tai Next.js build"| "JavaScript selaimelle"
+    "JavaScript selaimelle" --&gt;|"fetch GET /api/courses"| "FastAPI (localhost:8000)"
+    "FastAPI (localhost:8000)" --&gt;|"JSON-vastaus"| "JavaScript selaimelle"
+    "JavaScript selaimelle" --&gt;|"React renderöi"| "Käyttöliittymä"
+    "Käyttöliittymä" --&gt;|"Käyttäjän toiminto"| "JavaScript selaimelle"</code></pre>
+<p>Kuvasta näkee tärkeän ajatuksen: TypeScript on <strong>kehitysaikainen työkalu</strong>, mutta selaimessa pyörii aina JavaScriptiä. Backend puolestaan puhuu selaimen kanssa JSONia HTTP-pyyntöjen yli.</p>
+<hr />
+<h2 id="2-javascriptin-perusteet">2. JavaScriptin perusteet</h2>
+<h3 id="21-missa-javascript-suoritetaan">2.1 Missä JavaScript suoritetaan?</h3>
+<p>JavaScript syntyi selaimen kieleksi, mutta nykyään sitä ajetaan myös palvelimella <strong>Node.js</strong>-nimisen ajoympäristön avulla. Meidän projektissamme JavaScriptiä tarvitaan kahdessa paikassa:</p>
+<ol>
+<li><strong>Selaimessa:</strong> React-komponentit ja käyttäjän toiminnot pyörivät selaimen JavaScript-moottorissa.</li>
+<li><strong>Kehitysympäristössä:</strong> Next.js:n kehityspalvelin, kääntäjä ja npm-paketinhallinta pyörivät Node.js:n päällä.</li>
+</ol>
+<p>Voit kokeilla JavaScriptiä ilman erillistä asennusta avaamalla selaimen kehittäjätyökalut (<code>F12</code>) ja kirjoittamalla <strong>Console</strong>-välilehdelle esimerkiksi <code>2 + 2</code>. Vastaus on <code>4</code>. Tämä on nopein tapa testata pieniä koodinpätkiä.</p>
+<h3 id="22-muuttujat-const-let-ja-var">2.2 Muuttujat: <code>const</code>, <code>let</code> ja <code>var</code></h3>
+<p>Muuttuja on nimetty säiliö, johon tallennetaan arvo. JavaScriptissä on kolme tapaa määritellä muuttuja, mutta nykyään käytämme vain kahta ensimmäistä.</p>
+<pre><code>// const tarkoittaa, että muuttujaan ei voi sijoittaa uutta arvoa
+const courseId = "fast-english-b1-c2";
+
+// let tarkoittaa, että arvo voi vaihtua myöhemmin
+let completedLessons = 0;
+completedLessons = completedLessons + 1;
+
+// var on vanha tapa, jota ei enää suositella
+var oldStyle = "vältä tätä";
+</code></pre>
+<p><strong>Tärkeä nyanssi:</strong> <code>const</code> estää vain muuttujan uudelleensijoittamisen. Se ei tee oliosta muuttumatonta. Jos <code>const</code>-muuttuja osoittaa objektiin tai taulukkoon, objektin sisältöä voi yhä muuttaa.</p>
+<pre><code>const lesson = { title: "Sanajärjestys", completed: false };
+
+// Sallittua: objektin ominaisuuden muuttaminen
+lesson.completed = true;
+
+// Ei sallittua: kokonaan uuden objektin sijoittaminen muuttujaan
+// lesson = { title: "Toinen oppitunti", completed: false };
+</code></pre>
+<p>Käytännön sääntö: käytä <code>const</code> aina, kun arvo ei vaihdu. Käytä <code>let</code> vain silloin, kun arvo todella muuttuu. Näin lukija näkee yhdellä silmäyksellä, mitkä asiat ovat vakioita.</p>
+<h3 id="23-perustietotyypit-ja-typeof">2.3 Perustietotyypit ja <code>typeof</code></h3>
+<p>JavaScriptissä on seitsemän primitiivistä perustietotyyppiä: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>symbol</code> ja <code>bigint</code>. Meille tärkeimmät niistä ovat <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code> ja <code>undefined</code>. Lisäksi käsittelemme objektia ja taulukkoa, jotka ovat rakenteellisia tietotyyppejä.</p>
+<pre><code>const title = "Fast English";        // string
+const lessonCount = 12;              // number
+const isPublished = true;            // boolean
+const missingValue = null;           // null
+let notYetAssigned;                  // undefined
+const lesson = { id: "01-01" };      // object
+</code></pre>
+<p><code>typeof</code>-operaattori kertoo, minkä tyyppinen arvo on kyseessä.</p>
+<pre><code>console.log(typeof title);        // "string"
+console.log(typeof lessonCount);  // "number"
+console.log(typeof isPublished);  // "boolean"
+console.log(typeof lesson);       // "object"
+console.log(typeof null);         // "object" – historiallinen erikoisuus
+</code></pre>
+<p>Viimeinen rivi on kuuluisa JavaScriptin erikoisuus: <code>typeof null</code> palauttaa <code>"object"</code>, vaikka <code>null</code> tarkoittaa tyhjää arvoa. Tämä on historiallinen bugi, jota ei voi enää korjata rikkomatta vanhoja sovelluksia. TypeScript auttaa tässä: se tietää, että <code>null</code> on oma tyyppinsä.</p>
+<h3 id="24-merkkijonot-ja-mallimerkkijonot">2.4 Merkkijonot ja mallimerkkijonot</h3>
+<p>Merkkijono (<em>string</em>) on tekstiä. Sen voi kirjoittaa lainausmerkeillä, heittomerkeillä tai niin sanotuilla <strong>mallimerkkijonoilla</strong> (<em>template literal</em>), jotka käyttävät takakenoja.</p>
+<pre><code>const course = "Fast English";
+const lesson = "Sanajärjestys";
+
+// Tavallinen yhdistäminen
+const label1 = course + " – " + lesson;
+
+// Mallimerkkijono: muuttujat sijoitetaan ${...}-merkinnällä
+const label2 = `${course} – ${lesson}`;
+
+console.log(label2); // "Fast English – Sanajärjestys"
+</code></pre>
+<p>Mallimerkkijonot ovat luettavampia erityisesti silloin, kun yhdistetään useita muuttujia tai rakennetaan URL-osoitteita.</p>
+<pre><code>const courseId = "fast-english-b1-c2";
+const lessonId = "01-01";
+const url = `http://localhost:8000/api/courses/${courseId}/lessons/${lessonId}?lang=fi`;
+</code></pre>
+<p>Tavallisimpia merkkijonomenetelmiä:</p>
+<pre><code>const text = "  Sanajärjestys  ";
+
+console.log(text.trim());              // "Sanajärjestys"
+console.log(text.trim().toLowerCase()); // "sanajärjestys"
+console.log(text.includes("järjestys")); // true
+console.log(text.split(" "));          // ["", "", "Sanajärjestys", "", ""]
+</code></pre>
+<h3 id="25-vertailu-ja-totuusarvot">2.5 Vertailu ja totuusarvot</h3>
+<p>JavaScriptissä on kaksi vertailuoperaattoria: <code>==</code> ja <code>===</code>. Käytämme aina kolmoisyhtäsuuruutta <code>===</code>, koska se vertaa sekä arvoa että tyyppiä ilman automaattista tyyppimuunnosta.</p>
+<pre><code>console.log(1 == "1");   // true – tyyppimuunnos tehdään automaattisesti
+console.log(1 === "1");  // false – eri tyypit
+console.log(1 === 1);    // true
+</code></pre>
+<p>Kaksoisyhtäsuuruus on yksi yleisimmistä bugien lähteistä. Esimerkiksi <code>0 == ""</code> on <code>true</code>, mikä on harvoin haluttu tulos.</p>
+<p>JavaScriptissä bizarrimpi piirre on <strong>truthiness</strong>: jokainen arvo voidaan tulkita todeksi tai epätodeksi. Seuraavat arvot ovat epätosia (<em>falsy</em>):</p>
+<ol>
+<li><code>false</code></li>
+<li><code>0</code></li>
+<li><code>-0</code></li>
+<li><code>0n</code> (BigInt-nolla)</li>
+<li><code>""</code> (tyhjä merkkijono)</li>
+<li><code>null</code></li>
+<li><code>undefined</code></li>
+<li><code>NaN</code></li>
+</ol>
+<p>Kaikki muut arvot ovat tosia (<em>truthy</em>), myös tyhjä taulukko <code>[]</code> ja tyhjä objekti <code>{}</code>. Tämä kannattaa muistaa, kun kirjoittaa ehtolauseita.</p>
+<pre><code>const lessons = [];
+
+if (lessons) {
+    console.log("Tämä tulostuu, koska tyhjä taulukko on truthy");
+}
+
+if (lessons.length &gt; 0) {
+    console.log("Tämä on turvallisempi tapa tarkistaa, onko alkioita");
+}
+</code></pre>
+<h3 id="26-funktiot">2.6 Funktiot</h3>
+<p>Funktio on nimetty lohko koodia, joka voidaan suorittaa uudelleen. JavaScriptissä on kolme yleistä tapaa määritellä funktio.</p>
+<pre><code>// 1. Funktiomäärittely (function declaration)
+function calculatePercentage(completed, total) {
+    if (total &lt;= 0) {
+        return 0;
+    }
+    return Math.round((completed / total) * 1000) / 10;
+}
+
+// 2. Funktiolauseke (function expression)
+const calculatePercentage2 = function (completed, total) {
+    return total &gt; 0 ? Math.round((completed / total) * 1000) / 10 : 0;
+};
+
+// 3. Nuolifunktio (arrow function)
+const calculatePercentage3 = (completed, total) =&gt; {
+    return total &gt; 0 ? Math.round((completed / total) * 1000) / 10 : 0;
+};
+</code></pre>
+<p>Nuolifunktio on nykyaikainen ja tiivis tapa kirjoittaa funktioita. Jos funktio palauttaa yhden lausekkeen, aaltosulkeet ja <code>return</code>-sana voidaan jättää pois.</p>
+<pre><code>const double = (value) =&gt; value * 2;
+
+console.log(double(5)); // 10
+</code></pre>
+<p>Nuolifunktioilla on myös erilainen <code>this</code>-käyttäytyminen kuin tavallisilla funktioilla. React-komponenteissa tämä tulee vastaan myöhemmin, mutta aluksi riittää tietää, että nuolifunktio ei sido omaa <code>this</code>-viitettä.</p>
+<p>Funktioille voi antaa oletusarvoja ja vaihtelevan määrän argumentteja.</p>
+<pre><code>function greet(name = "opiskelija") {
+    return `Hei, ${name}!`;
+}
+
+console.log(greet());          // "Hei, opiskelija!"
+console.log(greet("käyttäjä")); // "Hei, käyttäjä!"
+
+function sum(...numbers) {
+    return numbers.reduce((total, number) =&gt; total + number, 0);
+}
+
+console.log(sum(1, 2, 3)); // 6
+</code></pre>
+<h3 id="27-objektit-ja-taulukot">2.7 Objektit ja taulukot</h3>
+<p>Objekti (<em>object</em>) niputtaa yhteen avain–arvo-pareja. Se vastaa JSONin objektia ja Pythonin sanakirjaa.</p>
+<pre><code>const course = {
+    course_id: "fast-english-b1-c2",
+    title: "Fast English from B1 to C2",
+    default_language: "fi",
+    modules: [],
+};
+
+// Ominaisuuteen viitataan pisteellä
+console.log(course.title);
+
+// Hakasulkeilla voidaan käyttää muuttujaa avaimena
+const field = "course_id";
+console.log(course[field]);
+</code></pre>
+<p>Taulukko (<em>array</em>) on järjestetty lista arvoja. Taulukon alkioihin viitataan indeksillä, joka alkaa nollasta.</p>
+<pre><code>const lessons = ["01-01", "01-02", "01-03"];
+
+console.log(lessons[0]);      // "01-01"
+console.log(lessons.length);  // 3
+
+lessons.push("01-04");        // lisää loppuun
+console.log(lessons.length);  // 4
+</code></pre>
+<p>Taulukon <code>push</code> muuttaa alkuperäistä taulukkoa. Reactissa tämä on tärkeä huomata: tilaa ei yleensä saa muuttaa suoraan, vaan siitä pitää luoda uusi kopio.</p>
+<h3 id="28-destrukturointi-ja-spread-operaattori">2.8 Destrukturointi ja spread-operaattori</h3>
+<p><strong>Destrukturointi</strong> (<em>destructuring</em>) purkaa objektin tai taulukon arvoja yksittäisiksi muuttujiksi.</p>
+<pre><code>const lesson = {
+    lesson_id: "01-01",
+    title: "Sanajärjestys",
+    estimated_minutes: 30,
+};
+
+// Objektin destrukturointi
+const { lesson_id, title } = lesson;
+console.log(lesson_id); // "01-01"
+console.log(title);     // "Sanajärjestys"
+
+// Uudelleennimeäminen
+const { title: lessonTitle } = lesson;
+console.log(lessonTitle); // "Sanajärjestys"
+
+// Taulukon destrukturointi
+const [first, second] = ["01-01", "01-02"];
+console.log(first); // "01-01"
+</code></pre>
+<p><strong>Spread-operaattori</strong> <code>...</code> levittää taulukon tai objektin sisällön uuteen rakenteeseen. Sitä käytetään usein kopioiden tekemiseen.</p>
+<pre><code>const original = { title: "Sanajärjestys", completed: false };
+const updated = { ...original, completed: true };
+
+console.log(original.completed); // false – alkuperäinen ei muuttunut
+console.log(updated.completed);  // true
+
+const firstGroup = ["01-01", "01-02"];
+const secondGroup = ["01-03"];
+const allLessons = [...firstGroup, ...secondGroup];
+</code></pre>
+<p>Spread on Reactissa keskeinen työkalu, koska sen avulla voidaan päivittää tilaa muuttamatta alkuperäistä oliota.</p>
+<h3 id="29-taulukon-metodit">2.9 Taulukon metodit</h3>
+<p>Taulukon metodit ovat funktioita, jotka kutsutaan taulukon kautta. Ne ovat jokapäiväisiä työkaluja, kun käsittelemme backendista tulevaa JSON-dataa.</p>
+<p><strong><code>map</code></strong> muuntaa jokaisen alkion ja palauttaa uuden taulukon.</p>
+<pre><code>const lessons = [
+    { lesson_id: "01-01", title: "Sanajärjestys" },
+    { lesson_id: "01-02", title: "Aikamuodot" },
+];
+
+const titles = lessons.map((lesson) =&gt; lesson.title);
+console.log(titles); // ["Sanajärjestys", "Aikamuodot"]
+</code></pre>
+<p><strong><code>filter</code></strong> valitsee alkioita ehdon perusteella ja palauttaa uuden taulukon.</p>
+<pre><code>const completed = ["01-01"];
+
+const unfinished = lessons.filter(
+    (lesson) =&gt; !completed.includes(lesson.lesson_id)
+);
+
+console.log(unfinished); // [{ lesson_id: "01-02", title: "Aikamuodot" }]
+</code></pre>
+<p><strong><code>find</code></strong> palauttaa ensimmäisen ehdon täyttävän alkion tai <code>undefined</code>.</p>
+<pre><code>const target = lessons.find((lesson) =&gt; lesson.lesson_id === "01-02");
+console.log(target.title); // "Aikamuodot"
+</code></pre>
+<p><strong><code>some</code></strong> ja <strong><code>every</code></strong> palauttavat totuusarvon.</p>
+<pre><code>const hasCompleted = lessons.some((lesson) =&gt;
+    completed.includes(lesson.lesson_id)
+);
+
+const allCompleted = lessons.every((lesson) =&gt;
+    completed.includes(lesson.lesson_id)
+);
+
+console.log(hasCompleted); // true
+console.log(allCompleted); // false
+</code></pre>
+<p><strong><code>reduce</code></strong> kerää taulukon arvot yhdeksi arvoksi, esimerkiksi summaksi.</p>
+<pre><code>const minutes = [30, 45, 20];
+const totalMinutes = minutes.reduce((total, value) =&gt; total + value, 0);
+
+console.log(totalMinutes); // 95
+</code></pre>
+<p><strong><code>forEach</code></strong> käy läpi alkiot mutta ei palauta uutta taulukkoa. Sitä käytetään sivuvaikutuksiin, kuten tulostamiseen.</p>
+<pre><code>lessons.forEach((lesson) =&gt; {
+    console.log(lesson.title);
+});
+</code></pre>
+<p>Käytännön sääntö: jos tarvitset uuden taulukon, käytä <code>map</code>-, <code>filter</code>- tai <code>reduce</code>-metodia. Jos haluat vain tehdä jotain jokaiselle alkiolle, käytä <code>forEach</code>-metodia.</p>
+<h3 id="210-moduulit">2.10 Moduulit</h3>
+<p>JavaScriptissä koodi jaetaan <strong>moduuleihin</strong> (<em>modules</em>). Jokainen tiedosto on oma moduulinsa, ja se voi viedä (<em>export</em>) ulos funktioita, tyyppejä tai vakioita sekä tuoda (<em>import</em>) niitä toisista tiedostoista.</p>
+<pre><code>// tiedosto: src/lib/progress.ts
+export function calculatePercentage(completed: number, total: number): number {
+    if (total &lt;= 0) {
+        return 0;
+    }
+    return Math.round((completed / total) * 1000) / 10;
+}
+
+export const API_BASE_URL = "http://localhost:8000";
+
+// tiedosto: src/app/page.tsx
+import { calculatePercentage, API_BASE_URL } from "../lib/progress";
+
+console.log(API_BASE_URL);
+console.log(calculatePercentage(5, 10)); // 50
+</code></pre>
+<p>On myös mahdollista käyttää oletusvientiä (<em>default export</em>), mutta nimetty vienti on yleensä selkeämpi, koska importissa näkyy suoraan, mitä ollaan tuomassa.</p>
+<pre><code>// Oletusvienti
+export default function Page() {
+    return null;
+}
+
+// Oletusviennin tuonti
+import Page from "./page";
+</code></pre>
+<h3 id="211-virheenkasittely">2.11 Virheenkäsittely</h3>
+<p>Virheet ovat osa ohjelmointia. Verkkopyyntö voi epäonnistua, JSON voi olla väärän muotoinen tai käyttäjä voi antaa odottamattoman arvon. JavaScriptissä virheet hoidetaan <code>try</code>/<code>catch</code>-rakenteella.</p>
+<pre><code>function parseProgress(raw: string) {
+    try {
+        const data = JSON.parse(raw);
+        return data;
+    } catch (error) {
+        console.error("JSONin jäsentäminen epäonnistui:", error);
+        return null;
+    }
+}
+</code></pre>
+<p>Virhe voidaan myös heittää itse <code>throw</code>-lauseella.</p>
+<pre><code>function requirePositive(value: number) {
+    if (value &lt;= 0) {
+        throw new Error("Arvon täytyy olla positiivinen.");
+    }
+    return value;
+}
+</code></pre>
+<p><code>finally</code>-lohko suoritetaan aina, riippumatta siitä, tuliko virhe vai ei. Sitä käytetään esimerkiksi latausindikaattorin sammuttamiseen.</p>
+<pre><code>let isLoading = true;
+
+try {
+    // tehdään jotain hidasta
+} catch (error) {
+    console.error(error);
+} finally {
+    isLoading = false;
+}
+</code></pre>
+<h3 id="212-asynkronisuus-promise-ja-asyncawait">2.12 Asynkronisuus: <code>Promise</code> ja <code>async</code>/<code>await</code></h3>
+<p>Verkkopyyntö kestää aikaa. JavaScript ei pysäytä koko selainta odottamaan vastausta, vaan käyttää <strong>asynkronista</strong> ohjelmointimallia. Vanha tapa oli käyttää callback-funktioita, mutta nykyään käytämme <strong>Promise</strong>-olioita ja <code>async</code>/<code>await</code>-syntaksia.</p>
+<p>Promise edustaa tulevaisuudessa valmistuvaa operaatiota. Sillä on kolme tilaa:</p>
+<ol>
+<li><strong>pending:</strong> operaatio on kesken.</li>
+<li><strong>fulfilled:</strong> operaatio onnistui ja tuotti arvon.</li>
+<li><strong>rejected:</strong> operaatio epäonnistui ja tuotti virheen.</li>
+</ol>
+<p><code>async</code>-avainsanalla merkitty funktio palauttaa aina Promisen. <code>await</code>-avainsana odottaa, että Promise valmistuu, mutta ei estä muun selaimen toimintaa.</p>
+<pre><code>async function loadCourses() {
+    const response = await fetch("http://localhost:8000/api/courses");
+    const courses = await response.json();
+    return courses;
+}
+</code></pre>
+<p>Käytännössä <code>await</code>-kutsut kannattaa kääriä <code>try</code>/<code>catch</code>-rakenteeseen, jotta virheet eivät jää käsittelemättä.</p>
+<pre><code>async function loadCoursesSafely() {
+    try {
+        const response = await fetch("http://localhost:8000/api/courses");
+
+        if (!response.ok) {
+            throw new Error(`Palvelin vastasi tilakoodilla ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Kurssien lataaminen epäonnistui:", error);
+        return [];
+    }
+}
+</code></pre>
+<p>Jos useita pyyntöjä voi tehdä rinnakkain, <code>Promise.all</code> odottaa niitä kaikkia.</p>
+<pre><code>const [courses, progress] = await Promise.all([
+    fetch("http://localhost:8000/api/courses").then((response) =&gt; response.json()),
+    fetch("http://localhost:8000/api/progress/fast-english-b1-c2").then((response) =&gt; response.json()),
+]);
+</code></pre>
+<h3 id="213-fetch-ja-json">2.13 <code>fetch</code> ja JSON</h3>
+<p><code>fetch</code> on selaimen sisäänrakennettu funktio HTTP-pyyntöjen tekemiseen. Se palauttaa Promisen, joka ratkeaa <code>Response</code>-olioksi.</p>
+<pre><code>const response = await fetch("http://localhost:8000/api/courses");
+
+console.log(response.status); // esimerkiksi 200
+console.log(response.ok);     // true, jos status on 200–299
+
+const courses = await response.json();
+</code></pre>
+<p>On tärkeää ymmärtää, että <code>fetch</code> ei heitä virhettä pelkän HTTP-virhetilakoodin vuoksi. Jos palvelin vastaa <code>404</code>, <code>fetch</code> onnistuu silti ja <code>response.ok</code> on <code>false</code>. Siksi tarkistus täytyy tehdä itse.</p>
+<pre><code>const response = await fetch("http://localhost:8000/api/courses/olematon-kurssi");
+
+console.log(response.ok); // false
+</code></pre>
+<p>POST-pyynnössä lähetetään dataa palvelimelle. Meidän backendimme ei tarvitse tässä tapauksessa pyyntörunkoa, koska kurssi ja oppitunti ovat jo URL-polussa.</p>
+<pre><code>async function markLessonCompleted(courseId: string, lessonId: string) {
+    const response = await fetch(
+        `http://localhost:8000/api/progress/${courseId}/${lessonId}`,
+        { method: "POST" }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Merkintä epäonnistui: ${response.status}`);
+    }
+
+    return await response.json();
+}
+</code></pre>
+<p>Kun lähetetään JSONia pyyntörungossa, tarvitaan otsake <code>Content-Type: application/json</code> ja <code>JSON.stringify</code>.</p>
+<pre><code>async function sendJson(url: string, payload: unknown) {
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+        throw new Error(`Pyyntö epäonnistui: ${response.status}`);
+    }
+
+    return await response.json();
+}
+</code></pre>
+<p>Meidän backendimme sallii pyynnöt osoitteesta <code>http://localhost:3000</code> CORS-asetuksilla. Siksi frontendin ja backendin portit voivat olla eri, eikä selain estä pyyntöjä.</p>
+<h3 id="214-muuttumattomuus-ja-puhtaat-funktiot">2.14 Muuttumattomuus ja puhtaat funktiot</h3>
+<p>Reactin tärkein suunnitteluperiaate on <strong>muuttumattomuus</strong> (<em>immutability</em>). Tilaa ei muuteta suoraan, vaan siitä luodaan uusi versio. Tämä tekee muutosten seuraamisesta ennustettavaa.</p>
+<pre><code>// Huono tapa: alkuperäistä taulukkoa muutetaan
+const lessons = ["01-01", "01-02"];
+lessons.push("01-03");
+
+// Parempi tapa: luodaan uusi taulukko
+const originalLessons = ["01-01", "01-02"];
+const updatedLessons = [...originalLessons, "01-03"];
+</code></pre>
+<p><strong>Puhdas funktio</strong> (<em>pure function</em>) palauttaa saman tuloksen samoilla syötteillä eikä muuta ulkoista tilaa. Sellaisia funktioita on helppo testata ja ymmärtää.</p>
+<pre><code>// Puhdas funktio
+function addLesson(lessons, lessonId) {
+    return [...lessons, lessonId];
+}
+
+// Epäpuhdas funktio: muuttaa ulkoista taulukkoa
+function addLessonInPlace(lessons, lessonId) {
+    lessons.push(lessonId);
+}
+</code></pre>
+<p>Reactissa puhtaat funktiot ovat arkipäivää erityisesti silloin, kun päivitetään listoja ja objekteja.</p>
+<hr />
+<h2 id="3-typescript">3. TypeScript</h2>
+<h3 id="31-miksi-typescript">3.1 Miksi TypeScript?</h3>
+<p>JavaScript on joustava kieli, mutta joustavuus kostautuu suurissa sovelluksissa. Kirjoitusvirhe, väärä property-nimi tai puuttuva kenttä huomataan vasta silloin, kun sovellus kaatuu selaimessa.</p>
+<p>TypeScript lisää JavaScriptiin <strong>staattisen tyypityksen</strong>. Tyypit tarkistetaan käännösvaiheessa, joten virheet löytyvät ennen sovelluksen ajamista. TypeScript ei kuitenkaan muuta suorituksen aikana tapahtuvaa toimintaa: tyypit poistetaan, kun koodi käännetään JavaScriptiksi.</p>
+<p>TypeScriptin hyödyt meidän projektissamme:</p>
+<ol>
+<li>API-vastausten rakenne on kuvattu tyyppeinä, joten editori osaa ehdottaa oikeita kenttiä.</li>
+<li>Vääränlainen data huomataan jo kääntäessä, ei vasta selaimessa.</li>
+<li>Refaktorointi on turvallisempaa, kun kääntäjä kertoo, mitä paikkoja muutos rikkoo.</li>
+<li>Backendin Pydantic-skeemat ja frontendin tyypit voidaan pitää samanmuotoisina.</li>
+</ol>
+<h3 id="32-asennus-ja-tsconfigjson">3.2 Asennus ja <code>tsconfig.json</code></h3>
+<p>Next.js tukee TypeScriptiä suoraan. Kun luomme Next.js-projektin, se kysyy, haluammeko käyttää TypeScriptiä, ja luo tarvittavat asetukset. Erillisessä TypeScript-projektissa asennus tehdään npm:llä.</p>
+<pre><code>npm install --save-dev typescript
+</code></pre>
+<p>TypeScriptin asetukset kirjoitetaan tiedostoon <code>tsconfig.json</code>. Meille tärkein asetus on <code>strict</code>, joka kytkee päälle tiukan tyyppitarkistuksen.</p>
+<pre><code>{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "strict": true,
+        "noEmit": true,
+        "jsx": "preserve"
+    }
+}
+</code></pre>
+<p><code>noEmit</code> tarkoittaa, että TypeScriptiä käytetään vain tyyppien tarkistamiseen eikä se tuota JavaScript-tiedostoja. Next.js hoitaa varsinaisen kääntämisen.</p>
+<p>Tyyppitarkistus voidaan ajaa erikseen komennolla:</p>
+<pre><code>npx tsc --noEmit
+</code></pre>
+<p>Tämä komento on hyvä lisätä <code>package.json</code>-tiedoston skripteihin, jotta tyypit tarkistetaan ennen julkaisua.</p>
+<h3 id="33-tyypin-paattely">3.3 Tyypin päättely</h3>
+<p>TypeScript osaa päätellä tyypin (<em>type inference</em>) monissa tilanteissa automaattisesti. Kaikkia muuttujia ei siis tarvitse tyypittää käsin.</p>
+<pre><code>const courseId = "fast-english-b1-c2"; // TypeScript päättelee: string
+const lessonCount = 12;                // TypeScript päättelee: number
+const isCompleted = false;             // TypeScript päättelee: boolean
+</code></pre>
+<p>Kun tyyppi on itsestään selvä, lisämerkintä on turhaa melua. Kun tyyppi ei ole itsestään selvä tai se halutaan lukita, tyyppi kannattaa kirjoittaa näkyviin.</p>
+<pre><code>// Epäselvä: mitä arvoja status voi saada?
+let status = "loading";
+
+// Selkeämpi: tyyppi on lukittu kolmeen vaihtoehtoon
+let status2: "loading" | "success" | "error" = "loading";
+</code></pre>
+<h3 id="34-perustyypit-ja-taulukot">3.4 Perustyypit ja taulukot</h3>
+<p>TypeScriptin perustyypit vastaavat JavaScriptin tyyppejä, mutta ne kirjoitetaan näkyviin.</p>
+<pre><code>const title: string = "Sanajärjestys";
+const minutes: number = 30;
+const isCompleted: boolean = false;
+const missing: null = null;
+const notAssigned: undefined = undefined;
+</code></pre>
+<p>Taulukon tyyppi voidaan kirjoittaa kahdella tavalla. Molemmat tarkoittavat samaa asiaa.</p>
+<pre><code>const lessons1: string[] = ["01-01", "01-02"];
+const lessons2: Array&lt;string&gt; = ["01-01", "01-02"];
+</code></pre>
+<p><strong>Tuple</strong> on taulukko, jonka pituus ja alkioiden tyypit on kiinnitetty.</p>
+<pre><code>const coordinate: [number, number] = [60.17, 24.94];
+</code></pre>
+<p>Tuplea käytetään silloin, kun alkioiden järjestyksellä on merkitys. Useimmiten tavallinen taulukko on kuitenkin selkeämpi.</p>
+<h3 id="35-type-ja-interface">3.5 <code>type</code> ja <code>interface</code></h3>
+<p>TypeScriptissä oman rakenteen voi määritellä kahdella tavalla: <code>interface</code>- tai <code>type</code>-avainsanalla. Molemmat sopivat objektien kuvailuun.</p>
+<pre><code>interface Course {
+    course_id: string;
+    title: string;
+    default_language: string;
+}
+
+type Lesson = {
+    lesson_id: string;
+    title: string;
+    estimated_minutes: number;
+};
+</code></pre>
+<p><code>interface</code>-määrittelyä voi laajentaa (<em>extend</em>) ja yhdistää useassa paikassa. <code>type</code> puolestaan sopii erityisesti union-tyyppeihin ja monimutkaisempiin yhdistelmiin.</p>
+<pre><code>interface Named {
+    title: string;
+}
+
+interface CourseWithName extends Named {
+    course_id: string;
+}
+
+type Language = "fi" | "en";
+</code></pre>
+<p>Käytännön sääntö: käytä <code>interface</code>-määrittelyä objektien ja API-vastausten kuvaamiseen. Käytä <code>type</code>-määrittelyä silloin, kun tarvitset union-tyyppiä, literaalityyppiä tai muuta yhdistelmää.</p>
+<h3 id="36-union-literaali-ja-valinnaiset-tyypit">3.6 Union-, literaali- ja valinnaiset tyypit</h3>
+<p><strong>Union-tyyppi</strong> kertoo, että arvo voi olla useaa eri tyyppiä.</p>
+<pre><code>let language: "fi" | "en" = "fi";
+language = "en";
+
+function formatId(id: string | number): string {
+    return String(id);
+}
+</code></pre>
+<p><strong>Literaalityyppi</strong> rajaa arvon tarkkaan joukkoon. Se on hyödyllinen esimerkiksi silloin, kun kielikoodi voi olla vain <code>"fi"</code> tai <code>"en"</code>.</p>
+<pre><code>type SupportedLanguage = "fi" | "en";
+
+function getLessonPath(language: SupportedLanguage): string {
+    return `/lessons/${language}`;
+}
+</code></pre>
+<p><strong>Valinnainen ominaisuus</strong> merkitään kysymysmerkillä. Se tarkoittaa, että kenttä voi puuttua tai olla <code>undefined</code>.</p>
+<pre><code>interface ContentBlock {
+    id: string;
+    type: string;
+    text?: string;
+    level?: number;
+}
+</code></pre>
+<h3 id="37-funktioiden-tyypitys">3.7 Funktioiden tyypitys</h3>
+<p>Funktion parametrit ja paluuarvo voidaan tyypittää. Paluuarvon tyyppi kirjoitetaan sulkujen jälkeen.</p>
+<pre><code>function calculatePercentage(completed: number, total: number): number {
+    if (total &lt;= 0) {
+        return 0;
+    }
+    return Math.round((completed / total) * 1000) / 10;
+}
+</code></pre>
+<p>Jos funktio ei palauta mitään, paluuarvon tyyppi on <code>void</code>.</p>
+<pre><code>function logLesson(title: string): void {
+    console.log(title);
+}
+</code></pre>
+<p>Funktiotyyppi voidaan kirjoittaa myös muuttujaan tai parametriin.</p>
+<pre><code>type Formatter = (value: number) =&gt; string;
+
+const formatMinutes: Formatter = (value) =&gt; `${value} min`;
+</code></pre>
+<p>Callback-funktion tyyppi kirjoitetaan samalla tavalla.</p>
+<pre><code>function processLessons(
+    lessons: string[],
+    callback: (lessonId: string) =&gt; void
+): void {
+    lessons.forEach(callback);
+}
+</code></pre>
+<h3 id="38-generics">3.8 Generics</h3>
+<p><strong>Generics</strong> eli tyyppiparametrit mahdollistavat uudelleenkäytettävät funktiot ja rakenteet, jotka toimivat eri tyypeillä. Tutuin esimerkki on <code>Array&lt;T&gt;</code>, jossa <code>T</code> on alkion tyyppi.</p>
+<pre><code>const lessons: Array&lt;string&gt; = ["01-01", "01-02"];
+const progress: Promise&lt;CourseProgress&gt; = fetchProgress();
+</code></pre>
+<p>Oman generisen funktion voi kirjoittaa näin:</p>
+<pre><code>function firstItem&lt;T&gt;(items: T[]): T | undefined {
+    return items[0];
+}
+
+const firstLesson = firstItem(["01-01", "01-02"]); // string | undefined
+const firstNumber = firstItem([1, 2, 3]);           // number | undefined
+</code></pre>
+<p>Genericia voi rajoittaa (<code>extends</code>), jos sen täytyy toteuttaa jokin rakenne.</p>
+<pre><code>function getTitle&lt;T extends { title: string }&gt;(item: T): string {
+    return item.title;
+}
+</code></pre>
+<h3 id="39-tyypin-kaventaminen">3.9 Tyypin kaventaminen</h3>
+<p><strong>Tyypin kaventaminen</strong> (<em>narrowing</em>) tarkoittaa, että TypeScript tarkentaa tyyppiä ehtolauseen sisällä. Esimerkiksi <code>string | number</code> -tyyppinen arvo voidaan käsitellä eri tavalla sen mukaan, kumpi tyyppi on kyseessä.</p>
+<pre><code>function formatValue(value: string | number): string {
+    if (typeof value === "string") {
+        return value.toUpperCase();
+    }
+    return value.toFixed(2);
+}
+</code></pre>
+<p>Tyypin voi kaventaa myös <code>in</code>-operaattorilla, <code>instanceof</code>-operaattorilla tai discriminated union -rakenteella.</p>
+<pre><code>type Success = { status: "success"; data: string[] };
+type Failure = { status: "error"; message: string };
+type Result = Success | Failure;
+
+function handleResult(result: Result): void {
+    if (result.status === "success") {
+        console.log(result.data);
+    } else {
+        console.error(result.message);
+    }
+}
+</code></pre>
+<p>Oman tyyppivartijan (<em>type guard</em>) voi kirjoittaa funktiona, jonka paluutyyppi on <code>value is Type</code>.</p>
+<pre><code>function isString(value: unknown): value is string {
+    return typeof value === "string";
+}
+</code></pre>
+<h3 id="310-any-unknown-ja-never">3.10 <code>any</code>, <code>unknown</code> ja <code>never</code></h3>
+<p><code>any</code> kytkee tyyppitarkistuksen pois päältä. Sitä voi käyttää hätäratkaisuna, mutta se on yleensä merkki siitä, että tyyppi pitäisi määritellä tarkemmin.</p>
+<pre><code>let anything: any = "teksti";
+anything = 42;
+anything = { foo: "bar" };
+</code></pre>
+<p><code>unknown</code> on turvallisempi vaihtoehto silloin, kun tyyppiä ei vielä tiedetä. Sitä ei voi käyttää suoraan ennen kuin tyyppi on kavennettu.</p>
+<pre><code>function handleUnknown(value: unknown): string {
+    if (typeof value === "string") {
+        return value;
+    }
+    return "Tuntematon arvo";
+}
+</code></pre>
+<p><code>never</code> tarkoittaa arvoa, jota ei voi koskaan syntyä. Sitä käytetään esimerkiksi funktiossa, joka heittää aina virheen.</p>
+<pre><code>function fail(message: string): never {
+    throw new Error(message);
+}
+</code></pre>
+<h3 id="311-hyotytyypit">3.11 Hyötytyypit</h3>
+<p>TypeScriptissä on valmiita <strong>hyötytyyppejä</strong> (<em>utility types</em>), jotka muokkaavat olemassa olevaa tyyppiä.</p>
+<pre><code>interface Course {
+    course_id: string;
+    title: string;
+    default_language: string;
+}
+
+// Kaikki kentät valinnaisiksi
+type PartialCourse = Partial&lt;Course&gt;;
+
+// Kaikki kentät pakollisiksi
+type RequiredCourse = Required&lt;Course&gt;;
+
+// Valitaan tietyt kentät
+type CourseTitle = Pick&lt;Course, "course_id" | "title"&gt;;
+
+// Jätetään tietyt kentät pois
+type CourseWithoutLanguage = Omit&lt;Course, "default_language"&gt;;
+
+// Avaimet ja arvot
+type CourseMap = Record&lt;string, Course&gt;;
+
+// Vain luku -tyyppi
+type ReadonlyCourse = Readonly&lt;Course&gt;;
+</code></pre>
+<p>Nämä ovat hyödyllisiä erityisesti silloin, kun sama perustyyppi palvelee useaa käyttötarkoitusta: listanäkymää, lomaketta, päivityspyyntöä ja niin edelleen.</p>
+<h3 id="312-tyypit-vastaamaan-backendin-skeemoja">3.12 Tyypit vastaamaan backendin skeemoja</h3>
+<p>Backendin Pydantic-mallit määrittelevät, miltä JSON-vastaus näyttää. Frontendissä kirjoitamme saman rakenteen TypeScript-tyyppeinä. Kenttien nimet kannattaa pitää samoina kuin API:ssa, jotta ylimääräistä muunnosta ei tarvita.</p>
+<pre><code>interface LessonReference {
+    lesson_id: string;
+    order: number;
+    titles: Record&lt;string, string&gt;;
+    files: Record&lt;string, string&gt;;
+    estimated_minutes: number;
+}
+
+interface ModuleInfo {
+    module_id: string;
+    order: number;
+    titles: Record&lt;string, string&gt;;
+    lessons: LessonReference[];
+}
+
+interface CourseManifest {
+    course_id: string;
+    available_languages: string[];
+    default_language: string;
+    titles: Record&lt;string, string&gt;;
+    descriptions: Record&lt;string, string&gt;;
+    estimated_hours: number;
+    modules: ModuleInfo[];
+}
+
+interface ContentBlock {
+    id: string;
+    type: string;
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
+}
+
+interface LessonDetail {
+    lesson_id: string;
+    language: string;
+    title: string;
+    estimated_minutes: number;
+    blocks: ContentBlock[];
+}
+
+interface CourseProgress {
+    preferred_course_language: string;
+    completed_lessons: string[];
+    last_accessed_lesson: string | null;
+    completion_percentage: number;
+}
+</code></pre>
+<p>Nämä tyypit vastaavat lähes suoraan <code>backend/schemas.py</code>-tiedoston malleja. Jos backendin skeema muuttuu, myös frontendin tyyppi täytyy päivittää. Tämä on tietoinen <strong>sopimus</strong> (<em>contract</em>) kahden sovelluksen välillä.</p>
+<h3 id="313-tyypitetty-fetch-apufunktio">3.13 Tyypitetty <code>fetch</code>-apufunktio</h3>
+<p>Toistuva <code>fetch</code>-koodi kannattaa kääriä yhteen apufunktioon. Generics mahdollistaa sen, että sama funktio palauttaa eri tyyppisiä vastauksia.</p>
+<pre><code>const API_BASE_URL = "http://localhost:8000";
+
+async function fetchJson&lt;T&gt;(path: string): Promise&lt;T&gt; {
+    const response = await fetch(`${API_BASE_URL}${path}`);
+
+    if (!response.ok) {
+        throw new Error(`Pyyntö epäonnistui: ${response.status}`);
+    }
+
+    return (await response.json()) as T;
+}
+</code></pre>
+<p>Käyttö on yksinkertaista:</p>
+<pre><code>async function loadCourses(): Promise&lt;CourseManifest[]&gt; {
+    return fetchJson&lt;CourseManifest[]&gt;("/api/courses");
+}
+
+async function loadLesson(
+    courseId: string,
+    lessonId: string,
+    language: "fi" | "en"
+): Promise&lt;LessonDetail&gt; {
+    return fetchJson&lt;LessonDetail&gt;(
+        `/api/courses/${courseId}/lessons/${lessonId}?lang=${language}`
+    );
+}
+</code></pre>
+<p><strong>Tärkeä varoitus:</strong> <code>as T</code> on tyyppiväite (<em>type assertion</em>), ei ajonaikainen validointi. Se kertoo TypeScriptille, että uskomme vastauksen olevan haluttua muotoa. Jos backend palauttaa odottamattoman rakenteen, virhe näkyy vasta myöhemmin. Tuotantosovelluksessa vastaus kannattaa validoida esimerkiksi Zod-kirjastolla. Tässä vaiheessa riittää, että ymmärrämme eron käännösaikaisen tyypin ja ajonaikaisen datan välillä.</p>
+<h3 id="314-esimerkki-kurssilistan-hakeminen-ja-suodattaminen">3.14 Esimerkki: kurssilistan hakeminen ja suodattaminen</h3>
+<p>Seuraava esimerkki hakee kurssit backendista ja suodattaa ne, joilla on suomenkielinen otsikko.</p>
+<pre><code>async function loadFinnishCourses(): Promise&lt;CourseManifest[]&gt; {
+    const courses = await fetchJson&lt;CourseManifest[]&gt;("/api/courses");
+
+    return courses.filter((course) =&gt; Boolean(course.titles.fi));
+}
+
+async function printCourseTitles(): Promise&lt;void&gt; {
+    try {
+        const courses = await loadFinnishCourses();
+
+        courses.forEach((course) =&gt; {
+            console.log(`${course.course_id}: ${course.titles.fi}`);
+        });
+    } catch (error) {
+        console.error("Kurssien lataaminen epäonnistui:", error);
+    }
+}
+</code></pre>
+<p>Tässä yhdistyvät monet aiemmin opitut asiat: generinen apufunktio, <code>async</code>/<code>await</code>, <code>try</code>/<code>catch</code>, <code>filter</code> ja <code>forEach</code>.</p>
+<h3 id="315-esimerkki-edistymisen-merkitseminen">3.15 Esimerkki: edistymisen merkitseminen</h3>
+<p>Kun käyttäjä painaa "Merkitse suoritetuksi" -painiketta, frontend lähettää POST-pyynnön. Vastaus sisältää päivitetyn edistymisen, jonka voi näyttää käyttöliittymässä.</p>
+<pre><code>async function markLessonCompleted(
+    courseId: string,
+    lessonId: string
+): Promise&lt;CourseProgress&gt; {
+    const response = await fetch(
+        `${API_BASE_URL}/api/progress/${courseId}/${lessonId}`,
+        { method: "POST" }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Merkintä epäonnistui: ${response.status}`);
+    }
+
+    return (await response.json()) as CourseProgress;
+}
+</code></pre>
+<p>Poisto toimii samalla periaatteella, mutta HTTP-metodi on <code>DELETE</code>.</p>
+<pre><code>async function unmarkLessonCompleted(
+    courseId: string,
+    lessonId: string
+): Promise&lt;CourseProgress&gt; {
+    const response = await fetch(
+        `${API_BASE_URL}/api/progress/${courseId}/${lessonId}`,
+        { method: "DELETE" }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Poisto epäonnistui: ${response.status}`);
+    }
+
+    return (await response.json()) as CourseProgress;
+}
+</code></pre>
+<h3 id="316-react-komponenttien-tyypitys-esikatselu">3.16 React-komponenttien tyypitys (esikatselu)</h3>
+<p>React-komponentit ovat funktioita, jotka saavat <strong>props</strong>-olion ja palauttavat käyttöliittymän. TypeScriptillä propsien rakenne voidaan kuvata tarkasti.</p>
+<pre><code>type LessonCardProps = {
+    lesson: LessonReference;
+    isCompleted: boolean;
+    onComplete: (lessonId: string) =&gt; void;
+};
+
+function LessonCard({ lesson, isCompleted, onComplete }: LessonCardProps) {
+    return (
+        &lt;button onClick={() =&gt; onComplete(lesson.lesson_id)}&gt;
+            {lesson.titles.fi} {isCompleted ? "✓" : ""}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Tämä on kuitenkin vasta esikatselu. React-komponentteihin, tilanhallintaan ja tapahtumiin palaamme Moduulissa 3.2.</p>
+<hr />
+<h2 id="4-tyokalut-ja-tyonkulku">4. Työkalut ja työnkulku</h2>
+<h3 id="41-packagejson-ja-npm-skriptit">4.1 <code>package.json</code> ja npm-skriptit</h3>
+<p>Frontend-projektin juuressa on <code>package.json</code>, joka kertoo projektin riippuvuudet ja komentosarjat. JSON-tiedostoon ei voi kirjoittaa kommentteja, joten tiedosto pidetään puhtaana.</p>
+<pre><code>{
+    "name": "learning-platform-frontend",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "next": "latest",
+        "react": "latest",
+        "react-dom": "latest"
+    },
+    "devDependencies": {
+        "typescript": "latest",
+        "@types/node": "latest",
+        "@types/react": "latest",
+        "@types/react-dom": "latest"
+    }
+}
+</code></pre>
+<p>Kun riippuvuudet on asennettu komennolla <code>npm install</code>, kehityspalvelin käynnistetään komennolla <code>npm run dev</code>. Tyypit tarkistetaan komennolla <code>npm run typecheck</code>.</p>
+<h3 id="42-koodin-laatu-eslint-ja-prettier">4.2 Koodin laatu: ESLint ja Prettier</h3>
+<p><strong>ESLint</strong> etsii koodista mahdollisia virheitä ja huonoja käytäntöjä. <strong>Prettier</strong> puolestaan muotoilee koodin yhtenäisesti. Next.js luo projektille yleensä ESLint-asetukset valmiiksi.</p>
+<p>Näiden työkalujen tarkoitus ei ole kiusata kehittäjää, vaan vähentää turhaa kohinaa koodikatselmuksissa. Kun muotoilu on automatisoitu, keskustelu voi keskittyä logiikkaan.</p>
+<h3 id="43-virheenjaljitys-selaimessa">4.3 Virheenjäljitys selaimessa</h3>
+<p>Selaimen kehittäjätyökalut ovat frontend-kehittäjän tärkein työkalu. <strong>Console</strong>-välilehti näyttää lokit ja virheet. <strong>Network</strong>-välilehti näyttää verkkopyynnöt, niiden tilakoodit ja vastaukset. <strong>Sources</strong>-välilehdellä voi asettaa keskeytyspisteitä (<em>breakpoint</em>) ja seurata koodin suoritusta rivi riviltä.</p>
+<p>Kun backend ja frontend keskustelevat, ensimmäinen tarkistus on yleensä Network-välilehti: lähtikö pyyntö oikeaan osoitteeseen, tuliko vastaus ja oliko tilakoodi odotettu.</p>
+<h3 id="44-testauksen-esikatselu">4.4 Testauksen esikatselu</h3>
+<p>Frontendin testausta käsitellään tarkemmin myöhemmissä moduuleissa. TypeScriptin tyyppitarkistus on jo eräänlainen testi: se varmistaa, että koodi on sisäisesti johdonmukaista. Yksikkötesteihin sopii esimerkiksi Vitest ja selainautomaatioon Playwright, mutta ne tulevat ajankohtaisiksi vasta kun käyttöliittymä on olemassa.</p>
+<hr />
+<h2 id="5-yhteenveto-tarkeimmista-kasitteista">5. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>const</code></td>
+<td style="text-align: left;">Muuttujan arvo ei vaihdu</td>
+<td style="text-align: left;"><code>const API_BASE_URL = "http://localhost:8000"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>let</code></td>
+<td style="text-align: left;">Muuttujan arvo voi vaihtua</td>
+<td style="text-align: left;"><code>let isLoading = true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Template literal</td>
+<td style="text-align: left;">Merkkijono, johon voi upottaa muuttujia</td>
+<td style="text-align: left;"><code>`${courseId}/${lessonId}`</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>map</code></td>
+<td style="text-align: left;">Muuntaa taulukon uudeksi taulukoksi</td>
+<td style="text-align: left;">Kurssien otsikoiden poiminta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>filter</code></td>
+<td style="text-align: left;">Valitsee alkioita ehdon perusteella</td>
+<td style="text-align: left;">Suorittamattomat oppitunnit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Promise</code></td>
+<td style="text-align: left;">Tulevaisuudessa valmistuva operaatio</td>
+<td style="text-align: left;"><code>fetch</code>-pyynnön tulos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>async</code>/<code>await</code></td>
+<td style="text-align: left;">Asynkronisen koodin kirjoittaminen synkronisen näköisesti</td>
+<td style="text-align: left;">Kurssien lataaminen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>interface</code></td>
+<td style="text-align: left;">Objektin rakenteen kuvaus</td>
+<td style="text-align: left;"><code>CourseManifest</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;">Tyypin alias tai union</td>
+<td style="text-align: left;"><code>type Language = "fi" \| "en"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Generic</td>
+<td style="text-align: left;">Tyypistä riippumaton uudelleenkäytettävä rakenne</td>
+<td style="text-align: left;"><code>fetchJson&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>unknown</code></td>
+<td style="text-align: left;">Turvallinen tuntematon tyyppi</td>
+<td style="text-align: left;">API-datan käsittely ennen validointia</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-kertauskysymykset-ja-mallivastaukset">6. Kertauskysymykset ja mallivastaukset</h2>
+<h3 id="kysymys-1-miksi-typescriptia-kaytetaan-vaikka-selain-ymmartaa-vain-javascriptia">Kysymys 1: Miksi TypeScriptiä käytetään, vaikka selain ymmärtää vain JavaScriptiä?</h3>
+<p><strong>Mallivastaus:</strong> TypeScript on kehitysaikainen työkalu, joka käännetään JavaScriptiksi ennen selaimessa suorittamista. Se ei siis korvaa JavaScriptiä vaan lisää siihen tyypit. Tyypit auttavat löytämään virheitä jo kääntäessä, parantavat editorin tukea ja tekevät suurten kokonaisuuksien refaktoroinnista turvallisempaa. Selaimessa pyörii lopulta aina JavaScriptiä, koska selain ei osaa suorittaa TypeScriptiä sellaisenaan.</p>
+<h3 id="kysymys-2-mika-ero-on-let-ja-const-muuttujilla">Kysymys 2: Mikä ero on <code>let</code>- ja <code>const</code>-muuttujilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>const</code> estää muuttujan uudelleensijoittamisen, eli muuttuja osoittaa aina samaan arvoon. <code>let</code> sallii arvon vaihtamisen myöhemmin. <code>const</code> ei kuitenkaan tee objektista tai taulukosta muuttumatonta: objektin ominaisuuksia ja taulukon alkioita voi yhä muuttaa. Siksi Reactissa käytetään usein <code>const</code>-muuttujia yhdessä uusien kopioiden tekemisen kanssa.</p>
+<h3 id="kysymys-3-miksi-on-turvallisempi-kuin">Kysymys 3: Miksi <code>===</code> on turvallisempi kuin <code>==</code>?</h3>
+<p><strong>Mallivastaus:</strong> <code>===</code> vertaa sekä arvoa että tyyppiä eikä tee automaattista tyyppimuunnosta. <code>==</code> sen sijaan muuntaa tyyppejä vertailun aikana, mikä johtaa yllättäviin tuloksiin. Esimerkiksi <code>1 == "1"</code> on <code>true</code>, vaikka toinen arvo on numero ja toinen merkkijono. Kolmoisyhtäsuuruus tekee vertailusta ennustettavaa ja vähentää hiljaisia bugeja.</p>
+<h3 id="kysymys-4-mita-eroa-on-map-ja-foreach-metodeilla">Kysymys 4: Mitä eroa on <code>map</code>- ja <code>forEach</code>-metodeilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>map</code> käy läpi taulukon, kutsuu jokaiselle alkiolle annettua funktiota ja palauttaa uuden taulukon, jossa on funktion paluuarvot. <code>forEach</code> käy läpi alkiot mutta palauttaa <code>undefined</code>, joten se sopii sivuvaikutuksiin kuten tulostamiseen. Jos tarvitset muunnetun taulukon, käytä <code>map</code>-metodia. Jos haluat vain suorittaa jotain jokaiselle alkiolle, <code>forEach</code> riittää.</p>
+<h3 id="kysymys-5-miten-asyncawait-liittyy-promiseen">Kysymys 5: Miten <code>async</code>/<code>await</code> liittyy Promiseen?</h3>
+<p><strong>Mallivastaus:</strong> <code>async</code>-funktio palauttaa aina Promisen. <code>await</code>-avainsana odottaa, että Promise ratkeaa, ja palauttaa sen arvon. Se ei kuitenkaan estä koko selaimen toimintaa, vaan muut tehtävät voivat jatkua odotuksen aikana. <code>async</code>/<code>await</code> on syntaktinen helpotus Promise-ketjujen käsittelyyn: se tekee asynkronisesta koodista helpommin luettavaa ja virheiden käsittelyn <code>try</code>/<code>catch</code>-rakenteella selkeämpää.</p>
+<h3 id="kysymys-6-mita-fetch-funktio-palauttaa-ja-miten-virheet-kasitellaan">Kysymys 6: Mitä <code>fetch</code>-funktio palauttaa ja miten virheet käsitellään?</h3>
+<p><strong>Mallivastaus:</strong> <code>fetch</code> palauttaa Promisen, joka ratkeaa <code>Response</code>-olioksi. <code>Response</code> sisältää muun muassa tilakoodin, otsakkeet ja metodin <code>json()</code>, jolla vastauksen runko voidaan jäsentää JavaScript-olioksi. <code>fetch</code> ei heitä virhettä HTTP-virhetilakoodin vuoksi, joten <code>response.ok</code> täytyy tarkistaa itse. Verkkovirheet ja muut poikkeukset käsitellään <code>try</code>/<code>catch</code>-rakenteella.</p>
+<h3 id="kysymys-7-miksi-responseok-tarkistetaan-ennen-responsejson-kutsua">Kysymys 7: Miksi <code>response.ok</code> tarkistetaan ennen <code>response.json()</code>-kutsua?</h3>
+<p><strong>Mallivastaus:</strong> Jos palvelin vastaa esimerkiksi <code>404</code>- tai <code>500</code>-tilakoodilla, vastauksen runko ei välttämättä ole sitä JSON-muotoa, jota sovellus odottaa. <code>response.ok</code> kertoo, onnistuiko pyyntö tilakoodin perusteella. Tarkistamalla sen ensin voimme käsitellä virheen selkeästi sen sijaan, että yrittäisimme jäsentää virhevastausta normaalina datana. Tämä tekee virhetilanteista ennustettavampia.</p>
+<h3 id="kysymys-8-mita-tarkoittaa-etta-typescriptin-tyypit-poistetaan-suorituksen-aikana">Kysymys 8: Mitä tarkoittaa, että TypeScriptin tyypit poistetaan suorituksen aikana?</h3>
+<p><strong>Mallivastaus:</strong> TypeScript käännetään JavaScriptiksi ennen suorittamista, ja tyypit ovat olemassa vain käännösvaiheessa. Valmiissa JavaScript-tiedostossa ei ole tyyppimerkintöjä, joten selain ei voi tarkistaa niitä. Tämä tarkoittaa, että TypeScript ei validoi esimerkiksi verkkopalvelimelta tulevaa dataa automaattisesti. Tyypit ovat kehittäjän apuväline, eivät ajonaikainen suojaus.</p>
+<h3 id="kysymys-9-milloin-kaytetaan-interface-ja-milloin-type-maarittelya">Kysymys 9: Milloin käytetään <code>interface</code>- ja milloin <code>type</code>-määrittelyä?</h3>
+<p><strong>Mallivastaus:</strong> <code>interface</code> sopii erityisesti objektien ja API-vastausten rakenteen kuvaamiseen, ja sitä voi laajentaa <code>extends</code>-avainsanalla. <code>type</code> sopii union-tyyppeihin, literaalityyppeihin ja monimutkaisempiin yhdistelmiin, joita <code>interface</code> ei voi suoraan ilmaista. Molemmat ovat käyttökelpoisia, ja tärkeintä on olla johdonmukainen. Tässä projektissa käytämme <code>interface</code>-määrittelyä API-objekteille ja <code>type</code>-määrittelyä esimerkiksi kielikoodeille.</p>
+<h3 id="kysymys-10-mita-eroa-on-any-ja-unknown-tyypeilla">Kysymys 10: Mitä eroa on <code>any</code>- ja <code>unknown</code>-tyypeillä?</h3>
+<p><strong>Mallivastaus:</strong> <code>any</code> kytkee tyyppitarkistuksen pois päältä, joten sillä voi tehdä mitä tahansa ilman varoituksia. <code>unknown</code> sen sijaan on turvallinen tuntematon tyyppi: sitä ei voi käyttää suoraan ennen kuin tyyppi on kavennettu esimerkiksi <code>typeof</code>-tarkistuksella. Siksi <code>unknown</code> on parempi valinta silloin, kun data tulee ulkopuolelta eikä sen rakenteeseen voi vielä luottaa.</p>
+<h3 id="kysymys-11-miten-tyypitetaan-api-vastaus-joka-sisaltaa-listan-kursseja">Kysymys 11: Miten tyypitetään API-vastaus, joka sisältää listan kursseja?</h3>
+<p><strong>Mallivastaus:</strong> Määritellään ensin yksittäisen kurssin rakenne <code>CourseManifest</code>-interfacena. Sen jälkeen listan tyyppi on <code>CourseManifest[]</code> eli taulukko kyseisiä olioita. Generinen apufunktio voidaan kutsua muodossa <code>fetchJson&lt;CourseManifest[]&gt;("/api/courses")</code>. Näin editori tietää, että vastaus on taulukko, ja jokaisella alkiolla on <code>course_id</code>-, <code>titles</code>- ja <code>modules</code>-kentät.</p>
+<h3 id="kysymys-12-miksi-as-tyyppivaite-ei-korvaa-ajonaikaista-validointia">Kysymys 12: Miksi <code>as</code>-tyyppiväite ei korvaa ajonaikaista validointia?</h3>
+<p><strong>Mallivastaus:</strong> <code>as</code> kertoo TypeScriptin kääntäjälle, että me uskomme arvon olevan tiettyä tyyppiä. Se ei tarkista mitään suorituksen aikana eikä muuta dataa. Jos palvelin palauttaa odottamattoman rakenteen, sovellus voi kaatua vasta myöhemmin, kun jotain kenttää yritetään käyttää. Siksi ulkopuolelta tuleva data kannattaa validoida ajonaikaisesti esimerkiksi Zod-kirjastolla ennen kuin siihen luotetaan.</p>
+<hr />
+<h2 id="7-sanasto">7. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">JavaScript</td>
+<td style="text-align: left;">Selaimen ohjelmointikieli, jota myös Node.js suorittaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">TypeScript</td>
+<td style="text-align: left;">JavaScriptin laajennus, joka lisää staattiset tyypit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;">JavaScriptin suoritusympäristö selaimen ulkopuolella</td>
+</tr>
+<tr>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">Node.js:n paketinhallinta ja komentorivityökalu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tsconfig.json</code></td>
+<td style="text-align: left;">TypeScript-projektin asetustiedosto</td>
+</tr>
+<tr>
+<td style="text-align: left;">Transpilaatio</td>
+<td style="text-align: left;">Koodin kääntäminen kielestä toiseen, esimerkiksi TypeScriptistä JavaScriptiksi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Promise</code></td>
+<td style="text-align: left;">Olio, joka edustaa tulevaisuudessa valmistuvaa asynkronista operaatiota</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>async</code>/<code>await</code></td>
+<td style="text-align: left;">Syntaksi, jolla Promiseja käsitellään synkronisen näköisesti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fetch</code></td>
+<td style="text-align: left;">Selaimen HTTP-pyyntöjen tekemiseen tarkoitettu funktio</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">TypeScriptin rakenne objektin muodon kuvaamiseen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Generic</td>
+<td style="text-align: left;">Tyyppiparametri, joka mahdollistaa uudelleenkäytettävät rakenteet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Type guard</td>
+<td style="text-align: left;">Funktio tai ehto, joka kaventaa tyyppiä turvallisesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS</td>
+<td style="text-align: left;">Selainten käytäntö, joka sallii pyynnöt eri alkuperien välillä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-seuraava-askel">8. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi JavaScriptin perusteet ja TypeScriptin tyypityksen siltä osin kuin niitä tarvitaan frontendin rakentamisessa. Seuraavassa moduulissa (3.2) siirrymme React-komponentteihin ja tilanhallintaan. Silloin opimme, miten kurssilista, oppituntin lohkot ja edistymispalkki rakennetaan uudelleenkäytettäviksi komponenteiksi.</p>
+<p>Ennen seuraavaa moduulia kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Osaat lukea ja kirjoittaa JavaScriptin perusrakenteita.</li>
+<li>Ymmärrät, miten <code>async</code>/<code>await</code> ja <code>fetch</code> toimivat yhdessä.</li>
+<li>Osaat määritellä TypeScript-tyypin backendin JSON-vastaukselle.</li>
+<li>Ymmärrät, että tyypit eivät validoi dataa suorituksen aikana.</li>
+<li>Tiedät, miksi Reactissa käytetään muuttumattomia päivityksiä.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <nav class="md-footer__inner md-grid" aria-label="Alatunniste" >
+    
+      
+      <a href="../../02-backend-ja-api/03-toteutussuunnitelma-m22/" class="md-footer__link md-footer__link--prev" aria-label="Edellinen: 2.2b Toteutussuunnitelma (Moduuli 2.2)">
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        </div>
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Edellinen
+          </span>
+          <div class="md-ellipsis">
+            2.2b Toteutussuunnitelma (Moduuli 2.2)
+          </div>
+        </div>
+      </a>
+    
+    <div class="md-footer__meta">
+      
+        <span>© 2026 Mikko Pohjola. All rights reserved.</span>
+        <span class="md-footer__meta-sep" aria-hidden="true">|</span>
+      
+      <span>
+        Built with
+        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+          Material for MkDocs
+        </a>
+      </span>
+    </div>
+    
+      
+      <a href="../02-react-komponentit-ja-tila-luento/" class="md-footer__link md-footer__link--next" aria-label="Seuraava: 3.2 React-komponentit &amp; tila">
+        <div class="md-footer__title">
+          <span class="md-footer__direction">
+            Seuraava
+          </span>
+          <div class="md-ellipsis">
+            3.2 React-komponentit & tila
+          </div>
+        </div>
+        <div class="md-footer__button md-icon">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+        </div>
+      </a>
+    
+  </nav>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Kopioitu leikep\u00f6yd\u00e4lle", "clipboard.copy": "Kopioi leikep\u00f6yd\u00e4lle", "search.result.more.one": "1 lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.more.other": "# lis\u00e4\u00e4 t\u00e4ll\u00e4 sivulla", "search.result.none": "Ei t\u00e4sm\u00e4\u00e4vi\u00e4 dokumentteja", "search.result.one": "1 t\u00e4sm\u00e4\u00e4v\u00e4 dokumentti", "search.result.other": "# t\u00e4sm\u00e4\u00e4v\u00e4\u00e4 dokumenttia", "search.result.placeholder": "Kirjoita aloittaaksesi haun", "search.result.term.missing": "Puuttuu", "select.version": "Valitse versio"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>
