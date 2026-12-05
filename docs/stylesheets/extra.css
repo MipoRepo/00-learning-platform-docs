@@ -86,8 +86,36 @@
   padding-bottom: 2.8rem;
 }
 
+/* Alatunnisteen tietorivi (copyright ja "Made with Material for MkDocs")
+   käyttää samaa sinistä sävyä kuin muukin alatunniste. Rivi pidetään
+   yhden rivikorkeuden korkuisena teeman omalla pienellä fonttikoolla. */
 .md-footer-meta {
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.md-footer-meta__inner {
+  align-items: center;
+  padding: 0 0.2rem;
+}
+
+.md-footer-meta.md-typeset a,
+.md-footer-meta.md-typeset a:focus,
+.md-footer-meta.md-typeset a:hover {
+  color: var(--md-primary-bg-color);
+}
+
+.md-copyright {
+  margin: 0 0.6rem;
+  padding: 0.15rem 0;
+  color: var(--md-primary-bg-color);
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+.md-copyright__highlight {
+  color: var(--md-primary-bg-color);
 }
 
 /* Kapealla näytöllä edellisen sivun otsikko piilotetaan, kuten Material tekee oletuksena. */
