@@ -36,8 +36,18 @@
   padding: 0.2rem;
 }
 
+/* Edellinen- ja seuraava-sanat näkyvät valkoisina pillereinä,
+   jotta ne erottuvat sinisestä palkista ja ovat helposti luettavia. */
 .md-footer__inner .md-footer__direction {
-  font-size: 0.55rem;
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-bg-color);
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 1;
 }
 
 /* Varataan tilaa kiinteälle palkille, ettei se peitä sivun viimeistä sisältöä. */
