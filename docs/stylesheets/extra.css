@@ -25,10 +25,12 @@
   color: inherit;
 }
 
-/* Aihe siirretään samalle riville Edellinen/Seuraava-sanan kanssa. */
+/* Aihe siirretään samalle riville Edellinen/Seuraava-sanan kanssa.
+   Gap jättää tyhjän välin sanan ja aiheen väliin. */
 .md-footer__inner .md-footer__title {
   display: flex;
   align-items: center;
+  gap: 0.6rem;
   margin-bottom: 0;
   padding: 0 0.5rem;
   font-size: 0.75rem;
@@ -39,28 +41,16 @@
   justify-content: flex-end;
 }
 
-/* Pystyviiva erottaa aiheen ja Seuraava-sanan toisistaan. Se on oma
-   flex-elementti, joten se ei jää valkoisen pillerin sisään. Edellinen-
-   puolella erotinta ei käytetä. */
-.md-footer__inner .md-footer__link--next .md-footer__title::before {
-  content: "|";
-  order: 2;
-  margin: 0 0.35rem;
-  color: var(--md-primary-bg-color);
-  font-weight: 400;
-  opacity: 0.75;
-}
-
 .md-footer__link--prev .md-footer__direction {
   order: 1;
 }
 
 .md-footer__link--prev .md-ellipsis {
-  order: 3;
+  order: 2;
 }
 
 .md-footer__link--next .md-footer__direction {
-  order: 3;
+  order: 2;
 }
 
 .md-footer__link--next .md-ellipsis {
