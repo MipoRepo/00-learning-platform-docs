@@ -217,7 +217,6 @@ Docs-repon kaikki committit ovat vain paikallisella levyllä. Jos kone hajoaa, d
 | 6 | `mkdocs.yml` | Paikalliset muutokset `Wireframes` ja `6. Toteutus` commitoimatta |
 | 7 | `content-modules/.../fi/01-perusrakenteet/f.txt` | Tyhjä 0 tavun jääntetiedosto app-repossa |
 | 8 | App-haara `test/ci-trigger-f94` | Paikallinen testihaara, ei pushattu; voi poistaa |
-| 9 | `sijoittajaesitys.html` ja `.pdf` | Paikkamerkit `[Nimi]`, `[sähköposti]` ja `[puhelin]` |
 
 ### Avoimet työt: tekniset kohdat
 
@@ -247,5 +246,5 @@ Docs-repon kaikki committit ovat vain paikallisella levyllä. Jos kone hajoaa, d
 2. Luo docs-repolle GitHub-remote ja pushaa kaikki committit.
 3. Suorita F9.6: Supabase, Render ja Vercel sekä savutesti.
 4. Kirjaa savutestin tulos ja luo lopullinen `v1.0.0`-tagi.
-5. Siivoa pienet kohteet: `f.txt`, testihaara ja deckin paikkamerkit.
+5. Siivoa pienet kohteet: `f.txt` ja testihaara.
 6. Päätä `last_accessed_lesson` -logiikka ja toteuta kuva- ja videolohkot seuraavassa iteraatiossa.
