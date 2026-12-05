@@ -1,11 +1,15 @@
 site_name: "00-learning-platform | Projektinhallinta"
 site_description: "Universaalin oppimisalustan ohjelmistotuotantodokumentaatio"
 copyright: "© 2026 Mikko Pohjola. All rights reserved."
+repo_url: https://github.com/MipoRepo/learning-platform-app
+repo_name: MipoRepo/learning-platform-app
 
 theme:
   name: material
   custom_dir: overrides
   language: fi
+  icon:
+    repo: fontawesome/brands/github
   palette:
     - scheme: default
       primary: indigo
