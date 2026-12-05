@@ -1,4 +1,4 @@
-# Universaali oppimisalusta (`00-learning-platform`)
+# Universaali oppimisalusta
 
 Tervetuloa projektin hallinta- ja suunnitteluportaaliin. Tämä dokumentaatio ohjaa **universaalin, modulaarisen oppimisalustan** suunnittelua, arkkitehtuuria ja toteutusta alusta loppuun ohjelmistotuotannon (*Software Development Life Cycle, SDLC*) parhaiden käytäntöjen mukaisesti.
 

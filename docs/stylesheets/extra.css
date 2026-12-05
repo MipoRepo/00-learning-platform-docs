@@ -148,8 +148,25 @@
   }
 }
 
-/* Tulostuksessa palkki ei ole kiinteä. */
+/* Etusivun hero-kuva näytetään koko sisältöalueen levyisenä.
+   Kuva skaalautuu leveyden mukaan, joten sitä ei rajata tai cropata. */
+.hero-banner {
+  line-height: 0;
+  background-color: var(--md-primary-fg-color);
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tulostuksessa palkki ei ole kiinteä eikä hero-kuvaa tulosteta. */
 @media print {
+  .hero-banner {
+    display: none;
+  }
+
   .md-footer__inner {
     position: static;
     box-shadow: none;
