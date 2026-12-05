@@ -10,9 +10,10 @@
   max-width: none;
   margin: 0;
   padding: 0.15rem 0.6rem;
-  background-color: var(--md-footer-bg-color);
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  border-top: 1px solid var(--md-accent-fg-color);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.18);
 }
 
 /* Pienennetään palkin pystysuuntaista korkeutta. */
@@ -21,6 +22,7 @@
   margin-top: 0;
   margin-bottom: 0;
   padding: 0.1rem 0.4rem;
+  color: inherit;
 }
 
 .md-footer__inner .md-footer__title {
