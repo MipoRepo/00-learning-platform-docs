@@ -1,3 +1,13 @@
+/* Sivusto laajenee selainikkunan mukaisesti. Materialin oletus
+   enimmäisleveys (61rem) poistetaan, jotta sisältö ei pysähdy tiettyyn
+   pisteeseen. Ulkoreunoille jätetään joustava sisennys: vähintään 1rem,
+   leveämmillä näytöillä 2 % ikkunan leveydestä. */
+.md-grid {
+  max-width: none;
+  padding-left: max(1rem, 2vw);
+  padding-right: max(1rem, 2vw);
+}
+
 /* Kiinteä alatunnisteen selauspalkki.
    Edellinen- ja seuraava-nuolet pysyvät aina näkyvissä sivun alareunassa,
    joten pitkässä dokumentissa ei tarvitse vierittää koko sivua alaspäin. */
