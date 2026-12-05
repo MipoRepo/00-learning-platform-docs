@@ -168,3 +168,84 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
     - F9.5 on valmis: `docs/05-testaus-ja-julkaisu/julkaisu.md` sisältää julkaisun esivalmistelut, ympäristömuuttujat, vaihtoehdot A/B/C, savutestin, versioinnin ja rollback-ohjeen. Versio `v1.0.0-rc.1` tagitettiin committiin `22d49a5`. `mkdocs build --strict` ja traceability (37 navigaatiopolkua, 20 luentoa) läpäisivät. Commit `b292f49`, CI-ajo `47244886601` 5/5 vihreä.
     - F9.6 valmisteltu: `docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md` sisältää klikkauskohtaiset ohjeet Supabase → Render → Vercel -polkuun sekä AWS- ja Azure-varavaihtoehtoihin. Varsinainen julkaisu ja savutestin kirjaaminen odottavat käyttäjän pilvitilejä ja salaisuuksia.
     - Avoin kohta: F9.6 eli varsinainen pilvijulkaisu vaatii käyttäjän tilit ja salaisuudet valittuun pilveen (Vercel + Render + Supabase, AWS tai Azure). Jos tilit eivät ole käytettävissä, F9 päätetään julkaisuvalmiuteen ja julkaisu jää erilliseksi manuaaliseksi tehtäväksi.
+
+---
+
+## Väliselvitys 5.12.2026
+
+Tämä kirjaus kokoaa projektin tilanteen yhteen paikkaan. Se on tilannekuva eikä uusi tehtävälista. Päivitä kirjausta, kun F9.6, docs-julkaisu tai jokin avoin kohta etenee.
+
+### Kokonaiskuva
+
+| Alue | Tila | Huomio |
+| :--- | :--- | :--- |
+| Vaatimusmäärittely, arkkitehtuuri ja UX | 🟢 Valmis | Docs-sivusto kattaa vaiheet 0–7 |
+| Backend (FastAPI, SQLite/PostgreSQL, JSON-varatie) | 🟢 Valmis | 52 testiä dokumentoitu |
+| Frontend (Next.js, React, Tailwind) | 🟢 Valmis | F0–F7, Lighthouse 97–98 / 100 / 100 / 100 |
+| CI-putki (pytest, lint, typecheck, build, E2E, Newman) | 🟢 Valmis | `CI success` -koontijobi |
+| Dokumentaatio ja opetusmateriaali | 🟢 Valmis | 20 luentoa, 42 nav-polkua, build `--strict` OK |
+| Käyttö- ja asennusohje sekä kurssin luontipromptit | 🟢 Valmis | Osio 7, commit `06b0748` |
+| F9.1–F9.5 (tallennus, migraatio, PostgreSQL, Docker, julkaisuohje) | 🟢 Valmis | Tag `v1.0.0-rc.1` |
+| F9.6 pilvijulkaisu | 🟡 Valmisteltu | Odottaa käyttäjän tilejä ja salaisuuksia |
+| Docs-repon GitHub-julkaisu | 🔴 Puuttuu | Repolla ei ole remotea |
+
+### Repojen tila
+
+| Repo | Haara | Uusin commit | Remote | Huomio |
+| :--- | :--- | :--- | :--- | :--- |
+| Docs | `main` | `06b0748` (34 committia ennen tätä kirjausta) | Ei remotea | `mkdocs.yml` muokattu työpuussa |
+| App | `main` | `b292f49` | `origin/main` synkassa | Tag `v1.0.0-rc.1` osoittaa committiin `22d49a5` |
+
+Docs-repon kaikki committit ovat vain paikallisella levyllä. Jos kone hajoaa, dokumentaatio katoaa. Tämä on tällä hetkellä suurin yksittäinen riski.
+
+### Avoimet työt: vaatii käyttäjän toimenpiteitä
+
+| # | Tehtävä | Estää | Tarvitaan |
+| :--- | :--- | :--- | :--- |
+| 1 | F9.6: Supabase → Render → Vercel -julkaisu | Lopullinen `v1.0.0` | Tilit, salaisuudet ja julkiset URLit |
+| 2 | Julkaisun savutesti ja tulosten kirjaus | Release-hyväksyntä | Julkaistu backend-URL |
+| 3 | Docs-repon vieminen GitHubiin | Docs-sivuston julkaisu ja varmuuskopio | Repon URL |
+| 4 | Branch protection (`CI success`) | Yhdistämisen pakkovalvonta | GitHub UI tai `gh auth login` |
+| 5 | Docs-sivuston julkaisu (esim. GitHub Pages) | Julkinen dokumentaatiosivu | Remote ja Pages-asetus |
+
+`gh` ei ole kirjautunut, joten CI-ajojen nykytilaa ei voi tarkistaa tästä ympäristöstä.
+
+### Avoimet työt: paikalliset siivoukset
+
+| # | Kohde | Kuvaus |
+| :--- | :--- | :--- |
+| 6 | `mkdocs.yml` | Paikalliset muutokset `Wireframes` ja `6. Toteutus` commitoimatta |
+| 7 | `content-modules/.../fi/01-perusrakenteet/f.txt` | Tyhjä 0 tavun jääntetiedosto app-repossa |
+| 8 | App-haara `test/ci-trigger-f94` | Paikallinen testihaara, ei pushattu; voi poistaa |
+| 9 | `sijoittajaesitys.html` ja `.pdf` | Paikkamerkit `[Nimi]`, `[sähköposti]` ja `[puhelin]` |
+
+### Avoimet työt: tekniset kohdat
+
+| # | Kohde | Nykytila |
+| :--- | :--- | :--- |
+| 10 | `last_accessed_lesson` -kentän elinkaari | Ei nollaudu `DELETE`-pyynnössä ja päivittyy vain `POST`-pyynnössä |
+| 11 | Kuva- ja videolohkot | Mallinnettu skeemaan, mutta ei tuettu renderöinnissä |
+| 12 | Kurssikielen tallennus backendiin | Valinta tallentuu vain selaimen `localStorage`-muistiin |
+| 13 | Sisältö | 1 kurssi, 1 moduuli ja 1 oppitunti; suomenkielinen versio on 2 lohkon stub, englanti on täydempi |
+| 14 | Paikallinen Docker, `vercel`, `render` ja `flyctl` | Puuttuvat; Docker-validointi tapahtuu vain CI:ssä |
+| 15 | Julkinen demo | Ei vielä olemassa, koska F9.6 on kesken |
+
+### Tarkistusten tila
+
+| Tarkistus | Tulos |
+| :--- | :--- |
+| `mkdocs build --strict` | ✅ OK |
+| Traceability | ✅ 42 nav-polkua, 20 luentoa, 0 puuttuvaa |
+| Docs `git diff --check` | ✅ OK |
+| Docs työpuu | Vain `mkdocs.yml` muokattu |
+| App työpuu | ✅ Puhdas, `main` = `origin/main` |
+| `data/progress.json` SHA-256 | Säilytettävä arvossa `C727E61B…` |
+
+### Suositeltu järjestys
+
+1. Committoi `mkdocs.yml`-muutokset, jotta työpuu on ehjä.
+2. Luo docs-repolle GitHub-remote ja pushaa kaikki committit.
+3. Suorita F9.6: Supabase, Render ja Vercel sekä savutesti.
+4. Kirjaa savutestin tulos ja luo lopullinen `v1.0.0`-tagi.
+5. Siivoa pienet kohteet: `f.txt`, testihaara ja deckin paikkamerkit.
+6. Päätä `last_accessed_lesson` -logiikka ja toteuta kuva- ja videolohkot seuraavassa iteraatiossa.
