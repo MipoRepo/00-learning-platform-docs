@@ -4,3 +4,14 @@ site/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Paikalliset muistiinpanot ja esitysmateriaalit (ei GitHub-repositorioon)
+aloita.md
+valmisteluohje.md
+sijoittajaesitys.html
+sijoittajaesitys.pdf
+chat1, gemini-projektin-aloitus-chat.md
+chat2, aloitus kohta 6.md
+chat3. jatko tästä.md
+chat_ja_projektis_nn_t.md
+Vaihe6 sovelluksen ja oppimisen käynnistys prompti.txt
