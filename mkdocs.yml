@@ -1,9 +1,10 @@
 site_name: "00-learning-platform | Projektinhallinta"
 site_description: "Universaalin oppimisalustan ohjelmistotuotantodokumentaatio"
-copyright: "© Mikko Pohjola. All rights reserved."
+copyright: "2026 © Mikko Pohjola. All rights reserved."
 
 theme:
   name: material
+  custom_dir: overrides
   language: fi
   palette:
     - scheme: default
