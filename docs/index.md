@@ -1,3 +1,5 @@
+![Learning Platform – moderni ja sisältöriippumaton oppimisalusta](assets/images/hero-learning-platform.webp)
+
 # Universaali oppimisalusta
 
 Tervetuloa projektin hallinta- ja suunnitteluportaaliin. Tämä dokumentaatio ohjaa **universaalin, modulaarisen oppimisalustan** suunnittelua, arkkitehtuuria ja toteutusta alusta loppuun ohjelmistotuotannon (*Software Development Life Cycle, SDLC*) parhaiden käytäntöjen mukaisesti.
