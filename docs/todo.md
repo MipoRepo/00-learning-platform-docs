@@ -103,6 +103,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [ ] Kuvien, videoiden ja erilaisten dokumenttien tuen varmistaminen ja käyttöönotto (skeema, assetit, renderöinti)
 - [ ] Äänen ja puheen tunnistuksen selvitys ja demo: puheentunnistus oppitunneilla sekä videoiden ääniraidan litterointi (esim. YouTube)
 - [ ] Teams- ja Zoom-litterointien tuonnin selvitys järjestelmään
+- [ ] Tulevaisuuden ominaisuuksien käyttöliittymien visuaalinen demoaminen verkkosivulla (mockupit ilman toiminnallisuutta): kurssin luonti AI-professorilla, osallistujahallinta, hallintapaneeli, kirjautuminen, kurssitodistukset, media ja litterointien tuonti
 - [ ] Ympäristön teknologioiden kartoitus demokurssien pohjaksi (Python/FastAPI, Next.js/React, Docker, CI/CD, testaus, Azure)
 - [ ] Teknologiademokurssien luonti MVP-versioon: muunna luentomateriaali kurssimuotoon hubin putken kautta (lähteet → luonnokset → tarkistus → hyväksyntä → JSON → vienti)
 
