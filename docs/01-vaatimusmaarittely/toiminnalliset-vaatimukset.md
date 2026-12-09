@@ -15,7 +15,7 @@ Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joi
 | **FR-05** | **Edistymismittarit (Progress Tracking)** | Käyttöliittymä näyttää visuaaliset edistymispalkit ja prosenttiluvut sekä **yksittäisen moduulin** että **koko kurssikokonaisuuden** osalta. | Must have |
 | **FR-06** | **Automaattinen kurssien tunnistus (Plugin-malli)** | Kun sisältöhakemistoon lisätään uusi standardoidun rakenteen mukainen kurssikansio, sovellus tunnistaa ja lataa sen ilman sovelluskoodin muokkaamista. | Must have |
 | **FR-07** | **Tekoälyavusteinen sisällön alustus (*AI-Ready*)** | Kurssipakettien rakenne on määritelty yksiselitteisellä skeemalla, jotta tekoälyagentit (kuten Claude Code) voivat generoida uusia opetusmoduuleja ja käännöksiä suoraan alustan hakemistoon. | Should have |
-| **FR-08** | **Kielivalinta ja sisällön lokalisointi (`FI / EN`)** | Käyttäjä voi vaihtaa käyttöliittymän kieltä sekä valita kurssin opetuskielen (esim. Suomi vs. Englanti) kurssipaketissa tarjolla olevien kieliversioiden välillä. | Must have |
+| **FR-08** | **Kielivalinta ja sisällön lokalisointi** | Käyttäjä voi vaihtaa käyttöliittymän kieltä (FI/EN) sekä valita kurssin opetuskielen kurssipaketissa tarjolla olevien kieliversioiden välillä. Kurssisisällön tuettuja kieliä ovat muun muassa suomi, englanti, ruotsi, saksa, ranska, espanja, italia, japani, kiina ja korea sekä muut luonnolliset kielet. | Must have |
 | **FR-09** | **Vaalea ja tumma tila (*Light / Dark Mode*)** | Oletuksena on vaalea tila, ja yläpalkin kytkimellä voi vaihtaa tummaan tilaan. | Must have |
 
 ---
