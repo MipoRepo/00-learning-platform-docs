@@ -35,4 +35,5 @@ Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joi
 | **FR-18** | **Oma hallintapaneeli** | Käyttäjäkohtainen näkymä omiin kursseihin, edistymiseen ja asetuksiin. | Versio 3.0 |
 | **FR-19** | **Kurssitodistukset** | Suoritetusta kurssista ladattava todistus, kun kaikki moduulit on käyty läpi. | Versio 3.0 |
 | **FR-20** | **Kurssien näkyvyys: julkinen, yksityinen tai ryhmän sisäinen** | Kurssi voidaan määrittää avoimeksi kaikille, kutsuperusteisesti yksityiseksi tai rajatuksi tietyn ryhmän sisäiseksi. Näkyvyys määrittää, ketkä kurssin näkevät ja voivat osallistua siihen. | Versio 3.0 |
+| **FR-21** | **Tekoälyavusteiset harjoitukset ja osaamiskokeet** | AI-professori laatii kurssin sisällöstä harjoitteita ja kokeita, joilla opiskelija rakentaa ja testaa osaamistaan kurssin edetessä. | Versio 2.0 |
 
