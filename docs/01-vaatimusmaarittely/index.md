@@ -12,7 +12,7 @@ Projekti toteutetaan vaiheittaisena oppimis- ja tuotekehitysmatkana, jossa arkki
 | :--- | :--- | :--- |
 | **Versio 1.0** | **MVP (*Minimum Viable Product*)** | Paikallisesti toimiva selainpohjainen oppimisalusta. Monitasoinen kurssivalikko, Markdown/taulukkonäkymä, suoritusten kuittaus, edistymismittarit sekä vakioitu sisältöskeema (tekoälyagenttien kuten Claude Coden tuottamaa sisältöä varten). |
 | **Versio 2.0** | **Interaktiivinen oppiminen** | Aukkotäydennys- ja monivalintavisailut, opiskeluajastin (Pomodoro / 90 min rytmi), sovelluksen sisäiset muistiinpanot sekä valinnainen (opt-in) tekoälyintegraatio. |
-| **Versio 3.0** | **Pilvi-SaaS & Mobiili** | Monen käyttäjän tunnistautuminen (*Authentication*), pilvitietokanta, SaaS-julkaisu sekä mobiiliystävällinen käyttöliittymä / mobiilisovellus. |
+| **Versio 3.0** | **Pilvi-SaaS & Mobiili** | Monen käyttäjän tunnistautuminen (*Authentication*), pilvitietokanta, SaaS-julkaisu, mobiiliystävällinen käyttöliittymä / mobiilisovellus sekä kurssien integrointi asiakkaan omiin järjestelmiin ja brändäys. |
 
 ---
 

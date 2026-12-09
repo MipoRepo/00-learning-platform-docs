@@ -29,4 +29,5 @@ Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joi
 | **FR-12** | **Oppituntikohtaiset muistiinpanot** | Käyttäjä voi kirjoittaa ja tallentaa omia muistiinpanoja jokaisen oppitunnin yhteyteen. | Versio 2.0 |
 | **FR-13** | **Valinnainen tekoälyavustaja (Opt-in)** | Mahdollisuus kytkeä oma API-avain niin, että peruskäyttö toimii täysin ilman API-kustannuksia. | Versio 2.0 |
 | **FR-14** | **Käyttäjätilit ja pilvisynkronointi** | Rekisteröityminen, kirjautuminen ja opiskeludatan synkronointi pilvitietokantaan useiden laitteiden välillä. | Versio 3.0 |
+| **FR-15** | **Backend ja integraatio omiin järjestelmiin** | Järjestelmä tarjoaa valmiin backendin ja integraatiorajapinnan: alustalle luotu kurssi voidaan upottaa sellaisenaan asiakkaan omiin järjestelmiin (esim. upotusnäkymä ja API) tai viimeistellä kurssin laatijan oman brändin mukaiseksi (logo, värit ja domain). | Versio 3.0 |
 
