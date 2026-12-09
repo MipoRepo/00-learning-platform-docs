@@ -105,4 +105,5 @@ nav:
       - 07-kaytto-ja-asennus/index.md
       - Asennus: 07-kaytto-ja-asennus/asennus.md
       - Käyttö: 07-kaytto-ja-asennus/kaytto.md
+      - Azure-asennus: 07-kaytto-ja-asennus/azure-asennus.md
 

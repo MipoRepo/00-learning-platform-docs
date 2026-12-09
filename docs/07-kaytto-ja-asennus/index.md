@@ -22,6 +22,7 @@ Julkinen pilvidemo ei ole vielä käytössä. Pilvijulkaisun valmistelu on kuvat
 
 * **[Asennus](asennus.md):** Vaiheittainen ohje Pythonin, Node.js:n, backendin ja frontendin asentamiseen sekä sovelluksen käynnistämiseen.
 * **[Käyttö](kaytto.md):** Kurssikirjaston, oppituntien ja edistymisen käyttö sekä uuden kurssin luominen.
+* **[Asennus Azure-palvelimelle](azure-asennus.md):** Oppimisalustan asentaminen Ubuntu-palvelimelle Azuressa (Docker-backend, frontend ja palomuurisäännöt).
 
 ---
 
