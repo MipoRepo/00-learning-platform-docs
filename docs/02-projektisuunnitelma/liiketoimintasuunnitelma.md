@@ -4,6 +4,8 @@ title: Liiketoimintasuunnitelma
 
 # AI-professori: Markkinakysyntään perustuva tuote- ja liiketoimintasuunnitelma
 
+Liittyvät sivut: [Hinnoittelumalli](hinnoittelumalli.md) · [Toiminnalliset vaatimukset](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md) · [Julkaisuohje ja rollback](../05-testaus-ja-julkaisu/julkaisu.md)
+
 ## 1. Johdanto ja liiketoimintamahdollisuus
 
 Tekoälypohjaisten oppimisratkaisujen kysyntä kasvaa globaalisti 17–26 % vuosivauhtia, ja erityisesti yrityskoulutuksessa (AI-powered Corporate Training) on merkittävä tarve työkaluille, jotka muuttavat olemassa olevan tiedon nopeasti pedagogisesti jäsennellyiksi oppimispoluiksi. Perinteinen kurssituotanto on hidasta ja kallista, minkä vuoksi 74 % yrityksistä kokee jäävänsä jälkeen henkilöstön osaamisen päivittämisessä.
@@ -32,15 +34,15 @@ Tekoälypohjaisten oppimisratkaisujen kysyntä kasvaa globaalisti 17–26 % vuos
 
 - **Tavoite:** Tuotteen arvolupauksen todentaminen (demokurssi), hakukonenäkyvyys ja varhaisten käyttäjien hankinta.
 - **Toimenpiteet:**
-  - Etusivun ja kurssikirjaston julkaisu 10 pääkategorian suodatuksella.
+  - Etusivun ja kurssikirjaston julkaisu [10 pääkategorian](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md) suodatuksella.
   - Ensimmäisten laadukkaiden esimerkkikurssien (esim. *Fast English B1–C1*) tarjoaminen maksutta.
-  - Matalan kynnyksen rekisteröityminen: ilmaiskäyttäjät voivat luoda rajatun määrän julkisia kursseja (2 kpl/kk), mikä kasvattaa kurssikirjastoa orgaanisesti.
+  - Matalan kynnyksen rekisteröityminen ([FR-14](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md)): ilmaiskäyttäjät voivat luoda rajatun määrän julkisia kursseja (2 kpl/kk), mikä kasvattaa kurssikirjastoa orgaanisesti.
 
 ### Vaihe 2: Kasvumoottori ja maksulliset yksityiskäyttäjät (Q1–Q2)
 
 - **Tavoite:** Käyttäjämäärän skaalaaminen suosittelumallilla ja ensimmäisten SaaS-tilaajien konvertointi.
 - **Toimenpiteet:**
-  - **14 päivän maksuton Pro-kokeilu** (ilman luottokorttia, katto 3 yksityistä kurssia) yksityishenkilöille.
+  - **[14 päivän maksuton Pro-kokeilu](hinnoittelumalli.md)** (ilman luottokorttia, katto 3 yksityistä kurssia) yksityishenkilöille.
   - **Suositteluohjelma (Referral):** Kutsuja saa +1 kk ilmaista käyttöaikaa aktivoidusta kutsusta; kutsuttu saa pidennetyn 30 päivän kokeilujakson.
   - AI-kustannusten hallinta porrastamalla tekoälymallit (kevyempi malli ilmaistasolla, syvä tutkimushaku maksullisilla tasoilla).
 
@@ -48,14 +50,14 @@ Tekoälypohjaisten oppimisratkaisujen kysyntä kasvaa globaalisti 17–26 % vuos
 
 - **Tavoite:** Asiantuntijasisällön houkuttelu alustalle ja transaktiopohjaisen liikevaihdon käynnistäminen.
 - **Toimenpiteet:**
-  - **Creator-tilauspaketin** julkaisu (opettajan työpöytä, osallistujaseuranta, kurssitodistukset).
+  - **[Creator-tilauspaketin](hinnoittelumalli.md)** julkaisu (opettajan työpöytä, osallistujaseuranta, kurssitodistukset).
   - **Stripe Connect -integraatio:** Mahdollistaa maksullisten kurssien myynnin alustalla. Tilityksestä vähennetään automaattisesti maksunvälityskulut, 15 % alustakomissio ja mahdolliset lisä-AI-krediitit.
 
 ### Vaihe 4: Yritysratkaisut ja B2B-skaalaus (Q3–Q4)
 
 - **Tavoite:** Ennustettavan, korkeakatteisen B2B-liikevaihdon kasvattaminen.
 - **Toimenpiteet:**
-  - **Team / Yritys -paketti:** Suljetut organisaatioympäristöt, oma brändäys, upotettavuus (embed) ja API-integraatiot.
+  - **Team / Yritys -paketti:** Suljetut organisaatioympäristöt, oma brändäys, upotettavuus (embed) ja API-integraatiot ([FR-15](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md)).
   - Keskitetty käyttäjähallinta (SSO) ja tiimikohtainen raportointi perehdytysten ja tuotekoulutusten seurantaan.
 
 ---
