@@ -77,3 +77,44 @@ Tekoälypohjaisten oppimisratkaisujen kysyntä kasvaa globaalisti 17–26 % vuos
 - **AI-rajapintakulujen kasvu ilmaiskäyttäjillä:** Hallitaan kuukausittaisilla generointikiintiöillä (krediiteillä), kevyemmillä kielimalleilla ilmaistasolla sekä sillä, että valmiiden julkisten kurssien lukeminen ei vaadi uusia AI-kutsuja.
 - **Julkisen kurssikirjaston laatu:** Varmistetaan pakollisella pääkategoriavalinnalla (10 kategoriaa), hakusanatageilla, käyttäjäarvioilla sekä sillä, että maksullisten kurssien myynti edellyttää aktiivista Creator-tilausta.
 - **Paikallinen kilpailuetu:** Keskitytään suomenkielisen pedagogiikan ja suomalaisten pk-yritysten tarpeiden erinomaiseen laatuun ennen laajempaa kansainvälistä skaalausta.
+
+---
+
+## Analyysiyhteenveto: AI-koulutuksen ja yrityskoulutuksen markkinatutkimukset
+
+### 1. Keskeiset tunnusluvut
+
+| Tutkimus / Lähde | Markkinan koko (2026) | Kasvuennuste | Vuosikasvu (CAGR) | Keskeinen löydös |
+| :--- | :--- | :--- | :--- | :--- |
+| **Grand View Research**<br>*(AI in Education)* | **11,4 mrd. $** | **57,2 mrd. $** (2033) | **25,9 %** | Nopein kasvu on pilvipohjaisissa oppimisalustoissa ja luonnollisen kielen käsittelyssä (NLP). |
+| **Precedence Research**<br>*(AI in Education)* | **9,58 mrd. $** | **136,79 mrd. $** (2035) | **34,5 %** | Generatiivinen tekoäly ja räätälöidyt oppimispolut ovat markkinan tärkeimmät ajurit. |
+| **Mordor Intelligence**<br>*(AI Corporate Training)* | **7,49 mrd. $** | **18,19 mrd. $** (2031) | **19,4 %** | Pk-yritykset (SME) ovat nopeimmin kasvava ostajaryhmä (**21,9 %** CAGR), kun ratkaisut halpenevat ja helpottuvat. |
+| **The Josh Bersin Company**<br>*(Corporate Learning)* | **~400 mrd. $**<br>*(koko yrityskoulutus)* | Murroksessa kohti AI-natiivia oppimista | – | **74 %** yrityksistä ei pysy mukana uusien taitojen kouluttamisessa perinteisillä kursseilla. |
+| **Companies History**<br>*(Tilastokatsaus 2026)* | – | – | – | **88–95 %** opiskelijoista ja **77 %** opettajista käyttää tekoälyä, mutta koulutuslaitosten omat työkalut laahaavat perässä. |
+
+---
+
+### 2. Tutkimusten pääsisältö ja trendit
+
+- **Perinteinen kurssituotanto on liian hidasta:** Yritykset käyttävät globaalisti yli 400 miljardia dollaria koulutukseen, mutta 74 % kokee silti jäävänsä jälkeen osaamistarpeista. Perinteisten verkkokurssien rakentaminen kestää kuukausia ja sisältö vanhenee nopeasti. Ratkaisu on **AI-natiivi oppiminen**, jossa yrityksen omasta sisäisestä tiedosta ja asiantuntijamateriaalista generoidaan dynaamisesti kursseja, kysymys-vastaus-polkuja ja harjoituksia.
+- **Kysyntä siirtyy suuryrityksistä pk-yrityksiin:** Vaikka suuryritykset tuovat edelleen merkittävän osan yrityskoulutuksen liikevaihdosta, pk-yritykset ovat nopeimmin kasvava segmentti (lähes 22 % vuosikasvu). Pilvipohjaiset, helppokäyttöiset AI-työkalut mahdollistavat laadukkaan perehdytyksen ja tuotekoulutuksen myös pienemmille organisaatioille ilman raskasta L&D-osastoa.
+- **Käyttäjien valmius on jo korkea, mutta työkalut puuttuvat:** Valtaosa opiskelijoista (88–95 %) hyödyntää tekoälyä oppimisessa, mutta vain noin 36–38 % kokee saavansa oppilaitokseltaan tai organisaatioltaan kunnollisia tekoälytyökaluja. Samaan aikaan viikoittain tekoälyä käyttävät opettajat ja kouluttajat säästävät keskimäärin **5,9 tuntia viikossa**.
+- **Sisällöntuotannon automatisointi ja mikro-oppiminen:** Markkinakasvun ytimessä ovat ratkaisut, jotka muuttavat raakadatan rakenteelliseksi oppimateriaaliksi, luovat harjoituksia ja arvioivat edistymistä automaattisesti.
+
+---
+
+### 3. Johtopäätökset AI-professorin kannalta
+
+- **Oikea tuotekärki:** Raakamateriaalin muuttaminen valmiiksi pedagogiseksi kurssiksi ja harjoituksiksi osuu suoraan suurimpaan pullonkaulaan eli hitaaseen ja kalliiseen sisällöntuotantoon.
+- **Pk-yritykset B2B-kohderyhmänä:** Suomalaiset pk-yritykset ovat luonteva kohderyhmä Team/Yritys-paketille, koska ne tarvitsevat perehdytys- ja tuotekoulutustyökaluja ilman raskaita IT-projekteja.
+- **Kouluttajien ajansäästö myyntivalttina:** Kun viikoittainen AI-käyttö säästää opettajilta lähes 6 tuntia viikossa, Creator-tilauksen kuukausimaksu on helppo perustella ajansäästöllä ja myyntimahdollisuudella.
+
+---
+
+### 4. Lähteet
+
+- **Grand View Research:** [AI In Education Market Report](https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-education-market-report)
+- **Precedence Research:** [AI in Education Market](https://www.precedenceresearch.com/ai-in-education-market)
+- **Mordor Intelligence:** [AI-powered Corporate Training Market](https://www.mordorintelligence.com/industry-reports/ai-powered-corporate-training-market)
+- **The Josh Bersin Company:** [New Research: How AI Transforms $400 Billion of Corporate Learning](https://joshbersin.com/2026/02/new-research-how-ai-transforms-400-billion-of-corporate-learning/)
+- **Companies History:** [AI in Education Market Statistics 2026](https://www.companieshistory.com/ai-in-education-market/)
