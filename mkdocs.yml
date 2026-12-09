@@ -63,6 +63,7 @@ nav:
       - 02-projektisuunnitelma/index.md
       - Vaiheet ja aikataulu: 02-projektisuunnitelma/vaiheet-ja-aikataulu.md
       - Riskienhallinta: 02-projektisuunnitelma/riskienhallinta.md
+      - Hinnoittelumalli: 02-projektisuunnitelma/hinnoittelumalli.md
   - 3. Arkkitehtuuri:
       - 03-arkkitehtuuri/index.md
       - Teknologiavalinnat: 03-arkkitehtuuri/teknologiavalinnat.md

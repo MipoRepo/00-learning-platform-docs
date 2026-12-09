@@ -69,3 +69,9 @@ Jokaisella tarkastuspisteellä (sekä aivoriihen päätteeksi että valmiiden do
 
 1. **Vaikutusanalyysi:** Tekoäly arvioi oma-aloitteisesti, aiheuttavatko uudet ideat, rajaukset tai tekniset päätökset muutostarpeita aiemmin lukittuihin dokumentteihin (esim. vaatimusmäärittelyyn, tietomalliin, testitapauksiin tai tehtävälistaan).
 2. **Päivitysehdotus:** Jos päivitystarpeita löytyy, tekoäly yksilöi tarkasti mitkä tiedostot kaipaavat muutosta ja toimittaa niihin valmiit korjauslohkot samassa yhteydessä.
+
+---
+
+## 7. Hinnoittelumalli
+
+Alustan liiketoimintamalli on kuvattu sivulla **[Hinnoittelumalli](hinnoittelumalli.md)**: ilmainen julkisten kurssien käyttö, maksulliset Pro-, Creator- ja Team-paketit sekä suositteluohjelma. Hinnoittelu liittyy jatkokehitysvaatimuksiin FR-15–FR-19 ja FR-22–FR-23.
