@@ -30,4 +30,8 @@ Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joi
 | **FR-13** | **Valinnainen tekoälyavustaja (Opt-in)** | Mahdollisuus kytkeä oma API-avain niin, että peruskäyttö toimii täysin ilman API-kustannuksia. | Versio 2.0 |
 | **FR-14** | **Käyttäjätilit ja pilvisynkronointi** | Rekisteröityminen, kirjautuminen ja opiskeludatan synkronointi pilvitietokantaan useiden laitteiden välillä. | Versio 3.0 |
 | **FR-15** | **Backend ja integraatio omiin järjestelmiin** | Järjestelmä tarjoaa valmiin backendin ja integraatiorajapinnan: alustalle luotu kurssi voidaan upottaa sellaisenaan asiakkaan omiin järjestelmiin (esim. upotusnäkymä ja API) tai viimeistellä kurssin laatijan oman brändin mukaiseksi (logo, värit ja domain). | Versio 3.0 |
+| **FR-16** | **Tekoälyavusteinen kurssin luonti** | Käyttäjä tuo materiaalia eri muodoissa tai linkkeinä tekoälyavustajalle ja määrittelee, mitä haluaa opiskella. AI-professori rakentaa kurssin tarpeisiin sopivaksi: tieto muuttuu uudeksi oppimispoluksi ja selkeiksi muistiinpanoiksi. | Versio 2.0 |
+| **FR-17** | **Kurssinhallinta ja osallistujat** | Opettajan työpöytä kurssin osallistujien hallintaan: opiskelijoiden lisääminen ja kutsuminen, osallistujien etenemisen seuranta sekä avoimien kurssien osallistujien hallinta yhdestä näkymästä. | Versio 3.0 |
+| **FR-18** | **Oma hallintapaneeli** | Käyttäjäkohtainen näkymä omiin kursseihin, edistymiseen ja asetuksiin. | Versio 3.0 |
+| **FR-19** | **Kurssitodistukset** | Suoritetusta kurssista ladattava todistus, kun kaikki moduulit on käyty läpi. | Versio 3.0 |
 
