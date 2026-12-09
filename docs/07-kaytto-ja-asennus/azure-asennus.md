@@ -59,6 +59,9 @@ ls content-modules/fast-english-b1-c2
 
 ---
 
+!!! note "Backendin rooli Azure-asennuksessa"
+    Backend on FastAPI-sovellus, joka tarjoaa kurssisisällön ja edistymisen rajapinnat portissa 8000. Docker-kuva sisältää backendin koodin, riippuvuudet ja `content-modules/`-kurssisisällön, joten erillistä sisällön siirtoa ei tarvita. Terveystarkistus on osoitteessa `GET /api/health`, ja tallennustilaksi riittää alkuun SQLite (`LEARNING_PLATFORM_STORAGE=sqlite`); varsinaiseen julkaisuun käytetään PostgreSQL-tietokantaa. Selaimen kutsut sallitaan ympäristömuuttujalla `LEARNING_PLATFORM_CORS_ORIGINS`. Virtuaalikoneen ollessa sammutettuna (dealloikoituna) backend ei kuuntele pyyntöjä — tulevaisuudessa herätyksen hoitaa profiilisivun linkistä laukaistava Azure Function (FR-24).
+
 ## 4. Käynnistä backend Docker-kontissa
 
 Backend rakennetaan Docker-kuvana repositorion juuresta. Kuva sisältää backendin riippuvuudet, koodin ja `content-modules/`-sisällöt:
