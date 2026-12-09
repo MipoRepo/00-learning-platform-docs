@@ -34,4 +34,5 @@ Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joi
 | **FR-17** | **Kurssinhallinta ja osallistujat** | Opettajan työpöytä kurssin osallistujien hallintaan: opiskelijoiden lisääminen ja kutsuminen, osallistujien etenemisen seuranta sekä avoimien kurssien osallistujien hallinta yhdestä näkymästä. | Versio 3.0 |
 | **FR-18** | **Oma hallintapaneeli** | Käyttäjäkohtainen näkymä omiin kursseihin, edistymiseen ja asetuksiin. | Versio 3.0 |
 | **FR-19** | **Kurssitodistukset** | Suoritetusta kurssista ladattava todistus, kun kaikki moduulit on käyty läpi. | Versio 3.0 |
+| **FR-20** | **Kurssien näkyvyys: julkinen, yksityinen tai ryhmän sisäinen** | Kurssi voidaan määrittää avoimeksi kaikille, kutsuperusteisesti yksityiseksi tai rajatuksi tietyn ryhmän sisäiseksi. Näkyvyys määrittää, ketkä kurssin näkevät ja voivat osallistua siihen. | Versio 3.0 |
 
