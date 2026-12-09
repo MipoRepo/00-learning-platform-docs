@@ -100,6 +100,8 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [x] F7 – Playwright E2E -testaus: 9 testiä (TC-01…TC-07 + E2E-08…E2E-09), testidatan eristys, npm-komennot ja GitHub Actions -työnkulku
 - [x] Testaus (paikallinen QA, Lighthouse ja vastuulliset näyttöleveydet)
 - [ ] Julkaisu pilviympäristöön (v2.0): deploy GitHubista Azureen (Azure VM `cashsense_rg`, Docker-backend + frontend)
+- [ ] Ympäristön teknologioiden kartoitus demokurssien pohjaksi (Python/FastAPI, Next.js/React, Docker, CI/CD, testaus, Azure)
+- [ ] Teknologiademokurssien luonti MVP-versioon: muunna luentomateriaali kurssimuotoon hubin putken kautta (lähteet → luonnokset → tarkistus → hyväksyntä → JSON → vienti)
 
 !!! note "Muistiinpanot – Vaihe 6"
 
