@@ -10,7 +10,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [x] `docs/index.md` – Projektin etusivu ja ylätason vaihetaulukko
 - [x] `docs/todo.md` – Yksityiskohtainen tehtävälista ja muistiinpanopohja
 - [x] `README.md` – Repositorion tekninen käynnistysohje
-- [ ] Git-repositorion alustus (`git init`) ja ensimmäinen commit
+- [x] Git-repositorion alustus (`git init`) ja ensimmäinen commit
 
 !!! note "Muistiinpanot – Vaihe 0"
     *Kirjaa tähän omat huomiot (esim. ympäristön asennukseen tai työtapaan liittyvät asiat):*
@@ -99,7 +99,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
 - [x] F6 – Laadunvarmistus ja dokumentointi: TC-01…TC-07 (9/9 Edge/CDP-tarkistusta), Lighthouse (97–98 / 100 / 100 / 100), saavutettavuuskorjaukset, README:t ja commit `a3c44e6`
 - [x] F7 – Playwright E2E -testaus: 9 testiä (TC-01…TC-07 + E2E-08…E2E-09), testidatan eristys, npm-komennot ja GitHub Actions -työnkulku
 - [x] Testaus (paikallinen QA, Lighthouse ja vastuulliset näyttöleveydet)
-- [ ] Julkaisu pilviympäristöön (v2.0)
+- [ ] Julkaisu pilviympäristöön (v2.0): deploy GitHubista Azureen (Azure VM `cashsense_rg`, Docker-backend + frontend)
 
 !!! note "Muistiinpanot – Vaihe 6"
 
@@ -167,7 +167,7 @@ Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (*Checklist*). 
     - F9.4 on valmis: `Dockerfile` paketoi backendin ja kurssisisällöt, `render.yaml` toimii toimittajariippumattomana julkaisupohjana, `.env.example` dokumentoi ympäristömuuttujat ja `scripts/smoke_test.py` tarkistaa health-, kurssilista- ja edistymisreitit. CI rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin. Commit `5f463f7`, CI-ajo `47242860595` 5/5 vihreä, `pytest` 44/44 + 8 ohitettua, E2E 9/9 ja Newman 52/52.
     - F9.5 on valmis: `docs/05-testaus-ja-julkaisu/julkaisu.md` sisältää julkaisun esivalmistelut, ympäristömuuttujat, vaihtoehdot A/B/C, savutestin, versioinnin ja rollback-ohjeen. Versio `v1.0.0-rc.1` tagitettiin committiin `22d49a5`. `mkdocs build --strict` ja traceability (37 navigaatiopolkua, 20 luentoa) läpäisivät. Commit `b292f49`, CI-ajo `47244886601` 5/5 vihreä.
     - F9.6 valmisteltu: `docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md` sisältää klikkauskohtaiset ohjeet Supabase → Render → Vercel -polkuun sekä AWS- ja Azure-varavaihtoehtoihin. Varsinainen julkaisu ja savutestin kirjaaminen odottavat käyttäjän pilvitilejä ja salaisuuksia.
-    - Avoin kohta: F9.6 eli varsinainen pilvijulkaisu vaatii käyttäjän tilit ja salaisuudet valittuun pilveen (Vercel + Render + Supabase, AWS tai Azure). Jos tilit eivät ole käytettävissä, F9 päätetään julkaisuvalmiuteen ja julkaisu jää erilliseksi manuaaliseksi tehtäväksi.
+    - Avoin kohta: F9.6 eli varsinainen pilvijulkaisu vaatii käyttäjän tilit ja salaisuudet valittuun pilveen (Vercel + Render + Supabase, AWS tai Azure). Azure VM on hankittu (`cashsense_rg`, Sweden Central); käyttöönotto ja deploy GitHubista ovat seuraava vaihe — katso [Azure-asennusohje](07-kaytto-ja-asennus/azure-asennus.md).
 
 ---
 
@@ -186,8 +186,8 @@ Tämä kirjaus kokoaa projektin tilanteen yhteen paikkaan. Se on tilannekuva eik
 | Dokumentaatio ja opetusmateriaali | 🟢 Valmis | 20 luentoa, 42 nav-polkua, build `--strict` OK |
 | Käyttö- ja asennusohje sekä kurssin luontipromptit | 🟢 Valmis | Osio 7, commit `06b0748` |
 | F9.1–F9.5 (tallennus, migraatio, PostgreSQL, Docker, julkaisuohje) | 🟢 Valmis | Tag `v1.0.0-rc.1` |
-| F9.6 pilvijulkaisu | 🟡 Valmisteltu | Odottaa käyttäjän tilejä ja salaisuuksia |
-| Docs-repon GitHub-julkaisu | 🔴 Puuttuu | Repolla ei ole remotea |
+| F9.6 pilvijulkaisu | 🟡 Valmisteltu | Azure VM hankittu (`cashsense_rg`); deploy GitHubista seuraavaksi |
+| Docs-repon GitHub-julkaisu | 🟢 Valmis | GitHub + Pages käytössä |
 
 ### Repojen tila
 
