@@ -74,4 +74,4 @@ Jokaisella tarkastuspisteellä (sekä aivoriihen päätteeksi että valmiiden do
 
 ## 7. Hinnoittelumalli
 
-Alustan liiketoimintamalli on kuvattu sivulla **[Hinnoittelumalli](hinnoittelumalli.md)**: ilmainen julkisten kurssien käyttö, maksulliset Pro-, Creator- ja Team-paketit sekä suositteluohjelma. Hinnoittelu liittyy jatkokehitysvaatimuksiin FR-15–FR-19 ja FR-22–FR-23.
+Alustan liiketoimintamalli on kuvattu sivulla **[Hinnoittelumalli](hinnoittelumalli.md)**: ilmainen julkisten kurssien käyttö, maksulliset Pro-, Creator- ja Team-paketit sekä suositteluohjelma. Hinnoittelu liittyy jatkokehitysvaatimuksiin FR-15–FR-19 ja FR-22–FR-23. Markkinaperusteet, kohderyhmät, vaiheistettu toteutus, mittarit ja riskienhallinta on koottu sivulle **[Liiketoimintasuunnitelma](liiketoimintasuunnitelma.md)**.
