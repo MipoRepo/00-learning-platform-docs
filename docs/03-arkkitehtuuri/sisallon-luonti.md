@@ -298,3 +298,9 @@ Kopioi lista osaksi pull requestin kuvausta tai committiviestiä.
 Älä syötä tekoälylle henkilötietoja, salaisuuksia tai julkaisematonta kolmannen osapuolen materiaalia. Älä kopioi tekstiä suoraan tekijänoikeuden alaisesta lähteestä. Tarkista faktaväitteet erikseen, koska kielimalli voi tuottaa uskottavalta kuulostavaa mutta väärää tietoa.
 
 Promptit kannattaa pitää versiohallinnassa. Silloin sisällön uudelleentuottaminen on toistettavaa ja promptin muutos on dokumentoitu, ei muistinvarainen kokeilu.
+
+---
+
+## 10. Hallintakäyttöliittymä ja AI-professori (tuleva)
+
+Tämän sivun tiedostopohjainen työnkulku (luonnostele → validoi → tarkista → tallenna) on nykytilan tapa tuottaa sisältöä. Kurssien luonnin ja hallinnan kokonaisuus (vaatimukset FR-16 ja FR-25–FR-32) tuo saman työnkulun sovelluksen käyttöliittymään: kurssinhallinnassa (FR-28) käyttäjä lisää lähteet ja materiaalit (FR-29, FR-30), kuvaa kurssin tarkoituksen AI-professorin paneelissa ja saa luonnoksen tarkistettavakseen. Samat säännöt pätevät käyttöliittymässäkin: tuetut lohkotyypit ovat heading, paragraph, table ja callout, lähdeviitteet ovat pakollisia, ihminen hyväksyy sisällön ennen julkaisua eikä tekoälytuotos mene tuotantoon suoraan. Videoiden äänen litterointi (FR-26, esim. YouTube-linkit) ja kokouslitterointien tuonti (FR-27) tuovat materiaalia samaan putkeen; litterointi korjataan editorissa (FR-32) ennen julkaisua. Visuaalinen demo on kansiossa `kurssinluontimalli/` materiaali-repossa, ja koottu vaatimuskuvaus on [toiminnallisten vaatimusten luvussa 3](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md#3-kurssien-luonnin-ja-hallinnan-kokonaisuus).

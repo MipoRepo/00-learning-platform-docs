@@ -106,3 +106,57 @@ Avautuu, kun käyttäjä valitsee opinto-osamoduulin (`/courses/[courseId]/[modu
 |                        |  [ ✓ Merkitse suoritetuksi ]   [ <- Edell. | Seur. -> ]|
 +------------------------+--------------------------------------------------------+
 ```
+
+---
+
+## Näkymä 4: Kurssin luonnin etusivu (demo)
+
+Etusivu kurssin luomiselle. Aiheena on kurssin luominen ja muokkaaminen; alla käyttäjän luomat kurssit luettelona geneerisin nimikkein (Kurssi 1, Kurssi 2 …).
+
+```text
++---------------------------------------------------------------------------------+
+|  Kurssin luominen                                              [+ Luo uusi kurssi] |
++---------------------------------------------------------------------------------+
+|                                                                                 |
+|  Luo ja muokkaa kurssi                                                          |
+|  Rakenna oma kurssisi ideasta valmiiksi oppimiskokonaisuudeksi. Lisää aiheita,   |
+|  kokoa materiaalit ja anna AI-professorin laatia luonnos, jota sinä muokkaat    |
+|  ja tarkistat ennen julkaisua.                                                 |
+|                                                                                 |
+|  [+ Luo uusi kurssi]   [Katso kurssiluettelosi v]                               |
+|                                                                                 |
++---------------------------------------------------------------------------------+
+|  Kurssiluettelosi                                                               |
+|  Kaikki luomasi kurssit yhdessä paikassa.                                       |
+|                                                                                 |
+|  [Ikoni] Kurssi 1    [N] aihetta · [M] osiota        [kesken]       [Muokkaa]   |
+|  [Ikoni] Kurssi 2    [N] aihetta · [M] osiota        [luonnos]      [Muokkaa]   |
+|  [Ikoni] Kurssi 3    [N] aihetta · [M] osiota        [tarkist.]     [Muokkaa]   |
+|                                                                                 |
++---------------------------------------------------------------------------------+
+```
+
+---
+
+## Näkymä 5: Kurssinhallinta (demo)
+
+Kolmipaneelinen hallintanäkymä: vasemmalla kurssin aihevalikko, keskellä muokattava sisältöalue ja oikealla välilehdet Lähteet ja materiaalit / Luo kurssi (AI-professori) / Muokkaustyökalut.
+
+```text
++----------------+---------------------------------+-------------------------------+
+| AIHEVALIKKO    | MUOKATTAVA SISÄLTÖ              | OIKEA PANEELI (välilehdet)    |
+|                |                                 | [Lähteet ja materiaalit]      |
+| Kurssin aiheet | Aiheen osio 1.1                 | [Luo kurssi] [Muokkaustyökalut]|
+|                |                                 |                               |
+| > Aihe 1       | [Otsikkolohko]                  | Lähteet: [SRC-XXX]            |
+|   - Osio 1.1   | [Tekstikappale - Lorem ipsum]   | Materiaalit: PDF / teksti /   |
+|   - Osio 1.2   | [Taulukko]                      | linkki / YouTube-video        |
+| > Aihe 2       | [Huomiolaatikko]                |                               |
+|                |                                 | AI-paneeli: kuvaus ja         |
+| [+ Aihe]       | [+ Teksti] [+ Taulukko]         | tarkoitus, taso, kieli,       |
+|                |                                 | moduulimäärä -> [Luo kurssi]  |
+|                | [Tallenna] [Tarkistukseen]      |                               |
+|                | [Julkaise - vaatii hyväksynn.] | Työkalut: muotoilu, tila,     |
+|                |                                 | kieliversiot, validointi      |
++----------------+---------------------------------+-------------------------------+
+```

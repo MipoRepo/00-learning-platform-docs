@@ -15,7 +15,7 @@ Projekti etenee vaiheittain suunnittelusta toteutukseen. Aikataulu on sidottu **
 | **Vaihe 4** | **Käyttöliittymä (UX)** | Käyttäjäpolut ja rautalankamallit (*Wireframes*) | Päänäkymien rakenne on selkeä ennen koodausta. |
 | **Vaihe 5** | **Testaus ja julkaisu** | Testitapaukset (*Test Cases*) ja laadunvarmistusohje | Jokaiselle MVP-vaatimukselle on määritelty testitapa. |
 | **Vaihe 6** | **Sovelluskehitys (MVP)** | `00-learning-platform-app` -repositorio, luentodokumentit (`*-luento.md`) ja Versio 1.0 | MVP-toiminnot läpäisevät testitapaukset paikallisesti. |
-| **Vaihe 7+** | **Jatkokehitys (v2.0 → v3.0)** | Visailut, Pomodoro-ajastin, muistiinpanot, myöhemmin pilvi-SaaS & mobiili | Ominaisuuksia lisätään osaamisen karttuessa. |
+| **Vaihe 7+** | **Jatkokehitys (v2.0 → v3.0)** | Visailut, Pomodoro-ajastin, muistiinpanot, median tuki (kuvat/videot/dokumentit, FR-25/30), AI-avusteinen kurssin luonti (FR-16), kurssisisällön hallintakäyttöliittymän visuaalinen demo ensin ja toteutus vaiheittain (FR-28–FR-29), litteroinnit (FR-26/27/32), myöhemmin pilvi-SaaS & mobiili | Ominaisuuksia lisätään osaamisen karttuessa. |
 
 ---
 

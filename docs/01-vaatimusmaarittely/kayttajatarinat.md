@@ -48,3 +48,23 @@ Ketterässä ohjelmistokehityksessä vaatimukset puetaan käyttäjätarinoiksi, 
 
 ### US-07: Omat muistiinpanot
 > **Opiskelijana** haluan kirjoittaa oppituntikohtaisia muistiinpanoja suoraan sovellukseen, **jotta** omat oivallukseni tallentuvat oikean aiheen yhteyteen.
+
+---
+
+## Kurssin luonnin ja hallinnan käyttäjätarinat (Versio 2.0/3.0)
+
+### US-08: Kurssin luominen AI-professorin avulla
+> **Kurssin tekijänä** haluan kuvata kurssin tarkoituksen ja lisätä materiaalit (tekstit, PDF:t, taulukot, linkit, videot) hallintapaneelissa, **jotta** AI-professori laatii kurssista luonnoksen aiheineen ja osioineen, jonka voin itse muokata ja hyväksyä ennen julkaisua.
+
+* **Hyväksymiskriteerit:**
+  * Paneelissa on kuvauksen ja tarkoituksen promptiruutu sekä kohderyhmän, tason, kielen ja moduulimäärän valinnat.
+  * "Luo kurssi" -painike laatii luonnoksen ilman, että sisältö julkaistaan automaattisesti.
+  * Lähteet vaaditaan ja niiden lisenssitieto näkyy tarkastuspaneelissa.
+
+### US-09: Sisällön muokkaus ja hyväksyntä hallintakäyttöliittymässä
+> **Kurssin tekijänä tai tarkastajana** haluan muokata oppituntia lohkoittain (otsikot, kappaleet, taulukot, huomiolaatikot ja myöhemmin media ja litteroinnit), nähdä validointitulokset ja viedä sisällön tilapolun läpi, **jotta** julkaistu kurssi on tarkistettua ja lähdeviitteet kunnossa.
+
+* **Hyväksymiskriteerit:**
+  * Vasemmalla näkyy aihevalikko, keskellä muokattava sisältöalue ja oikealla muokkaustyökalut (lähteet ja materiaalit, luonti, muotoilu, tila, kieliversiot, kategoria ja validointi).
+  * Julkaisupainike aktivoituu vasta hyväksytylle sisällölle.
+  * Oman kurssini löydän Kurssiluettelosi-listasta tilamerkkeineen.

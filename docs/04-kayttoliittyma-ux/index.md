@@ -53,6 +53,17 @@ Sovelluksen käyttöliittymä rakentuu kolmesta loogisesta tasosta, jotka etenev
 
 ---
 
-## 4. Dokumentaation osat
+## 4. Kurssinhallinnan näkymät (luonnin ja muokkauksen demo)
+
+Oppijan kolmen päänäkymän lisäksi sovellus saa kurssien luontia ja muokkausta varten hallintanäkymät, jotka esitetään ensin visuaalisina demoina app-sivuilla ja toteutetaan varsinaisesti Versio 3.0:ssa (FR-28):
+
+* **Kurssin luonnin etusivu:** esittelyteksti aiheesta "Luo ja muokkaa kurssia", **Luo uusi kurssi** -painike sekä **Kurssiluettelosi** käyttäjän luomine kursseineen tilamerkkeineen.
+* **Kurssinhallinta:** vasemmalla kurssin aihevalikko (aiheet ja niiden osiot), keskellä muokattava lohkoalue (nykyiset tuetut lohkot nyt; kuva-, video-, dokumentti-, linkki- ja litterointilohkot vaiheensa mukaisesti) ja oikealla muokkaustyökalut välilehdittäin: **Lähteet ja materiaalit**, **Luo kurssi (AI-professori)** kuvaus- ja tarkoitus-promptteineen ja **Luo kurssi** -painikkeineen sekä **Muokkaustyökalut** (muotoilu, tila, metatiedot, kieliversiot, kategoria ja validointi).
+
+Rakennetta ja työnkulkua kuvaavat rautalankamallit ovat sivulla [Rautalankamallit](rautalankamallit.md) (Näkymä 4 ja 5). Vaatimuskuvaus on koottuna [toiminnallisten vaatimusten luvussa 3](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md#3-kurssien-luonnin-ja-hallinnan-kokonaisuus).
+
+---
+
+## 5. Dokumentaation osat
 
 * **[Rautalankamallit (Wireframes)](rautalankamallit.md):** Tarkat kaaviot kaikista kolmesta päänäkymästä ja niiden komponenteista.

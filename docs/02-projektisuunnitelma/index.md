@@ -74,4 +74,10 @@ Jokaisella tarkastuspisteellä (sekä aivoriihen päätteeksi että valmiiden do
 
 ## 7. Hinnoittelumalli
 
-Alustan liiketoimintamalli on kuvattu sivulla **[Hinnoittelumalli](hinnoittelumalli.md)**: ilmainen julkisten kurssien käyttö, maksulliset Pro-, Creator- ja Team-paketit sekä suositteluohjelma. Hinnoittelu liittyy jatkokehitysvaatimuksiin FR-15–FR-19 ja FR-22–FR-23. Markkinaperusteet, kohderyhmät, vaiheistettu toteutus, mittarit ja riskienhallinta on koottu sivulle **[Liiketoimintasuunnitelma](liiketoimintasuunnitelma.md)**.
+Alustan liiketoimintamalli on kuvattu sivulla **[Hinnoittelumalli](hinnoittelumalli.md)**: ilmainen julkisten kurssien käyttö, maksulliset Pro-, Creator- ja Team-paketit sekä suositteluohjelma. Hinnoittelu liittyy jatkokehitysvaatimuksiin FR-15–FR-23 sekä hallintaominaisuuksiin FR-28–FR-31. Markkinaperusteet, kohderyhmät, vaiheistettu toteutus, mittarit ja riskienhallinta on koottu sivulle **[Liiketoimintasuunnitelma](liiketoimintasuunnitelma.md)**.
+
+---
+
+## 8. Kurssien luonnin ja hallinnan visuaalinen demo
+
+Kurssien luonnin ja hallinnan kokonaisuus (vaatimukset FR-16, FR-25–FR-32) on kuvattu koottuna [toiminnallisten vaatimusten luvussa 3](../01-vaatimusmaarittely/toiminnalliset-vaatimukset.md#3-kurssien-luonnin-ja-hallinnan-kokonaisuus). Ennen varsinaista toteutusta suunnitelmasta on tehty geneerinen HTML-visuaalinen malli materiaali-repon kansioon `kurssinluontimalli/` (tiedostot `etusivu.html` ja `malli.html`): etusivulla on esittelyteksti "Luo ja muokkaa kurssia", "Luo uusi kurssi" -painike ja Kurssiluettelosi; hallintamallissa vasen aihevalikko, keskellä Lorem ipsum -muokkausalue ja oikealla välilehdet Lähteet ja materiaalit / Luo kurssi (AI-professori) / Muokkaustyökalut. Demo on tarkoitettu liitettäväksi app-repon MVP-web-sivuille esittelytasoksi; varsinaista toiminnallisuutta (tallennus, AI-luonti, litterointi) se ei vielä sisällä, ja toteutus etenee vaiheittain Versio 2.0:ssa ja 3.0:ssa.
