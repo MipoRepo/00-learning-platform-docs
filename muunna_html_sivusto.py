@@ -68,7 +68,7 @@ NAV = [
         ("Asiakkuudet", "08-admin-hallinta/asiakkuudet.md"),
         ("Kehitys ja julkaisut", "08-admin-hallinta/kehitys.md"),
         ("Infra ja ajo", "08-admin-hallinta/infra.md"),
-        ("Backend-demo", "08-admin-hallinta/backend-demo.md"),
+        ("Admin-paneeli (web)", "08-admin-hallinta/backend-demo.md"),
     ]),
 ]
 
