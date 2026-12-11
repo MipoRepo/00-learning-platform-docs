@@ -1,0 +1,534 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release guide and roll back (Release & Rollback Guide) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../05-testaus-ja-julkaisu/julkaisu.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testing and Publication</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Overview</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Test cases</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html" class="active">Release help and roll back</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>
+  </aside>
+  <article class="card">
+<h1>Release help and rollback (<em>Release &amp; Rollback Guide</em>)</h1>
+<p>This guide describes how the demo on the learning platform will be published, how the release will be reviewed and how the change will be cancelled if something breaks. The guide is written in such a way that the F9.6 cloud release can be done manually without separate application development.</p>
+<p>The preferred option is: <strong>A: Vercel + Render + Supbase</strong>, which remains within the EUR 0 budget. Options <strong>B: AWS</strong> and <strong>C: Azure</strong> using $100-per-hour credits and requiring a separate cost watch.</p>
+<p>The application has no identification. The public demo is for demonstration, not production. Anyone can change the shared progress, so you can't put personal information in the demo.</p>
+<p>Click specific instructions are given separately <a href="pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>. This page gives an overview and checklists.</p>
+<hr />
+<h2>1. Before publication</h2>
+<p>The publication will not start until the following things are in order.</p>
+<ol>
+<li><code>main</code>-branch CI is green and <code>CI success</code> - Job has passed all the checks.</li>
+<li>The local test series has been run: <code>pytest</code>E2E and Newman.</li>
+<li><code>data/progress.json</code>file SHA-256 is unchanged and <code>data/progress.db</code> have no version control.</li>
+<li>Option A, B or C has been selected and the necessary accounts have been created.</li>
+<li>The database password and contact address are stored in the password management.</li>
+<li>The release version is marked with a git tag.</li>
+</ol>
+<p>Required accounts:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Accounts</th>
+<th style="text-align: left;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">GitHub, Vercel, Render, Supbase</td>
+<td style="text-align: left;">0 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">GitHub, AWS</td>
+<td style="text-align: left;">100 $credits, then normal price list</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">GitHub, Azure</td>
+<td style="text-align: left;">100 $credits, then normal price list</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Environmental variables</h2>
+<p>Backend reads the settings for environmental variables. Secrets are never written in a repository or a Docker photo.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Secret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;"><code>postgres</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>data</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATABASE_URL</code></td>
+<td style="text-align: left;">Yes, when recording is <code>postgres</code></td>
+<td style="text-align: left;"><code>postgresql://käyttäjä:salasana@hosti:5432/tietokanta?sslmode=require</code></td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;">Yeah, he's high.</td>
+<td style="text-align: left;"><code>https://oma-frontend.vercel.app</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PORT</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>8000</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<p>Frontend needs one variable:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;"><code>https://oma-backend.onrender.com</code></td>
+<td style="text-align: left;">Immerse code in build stage, not secret</td>
+</tr>
+</tbody>
+</table>
+<p>Important rules:</p>
+<ol>
+<li><code>LEARNING_PLATFORM_DATABASE_URL</code> contains a password, so it is given only as a secret environmental variable on the platform.</li>
+<li>In the cloud, add PostgreSQL to end <code>?sslmode=require</code>.</li>
+<li><code>NEXT_PUBLIC_API_BASE_URL</code> should be set before the front build, because Next.js will sink the value to the finished JavaScript.</li>
+<li><code>render.yaml</code> use <code>sync: false</code> -entry, so Render asks for secrets in the interface and does not save them in the repository.</li>
+<li>Local <code>.env</code> create <code>.env.example</code>on the basis of a file and no comments thereon.</li>
+</ol>
+<p>The health response indicates the method of storage in place, so you can check the settings without printing the passwords:</p>
+<div class="highlight"><pre><span></span><code>GET /api/health
+{"status": "ok", "storage": "postgres"}
+</code></pre></div>
+<hr />
+<h2>Option A: Vercel + Render + Supbase</h2>
+<p>This is the preferred option. All three services provide a free level, sufficient for one demo. The individual steps are: <a href="pilvijulkaisun-manuaali.html#2-vaihtoehto-a-supabase-render-vercel">Cloud Publication Manual</a>.</p>
+<h3>3.1 Support database</h3>
+<ol>
+<li>Create a new project in Supabase and select a free level.</li>
+<li>Copy database contact point <code>Project Settings → Database</code>.</li>
+<li>Select a connection suitable for long-term server connection, and add to end <code>?sslmode=require</code>.</li>
+<li>Save password to password management. Supbase only shows it in connection with project creation.</li>
+<li>Let the database rest a moment before the first contact.</li>
+</ol>
+<h3>3.2 Render-back</h3>
+<ol>
+<li>Select Render <code>New → Blueprint</code> and connect the application repository.</li>
+<li>Render reads <code>render.yaml</code>file and create Docker-based web service.</li>
+<li>Give <code>LEARNING_PLATFORM_DATABASE_URL</code>- for the variable Supabase.</li>
+<li>Give <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-temporary value for variable, for example <code>http://localhost:3000</code>. The value is updated to Vercel's address at point 3.4.</li>
+<li>Start release and wait for health check <code>GET /api/health</code> passing through.</li>
+<li>Copy backend's public address, for example <code>https://learning-platform-backend.onrender.com</code>.</li>
+</ol>
+<h3>3.3 Vercel- front</h3>
+<ol>
+<li>Select in Vercel <code>Add New → Project</code> And bring the same repository.</li>
+<li>Set root directory <code>frontend</code>. Next.js will be detected automatically.</li>
+<li>Set Environment Variable <code>NEXT_PUBLIC_API_BASE_URL</code> Render's backend address, no finish line.</li>
+<li>Publish and copy the production address, for example: <code>https://learning-platform.vercel.app</code>.</li>
+</ol>
+<h3>3.4 CORS and Final Review</h3>
+<ol>
+<li>Go back to Render and change <code>LEARNING_PLATFORM_CORS_ORIGINS</code> Vercel's production address.</li>
+<li>Restart backend to enter into force the new CORS Regulation.</li>
+<li>Run a smoke test against the backend address.</li>
+<li>Open the front in the browser and mark one lesson completed.</li>
+<li>Update the page and make sure the entry is maintained.</li>
+<li>Record the date, version, committee and smoke test result of the release.</li>
+</ol>
+<p>Smoke test:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_test</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-base-url</span> <span class="n">https</span><span class="p">://</span><span class="n">learning-platform-backend</span><span class="p">.</span><span class="n">onrender</span><span class="p">.</span><span class="n">com</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">60</span>
+</code></pre></div>
+<p>Expected result:</p>
+<div class="highlight"><pre><span></span><code>OK: GET /api/health - status=ok, storage=postgres
+OK: GET /api/courses - HTTP 200, kursseja 1
+OK: GET /api/progress/{course_id} - HTTP 200, kurssi fast-english-b1-c2
+Savutesti onnistui
+</code></pre></div>
+<hr />
+<h2>Option B: AWS</h2>
+<p>AWS is suitable for study, but is not permanently free. Budgetary alerts will be introduced before publication. The individual steps are: <a href="pilvijulkaisun-manuaali.html#3-vaihtoehto-b-aws">Cloud Publication Manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS Amplify Hosting</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Supports rendering the server side of Next.js</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS App Runner</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Drive the same Docker picture as Render</td>
+</tr>
+<tr>
+<td style="text-align: left;">Amazon RDS for PostgreSQL</td>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Minimum level of development, temporary free tier</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS Budgets</td>
+<td style="text-align: left;">The editor</td>
+<td style="text-align: left;">Alert for $1, $5, $10.</td>
+</tr>
+</tbody>
+</table>
+<p>Progress of the publication:</p>
+<ol>
+<li>Create a budget and alarms before the first resource.</li>
+<li>Create an RDS instance at the lowest level of development and copy the contact address.</li>
+<li>Create App Runner service from the repository. Give <code>LEARNING_PLATFORM_STORAGE=postgres</code>, database access and CORS address.</li>
+<li>Make sure App Runner uses the gate <code>8000</code> or environmental variable <code>PORT</code> value.</li>
+<li>Publish a front to Amplify and set <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Update the CORS front end address.</li>
+<li>Run the smoke test and record the result.</li>
+<li>Mark the date of unloading of the resources and check the billing.</li>
+</ol>
+<p>Avoid NAT Gateway, loaders and other background resources that charge even when the demo is not used. The RDS will be stopped when the demo is not needed.</p>
+<hr />
+<h2>Option C: Azure</h2>
+<p>Azure provides complete management of environments and secrets, but requires more configured resources than option A. The individual steps are: <a href="pilvijulkaisun-manuaali.html#4-vaihtoehto-c-azure">Cloud Publication Manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Azure Static Web Apps</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Check Next.js support limitations before release</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Container Apps</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Scales to zero, but can charge a minimum amount</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Flexible Server, minimum level of development</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Cost Management</td>
+<td style="text-align: left;">The editor</td>
+<td style="text-align: left;">Budget and alarm before release</td>
+</tr>
+</tbody>
+</table>
+<p>Progress of the publication:</p>
+<ol>
+<li>Create a budget and alarm before the first resource.</li>
+<li>Create PostgreSQL Flexible Server and copy the contact address.</li>
+<li>Build a back-end Docker image with CI or Container Apps and use the container.</li>
+<li>Enter the same environmental variables as under option A.</li>
+<li>Publish a front state web app and set <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Update the CORS front end address.</li>
+<li>Run the smoke test and record the result.</li>
+<li>Mark the date of discharge and check the cost view.</li>
+</ol>
+<hr />
+<h2>6. Post-release smoke test</h2>
+<p>The smoke test is always run after publication and before the roll-back decision. The script does not write data, so it is also suitable against production.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Likely reason</th>
+<th style="text-align: left;">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Health does not respond</td>
+<td style="text-align: left;">Free level cold start</td>
+<td style="text-align: left;">Drive again <code>--wait 60</code> -option</td>
+</tr>
+<tr>
+<td style="text-align: left;">Health returns 404</td>
+<td style="text-align: left;">Wrong address or path</td>
+<td style="text-align: left;">Check <code>--base-url</code> and <code>/api/health</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Course list is empty.</td>
+<td style="text-align: left;"><code>content-modules/</code> missing image</td>
+<td style="text-align: left;">Check Dockerfile <code>COPY</code>-rows and build log</td>
+</tr>
+<tr>
+<td style="text-align: left;">Progress returns 500</td>
+<td style="text-align: left;">Database connection or SSL missing</td>
+<td style="text-align: left;">Check the contact address, password and <code>sslmode=require</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Browser shows CORS error</td>
+<td style="text-align: left;">CORS address does not match the front</td>
+<td style="text-align: left;">Update <code>LEARNING_PLATFORM_CORS_ORIGINS</code> and restart backend</td>
+</tr>
+<tr>
+<td style="text-align: left;">Front calling the wrong address</td>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code> missing</td>
+<td style="text-align: left;">Set variable and make a new front build</td>
+</tr>
+</tbody>
+</table>
+<p>When the smoke test is green, the release is recorded in the version log.</p>
+<hr />
+<h2>7. Version</h2>
+<p>Versions are marked with git tags in format <code>vMAJOR.MINOR.PATCH</code>. Release candidate version finishes <code>-rc.N</code>. Tag always points to the commit for which the publication is made.</p>
+<p>Current situation:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Subject matter</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Committee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Application Repository</td>
+<td style="text-align: left;"><code>v1.0.0-rc.1</code></td>
+<td style="text-align: left;"><code>22d49a5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;"><code>0.2.0</code></td>
+<td style="text-align: left;"><code>backend/main.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>0.1.0</code></td>
+<td style="text-align: left;"><code>frontend/package.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Creating and pushing Tag:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">tag</span> <span class="n">-a</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span> <span class="n">-m</span> <span class="s2">"Release candidate 1"</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p>Final <code>v1.0.0</code> created only after the F9.6 cloud release and smoke test have been successful. The date of publication and the result of the smoke test are then added to the tag.</p>
+<p>Publication log:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Committee</th>
+<th style="text-align: left;">CI driving</th>
+<th style="text-align: left;">Smoke test</th>
+<th style="text-align: left;">Published by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+<p>The log shall be filled in for each publication. If the publication is cancelled, the log will also record the cause and time of the roll back.</p>
+<hr />
+<h2>8. Rollback</h2>
+<p>Rollback means going back to the previous working version. The publication must be reversed without a return of the database because the schema is retrospectively compatible: the F9 does not delete columns and does not change the meaning of existing columns.</p>
+<h3>8.1 Frontend</h3>
+<ol>
+<li>Open Vercel <code>Deployments</code>- The view.</li>
+<li>Select the previous successful production record.</li>
+<li>Select <code>Promote to Production</code> or equivalent return function.</li>
+<li>Run the smoke test again.</li>
+</ol>
+<h3>8.2 Backend</h3>
+<ol>
+<li>Open Render Service <code>Events</code>- or <code>Deploys</code>- The view.</li>
+<li>Select the previous successful deploy.</li>
+<li>Reset it, or deploy the previous com.</li>
+<li>Check the health response, run a smoke test.</li>
+</ol>
+<p>In AWS and Azure, a similar measure is taken in the version history of the service. If the previous version is not available, check the previous git tag and rebuild the image.</p>
+<h3>8.3 Database problem</h3>
+<ol>
+<li>If the bug is connected to the database, switch temporarily <code>LEARNING_PLATFORM_STORAGE=json</code>.</li>
+<li>Reset backend. The JSON freeway does not overturn the application even if the database is down.</li>
+<li>Repair database connection and restore <code>LEARNING_PLATFORM_STORAGE=postgres</code>.</li>
+<li>Run a smoke test.</li>
+</ol>
+<p>The JSON freeway is just a temporary solution. The free-level disk space is not permanent, so the back-up road will not be used longer than during the repair.</p>
+<h3>8.4 Cost control</h3>
+<ol>
+<li>In AWS and Azure, check that the failed publication did not allow for billed resources.</li>
+<li>Stop or remove excess installations and containers.</li>
+<li>Check the budget perspective the next day.</li>
+<li>Record observation and corrective action.</li>
+</ol>
+<h3>8.5 Recording of Rollback</h3>
+<ol>
+<li>Record the cause and time of detection.</li>
+<li>Write down what version was returned to.</li>
+<li>Record the smoke test after the roll-back.</li>
+<li>If necessary, add a new test case to prevent further failure.</li>
+</ol>
+<hr />
+<h2>9. Security and known limitations</h2>
+<ol>
+<li>The application has no identification, so anyone can change the shared progress. This is an approved demo restriction.</li>
+<li>Secrets are given only as environmental variables on the platform. No addition to the repository <code>.env</code>Oh, my God.</li>
+<li>PostgreSQL connection requires SSL.</li>
+<li>The health answer does not reveal passwords or a connection address.</li>
+<li>CORS only allows known front addresses.</li>
+<li>Only course and lesson identifiers are written in the database, not the text entered by the user.</li>
+<li>For free services backend extinguishes after inactivity, so the first request may take tens of seconds.</li>
+<li>The free project of Supabase can stop after a long period of inactivity, when the database connection will not return until after the alarm.</li>
+<li>Render's free service can be reset, so environmental variables will be checked after publication.</li>
+</ol>
+<hr />
+<h2>10. Checklist</h2>
+<p>Before publication:</p>
+<ol>
+<li>CI is green and <code>CI success</code> has passed.</li>
+<li>Local tests have passed.</li>
+<li>The publication option and accounts have been selected.</li>
+<li>Secrets are in cryptography.</li>
+<li>The version is tagged.</li>
+</ol>
+<p>After publication:</p>
+<ol>
+<li>The health answer is: <code>ok</code> and the recording method is correct.</li>
+<li>The smoke test is green.</li>
+<li>Frontend opens and one lesson can be marked as completed.</li>
+<li>The label remains after the page update.</li>
+<li>CORS doesn't make a browser error.</li>
+<li>The release is recorded in the version log.</li>
+<li>The editor is in use if option B or C</li>
+</ol>
+<hr />
+<h2>11. Links</h2>
+<ul>
+<li><a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">F9 implementation plan</a></li>
+<li><a href="testitapaukset.html">Test cases</a></li>
+<li><a href="index.html">Results of testing and publication</a></li>
+<li><a href="../03-arkkitehtuuri/teknologiavalinnat.html">Technology Options</a></li>
+</ul>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/testitapaukset.html">• Test cases</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Cloud release manual →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

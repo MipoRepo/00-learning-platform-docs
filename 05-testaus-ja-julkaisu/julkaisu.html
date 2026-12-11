@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julkaisuohje ja rollback (Release & Rollback Guide) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../en/05-testaus-ja-julkaisu/julkaisu.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testaus ja julkaisu</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Yleiskatsaus</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Testitapaukset</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html" class="active">Julkaisuohje ja rollback</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaali</a>
+  </aside>
+  <article class="card">
+<h1>Julkaisuohje ja rollback (<em>Release &amp; Rollback Guide</em>)</h1>
+<p>Tämä ohje kuvaa, miten oppimisalustan demo julkaistaan, miten julkaisu tarkistetaan ja miten muutos perutaan, jos jokin menee rikki. Ohje on kirjoitettu niin, että F9.6:n pilvijulkaisu voidaan tehdä käsin ilman erillistä sovelluskehitystä.</p>
+<p>Ensisijainen vaihtoehto on <strong>A: Vercel + Render + Supabase</strong>, joka pysyy 0 euron budjetissa. Vaihtoehdot <strong>B: AWS</strong> ja <strong>C: Azure</strong> käyttävät 100 dollarin määräaikaisia krediittejä ja vaativat erillisen kustannusvahdin.</p>
+<p>Sovelluksessa ei ole tunnistautumista. Julkinen demo on tarkoitettu esittelyyn, ei tuotantokäyttöön. Kuka tahansa voi muuttaa jaettua edistymistä, joten demoon ei saa laittaa henkilötietoja.</p>
+<p>Klikkauskohtaiset ohjeet ovat erillisessä <a href="pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaalissa</a>. Tämä sivu antaa kokonaiskuvan ja tarkistuslistat.</p>
+<hr />
+<h2>1. Ennen julkaisua</h2>
+<p>Julkaisu aloitetaan vasta, kun seuraavat asiat ovat kunnossa.</p>
+<ol>
+<li><code>main</code>-haaran CI on vihreä ja <code>CI success</code> -job on läpäissyt kaikki tarkistukset.</li>
+<li>Paikallinen testisarja on ajettu: <code>pytest</code>, E2E ja Newman.</li>
+<li><code>data/progress.json</code>-tiedoston SHA-256 on ennallaan eikä <code>data/progress.db</code> ole versionhallinnassa.</li>
+<li>Julkaisuvaihtoehto A, B tai C on valittu ja tarvittavat tilit on luotu.</li>
+<li>Tietokannan salasana ja yhteysosoite on tallennettu salasananhallintaan.</li>
+<li>Julkaistava versio on merkitty git-tagilla.</li>
+</ol>
+<p>Tarvittavat tilit:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vaihtoehto</th>
+<th style="text-align: left;">Tilit</th>
+<th style="text-align: left;">Kustannus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">GitHub, Vercel, Render, Supabase</td>
+<td style="text-align: left;">0 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">GitHub, AWS</td>
+<td style="text-align: left;">100 $ krediitit, sen jälkeen normaali hinnasto</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">GitHub, Azure</td>
+<td style="text-align: left;">100 $ krediitit, sen jälkeen normaali hinnasto</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Ympäristömuuttujat</h2>
+<p>Backend lukee asetukset ympäristömuuttujista. Salaisuuksia ei koskaan kirjoiteta repositorioon eikä Docker-kuvaan.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Muuttuja</th>
+<th style="text-align: left;">Pakollinen</th>
+<th style="text-align: left;">Esimerkki</th>
+<th style="text-align: left;">Salainen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code></td>
+<td style="text-align: left;">Kyllä</td>
+<td style="text-align: left;"><code>postgres</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;">Ei</td>
+<td style="text-align: left;"><code>data</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATABASE_URL</code></td>
+<td style="text-align: left;">Kyllä, kun tallennus on <code>postgres</code></td>
+<td style="text-align: left;"><code>postgresql://käyttäjä:salasana@hosti:5432/tietokanta?sslmode=require</code></td>
+<td style="text-align: left;">Kyllä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;">Kyllä pilvessä</td>
+<td style="text-align: left;"><code>https://oma-frontend.vercel.app</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PORT</code></td>
+<td style="text-align: left;">Ei</td>
+<td style="text-align: left;"><code>8000</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+</tbody>
+</table>
+<p>Frontend tarvitsee yhden muuttujan:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Muuttuja</th>
+<th style="text-align: left;">Pakollinen</th>
+<th style="text-align: left;">Esimerkki</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code></td>
+<td style="text-align: left;">Kyllä</td>
+<td style="text-align: left;"><code>https://oma-backend.onrender.com</code></td>
+<td style="text-align: left;">Upotetaan koodiin build-vaiheessa, ei salainen</td>
+</tr>
+</tbody>
+</table>
+<p>Tärkeät säännöt:</p>
+<ol>
+<li><code>LEARNING_PLATFORM_DATABASE_URL</code> sisältää salasanan, joten se annetaan vain julkaisualustan salaisena ympäristömuuttujana.</li>
+<li>Pilvessä PostgreSQL-yhteyden loppuun lisätään <code>?sslmode=require</code>.</li>
+<li><code>NEXT_PUBLIC_API_BASE_URL</code> pitää asettaa ennen frontendin buildia, koska Next.js upottaa arvon valmiiseen JavaScriptiin.</li>
+<li><code>render.yaml</code> käyttää <code>sync: false</code> -merkintää, joten Render kysyy salaisuudet käyttöliittymässä eikä tallenna niitä repositorioon.</li>
+<li>Paikallinen <code>.env</code> luodaan <code>.env.example</code>-tiedoston pohjalta eikä sitä commitoita.</li>
+</ol>
+<p>Health-vastaus kertoo käytössä olevan tallennustavan, joten asetusten toimivuuden voi tarkistaa ilman salasanojen tulostamista:</p>
+<div class="highlight"><pre><span></span><code>GET /api/health
+{"status": "ok", "storage": "postgres"}
+</code></pre></div>
+<hr />
+<h2>3. Vaihtoehto A: Vercel + Render + Supabase</h2>
+<p>Tämä on ensisijainen vaihtoehto. Kaikki kolme palvelua tarjoavat ilmaisen tason, joka riittää yhteen demoon. Klikkauskohtaiset vaiheet ovat <a href="pilvijulkaisun-manuaali.html#2-vaihtoehto-a-supabase-render-vercel">Pilvijulkaisun manuaalissa</a>.</p>
+<h3>3.1 Supabase-tietokanta</h3>
+<ol>
+<li>Luo Supabaseen uusi projekti ja valitse ilmainen taso.</li>
+<li>Kopioi tietokannan yhteysosoite kohdasta <code>Project Settings → Database</code>.</li>
+<li>Valitse yhteys, joka sopii pitkäkestoiseen palvelinyhteyteen, ja lisää loppuun <code>?sslmode=require</code>.</li>
+<li>Tallenna salasana salasananhallintaan. Supabase näyttää sen vain projektin luonnin yhteydessä.</li>
+<li>Anna tietokannan levätä hetki ennen ensimmäistä yhteyttä.</li>
+</ol>
+<h3>3.2 Render-backend</h3>
+<ol>
+<li>Valitse Renderissä <code>New → Blueprint</code> ja yhdistä sovellusrepositorio.</li>
+<li>Render lukee <code>render.yaml</code>-tiedoston ja luo Docker-pohjaisen web-palvelun.</li>
+<li>Anna <code>LEARNING_PLATFORM_DATABASE_URL</code>-muuttujalle Supabasen yhteysosoite.</li>
+<li>Anna <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-muuttujalle väliaikainen arvo, esimerkiksi <code>http://localhost:3000</code>. Arvo päivitetään Vercelin osoitteeseen kohdassa 3.4.</li>
+<li>Käynnistä julkaisu ja odota, että terveystarkistus <code>GET /api/health</code> menee läpi.</li>
+<li>Kopioi backendin julkinen osoite, esimerkiksi <code>https://learning-platform-backend.onrender.com</code>.</li>
+</ol>
+<h3>3.3 Vercel-frontend</h3>
+<ol>
+<li>Valitse Vercelissä <code>Add New → Project</code> ja tuo sama repositorio.</li>
+<li>Aseta juurihakemistoksi <code>frontend</code>. Next.js havaitaan automaattisesti.</li>
+<li>Aseta ympäristömuuttuja <code>NEXT_PUBLIC_API_BASE_URL</code> Renderin backendin osoitteeseen ilman lopun vinoviivaa.</li>
+<li>Julkaise ja kopioi tuotannon osoite, esimerkiksi <code>https://learning-platform.vercel.app</code>.</li>
+</ol>
+<h3>3.4 CORS ja lopputarkistus</h3>
+<ol>
+<li>Palaa Renderiin ja vaihda <code>LEARNING_PLATFORM_CORS_ORIGINS</code> Vercelin tuotanto-osoitteeseen.</li>
+<li>Käynnistä backend uudelleen, jotta uusi CORS-asetus tulee voimaan.</li>
+<li>Aja savutesti backendin osoitetta vasten.</li>
+<li>Avaa frontend selaimessa ja merkitse yksi oppitunti suoritetuksi.</li>
+<li>Päivitä sivu ja varmista, että merkintä säilyy.</li>
+<li>Kirjaa julkaisun päivämäärä, versio, commit ja savutestin tulos.</li>
+</ol>
+<p>Savutesti:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_test</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-base-url</span> <span class="n">https</span><span class="p">://</span><span class="n">learning-platform-backend</span><span class="p">.</span><span class="n">onrender</span><span class="p">.</span><span class="n">com</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">60</span>
+</code></pre></div>
+<p>Odotettu tulos:</p>
+<div class="highlight"><pre><span></span><code>OK: GET /api/health - status=ok, storage=postgres
+OK: GET /api/courses - HTTP 200, kursseja 1
+OK: GET /api/progress/{course_id} - HTTP 200, kurssi fast-english-b1-c2
+Savutesti onnistui
+</code></pre></div>
+<hr />
+<h2>4. Vaihtoehto B: AWS</h2>
+<p>AWS sopii opiskeluun, mutta ei ole pysyvästi ilmainen. Ennen julkaisua otetaan käyttöön budjettihälytykset. Klikkauskohtaiset vaiheet ovat <a href="pilvijulkaisun-manuaali.html#3-vaihtoehto-b-aws">Pilvijulkaisun manuaalissa</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Palvelu</th>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS Amplify Hosting</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Tukee Next.js:n palvelinpuolen renderöintiä</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS App Runner</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Ajaa saman Docker-kuvan kuin Render</td>
+</tr>
+<tr>
+<td style="text-align: left;">Amazon RDS for PostgreSQL</td>
+<td style="text-align: left;">Tietokanta</td>
+<td style="text-align: left;">Pienin kehitystaso, määräaikainen free tier</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS Budgets</td>
+<td style="text-align: left;">Kustannusvahti</td>
+<td style="text-align: left;">Hälytys 1, 5 ja 10 dollarin kohdalla</td>
+</tr>
+</tbody>
+</table>
+<p>Julkaisun kulku:</p>
+<ol>
+<li>Luo budjetti ja hälytykset ennen ensimmäistä resurssia.</li>
+<li>Luo RDS-instanssi pienimmällä kehitystasolla ja kopioi yhteysosoite.</li>
+<li>Luo App Runner -palvelu repositoriosta. Anna <code>LEARNING_PLATFORM_STORAGE=postgres</code>, tietokantayhteys ja CORS-osoite.</li>
+<li>Varmista, että App Runner käyttää porttia <code>8000</code> tai ympäristömuuttujan <code>PORT</code> arvoa.</li>
+<li>Julkaise frontend Amplifyyn ja aseta <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Päivitä CORS frontendin osoitteeseen.</li>
+<li>Aja savutesti ja kirjaa tulos.</li>
+<li>Merkitse resursseille purkamispäivä ja tarkista laskutus.</li>
+</ol>
+<p>Vältä NAT Gatewaytä, kuormantasaajia ja muita taustaresursseja, jotka laskuttavat myös silloin, kun demoa ei käytetä. RDS-instanssi pysäytetään, kun demoa ei tarvita.</p>
+<hr />
+<h2>5. Vaihtoehto C: Azure</h2>
+<p>Azure tarjoaa valmiin ympäristöjen ja salaisuuksien hallinnan, mutta vaatii enemmän konfiguroitavia resursseja kuin vaihtoehto A. Klikkauskohtaiset vaiheet ovat <a href="pilvijulkaisun-manuaali.html#4-vaihtoehto-c-azure">Pilvijulkaisun manuaalissa</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Palvelu</th>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Azure Static Web Apps</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Tarkista Next.js-tuen rajoitukset ennen julkaisua</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Container Apps</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Skaalautuu nollaan, mutta voi laskuttaa vähimmäismäärän</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">Tietokanta</td>
+<td style="text-align: left;">Flexible Server, pienin kehitystaso</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Cost Management</td>
+<td style="text-align: left;">Kustannusvahti</td>
+<td style="text-align: left;">Budjetti ja hälytys ennen julkaisua</td>
+</tr>
+</tbody>
+</table>
+<p>Julkaisun kulku:</p>
+<ol>
+<li>Luo budjetti ja hälytys ennen ensimmäistä resurssia.</li>
+<li>Luo PostgreSQL Flexible Server ja kopioi yhteysosoite.</li>
+<li>Rakenna backendin Docker-kuva CI:ssä tai Container Apps -buildilla ja ota kontti käyttöön.</li>
+<li>Anna samat ympäristömuuttujat kuin vaihtoehdossa A.</li>
+<li>Julkaise frontend Static Web Appsiin ja aseta <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Päivitä CORS frontendin osoitteeseen.</li>
+<li>Aja savutesti ja kirjaa tulos.</li>
+<li>Merkitse resurssien purkamispäivä ja tarkista kustannusnäkymä.</li>
+</ol>
+<hr />
+<h2>6. Julkaisun jälkeinen savutesti</h2>
+<p>Savutesti ajetaan aina julkaisun jälkeen ja aina ennen rollbackia koskevaa päätöstä. Skripti ei kirjoita dataa, joten se sopii myös tuotantoa vasten.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Todennäköinen syy</th>
+<th style="text-align: left;">Toimenpide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Health ei vastaa</td>
+<td style="text-align: left;">Ilmaisen tason kylmäkäynnistys</td>
+<td style="text-align: left;">Aja uudelleen <code>--wait 60</code> -valitsimella</td>
+</tr>
+<tr>
+<td style="text-align: left;">Health palauttaa 404</td>
+<td style="text-align: left;">Väärä osoite tai väärä polku</td>
+<td style="text-align: left;">Tarkista <code>--base-url</code> ja <code>/api/health</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssilista on tyhjä</td>
+<td style="text-align: left;"><code>content-modules/</code> puuttuu kuvasta</td>
+<td style="text-align: left;">Tarkista Dockerfilen <code>COPY</code>-rivit ja build-loki</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edistyminen palauttaa 500</td>
+<td style="text-align: left;">Tietokantayhteys tai SSL puuttuu</td>
+<td style="text-align: left;">Tarkista yhteysosoite, salasana ja <code>sslmode=require</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Selain näyttää CORS-virheen</td>
+<td style="text-align: left;">CORS-osoite ei vastaa frontendia</td>
+<td style="text-align: left;">Päivitä <code>LEARNING_PLATFORM_CORS_ORIGINS</code> ja käynnistä backend uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend kutsuu väärää osoitetta</td>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code> puuttuu buildista</td>
+<td style="text-align: left;">Aseta muuttuja ja tee uusi frontend-build</td>
+</tr>
+</tbody>
+</table>
+<p>Kun savutesti on vihreä, julkaisu kirjataan versiolokiin.</p>
+<hr />
+<h2>7. Versiointi</h2>
+<p>Versiot merkitään git-tageilla muodossa <code>vMAJOR.MINOR.PATCH</code>. Release candidate -versio saa loppuun <code>-rc.N</code>. Tag osoittaa aina commitiin, josta julkaisu on tehty.</p>
+<p>Nykyinen tilanne:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kohde</th>
+<th style="text-align: left;">Versio</th>
+<th style="text-align: left;">Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sovellusrepositorio</td>
+<td style="text-align: left;"><code>v1.0.0-rc.1</code></td>
+<td style="text-align: left;"><code>22d49a5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;"><code>0.2.0</code></td>
+<td style="text-align: left;"><code>backend/main.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>0.1.0</code></td>
+<td style="text-align: left;"><code>frontend/package.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tagin luonti ja työntäminen:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">tag</span> <span class="n">-a</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span> <span class="n">-m</span> <span class="s2">"Release candidate 1"</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p>Lopullinen <code>v1.0.0</code> luodaan vasta, kun F9.6:n pilvijulkaisu ja savutesti ovat onnistuneet. Silloin tagiin lisätään julkaisun päivämäärä ja savutestin tulos.</p>
+<p>Julkaisuloki:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Päivämäärä</th>
+<th style="text-align: left;">Versio</th>
+<th style="text-align: left;">Commit</th>
+<th style="text-align: left;">CI-ajo</th>
+<th style="text-align: left;">Savutesti</th>
+<th style="text-align: left;">Julkaisija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+<p>Loki täytetään jokaisesta julkaisusta. Jos julkaisu perutaan, lokiin kirjataan myös rollbackin syy ja aika.</p>
+<hr />
+<h2>8. Rollback</h2>
+<p>Rollback tarkoittaa paluuta edelliseen toimivaan versioon. Julkaisun pitää olla peruttavissa ilman tietokannan palautusta, koska skeema on taaksepäin yhteensopiva: F9 ei poista sarakkeita eikä muuta olemassa olevien sarakkeiden merkitystä.</p>
+<h3>8.1 Frontend</h3>
+<ol>
+<li>Avaa Vercelin <code>Deployments</code>-näkymä.</li>
+<li>Valitse edellinen onnistunut tuotantodeployment.</li>
+<li>Valitse <code>Promote to Production</code> tai vastaava palautustoiminto.</li>
+<li>Aja savutesti uudelleen.</li>
+</ol>
+<h3>8.2 Backend</h3>
+<ol>
+<li>Avaa Renderin palvelun <code>Events</code>- tai <code>Deploys</code>-näkymä.</li>
+<li>Valitse edellinen onnistunut deploy.</li>
+<li>Käynnistä se uudelleen tai deploysaa edellinen commit.</li>
+<li>Varmista health-vastaus ja aja savutesti.</li>
+</ol>
+<p>AWS:ssä ja Azuressa vastaava toimenpide tehdään palvelun versiohistoriasta. Jos edellistä versiota ei ole saatavilla, checkoutataan edellinen git-tag ja rakennetaan kuva uudelleen.</p>
+<h3>8.3 Tietokantaongelma</h3>
+<ol>
+<li>Jos vika on tietokantayhteydessä, vaihda väliaikaisesti <code>LEARNING_PLATFORM_STORAGE=json</code>.</li>
+<li>Käynnistä backend uudelleen. JSON-varatie ei kaada sovellusta, vaikka tietokanta olisi alhaalla.</li>
+<li>Korjaa tietokantayhteys ja palauta <code>LEARNING_PLATFORM_STORAGE=postgres</code>.</li>
+<li>Aja savutesti.</li>
+</ol>
+<p>JSON-varatie on vain väliaikainen ratkaisu. Ilmaisen tason levytila ei ole pysyvä, joten varatietä ei käytetä pidempään kuin korjauksen ajan.</p>
+<h3>8.4 Kustannusten tarkistus</h3>
+<ol>
+<li>AWS:ssä ja Azuressa tarkista, ettei epäonnistunut julkaisu jättänyt käyntiin laskutettavia resursseja.</li>
+<li>Pysäytä tai poista ylimääräiset instanssit ja kontit.</li>
+<li>Tarkista budjettinäkymä seuraavana päivänä.</li>
+<li>Kirjaa havainto ja korjaava toimenpide.</li>
+</ol>
+<h3>8.5 Rollbackin kirjaaminen</h3>
+<ol>
+<li>Kirjaa vian syy ja havaitsemisaika.</li>
+<li>Kirjaa, mihin versioon palattiin.</li>
+<li>Kirjaa savutestin tulos rollbackin jälkeen.</li>
+<li>Lisää tarvittaessa uusi testitapaus, joka estää saman vian jatkossa.</li>
+</ol>
+<hr />
+<h2>9. Tietoturva ja tunnetut rajoitukset</h2>
+<ol>
+<li>Sovelluksessa ei ole tunnistautumista, joten kuka tahansa voi muuttaa jaettua edistymistä. Tämä on hyväksytty demo-rajoitus.</li>
+<li>Salaisuudet annetaan vain julkaisualustan ympäristömuuttujina. Repositorioon ei lisätä <code>.env</code>-tiedostoa.</li>
+<li>PostgreSQL-yhteys vaatii SSL:n.</li>
+<li>Health-vastaus ei paljasta salasanoja eikä yhteysosoitetta.</li>
+<li>CORS sallii vain tunnetut frontend-osoitteet.</li>
+<li>Tietokantaan kirjoitetaan vain kurssi- ja oppituntitunnisteita, ei käyttäjän syöttämää tekstiä.</li>
+<li>Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja.</li>
+<li>Supabasen ilmainen projekti voi pysähtyä pitkän käyttämättömyyden jälkeen, jolloin tietokantayhteys palautuu vasta herätyksen jälkeen.</li>
+<li>Renderin ilmainen palvelu voi nollautua, joten ympäristömuuttujat tarkistetaan julkaisun jälkeen.</li>
+</ol>
+<hr />
+<h2>10. Tarkistuslista</h2>
+<p>Ennen julkaisua:</p>
+<ol>
+<li>CI on vihreä ja <code>CI success</code> on läpäissyt.</li>
+<li>Paikalliset testit ovat läpäisseet.</li>
+<li>Julkaisuvaihtoehto ja tilit on valittu.</li>
+<li>Salaisuudet ovat salasananhallinnassa.</li>
+<li>Versio on tagitettu.</li>
+</ol>
+<p>Julkaisun jälkeen:</p>
+<ol>
+<li>Health-vastaus on <code>ok</code> ja tallennustapa on oikein.</li>
+<li>Savutesti on vihreä.</li>
+<li>Frontend avautuu ja yksi oppitunti voidaan merkitä suoritetuksi.</li>
+<li>Merkintä säilyy sivun päivityksen jälkeen.</li>
+<li>CORS ei tuota selainvirhettä.</li>
+<li>Julkaisu on kirjattu versiolokiin.</li>
+<li>Kustannusvahti on käytössä, jos vaihtoehto on B tai C.</li>
+</ol>
+<hr />
+<h2>11. Linkit</h2>
+<ul>
+<li><a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">F9-toteutussuunnitelma</a></li>
+<li><a href="testitapaukset.html">Testitapaukset</a></li>
+<li><a href="index.html">Testauksen ja julkaisun tulokset</a></li>
+<li><a href="../03-arkkitehtuuri/teknologiavalinnat.html">Teknologiavalinnat</a></li>
+</ul>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/testitapaukset.html">← Testitapaukset</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaali →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

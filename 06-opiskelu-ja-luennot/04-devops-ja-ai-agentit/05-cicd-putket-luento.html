@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 4.5: GitHub Actions, GitLab CI/CD & automaattiset putket — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html" class="active">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 4.5: GitHub Actions, GitLab CI/CD &amp; automaattiset putket</h1>
+<ul>
+<li><strong>Moduuli:</strong> 4. DevOps, testiautomaatio ja AI</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> F7-vaiheessa aloitettu <code>.github/workflows/e2e.yml</code>-työnkulku, backendin <code>pytest</code>-testit, frontendin lint-, typecheck- ja build-tarkastukset sekä tuleva pilvijulkaisu.</li>
+<li><strong>Edellytys:</strong> Luennot 4.3 (Playwright) ja 4.4 (Robot Framework), <code>pytest</code>-perusteet luvusta 2.2 sekä Gitin peruskomennot luvusta 1.1.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Miksi testit pitää ajaa automaattisesti?</h2>
+<p>Edellisissä luvuissa olemme rakentaneet kolme testikerrosta: backendin <code>pytest</code>-testit, frontendin Playwright E2E -testit ja työkaluriippumattoman kuvan Robot Frameworkista. Kaikki toimivat, kun ne ajetaan käsin kehittäjän koneella.</p>
+<p>Käsin ajaminen on kuitenkin altis inhimillisille virheille. Kiireessä testit jäävät ajamatta, väärä komento unohtuu tai testi ajetaan väärässä ympäristössä. Pahimmassa tapauksessa rikkinäinen muutos päätyy <code>main</code>-haaraan ja siitä eteenpäin julkaisuun, koska kukaan ei huomannut ajaa tarkistuksia.</p>
+<p><strong>CI</strong> (<em>Continuous Integration</em>) tarkoittaa käytäntöä, jossa jokainen muutos yhdistetään päähaaraan automaattisten tarkistusten kautta. Kun kehittäjä avaa pull requestin tai puskaa commitin, palvelin ottaa muutoksen, asentaa riippuvuudet, ajaa testit ja kertoo tuloksen. Jos jokin hajoaa, se huomataan minuuteissa eikä viikkoja myöhemmin.</p>
+<p><strong>CD</strong> voi tarkoittaa kahta asiaa. <em>Continuous Delivery</em> tarkoittaa, että jokainen hyväksytty muutos on valmis julkaistavaksi yhdellä napinpainalluksella. <em>Continuous Deployment</em> vie muutoksen automaattisesti tuotantoon asti. Tässä projektissa tavoitteena on ensin Continuous Delivery: putki rakentaa ja testaa, mutta tuotantoon vieminen vaatii vielä erillisen päätöksen.</p>
+<p>Tässä luennossa opimme, miten putki rakennetaan GitHub Actionsilla ja miten sama ajatus toteutetaan GitLab CI/CD:llä. Molemmat ovat nykyaikaisia, ilmaisilla tasoillaan tähän projektiin riittäviä työkaluja.</p>
+<hr />
+<h2>2. CI/CD-putken rakenne</h2>
+<p>Putki koostuu vaiheista, jotka etenevät järjestyksessä. Jos jokin vaihe epäonnistuu, seuraavia ei ajeta. Tämä säästää aikaa ja antaa nopean palautteen.</p>
+<div class="highlight"><pre><span></span><code>graph LR
+    A["git push / pull request"] --&gt; B["Riippuvuuksien asennus"]
+    B --&gt; C["Lint &amp; typecheck"]
+    C --&gt; D["Yksikkö- ja API-testit"]
+    D --&gt; E["E2E-testit"]
+    E --&gt; F["Build"]
+    F --&gt; G["Artefaktit &amp; raportit"]
+    G --&gt; H["Julkaisu (valinnainen)"]
+</code></pre></div>
+<p>Kaaviossa on tärkeä periaate: <strong>nopeat tarkistukset ensin</strong>. Lint ja typecheck vievät sekunteja, <code>pytest</code> alle sekunnin ja Playwright noin kymmenen sekuntia. Build ja E2E-testit ovat hitaimpia. Kun hitain vaihe on viimeisenä, kehittäjä saa hyödyllisen virheilmoituksen nopeasti eikä odota turhaan.</p>
+<p>Putkessa on kolme keskeistä käsitettä:</p>
+<p><strong>Trigger</strong> eli laukaisin kertoo, milloin putki ajetaan. Yleisimpiä ovat push, pull request, aikataulu ja manuaalinen käynnistys.</p>
+<p><strong>Job</strong> on itsenäinen työyksikkö, joka ajetaan yhdellä ajurilla (<em>runner</em>). Jobit voivat riippua toisistaan (<code>needs</code>), jolloin ne ajetaan järjestyksessä tai rinnakkain.</p>
+<p><strong>Step</strong> on yksittäinen komento jobin sisällä. Askelmat ajetaan samassa ympäristössä peräkkäin, ja ne jakavat työhakemiston.</p>
+<hr />
+<h2>3. GitHub Actions: käsitteet ja rakenne</h2>
+<p>GitHub Actions on GitHubin sisäänrakennettu CI/CD-palvelu. Työnkulut ovat YAML-tiedostoja repositorion <code>.github/workflows/</code>-kansiossa. Jokainen tiedosto on yksi työnkulku.</p>
+<p>Tärkeimmät käsitteet:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">Yksi YAML-tiedosto, esimerkiksi <code>e2e.yml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Event</td>
+<td style="text-align: left;">Laukaisin, esimerkiksi <code>push</code> tai <code>pull_request</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Job</td>
+<td style="text-align: left;">Itsenäinen tehtävä, joka ajetaan runnerilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Step</td>
+<td style="text-align: left;">Yksittäinen komento tai valmis action</td>
+</tr>
+<tr>
+<td style="text-align: left;">Action</td>
+<td style="text-align: left;">Uudelleenkäytettävä toiminto, esimerkiksi <code>actions/checkout</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Runner</td>
+<td style="text-align: left;">Virtuaalikone, joka suorittaa jobin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Artifact</td>
+<td style="text-align: left;">Tiedosto, joka tallennetaan ajon jälkeen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secret</td>
+<td style="text-align: left;">Salainen arvo, jota ei näytetä lokeissa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matrix</td>
+<td style="text-align: left;">Sama job usealla eri parametriyhdistelmällä</td>
+</tr>
+</tbody>
+</table>
+<p>Työnkulun perusrunko näyttää tältä:</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - run: echo "Tämä on ensimmäinen askel"
+</code></pre>
+<p><code>on</code>-lohko kertoo laukaisimet. <code>permissions</code> rajaa automaattisen tokenin oikeudet. <code>runs-on</code> valitsee käyttöjärjestelmän. <code>steps</code>-lista ajetaan ylhäältä alas.</p>
+<hr />
+<h2>4. Ensimmäinen työnkulku tälle projektille</h2>
+<p>Rakennetaan putki, joka tarkistaa sekä backendin että frontendin. Tavoitteena on, että yksi pull request ei voi mennä läpi, jos testit, lint tai build epäonnistuvat.</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    backend:
+        name: Backend tests
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - run: python -m pytest backend/tests -q
+
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - run: npm ci
+              working-directory: frontend
+            - run: npm run lint
+              working-directory: frontend
+            - run: npm run typecheck
+              working-directory: frontend
+            - run: npm run build
+              working-directory: frontend
+              env:
+                  NEXT_PUBLIC_API_BASE_URL: http://localhost:8100
+</code></pre>
+<p>Jobit <code>backend</code> ja <code>frontend</code> ajetaan rinnakkain, koska kummallakaan ei ole <code>needs</code>-riippuvuutta. Tämä lyhentää kokonaisaikaa.</p>
+<p><code>concurrency</code>-asetus peruu vanhan ajon, jos samaan haaraan tulee uusi commit. Näin vältytään siltä, että vanhentunut ajo kuluttaa runner-aikaa ja tuottaa harhaanjohtavan tuloksen.</p>
+<p><code>cache</code>-asetus tallentaa pip- ja npm-välimuistin. Ilman sitä riippuvuudet asennetaan joka ajossa uudelleen. Välimuisti ei ole pakollinen, mutta se nopeuttaa putkea merkittävästi.</p>
+<p>Huomaa, että build tarvitsee <code>NEXT_PUBLIC_API_BASE_URL</code>-ympäristömuuttujan, koska Next.js upottaa sen koodiin build-vaiheessa. Tässä se osoittaa paikalliseen backend-porttiin, koska build ei tee oikeita verkkopyyntöjä.</p>
+<hr />
+<h2>5. Riippuvuudet, välimuisti ja artefaktit</h2>
+<h3>Riippuvuuksien asennus</h3>
+<p>Pythonissa käytetään <code>pip install -r requirements.txt</code>. Nodessa käytetään <code>npm ci</code>-komentoa, ei <code>npm install</code>-komentoa. Ero on tärkeä: <code>npm ci</code> asentaa täsmälleen <code>package-lock.json</code>-tiedoston mukaiset versiot ja epäonnistuu, jos lock-tiedosto ja <code>package.json</code> ovat ristiriidassa. Se on CI-ympäristössä toivottu ominaisuus, koska se tekee asennuksesta toistettavan.</p>
+<h3>Välimuisti</h3>
+<p>GitHub Actionsissa välimuisti määritellään <code>setup-*</code>-actionin <code>cache</code>-asetuksella. Avaimena toimii yleensä lock-tiedoston tiiviste. Kun riippuvuudet eivät muutu, välimuisti osuu ja asennus on nopea.</p>
+<p>GitLabissa vastaava tehdään <code>cache:</code>-lohkolla:</p>
+<pre><code>cache:
+    key:
+        files:
+            - frontend/package-lock.json
+    paths:
+        - frontend/node_modules/
+</code></pre>
+<h3>Artefaktit</h3>
+<p>Artefaktit ovat tiedostoja, jotka säilytetään ajon jälkeen. Niitä ovat esimerkiksi testiraportit, kuvakaappaukset ja build-tuotteet. Ilman artefakteja epäonnistuneen ajon tiedot katoavat, kun runner sammuu.</p>
+<pre><code>- uses: actions/upload-artifact@v4
+  if: always()
+  with:
+      name: playwright-report
+      path: frontend/playwright-report/
+      retention-days: 7
+</code></pre>
+<p><code>if: always()</code> on tässä ratkaiseva. Ilman sitä artefakti ladataan vain onnistuneesta ajosta — juuri silloin kun sitä vähiten tarvitaan.</p>
+<hr />
+<h2>6. Salaisuudet, ympäristömuuttujat ja oikeudet</h2>
+<p>CI-putkessa käsitellään usein salaisuuksia: API-avaimia, tietokannan salasanoja ja julkaisutunnuksia. Niitä ei koskaan kirjoiteta repositorioon eikä työnkulun YAML-tiedostoon.</p>
+<p>GitHubissa salaisuudet tallennetaan repositorion asetuksiin kohtaan <strong>Settings → Secrets and variables → Actions</strong>. Työnkulussa niihin viitataan <code>secrets</code>-kontekstilla:</p>
+<pre><code>env:
+    DATABASE_URL: ${{ secrets.DATABASE_URL }}
+</code></pre>
+<p>GitLabissa vastaava on <strong>Settings → CI/CD → Variables</strong>. Muuttuja merkitään <em>Protected</em>-valinnalla, jos se saa näkyä vain suojatuissa haaroissa, ja <em>Masked</em>-valinnalla, jos arvo pitää piilottaa lokeista.</p>
+<p>Salaisuuksien lisäksi on hyvä noudattaa <strong>vähimmän oikeuden periaatetta</strong> (<em>Least Privilege</em>). GitHub Actionsin tokenilla on oletuksena laajat oikeudet. Siksi työnkulun alkuun kannattaa kirjoittaa:</p>
+<pre><code>permissions:
+    contents: read
+</code></pre>
+<p>Jos työnkulku tarvitsee enemmän oikeuksia, ne annetaan vain sille jobille, joka niitä tarvitsee. Esimerkiksi pull requestin kommentointi vaatii <code>pull-requests: write</code> -oikeuden, mutta testijob ei tarvitse sitä mihinkään.</p>
+<p>Kolmas turvallisuusasia on <strong>actionien versiointi</strong>. <code>actions/checkout@v4</code> on turvallisempi kuin <code>actions/checkout@main</code>, koska <code>v4</code>-tunniste ei muutu ilman uutta julkaisua. Kaikkein tiukin vaihtoehto on kiinnittää actionin commit-tiivisteeseen, mutta se vaatii aktiivista ylläpitoa.</p>
+<hr />
+<h2>7. Matrix, riippuvuudet ja rinnakkaisuus</h2>
+<p>Jos sovellusta pitää testata usealla Node- tai Python-versiolla, käytetään <strong>matrix</strong>-strategiaa. Se luo jokaisesta yhdistelmästä oman jobin.</p>
+<pre><code>jobs:
+    backend:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                python-version: ["3.11", "3.12"]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: ${{ matrix.python-version }}
+            - run: pip install -r backend/requirements.txt
+            - run: python -m pytest backend/tests -q
+</code></pre>
+<p><code>fail-fast: false</code> tarkoittaa, että yhden version epäonnistuminen ei peru muita. Se on hyödyllistä, koska haluamme tietää, toimiiko sovellus kaikilla versioilla.</p>
+<p>Matrix kasvattaa runner-aikojen määrää. Ilmaisella tasolla kannattaa testata vain ne versiot, joita oikeasti tuetaan. Tässä projektissa Python 3.11 ja Node 22 riittävät.</p>
+<p>Jobien väliset riippuvuudet määritellään <code>needs</code>-avainsanalla:</p>
+<pre><code>deploy:
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+        - run: echo "Julkaistaan vasta kun testit ovat läpi"
+</code></pre>
+<p>Näin julkaisu ei voi alkaa ennen kuin testit ovat onnistuneet.</p>
+<hr />
+<h2>8. GitLab CI/CD: sama ajatus eri syntaksilla</h2>
+<p>GitLab CI/CD käyttää <code>.gitlab-ci.yml</code>-tiedostoa repositorion juuressa. Käsitteet ovat samat, mutta nimet eroavat hieman.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">GitHub Actions</th>
+<th style="text-align: left;">GitLab CI/CD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">Pipeline</td>
+</tr>
+<tr>
+<td style="text-align: left;">Job</td>
+<td style="text-align: left;">Job</td>
+</tr>
+<tr>
+<td style="text-align: left;">Step</td>
+<td style="text-align: left;">Script-rivi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Runner</td>
+<td style="text-align: left;">Runner</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secret</td>
+<td style="text-align: left;">CI/CD Variable</td>
+</tr>
+<tr>
+<td style="text-align: left;">Artifact</td>
+<td style="text-align: left;">Artifact</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matrix</td>
+<td style="text-align: left;">Parallel matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Environment</td>
+<td style="text-align: left;">Environment</td>
+</tr>
+</tbody>
+</table>
+<p>Alla on vastaava putki GitLab-muodossa:</p>
+<pre><code>stages:
+    - test
+    - build
+
+variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+default:
+    image: python:3.11
+
+backend:
+    stage: test
+    cache:
+        key:
+            files:
+                - backend/requirements.txt
+        paths:
+            - .cache/pip
+    script:
+        - pip install -r backend/requirements.txt
+        - python -m pytest backend/tests -q
+    artifacts:
+        when: always
+        reports:
+            junit: backend/test-results.xml
+
+frontend:
+    stage: test
+    image: node:22
+    cache:
+        key:
+            files:
+                - frontend/package-lock.json
+        paths:
+            - frontend/node_modules/
+    script:
+        - cd frontend
+        - npm ci
+        - npm run lint
+        - npm run typecheck
+        - npm run build
+    artifacts:
+        when: always
+        paths:
+            - frontend/playwright-report/
+
+deploy:
+    stage: build
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'
+    script:
+        - echo "Julkaisu tehdään myöhemmin"
+</code></pre>
+<p>GitLabissa <code>stages</code> määrittelee järjestyksen. Saman stageen kuuluvat jobit ajetaan rinnakkain. <code>rules</code> korvaa vanhan <code>only</code>/<code>except</code>-syntaksin ja mahdollistaa ehtojen kirjoittamisen selkeästi.</p>
+<p><code>artifacts.reports.junit</code> on hyödyllinen, koska GitLab osaa näyttää JUnit-muotoiset testitulokset suoraan merge requestin yhteenvedossa. Sama idea toimii GitHubissa, jos testitulokset julkaistaan erillisellä actionilla.</p>
+<hr />
+<h2>9. Pull request -putki ja branch protection</h2>
+<p>CI:n arvo syntyy vasta, kun se estää rikkinäisen muutoksen yhdistämisen. Pelkkä testien ajaminen ei riitä, jos kukaan ei katso tulosta.</p>
+<p>GitHubissa tämä tehdään <strong>branch protection</strong> -säännöillä. <code>main</code>-haaralle voidaan asettaa vaatimukset:</p>
+<ol>
+<li>Pull request vaaditaan ennen yhdistämistä.</li>
+<li>Vähintään yksi hyväksyntä vaaditaan.</li>
+<li>CI-putken pitää mennä läpi ennen yhdistämistä.</li>
+<li>Vanhentuneet hyväksynnät perutaan, kun uusi commit tulee.</li>
+<li>Suora push <code>main</code>-haaraan estetään.</li>
+</ol>
+<p>GitLabissa vastaava ominaisuus on <strong>merge request approvals</strong> ja <strong>protected branches</strong>. Molemmissa ideana on, että päähaara on aina testattu ja hyväksytty.</p>
+<p>Pull request -putkessa on yksi turvallisuusriski: forkista tuleva pull request voi muokata työnkulun tiedostoa ja yrittää varastaa salaisuuksia. GitHub ei oletuksena anna fork-pull requestille salaisuuksia, ja <code>pull_request_target</code>-tapahtumaa pitää käyttää erittäin varoen. Tässä projektissa riittää tavallinen <code>pull_request</code>-tapahtuma ja <code>contents: read</code> -oikeus.</p>
+<hr />
+<h2>10. Julkaisuputki ja ympäristöt</h2>
+<p>Kun testit menevät läpi, seuraava askel on julkaisu. Julkaisu voi tapahtua kolmelle tasolle:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ympäristö</th>
+<th style="text-align: left;">Tarkoitus</th>
+<th style="text-align: left;">Tyypillinen laukaisin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Preview</td>
+<td style="text-align: left;">Jokaisen pull requestin esikatselu</td>
+<td style="text-align: left;">Pull request</td>
+</tr>
+<tr>
+<td style="text-align: left;">Staging</td>
+<td style="text-align: left;">Testaus ennen tuotantoa</td>
+<td style="text-align: left;"><code>main</code>-haaran push</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Oikeat käyttäjät</td>
+<td style="text-align: left;">Manuaalinen hyväksyntä</td>
+</tr>
+</tbody>
+</table>
+<p>GitHub Actionsissa ympäristöt määritellään <code>environment</code>-avainsanalla. Ympäristöön voi liittää hyväksyntävaatimuksen, jolloin julkaisu odottaa ihmisen kuittausta.</p>
+<pre><code>deploy:
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+        name: production
+        url: https://example.com
+    steps:
+        - run: echo "Julkaise tähän"
+</code></pre>
+<p>Tässä projektissa varsinainen pilvijulkaisu on vielä tekemättä. Suunnitelma on viedä frontend Verceliin ja backend Renderiin tai vastaavaan ilmaiseen palveluun. F9.4 valmisteli tätä paketoimalla backendin Docker-kuvaksi ja lisäämällä savutestin, jonka CI ajaa käynnistettyä konttia vasten. Silloin putki voi julkaista preview-version jokaisesta pull requestista ja tuotantoversion vasta hyväksynnän jälkeen.</p>
+<p>Julkaisuun liittyy aina <strong>rollback</strong>-suunnitelma. Jos uusi versio rikkoo sovelluksen, pitää pystyä palaamaan edelliseen. Yksinkertaisin tapa on säilyttää edellinen onnistunut build artefaktina ja dokumentoida, miten se otetaan uudelleen käyttöön.</p>
+<hr />
+<h2>11. Kustannukset ja ilmaiset tasot</h2>
+<p>Projektin tavoite on 0 euron infrastruktuuri. CI/CD onnistuu ilmaisilla tasoilla, mutta rajoitukset pitää tuntea.</p>
+<p>GitHub Actionsin ilmainen taso tarjoaa julkisille repositorioille rajattoman määrän minuutteja ja yksityisille repositorioille kiinteän kuukausikiintiön. Tässä projektissa työnkulut ovat kevyitä: <code>pytest</code> vie alle sekunnin, Playwright noin kymmenen sekuntia ja build alle minuutin. Kuukausikiintiö riittää hyvin kehitykseen.</p>
+<p>GitLabin ilmainen taso sisältää rajatun määrän laskenta-aikaa kuukaudessa. Myös siellä kevyet testiajot mahtuvat hyvin ilmaiseen tasoon.</p>
+<p>Kustannusten hallinnan periaatteet:</p>
+<ol>
+<li>Älä aja raskaita testejä jokaisesta commitista, jos kevyempi tarkistus riittää.</li>
+<li>Käytä <code>concurrency</code>-asetusta peruuttamaan vanhentuneet ajot.</li>
+<li>Käytä välimuistia riippuvuuksille.</li>
+<li>Rajoita matrix vain tuettuihin versioihin.</li>
+<li>Aseta artefakteille säilytysaika, esimerkiksi 7 päivää.</li>
+</ol>
+<p>Nämä eivät ole pelkästään kustannuskysymyksiä. Nopea putki antaa nopeampaa palautetta, ja nopea palaute parantaa kehityksen laatua.</p>
+<hr />
+<h2>12. Putken debuggaaminen</h2>
+<p>CI-putken epäonnistuminen voi johtua kolmesta asiasta: koodi on rikki, ympäristö eroaa paikallisesta tai putken konfiguraatio on väärin.</p>
+<p><strong>Koodi on rikki.</strong> Tämä on helpoin tapaus. Aja sama komento paikallisesti ja korjaa virhe. Jos paikallisesti menee läpi mutta CI:ssä ei, siirry seuraavaan kohtaan.</p>
+<p><strong>Ympäristö eroaa.</strong> Yleisiä syitä ovat eri Python- tai Node-versio, puuttuva ympäristömuuttuja, eri käyttöjärjestelmä ja erilainen tiedostopolkujen kirjoitusasu. Windowsilla polut voivat toimia, mutta Linuxissa kirjainkoko on merkitsevä. Siksi CI:ssä kannattaa käyttää samoja versioita kuin tuotannossa.</p>
+<p><strong>Konfiguraatio on väärin.</strong> YAML on tarkka syntaksista: sisennykset, kaksoispisteet ja lainausmerkit. Hyvä tapa debugata on ajaa työnkulku manuaalisesti <code>workflow_dispatch</code>-laukaisimella ja lisätä väliaikaisia <code>echo</code>-askelia, jotka tulostavat ympäristön tiedot.</p>
+<p>GitHub Actionsissa lokit näkyvät jokaisen jobin ja stepin alta. Epäonnistunut step näytetään punaisella, ja siitä voi avata tarkemman lokin. GitLabissa vastaava näkymä on jobin <strong>Trace</strong>-välilehti.</p>
+<p>Hyödyllisiä komentoja paikalliseen testaukseen:</p>
+<pre><code>act -j backend
+gitlab-runner exec shell backend
+</code></pre>
+<p><code>act</code> on työkalu, joka ajaa GitHub Actions -työnkulkuja paikallisesti Dockerissa. Se ei ole täydellinen, mutta auttaa nopeassa kokeilussa. GitLabissa vastaava paikallinen ajo on rajoitetumpi: vanhemmissa Runner-versioissa oli <code>exec</code>-komento, mutta uusimmissa se on poistettu. GitLabin CI Lint-työkalu auttaa vähintään syntaksin tarkistamisessa.</p>
+<hr />
+<h2>13. Parhaat käytännöt</h2>
+<p>Hyvä CI/CD-putki on nopea, luotettava ja ymmärrettävä. Seuraavat periaatteet auttavat.</p>
+<ol>
+<li>Pidä putki nopeana. Alle kymmenen minuutin putki on hyvä; yli puolen tunnin putki jää helposti huomiotta.</li>
+<li>Aja nopeat tarkistukset ensin ja hitaimmat viimeisenä.</li>
+<li>Käytä välimuistia, mutta älä luota siihen sokeasti. Välimuistin pitää pystyä mitätöitymään, kun riippuvuudet muuttuvat.</li>
+<li>Tallenna raportit ja artefaktit myös epäonnistuneista ajoista.</li>
+<li>Älä koskaan tulosta salaisuuksia lokiin.</li>
+<li>Rajoita tokenin oikeudet minimiin.</li>
+<li>Käytä <code>concurrency</code>-asetusta, jotta vanhat ajot peruuntuvat.</li>
+<li>Testaa putki itse. Riko tarkoituksella testi ja varmista, että putki epäonnistuu.</li>
+<li>Pidä työnkulut pieninä. Yksi valtava tiedosto on vaikea ylläpitää; useampi pieni työnkulku on selkeämpi.</li>
+<li>Dokumentoi, mitä putki tekee ja miten sen saa ajettua uudelleen.</li>
+</ol>
+<p>Viimeinen kohta on tärkeä siksi, että CI on osa projektin infrastruktuuria. Jos vain yksi henkilö ymmärtää putken, se on riski. Hyvä putki on sellainen, jonka uusi kehittäjä voi lukea ja ymmärtää.</p>
+<hr />
+<h2>14. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>CI tarkoittaa automaattista tarkistusta jokaiselle muutokselle; CD tarkoittaa valmiutta julkaista tai automaattista julkaisua.</li>
+<li>Putki koostuu laukaisimesta, jobeista ja askeleista.</li>
+<li>GitHub Actionsissa työnkulku on YAML-tiedosto <code>.github/workflows/</code>-kansiossa.</li>
+<li>GitLab CI/CD käyttää <code>.gitlab-ci.yml</code>-tiedostoa ja stage-jakoa.</li>
+<li>Välimuisti nopeuttaa asennuksia, artefaktit säilyttävät raportit.</li>
+<li>Salaisuudet pidetään poissa repositoriosta ja tokenin oikeudet rajataan.</li>
+<li>Branch protection ja pakolliset tarkistukset estävät rikkinäisen koodin yhdistämisen.</li>
+<li>Julkaisu voidaan jakaa preview-, staging- ja production-ympäristöihin.</li>
+<li>Ilmaiset tasot riittävät tähän projektiin, kun putki pidetään kevyenä.</li>
+<li>Putkea pitää debugata kuin mitä tahansa koodia: lue lokit, toista paikallisesti ja korjaa syy, ei oire.</li>
+</ol>
+<hr />
+<h2>15. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Mitä eroa on CI:llä ja CD:llä?</h3>
+<p><strong>Mallivastaus:</strong> CI (<em>Continuous Integration</em>) tarkoittaa, että jokainen muutos yhdistetään päähaaraan automaattisten tarkistusten kautta. CD tarkoittaa joko <em>Continuous Delivery</em> -mallia, jossa muutos on aina valmis julkaistavaksi, tai <em>Continuous Deployment</em> -mallia, jossa muutos viedään automaattisesti tuotantoon. Tässä projektissa tavoitellaan ensin Continuous Delivery -mallia, koska tuotantojulkaisu vaatii vielä erillisen päätöksen.</p>
+<h3>Kysymys 2: Mitä eroa on jobilla ja stepillä?</h3>
+<p><strong>Mallivastaus:</strong> Job on itsenäinen työyksikkö, joka ajetaan omalla runnerillaan. Step on yksittäinen komento jobin sisällä. Samaan jobiin kuuluvat stepit ajetaan samassa ympäristössä peräkkäin ja ne jakavat työhakemiston. Eri jobit voivat ajautua rinnakkain ja ne voivat riippua toisistaan <code>needs</code>-avainsanalla.</p>
+<h3>Kysymys 3: Miksi <code>npm ci</code> on parempi kuin <code>npm install</code> CI-ympäristössä?</h3>
+<p><strong>Mallivastaus:</strong> Koska <code>npm ci</code> asentaa täsmälleen <code>package-lock.json</code>-tiedoston mukaiset versiot eikä muuta lock-tiedostoa. Se epäonnistuu, jos lock-tiedosto ja <code>package.json</code> ovat ristiriidassa. Tämä tekee asennuksesta toistettavan: sama commit tuottaa samat riippuvuudet jokaisessa ajossa. <code>npm install</code> voi päivittää riippuvuuksia ja aiheuttaa eroja ympäristöjen välillä.</p>
+<h3>Kysymys 4: Miksi artefaktit pitää tallentaa myös epäonnistuneesta ajosta?</h3>
+<p><strong>Mallivastaus:</strong> Koska epäonnistuneen ajon raportit ja kuvakaappaukset ovat juuri niitä tietoja, joita tarvitaan vian selvittämiseen. Jos artefaktit tallennetaan vain onnistuneesta ajosta, epäonnistumisen jälkeen ei ole mitään, mitä tutkia. Siksi käytetään <code>if: always()</code> -ehtoa.</p>
+<h3>Kysymys 5: Mitä <code>concurrency</code>-asetus tekee?</h3>
+<p><strong>Mallivastaus:</strong> Se rajaa samanaikaisia ajoja samaan ryhmään. Kun samaan haaraan tulee uusi commit, vanha ajo voidaan peruuttaa, koska se tuottaisi vanhentuneen tuloksen. Tämä säästää runner-aikaa ja antaa kehittäjälle nopeammin tuoreen tuloksen.</p>
+<h3>Kysymys 6: Miksi salaisuuksia ei saa kirjoittaa YAML-tiedostoon?</h3>
+<p><strong>Mallivastaus:</strong> Koska repositorioon kirjoitettu salaisuus on kaikkien repositorion lukijoiden nähtävissä ja jää historiaan, vaikka se myöhemmin poistettaisiin. Salaisuudet tallennetaan erilliseen salaisuuksien hallintaan, josta ne injektoidaan ympäristömuuttujina ajon aikana. Lisäksi lokit pitää suunnitella niin, etteivät ne tulosta salaisuuksia vahingossa.</p>
+<h3>Kysymys 7: Mitä hyötyä branch protection -säännöistä on?</h3>
+<p><strong>Mallivastaus:</strong> Ne estävät rikkinäisen tai hyväksymättömän koodin päätymisen päähaaraan. Kun <code>main</code>-haaralle vaaditaan pull request, hyväksyntä ja läpimennyt CI-putki, päähaara pysyy aina testattuna. Tämä tekee julkaisuista turvallisempia ja helpottaa virheiden jäljittämistä, koska jokainen muutos on käynyt läpi saman prosessin.</p>
+<h3>Kysymys 8: Miksi nopeat tarkistukset kannattaa ajaa ennen hitaita?</h3>
+<p><strong>Mallivastaus:</strong> Koska kehittäjä saa hyödyllisen virheilmoituksen nopeasti. Lint- ja typecheck-virheet havaitaan sekunneissa, kun taas E2E-testit ja build vievät minuutteja. Kun nopeat tarkistukset ovat ensin, turhaa odotusta ei synny. Samalla säästetään runner-aikaa, koska hitaita vaiheita ei ajeta ollenkaan, jos nopea vaihe epäonnistuu.</p>
+<h3>Kysymys 9: Mitä eroa on GitHub Actionsin ja GitLab CI/CD:n peruskäsitteillä?</h3>
+<p><strong>Mallivastaus:</strong> Ajatus on sama, mutta nimet eroavat. GitHubissa on workflow, job, step ja runner; GitLabissa on pipeline, job, script ja runner. GitHubissa laukaisimet määritellään <code>on</code>-lohkossa, GitLabissa <code>rules</code>-ehdoilla. Molemmissa on välimuisti, artefaktit, salaisuudet ja ympäristöt. Kun yhden oppii, toisen oppii nopeasti.</p>
+<h3>Kysymys 10: Miten putki kannattaa jakaa preview-, staging- ja production-ympäristöihin?</h3>
+<p><strong>Mallivastaus:</strong> Preview-ympäristö syntyy jokaisesta pull requestista ja mahdollistaa muutoksen katselun ennen yhdistämistä. Staging on <code>main</code>-haaran testiympäristö, jossa voidaan ajaa laajemmat testit. Production on oikea tuotantoympäristö, johon julkaisu tapahtuu vasta hyväksynnän jälkeen. Tämä porrastus vähentää riskiä ja antaa mahdollisuuden havaita ongelmat ennen käyttäjiä.</p>
+<h3>Kysymys 11: Mitä riskejä suuriin matrix-strategioihin liittyy?</h3>
+<p><strong>Mallivastaus:</strong> Jokainen matrix-yhdistelmä on oma job, joka kuluttaa runner-aikaa. Jos versioita ja käyttöjärjestelmiä on paljon, putki hidastuu ja kustannukset kasvavat. Siksi kannattaa testata vain ne versiot, joita oikeasti tuetaan. <code>fail-fast: false</code> on hyödyllinen, jos halutaan tietää kaikkien versioiden tila, mutta sekin lisää ajoaikaa.</p>
+<h3>Kysymys 12: Mitä seuraavaksi kannattaa tehdä tämän projektin CI/CD-putkelle?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa yhdistää nykyinen E2E-työnkulku ja <code>pytest</code>-testit samaan CI-putkeen, lisätä branch protection <code>main</code>-haaralle ja varmistaa, että pull request ei voi mennä läpi ilman läpimennyttä putkea. Tämän jälkeen voidaan rakentaa preview-julkaisu ja suunnitella tuotantojulkaisu ilmaisilla palveluilla. Lopuksi putken toimivuus testataan rikkomalla testi tarkoituksella.</p>
+<hr />
+<h2>16. Seuraava askel</h2>
+<p>CI/CD:n perusta on nyt hallussa: tiedämme, miten putki rakennetaan, miten salaisuudet ja oikeudet hoidetaan ja miten julkaisu porrastetaan. Seuraavaksi siirrymme takaisin projektityöhön ja laadimme vaiheen F8 toteutussuunnitelman, jossa nykyinen E2E-työnkulku laajennetaan koko projektin CI-putkeksi.</p>
+<p>Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">← 4.4 Robot Framework & avainsanapohjainen testaus</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

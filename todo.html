@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektin tehtävälista ja edistymisen seuranta (TODO) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="index.html"><img src="assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="index.html" class="active">Etusivu</a>
+      <a href="01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="en/todo.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>Sivusto</h3>
+      <a href="index.html">Etusivu</a>
+      <a href="todo.html" class="active">Tehtävälista (TODO)</a>
+  </aside>
+  <article class="card">
+<h1>Projektin tehtävälista ja edistymisen seuranta (<code>TODO</code>)</h1>
+<p>Tämä sivu toimii projektin yksityiskohtaisena tarkastuslistana (<em>Checklist</em>). Kuittaa valmiit osiot vaihtamalla <code>- [ ]</code> merkintä muotoon <code>- [x]</code> ja kirjaa omat huomiosi suoraan kunkin vaiheen muistiinpanokenttään.</p>
+<hr />
+<h2>Vaihe 0: Dokumentaatioympäristö ja projektin aloitus</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>valmisteluohje.md</code> – Hakemistorakenne, <code>mkdocs.yml</code> ja Python <code>venv</code> -ympäristön pystytys</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>docs/index.md</code> – Projektin etusivu ja ylätason vaihetaulukko</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>docs/todo.md</code> – Yksityiskohtainen tehtävälista ja muistiinpanopohja</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>README.md</code> – Repositorion tekninen käynnistysohje</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Git-repositorion alustus (<code>git init</code>) ja ensimmäinen commit</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 0</p>
+<p><em>Kirjaa tähän omat huomiot (esim. ympäristön asennukseen tai työtapaan liittyvät asiat):</em></p>
+<ul>
+<li></li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 1: Vaatimusmäärittely (<em>Requirements Engineering</em>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>01-vaatimusmaarittely/index.md</code> – Vaatimusmäärittelyn yleiskatsaus ja MVP-rajaus (Versio 1.0 vs. 2.0)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>01-vaatimusmaarittely/toiminnalliset-vaatimukset.md</code> – Mitä sovelluksen täytyy tehdä (<em>Functional Requirements</em>)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.md</code> – Laatu-, suorituskyky- ja ympäristövaatimukset (<em>Non-Functional Requirements</em>)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>01-vaatimusmaarittely/kayttajatarinat.md</code> – Käyttäjätarinat (<em>User Stories</em>) ja hyväksymiskriteerit</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 1</p>
+<ul>
+<li></li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 2: Projektisuunnitelma (<em>Project Management</em>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>02-projektisuunnitelma/index.md</code> – Projektin tavoitteet, rajaus (<em>Scope</em>) ja työskentelymalli</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>02-projektisuunnitelma/vaiheet-ja-aikataulu.md</code> – Iteratiivinen toteutussuunnitelma ja virstanpylväät (<em>Milestones</em>)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>02-projektisuunnitelma/riskienhallinta.md</code> – Projektin riskit ja ennaltaehkäisevät toimenpiteet</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 2</p>
+<ul>
+<li></li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 3: Arkkitehtuuri (<em>Software Architecture</em>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>03-arkkitehtuuri/index.md</code> – Järjestelmäarkkitehtuurin yleiskuva ja komponenttijako</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>03-arkkitehtuuri/teknologiavalinnat.md</code> – Ohjelmointikielet, kirjastot, työkalut ja perustelut (<em>Tech Stack</em>)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>03-arkkitehtuuri/tietomalli.md</code> – Opetusmoduulien vakioitu tietorakenne (JSON/Markdown-skeema) ja tilanhallinta</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 3</p>
+<ul>
+<li>luotiin välilehti opiskelu ja luennot (projektin opiskelukeskus)</li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 4: Käyttöliittymä ja UX (<em>UI/UX Design</em>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>04-kayttoliittyma-ux/index.md</code> – Käyttäjäpolut (<em>User Flows</em>) ja saavutettavuusperiaatteet</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>04-kayttoliittyma-ux/rautalankamallit.md</code> – Rautalankamallit (<em>Wireframes</em>) päänäkymistä</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 4</p>
+<ul>
+<li>kansio assets käyttöön, kuvalinkin muodon näkee käyttöliittymä-ux index.md:stä</li>
+<li><img alt="Käyttöliittymäsuunnitelman esittely" src="assets/images/04-kayttoliittyma-ux/ui-mockup.png" /></li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 5: Testaus ja julkaisu (<em>Testing, QA &amp; Deployment</em>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>05-testaus-ja-julkaisu/index.md</code> – Laadunvarmistusstrategia ja testaustasot</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>05-testaus-ja-julkaisu/testitapaukset.md</code> – Konkreettiset testitapaukset (<em>Test Cases</em>) MVP-toiminnoille</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 5</p>
+<ul>
+<li></li>
+</ul>
+</div>
+<hr />
+<h2>Vaihe 6: Varsinaisen sovelluksen kehitys (<code>00-learning-platform-app</code>)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> Uuden repositorion (<code>00-learning-platform-app</code>) luonti ja alustus</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Sisältömoduulien (<code>Fast English from B1 to C2</code>) muunnos vakioituun muotoon</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Backend v0.1.0: <code>GET /api/health</code> ja <code>GET /api/courses</code> (Swagger UI testattu)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Backend v0.2.0: kurssin ja oppitunnin haku kielivalinnalla (<code>?lang=fi/en</code>), edistymisen <code>GET</code> / <code>POST</code> / <code>DELETE</code> sekä <code>progress.json</code>-tallennus</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Automaattiset <code>pytest</code>-testit backendille (19 testiä läpäisty)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Moduulin 2.2 luennon viimeistely: kattava teoriaosuus ja kertauskysymysten mallivastaukset</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> <code>backend/requirements.txt</code>: testiajon vaatimat <code>httpx2</code>-, <code>httpcore2</code>- ja <code>truststore</code>-paketit lisätty</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Testitapausten TC-08…TC-12 päivitys ja uudet <code>pytest</code>-testit (kieliversiot, 404-virheet, idempotenssi, prosenttilaskenta)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Päätä ja toteuta: nollataanko <code>last_accessed_lesson</code> <code>DELETE</code>-pyynnössä (nyt se jää osoittamaan poistettuun oppituntiin)</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Moduulin 3.1 luento (JavaScript &amp; TypeScript): kattava teoria, koodiesimerkit ja 12 kertauskysymystä mallivastauksineen</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Moduulin 3.2 luento (React-komponentit &amp; tila): komponentit, propsit, <code>useState</code>, <code>useEffect</code> ja lohko-renderöijä</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Moduulin 3.3 luento (Next.js &amp; reititys): App Router, dynaamiset reitit, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinta</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Moduulin 3.4 luento (CSS &amp; Tailwind CSS): CSS:n perusteet, Flexbox, Grid, Tailwind v4, Light/Dark Mode ja responsiivinen layout</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Frontendin toteutussuunnitelma: reititys, komponenttijako, API-sopimus, i18n, teema ja vaiheet F0–F6</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F0 – Projektin runko: Next.js 16, React 19, TypeScript <code>strict</code>, Tailwind CSS v4 ja npm-skriptit</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F1 – Design system, layout, teema ja i18n-runko: semanttiset värit, <code>dark</code>-variantti, yläpalkki, mobiilivalikko, kielivalitsin, teemakytkin ja <code>useSyncExternalStore</code>-pohjaiset asetukset</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F2 – Kurssikirjasto: palvelinkomponentin datahaku, <code>Suspense</code>, kurssikortit, kielimerkinnät, edistymismerkki, tyhjä tila, virhetila ja <code>error.tsx</code></li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F3 - Kurssin etusivu ja edistyminen: palvelinpuolen kurssihaku, <code>CourseHeader</code>, <code>ModuleList</code>, <code>CourseProgressPanel</code>, <code>ContinueButton</code>, <code>?lang=</code>-ratkaisu ja 404-tila</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F4 – Oppituntinäkymä ja lohkot: palvelinpuolen oppituntihaku, moduulivälilehdet, sivupalkki, lohko-renderöijä, optimistinen suoritusmerkintä ja edellinen/seuraava-navigaatio</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F5 – Kielivalinta, teema ja viimeistely</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F6 – Laadunvarmistus ja dokumentointi: TC-01…TC-07 (9/9 Edge/CDP-tarkistusta), Lighthouse (97–98 / 100 / 100 / 100), saavutettavuuskorjaukset, README:t ja commit <code>a3c44e6</code></li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> F7 – Playwright E2E -testaus: 9 testiä (TC-01…TC-07 + E2E-08…E2E-09), testidatan eristys, npm-komennot ja GitHub Actions -työnkulku</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Testaus (paikallinen QA, Lighthouse ja vastuulliset näyttöleveydet)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Julkaisu pilviympäristöön (v2.0): deploy GitHubista Azureen (Azure VM <code>cashsense_rg</code>, Docker-backend + frontend)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Kuvien, videoiden ja erilaisten dokumenttien tuen varmistaminen ja käyttöönotto (skeema, assetit, renderöinti)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Äänen ja puheen tunnistuksen selvitys ja demo: puheentunnistus oppitunneilla sekä videoiden ääniraidan litterointi (esim. YouTube)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Teams- ja Zoom-litterointien tuonnin selvitys järjestelmään</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Tulevaisuuden ominaisuuksien käyttöliittymien visuaalinen demoaminen verkkosivulla (mockupit ilman toiminnallisuutta): kurssin luonti AI-professorilla, osallistujahallinta, hallintapaneeli, kirjautuminen, kurssitodistukset, media ja litterointien tuonti. Kurssin luonnin demo valmis materiaalirepon kansiossa <code>kurssinluontimalli/</code> (etusivu + hallintamalli oikean paneelin välilehtineen); app-sivujen toteutus ja muut kohteet kesken.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Ympäristön teknologioiden kartoitus demokurssien pohjaksi (Python/FastAPI, Next.js/React, Docker, CI/CD, testaus, Azure)</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Teknologiademokurssien luonti MVP-versioon: muunna luentomateriaali kurssimuotoon hubin putken kautta (lähteet → luonnokset → tarkistus → hyväksyntä → JSON → vienti)</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Muistiinpanot – Vaihe 6</p>
+<ul>
+<li>Backendin nykytila: versio <code>0.2.0</code>, reitit <code>GET /api/courses/{course_id}</code>, <code>GET /api/courses/{course_id}/lessons/{lesson_id}?lang=fi|en</code>, <code>GET /api/progress/{course_id}</code> sekä <code>POST</code> / <code>DELETE /api/progress/{course_id}/{lesson_id}</code>.</li>
+<li>Testit ajetaan komennolla <code>python -m pytest backend/tests -q</code> sovellusrepositorion juuressa. Testit käyttävät väliaikaista <code>tmp_path</code>-tiedostoa, joten ne eivät muuta oikeaa <code>data/progress.json</code>-tiedostoa.</li>
+<li>Moduuli 2.2 on valmis: luento sisältää kertauskysymysten mallivastaukset ja <code>requirements.txt</code>-riippuvuudet on korjattu (<code>httpx2</code>, <code>httpcore2</code>, <code>truststore</code>). Muutos on pushattu committiin <code>b3ee797</code>.</li>
+<li>Testitapaukset TC-08…TC-12 on päivitetty ja backendin testisarja kattaa nyt 16 testiä. Edistymisen <code>POST</code> ja <code>DELETE</code> validoivat nyt myös oppitunnin olemassaolon ja palauttavat <code>404</code>, jos oppituntia ei löydy kurssista.</li>
+<li>Avoin kohta: <code>last_accessed_lesson</code> ei nollaudu <code>DELETE</code>-pyynnössä. Ratkaistaan, kun päätetään, tarkoittaako kenttä viimeksi katsottua vai viimeksi suoritettua oppituntia.</li>
+<li>Moduulin 3.1 luento (JavaScript &amp; TypeScript) on kirjoitettu: perusteet, asynkronisuus, <code>fetch</code>, TypeScript-tyypit ja backendin skeemoja vastaavat rajapintatyypit.</li>
+<li>Moduulin 3.2 luento (React-komponentit &amp; tila) on kirjoitettu: komponentit, propsit, <code>useState</code>, <code>useEffect</code>, custom hookit ja lohko-renderöijä.</li>
+<li>Moduulin 3.3 luento (Next.js &amp; reititys) on kirjoitettu: App Router, dynaamiset reitit, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinnan suunnittelu.</li>
+<li>Moduulin 3.4 luento (CSS &amp; Tailwind CSS) on kirjoitettu: CSS:n perusteet, box model, Flexbox, Grid, Tailwind CSS v4, semanttiset värimuuttujat, Light/Dark Mode, FOUC:n esto ja responsiivinen kolmiportainen layout.</li>
+<li>Moduulin 3.4 luento suosittelee MVP-versioon Tailwind v4:ää, luokkapohjaista <code>dark</code>-varianttia ja <code>localStorage</code>-muistiin tallennettua teemaa.</li>
+<li>Frontendin toteutussuunnitelma on kirjoitettu tiedostoon <code>03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md</code>. Se määrittelee reitit, komponenttijaon, API-sopimuksen, i18n-ratkaisun, teeman ja vaiheet F0–F6.</li>
+<li>F0 on valmis: <code>frontend/</code> sisältää Next.js 16.4.6 -projektin (React 19.3.0, TypeScript <code>strict</code>, Tailwind CSS 4.3.3 Turbopack-integraatiolla). <code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi, ja kehityspalvelin vastaa osoitteessa <code>http://localhost:3000</code>.</li>
+<li>Backendin terveystarkistus <code>GET /api/health</code> vastasi <code>{"status":"ok","content_dir_exists":true}</code>.</li>
+<li>F1 on valmis: <code>app/globals.css</code> määrittelee semanttiset värimuuttujat ja luokkapohjaisen <code>dark</code>-variantin. Yläpalkki, mobiilivalikko, kielivalitsin, teemakytkin, siirtymälinkki sekä <code>Button</code>-, <code>ProgressBar</code>- ja <code>Callout</code>-komponentit on toteutettu. <code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi.</li>
+<li>F1:n aikana React 19:n lint-sääntö <code>react-hooks/set-state-in-effect</code> esti <code>setState</code>-kutsut efektin rungossa. Kielten ja teeman tallennettu arvo luetaan nyt <code>useSyncExternalStore</code>-hookilla (<code>lib/preferences.ts</code>), jolloin hydraatio pysyy turvallisena ilman efektin sisäistä tilan asetusta.</li>
+<li><code>AppHeader</code> on asiakaskomponentti, koska se käyttää kielikontekstia. Teemakuvakkeet vaihtuvat CSS:n <code>dark:</code>-variantilla, joten ensimmäinen renderöinti ei riipu Reactin teematilasta.</li>
+<li>F2 on valmis: etusivu hakee kurssit palvelinkomponentissa <code>GET /api/courses</code>-reitistä ja käärii dynaamisen haun <code>Suspense</code>-rajaan. Kurssikortti näyttää otsikon, kuvauksen, kielet, arvioidun keston, edistymisen ja linkin kurssin etusivulle.</li>
+<li>F2:n aikana Reactin lint-sääntö <code>react-hooks/error-boundaries</code> esti JSX:n rakentamisen <code>try/catch</code>-lohkossa. Datan haku ja virheen käsittely erotettiin niin, että JSX rakennetaan vasta lohkon jälkeen.</li>
+<li><code>CourseCard</code> ja <code>CourseLibraryIntro</code> ovat asiakaskomponentteja, koska ne valitsevat tekstin kielikontekstista. <code>CourseGrid</code> pysyy palvelinkomponenttina. <code>CourseProgressBadge</code> hakee edistymisen asiakaspuolella ja päivittyy ilman sivun uudelleenlatausta.</li>
+<li>Next.js 16:n <code>app/error.tsx</code> käyttää <code>retry</code>-propia. Virhetila testattiin sekä backendin ollessa sammutettuna että erillisellä mock-palvelimella, joka palautti tyhjän kurssilistan.</li>
+<li>F3 on valmis: kurssin etusivu hakee metatiedot palvelinkomponentissa <code>GET /api/courses/{course_id}</code>-reitistä ja käärii dynaamisen haun <code>Suspense</code>-rajaan. <code>CourseHeader</code> ja <code>ModuleList</code> näyttävät kurssin otsikon, kuvauksen, moduulit ja oppitunnit. <code>CourseProgressPanel</code> hakee edistymisen asiakaspuolella ja <code>ContinueButton</code> valitsee seuraavan oppitunnin.</li>
+<li>F3:n aikana kurssin opetuskieli ratkaistiin <code>?lang=</code>-parametrista ja pudotettiin tuntemattoman arvon kohdalla <code>course.default_language</code>-kieleen. Käyttöliittymän kieli pysyy erillisenä React-kontekstin asiana.</li>
+<li>F3:n 404-tila testattiin selaimen DOMista. <code>notFound()</code> pitää striimauksen alettua HTTP-tilana <code>200</code>, renderöi <code>Kurssia ei löytynyt</code> -näkymän ja lisää <code>noindex</code>-metatagin. Tämä on Next.js:n dokumentoitu käyttäytyminen, ei virhe.</li>
+<li><code>CourseHeader</code> ja <code>ModuleList</code> pysyvät palvelinkomponentteina. Käyttöliittymän pienet tekstit renderöidään <code>TranslatedText</code>-asiakaskomponentilla, jotta kielikontekstia voidaan käyttää ilman koko komponentin muuttamista asiakaskomponentiksi.</li>
+<li>Avoin kohta: <code>last_accessed_lesson</code> päivittyy toistaiseksi vain <code>POST</code>-pyynnössä, ei oppituntia katsottaessa. Lisäksi kenttä ei nollaudu <code>DELETE</code>-pyynnössä. Molemmat ratkaistaan backendin yhteydessä.</li>
+<li>F4 on valmis: oppituntinäkymä hakee oppitunnin palvelinkomponentissa <code>?lang=</code>-parametrilla, renderöi <code>ModuleTabs</code>-, <code>LessonSidebar</code>-, <code>LessonBlocks</code>- ja <code>LessonActions</code>-komponentit sekä tukee <code>heading</code>-, <code>paragraph</code>-, <code>table</code>- ja <code>callout</code>-lohkoja.</li>
+<li>F4:n aikana <code>ContentBlock.type</code> laajennettiin merkkijonoksi backendin <code>str</code>-skeeman mukaisesti. Tuntemattomat lohkot ohitetaan tuotannossa ja näytetään kehityksessä huomautuksena.</li>
+<li><code>LessonSidebar</code> on palvelinkomponentti ja saa edistymisen palvelimelta, joten suoritusmerkit ovat oikein ensimmäisessä renderöinnissä. Mobiilissa sivupalkki avautuu <code>&lt;details&gt;</code>-elementistä.</li>
+<li><code>LessonActions</code> päivittää suoritusmerkinnän optimistisesti, palauttaa tilan virheessä ja kutsuu onnistumisen jälkeen <code>router.refresh()</code>-funktiota. Edellinen/seuraava-navigaatio ylittää moduulirajat ja huomioi kurssin rajat.</li>
+<li>Jos oppitunnilta puuttuu valittu kieliversio, sivu yrittää kurssin oletuskieltä ja näyttää <code>Callout</code>-varoituksen. Tämä testattiin väliaikaisesti poistamalla englanninkielinen tiedosto ja palauttamalla se testin jälkeen.</li>
+<li>F4:n 404-tila testattiin selaimen DOMista sekä kehitys- että tuotantoversiossa. Tuntematon oppitunti ja tuntematon kurssi oppitunti-URLissa renderöivät <code>Oppituntia ei löytynyt</code> -näkymän ja <code>noindex</code>-metatagin; HTTP-tila pysyy striimauksen alettua <code>200</code>.</li>
+<li>Suoritusmerkinnän klikkaus testattiin headless-Edgellä CDP:n kautta: optimistinen päivitys, <code>router.refresh()</code> ja sivupalkin päivittyminen toimivat. <code>progress.json</code> palautettiin alkuperäiseen tilaan ja SHA-256 säilyi.</li>
+<li>F4:n jälkeen <code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm run build</code> ja backendin 16 <code>pytest</code>-testiä menevät läpi.</li>
+<li>F5 on valmis: kurssin kielivalitsin vaihtaa <code>?lang=</code>-parametrin, tallentaa valinnan avaimella <code>course-language:&lt;courseId&gt;</code> ja palauttaa sen hydraation jälkeen, kun URL:ssa ei ole kieliparametria.</li>
+<li><code>CourseLanguageSelector</code> ja <code>CourseLanguageSync</code> sijaitsevat <code>components/courses/</code>-hakemistossa, koska sama valitsin näytetään kurssin etusivulla ja oppituntinäkymässä. Suunnitelman tiedostopuu päivitettiin vastaamaan toteutusta.</li>
+<li>Käyttöliittymän kieli ja kurssin opetuskieli pysyvät erillisinä: yläpalkin kielivalitsin vaihtaa käyttöliittymän tekstit, kun taas kurssin kielivalitsin vaihtaa oppituntisisällön. Tuntematon tai kurssilta puuttuva <code>?lang=</code> ei ylikirjoita tallennettua valintaa.</li>
+<li>Murupolku lisättiin kurssin etusivulle ja oppituntinäkymään. Viimeinen taso merkitään <code>aria-current="page"</code>-attribuutilla, ja moduuliosioilla on ankkurit <code>id="module-&lt;moduleId&gt;"</code> sekä <code>scroll-mt-24</code>, jotta linkki ei jää kiinteän yläpalkin alle.</li>
+<li>Juureen lisättiin <code>app/loading.tsx</code> sekä <code>CourseGridSkeleton</code>- ja <code>CourseLibrarySkeleton</code>-komponentit. Kurssin ja oppitunnin <code>loading</code>-, <code>error</code>- ja <code>not-found</code>-tiedostot viimeisteltiin.</li>
+<li>F5:n 12 Edge/CDP-tarkistusta menivät läpi: kielivalinta ja URL, <code>localStorage</code>, tallennetun kielen palautus, kielten erillisyys, tuntematon <code>?lang=</code>, murupolku ja ankkurit, teeman pysyvyys, kontrastit, näppäimistöfokus, 404-näkymät ja konsolin puhtaus. Kontrastisuhteet ovat vähintään 6,29:1 sekä vaaleassa että tummassa teemassa.</li>
+<li>Backendin sammuttua kurssisivu näytti virhetilan ja uudelleenyrityspainikkeen. <code>progress.json</code> säilyi muuttumattomana. Backendin 16 <code>pytest</code>-testiä pysyivät vihreinä, koska F5 ei muuttanut backendia.</li>
+<li>F6 on valmis: <code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi. Edge/CDP-ajossa 9/9 tarkistusta meni läpi: TC-01…TC-07, näyttöleveydet 375 / 768 / 1024 / 1440 pikseliä ja konsolin puhtaus.</li>
+<li>Lighthouse (13.6.0, Edge): kurssikirjasto 97 / 100 / 100 / 100 ja oppituntisivu 98 / 100 / 100 / 100 (suorituskyky / saavutettavuus / hyvät käytännöt / SEO).</li>
+<li>Lighthouse-havainnot korjattiin: <code>frontend/app/icon.svg</code>-favicon, kielipainikkeiden saavutettava nimi vastaa näkyvää tekstiä (<code>FI</code> / <code>EN</code>), kurssikortin ylimääräinen <code>aria-label</code> poistettiin ja oppituntisisältöön lisättiin <code>lang</code>-attribuutti.</li>
+<li><code>data/progress.json</code> palautettiin testiajon jälkeen ja sen SHA-256 säilyi arvossa <code>C727E61B…</code>.</li>
+<li>F6:n muutokset commitoitiin ja pushattiin <code>main</code>-haaraan (commit <code>a3c44e6</code>).</li>
+<li>F7 on valmis: Playwright asennettiin frontendiin ja yhdeksän E2E-testiä kattavat polut TC-01…TC-07 sekä virhetilanteet E2E-08…E2E-09. Kaksi peräkkäistä ajoa tuottivat tuloksen 9/9, ja ajo kesti noin 10 sekuntia.</li>
+<li>Testidata eristettiin lisäämällä backendin <code>DATA_DIR</code>-asetukseen <code>LEARNING_PLATFORM_DATA_DIR</code>-ympäristömuuttuja. Playwright käyttää <code>.e2e-data/</code>-hakemistoa, joten oikean <code>data/progress.json</code>-tiedoston SHA-256 säilyi arvossa <code>C727E61B…</code>.</li>
+<li>Playwright käynnistää backendin porttiin 8100 ja frontendin porttiin 3000. <code>npm run test:e2e</code>, <code>test:e2e:ui</code> ja <code>test:e2e:report</code> lisättiin <code>package.json</code>-tiedostoon.</li>
+<li>E2E-havainnot: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella; moduulin otsikko tarkennettiin muotoon <code>1. Lauseen perusrakenteet ja sanajärjestys</code>; teematesti ei oleta vaaleaa lähtötilaa.</li>
+<li>CI-putki <code>.github/workflows/e2e.yml</code> ajaa E2E-testit pushissa ja pull requestissa sekä tallentaa HTML-raportin artefaktina.</li>
+<li>F8 on valmis: CI-putki koottiin yhteen <code>.github/workflows/ci.yml</code>-työnkulkuun. Jobit ovat <code>Backend tests</code>, <code>Frontend checks</code>, <code>E2E tests</code>, <code>API tests (Newman)</code> ja <code>CI success</code>. Vanha <code>e2e.yml</code> poistettiin, joten E2E-testejä ei ajeta kahteen kertaan.</li>
+<li>Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä. Paikallinen ajo onnistui 14/14 kahdesti, ja CI:ssä Newman käyttää <code>.postman-data/</code>-hakemistoa sekä JUnit-raporttia.</li>
+<li><code>next typegen</code> lisättiin typecheck-skriptiin, koska Next.js:n <code>PageProps</code>- ja <code>LayoutProps</code>-tyypit syntyvät vasta generoinnissa. Ilman tätä tyhjä <code>.next</code>-hakemisto rikkoi CI:n.</li>
+<li>Koontijobin toiminta varmistettiin tahallisella vialla: backend-testin epäonnistuminen sai <code>CI success</code> -jobin epäonnistumaan ja E2E- sekä API-jobit jäivät väliin. Testihaara poistettiin.</li>
+<li>CORS-asetus luetaan nyt <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-ympäristömuuttujasta. Oletusarvo säilyttää paikallisen kehityksen, ja kolme uutta <code>pytest</code>-testiä kattaa oletukset, listan siistimisen ja CORS-otsakkeen. Testisarja kattaa nyt 52 testiä.</li>
+<li>Branch protection -sääntö on dokumentoitu, mutta sen käyttöönotto on manuaalinen vaihe GitHubin asetuksissa (<code>Settings → Branches</code>), koska <code>gh</code> ei ole kirjautunut.</li>
+<li>Frontend on MVP-valmis. Jäljellä on jatkokehitystä: <code>last_accessed_lesson</code>-kentän elinkaari, kurssikielen tallennus backendiin, kuva- ja videolohkot sekä pilvijulkaisu ja pysyvä tallennus (F9).</li>
+<li>F9-toteutussuunnitelma on laadittu: tallennusrajapinta, SQLite- ja PostgreSQL-toteutukset, JSON-migraatio, Docker- ja julkaisukonfiguraatio, savutesti sekä rollback-ohje. Julkaisuvaihtoehdot ovat Vercel + Render + Supabase (0 €), AWS ja Azure (100 $ krediitit).</li>
+<li>F9.1 on valmis: <code>backend/storage.py</code> sisältää <code>ProgressRepository</code>-rajapinnan sekä SQLite-, PostgreSQL- ja JSON-toteutukset. Oletustallennus on SQLite, ja vanha <code>data/progress.json</code> tuodaan automaattisesti ensimmäisellä käytöllä. Commit <code>f59ea28</code>, CI-ajo <code>47047025616</code> 5/5 vihreä, <code>pytest</code> 27/27 ja E2E 9/9.</li>
+<li>F9.2 on valmis: <code>backend/migrate_progress.py</code> validoi JSON-datan Pydantic-mallilla, tukee <code>--dry-run</code>-tilaa ja on idempotentti. Rikkinäinen JSON ei kirjoita tietokantaan mitään. JSON-varatie testataan API-tasolla. Commit <code>bc1efd4</code>, CI-ajo <code>47048781911</code> 5/5 vihreä, <code>pytest</code> 42/42, E2E 9/9 ja Newman 52/52.</li>
+<li>F9.3 on valmis: <code>psycopg</code>-ajuri, <code>normalize_database_url</code>-apufunktio ja kahdeksan PostgreSQL-integraatiotestiä. CI:n backend-job käyttää <code>postgres:16</code>-palvelucontaineriä ja tallentaa erillisen <code>pytest-postgres-report</code>-artefaktin. Commit <code>d0074c2</code>, CI-ajo <code>47049917845</code> 5/5 vihreä, <code>pytest</code> 44/44 + 8 ohitettua ilman testitietokantaa (yhteensä 52 testiä), E2E 9/9 ja Newman 52/52.</li>
+<li>F9.4 on valmis: <code>Dockerfile</code> paketoi backendin ja kurssisisällöt, <code>render.yaml</code> toimii toimittajariippumattomana julkaisupohjana, <code>.env.example</code> dokumentoi ympäristömuuttujat ja <code>scripts/smoke_test.py</code> tarkistaa health-, kurssilista- ja edistymisreitit. CI rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin. Commit <code>5f463f7</code>, CI-ajo <code>47242860595</code> 5/5 vihreä, <code>pytest</code> 44/44 + 8 ohitettua, E2E 9/9 ja Newman 52/52.</li>
+<li>F9.5 on valmis: <code>docs/05-testaus-ja-julkaisu/julkaisu.md</code> sisältää julkaisun esivalmistelut, ympäristömuuttujat, vaihtoehdot A/B/C, savutestin, versioinnin ja rollback-ohjeen. Versio <code>v1.0.0-rc.1</code> tagitettiin committiin <code>22d49a5</code>. <code>mkdocs build --strict</code> ja traceability (37 navigaatiopolkua, 20 luentoa) läpäisivät. Commit <code>b292f49</code>, CI-ajo <code>47244886601</code> 5/5 vihreä.</li>
+<li>F9.6 valmisteltu: <code>docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md</code> sisältää klikkauskohtaiset ohjeet Supabase → Render → Vercel -polkuun sekä AWS- ja Azure-varavaihtoehtoihin. Varsinainen julkaisu ja savutestin kirjaaminen odottavat käyttäjän pilvitilejä ja salaisuuksia.</li>
+<li>Avoin kohta: F9.6 eli varsinainen pilvijulkaisu vaatii käyttäjän tilit ja salaisuudet valittuun pilveen (Vercel + Render + Supabase, AWS tai Azure). Azure VM on hankittu (<code>cashsense_rg</code>, Sweden Central); käyttöönotto ja deploy GitHubista ovat seuraava vaihe — katso <a href="07-kaytto-ja-asennus/azure-asennus.html">Azure-asennusohje</a>.</li>
+</ul>
+</div>
+<hr />
+<h2>Väliselvitys 5.12.2026</h2>
+<p>Tämä kirjaus kokoaa projektin tilanteen yhteen paikkaan. Se on tilannekuva eikä uusi tehtävälista. Päivitä kirjausta, kun F9.6, docs-julkaisu tai jokin avoin kohta etenee.</p>
+<h3>Kokonaiskuva</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Alue</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Vaatimusmäärittely, arkkitehtuuri ja UX</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Docs-sivusto kattaa vaiheet 0–7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend (FastAPI, SQLite/PostgreSQL, JSON-varatie)</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">52 testiä dokumentoitu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend (Next.js, React, Tailwind)</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">F0–F7, Lighthouse 97–98 / 100 / 100 / 100</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI-putki (pytest, lint, typecheck, build, E2E, Newman)</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>CI success</code> -koontijobi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dokumentaatio ja opetusmateriaali</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">20 luentoa, 42 nav-polkua, build <code>--strict</code> OK</td>
+</tr>
+<tr>
+<td style="text-align: left;">Käyttö- ja asennusohje sekä kurssin luontipromptit</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Osio 7, commit <code>06b0748</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.1–F9.5 (tallennus, migraatio, PostgreSQL, Docker, julkaisuohje)</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Tag <code>v1.0.0-rc.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.6 pilvijulkaisu</td>
+<td style="text-align: left;">🟡 Valmisteltu</td>
+<td style="text-align: left;">Azure VM hankittu (<code>cashsense_rg</code>); deploy GitHubista seuraavaksi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docs-repon GitHub-julkaisu</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">GitHub + Pages käytössä</td>
+</tr>
+</tbody>
+</table>
+<h3>Repojen tila</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Repo</th>
+<th style="text-align: left;">Haara</th>
+<th style="text-align: left;">Uusin commit</th>
+<th style="text-align: left;">Remote</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Docs</td>
+<td style="text-align: left;"><code>main</code></td>
+<td style="text-align: left;"><code>06b0748</code> (34 committia ennen tätä kirjausta)</td>
+<td style="text-align: left;">Ei remotea</td>
+<td style="text-align: left;"><code>mkdocs.yml</code> muokattu työpuussa</td>
+</tr>
+<tr>
+<td style="text-align: left;">App</td>
+<td style="text-align: left;"><code>main</code></td>
+<td style="text-align: left;"><code>b292f49</code></td>
+<td style="text-align: left;"><code>origin/main</code> synkassa</td>
+<td style="text-align: left;">Tag <code>v1.0.0-rc.1</code> osoittaa committiin <code>22d49a5</code></td>
+</tr>
+</tbody>
+</table>
+<p>Docs-repon kaikki committit ovat vain paikallisella levyllä. Jos kone hajoaa, dokumentaatio katoaa. Tämä on tällä hetkellä suurin yksittäinen riski.</p>
+<h3>Avoimet työt: vaatii käyttäjän toimenpiteitä</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Tehtävä</th>
+<th style="text-align: left;">Estää</th>
+<th style="text-align: left;">Tarvitaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">F9.6: Supabase → Render → Vercel -julkaisu</td>
+<td style="text-align: left;">Lopullinen <code>v1.0.0</code></td>
+<td style="text-align: left;">Tilit, salaisuudet ja julkiset URLit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Julkaisun savutesti ja tulosten kirjaus</td>
+<td style="text-align: left;">Release-hyväksyntä</td>
+<td style="text-align: left;">Julkaistu backend-URL</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Docs-repon vieminen GitHubiin</td>
+<td style="text-align: left;">Docs-sivuston julkaisu ja varmuuskopio</td>
+<td style="text-align: left;">Repon URL</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Branch protection (<code>CI success</code>)</td>
+<td style="text-align: left;">Yhdistämisen pakkovalvonta</td>
+<td style="text-align: left;">GitHub UI tai <code>gh auth login</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Docs-sivuston julkaisu (esim. GitHub Pages)</td>
+<td style="text-align: left;">Julkinen dokumentaatiosivu</td>
+<td style="text-align: left;">Remote ja Pages-asetus</td>
+</tr>
+</tbody>
+</table>
+<p><code>gh</code> ei ole kirjautunut, joten CI-ajojen nykytilaa ei voi tarkistaa tästä ympäristöstä.</p>
+<h3>Avoimet työt: paikalliset siivoukset</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Kohde</th>
+<th style="text-align: left;">Kuvaus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><code>mkdocs.yml</code></td>
+<td style="text-align: left;">Paikalliset muutokset <code>Wireframes</code> ja <code>6. Toteutus</code> commitoimatta</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><code>content-modules/.../fi/01-perusrakenteet/f.txt</code></td>
+<td style="text-align: left;">Tyhjä 0 tavun jääntetiedosto app-repossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">App-haara <code>test/ci-trigger-f94</code></td>
+<td style="text-align: left;">Paikallinen testihaara, ei pushattu; voi poistaa</td>
+</tr>
+</tbody>
+</table>
+<h3>Avoimet työt: tekniset kohdat</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Kohde</th>
+<th style="text-align: left;">Nykytila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><code>last_accessed_lesson</code> -kentän elinkaari</td>
+<td style="text-align: left;">Ei nollaudu <code>DELETE</code>-pyynnössä ja päivittyy vain <code>POST</code>-pyynnössä</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Kuva- ja videolohkot</td>
+<td style="text-align: left;">Mallinnettu skeemaan, mutta ei tuettu renderöinnissä</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Kurssikielen tallennus backendiin</td>
+<td style="text-align: left;">Valinta tallentuu vain selaimen <code>localStorage</code>-muistiin</td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">Sisältö</td>
+<td style="text-align: left;">1 kurssi, 1 moduuli ja 1 oppitunti; suomenkielinen versio on 2 lohkon stub, englanti on täydempi</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">Paikallinen Docker, <code>vercel</code>, <code>render</code> ja <code>flyctl</code></td>
+<td style="text-align: left;">Puuttuvat; Docker-validointi tapahtuu vain CI:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">Julkinen demo</td>
+<td style="text-align: left;">Ei vielä olemassa, koska F9.6 on kesken</td>
+</tr>
+</tbody>
+</table>
+<h3>Tarkistusten tila</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarkistus</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>mkdocs build --strict</code></td>
+<td style="text-align: left;">✅ OK</td>
+</tr>
+<tr>
+<td style="text-align: left;">Traceability</td>
+<td style="text-align: left;">✅ 42 nav-polkua, 20 luentoa, 0 puuttuvaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docs <code>git diff --check</code></td>
+<td style="text-align: left;">✅ OK</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docs työpuu</td>
+<td style="text-align: left;">Vain <code>mkdocs.yml</code> muokattu</td>
+</tr>
+<tr>
+<td style="text-align: left;">App työpuu</td>
+<td style="text-align: left;">✅ Puhdas, <code>main</code> = <code>origin/main</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.json</code> SHA-256</td>
+<td style="text-align: left;">Säilytettävä arvossa <code>C727E61B…</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Suositeltu järjestys</h3>
+<ol>
+<li>Committoi <code>mkdocs.yml</code>-muutokset, jotta työpuu on ehjä.</li>
+<li>Luo docs-repolle GitHub-remote ja pushaa kaikki committit.</li>
+<li>Suorita F9.6: Supabase, Render ja Vercel sekä savutesti.</li>
+<li>Kirjaa savutestin tulos ja luo lopullinen <code>v1.0.0</code>-tagi.</li>
+<li>Siivoa pienet kohteet: <code>f.txt</code> ja testihaara.</li>
+<li>Päätä <code>last_accessed_lesson</code> -logiikka ja toteuta kuva- ja videolohkot seuraavassa iteraatiossa.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="index.html">← Etusivu</a></span>
+      <span><a class="next" href="01-vaatimusmaarittely/index.html">Yleiskatsaus →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

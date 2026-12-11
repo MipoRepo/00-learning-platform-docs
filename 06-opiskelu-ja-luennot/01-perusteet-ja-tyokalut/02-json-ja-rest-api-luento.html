@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 1.2: JSON & REST API — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../../en/06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html" class="active">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 1.2: JSON &amp; REST API</h1>
+<ul>
+<li><strong>Moduuli:</strong> 1. Perusteet ja työkalut</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssipakettien tietorakenne (<code>course.json</code>, <code>lesson.json</code>), käyttäjän edistymisen tallennus (<code>progress.json</code>) sekä Next.js-käyttöliittymän ja Python FastAPI -taustapalvelimen välinen tiedonsiirto.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Miksi kahden eri ohjelmointikielen pitää oppia puhumaan samaa kieltä?</h2>
+<p>Kun rakennamme oppimisalustasovellustamme (<code>00-learning-platform-app</code>), se jakautuu kahteen itsenäiseen osaan:
+1. <strong>Käyttöliittymä (<em>Frontend</em>):</strong> Pyörii käyttäjän selaimessa ja on kirjoitettu <strong>TypeScriptillä (React / Next.js)</strong>. Sen tehtävä on piirtää painikkeet, tekstit, taulukot ja edistymispalkit ruudulle.
+2. <strong>Taustajärjestelmä (<em>Backend</em>):</strong> Pyörii palvelimella ja on kirjoitettu <strong>Pythonilla (FastAPI)</strong>. Sen tehtävä on lukea kurssitiedostot levyltä, tarkistaa niiden oikeellisuus ja tallentaa käyttäjän edistyminen.</p>
+<p>Tässä syntyy perustavanlaatuinen haaste: <strong>Python ja TypeScript ovat eri ohjelmointikieliä.</strong> Pythonin sanakirja (<em>dictionary</em>) ja TypeScriptin olio (<em>object</em>) eivät ymmärrä toisiaan suoraan sellaisinaan. Tarvitsemme väliin yhteisen, universaalin "kirjekuoren", jota molemmat kielet osaavat lukea ja kirjoittaa virheettä. Tämä yhteinen kieli on <strong>JSON</strong>, ja tapa, jolla näitä kirjekuoria lähetetään selaimen ja palvelimen välillä, on <strong>REST API</strong>.</p>
+<hr />
+<h2>2. JSON (<em>JavaScript Object Notation</em>) – Tiedon yhteinen muoto</h2>
+<h3>Mikä JSON oikeastaan on?</h3>
+<p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) on täysin tavallista tekstiä, joka on jäsennelty tiukkojen mutta helppolukuisten sääntöjen mukaan. Vaikka sen nimessä on sana <em>JavaScript</em>, se on nykyään koko IT-alan yleisin tiedonsiirtomuoto: Python, TypeScript, C#, Java ja tietokannat osaavat kaikki käsitellä sitä suoraan.</p>
+<p>Meidän sovelluksessamme JSON on kaiken datan selkäranka:</p>
+<ul>
+<li>Kurssin yleiset tiedot ja moduulilista tallennetaan tiedostoon <strong><code>course.json</code></strong>.</li>
+<li>Jokainen yksittäinen oppitunti (otsikot, tekstikappaleet, taulukot, kuvat ja videot) tallennetaan omaan tiedostoonsa, esimerkiksi <strong><code>01-01-sanajarjestys.json</code></strong>.</li>
+<li>Käyttäjän omat asetukset (vaalea/tumma tila) ja suoritetut oppitunnit tallennetaan tiedostoon <strong><code>progress.json</code></strong>.</li>
+</ul>
+<h3>Miten JSON rakentuu? (Avain–arvo-parit)</h3>
+<p>JSONin ydinajatus on <strong>avain–arvo-pari (<em>Key-Value Pair</em>)</strong> – aivan kuten sanakirjassa tai yhteystietokortissa:</p>
+<ul>
+<li>Vasemmalla puolella on <strong>avain</strong> (kentän nimi, aina lainausmerkeissä <code>"..."</code>).</li>
+<li>Keskellä on <strong>kaksoispiste</strong> (<code>:</code>).</li>
+<li>Oikealla puolella on <strong>arvo</strong> (varsinainen tieto).</li>
+</ul>
+<p>Esimerkki yhdestä avain–arvo-parista:
+<div class="highlight"><pre><span></span><code><span class="nt">"lesson_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Sanajärjestys (SVOMPT)"</span>
+</code></pre></div></p>
+<h3>JSONin viisi perustietotyyppiä</h3>
+<p>Jotta tietokone osaa käsitellä tietoa oikein (esimerkiksi laskea yhteen opiskeluminuutteja tai käydä läpi listaa), JSON erottelee viisi perustietotyyppiä:</p>
+<ol>
+<li>
+<p><strong>Merkkijono (<em>String</em>):</strong> Tavallista tekstiä. Kirjoitetaan <strong>aina kaksoislainausmerkkien sisään</strong>. 
+<strong>Esimerkki:</strong> <code>"course_id": "fast-english-b1-c2"</code></p>
+</li>
+<li>
+<p><strong>Numero (<em>Number</em>):</strong> Kokonaisluku tai desimaaliluku (desimaalierottimena käytetään aina pistettä, ei pilkkua). Kirjoitetaan <strong>ilman lainausmerkkejä</strong>, jotta ohjelma voi laskea sillä. 
+<strong>Esimerkki:</strong> <code>"estimated_minutes": 45</code></p>
+</li>
+<li>
+<p><strong>Totuusarvo (<em>Boolean</em>):</strong> Kyllä/ei-tieto, joka voi saada vain kaksi arvoa: <code>true</code> (tosi) tai <code>false</code> (epätosi). Kirjoitetaan aina pienillä kirjaimilla ja ilman lainausmerkkejä. 
+<strong>Esimerkki:</strong> <code>"is_completed": true</code></p>
+</li>
+<li>
+<p><strong>Lista / Taulukko (<em>Array</em>):</strong> Järjestetty joukko peräkkäisiä asioita. Merkitään <strong>hakasulkeilla <code>[ ... ]</code></strong>, ja alkiot erotetaan toisistaan pilkulla. 
+<strong>Esimerkki:</strong> <code>"available_languages": ["fi", "en"]</code></p>
+</li>
+<li>
+<p><strong>Objekti (<em>Object</em>):</strong> Kokonaisuus, joka niputtaa useita avain–arvo-pareja yhteen. Merkitään <strong>aaltosulkeilla <code>{ ... }</code></strong>. Objekteja voi laittaa sisäkkäin niin monta tasoa kuin tarvitaan.</p>
+</li>
+</ol>
+<h3>Käytännön esimerkki omasta oppimisalustastamme</h3>
+<p>Katsotaan, miltä pala oikeaa kurssitiedostoa (<code>course.json</code>) näyttää, kun kaikki viisi tietotyyppiä yhdistetään:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"course_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast-english-b1-c2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fast English from B1 to C2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"available_languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"en"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"estimated_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"is_published"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"first_module"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"module_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mod-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>Aloittelijan yleisimmät JSON-virheet (Varo näitä!)</h3>
+<p>JSON on erittäin tarkka syntaksistaan. Jos yksikin merkki on väärin, koko tiedoston lukeminen kaatuu virheilmoitukseen:</p>
+<ul>
+<li><strong>Ylimääräinen pilkku (<em>Trailing Comma</em>):</strong> Listan tai objektin <strong>viimeisen</strong> rivin perässä ei saa koskaan olla pilkkua. (Esimerkiksi yllä rivin <code>"order": 1</code> perässä ei ole pilkkua, koska se on lohkon viimeinen rivi.)</li>
+<li><strong>Yksinkertaiset lainausmerkit:</strong> JSON hyväksyy vain kaksoislainausmerkit (<code>"teksti"</code>), ei yksinkertaisia heittomerkkejä (<code>'teksti'</code>).</li>
+<li><strong>Kommentit:</strong> JSON-tiedostoon ei voi kirjoittaa <code>//</code>- tai <code>#</code>-kommentteja.</li>
+</ul>
+<hr />
+<h3>2.1 Neljä yleisintä tapaa muuntaa massadataa JSON-muotoon</h3>
+<p>Tosielämässä mittavia datamääriä ei koskaan kirjoiteta käsin, vaan ne muunnetaan JSON-muotoon automaattisilla ohjelmakoodiskripteillä (<em>ETL-putkilla</em>), tietokantaohjelmistoilla tai tekoälyavusteisilla jäsentimillä (<em>Structured Outputs</em>). Kun dataa on satoja tai miljoonia rivejä, ihminen määrittelee vain kerran "muuntokoneen" säännöt, ja tietokone tekee varsinaisen muunnoksen sekunneissa.</p>
+<ol>
+<li>
+<p><strong>Ohjelmalliset muuntoskriptit (Python / ETL-putket):</strong> Kun olemassa oleva opetusmateriaali tai muu data on esimerkiksi Excelissä, CSV-taulukoissa, Word-tiedostoissa tai Markdown-dokumenteissa, kehittäjät kirjoittavat pienen Python-skriptin, joka lukee lähdetiedoston rivi riviltä ja sylkee ulos valmiit <code>.json</code>-tiedostot.
+<strong>Esimerkki:</strong> Jos opettajalla on 500 englannin sanaston riviä Excelissä, 20 rivin Python-skripti (<code>csv</code>- ja <code>json</code>-kirjastot) muuttaa ne sekunnin murto-osassa valmiiksi <code>01-02-sanasto.json</code>-oppituntitiedostoksi ilman yhtäkään kirjoitusvirhettä.</p>
+</li>
+<li>
+<p><strong>Tietokannat ja ORM-kirjastot (Suorat tietokantakyselyt):</strong> Suurissa verkkopalveluissa, joissa on kymmeniätuhansia käyttäjiä ja tuhansia oppitunteja, tieto asuu pysyvästi tietokannassa (esimerkiksi PostgreSQL tai MongoDB). Kun selain lähettää <code>GET</code>-pyynnön, Backend (kuten FastAPI) hakee tiedot tietokannasta ja muuntaa ne lennossa JSON-muotoon (<em>Serialization</em>) juuri ennen kuin vastaus lähetetään selaimelle.
+<strong>Esimerkki:</strong> Modernit tietokannat (kuten PostgreSQL <code>JSONB</code>-kentät) osaavat myös tallentaa ja hakea miljoonia JSON-objekteja suoraan sellaisinaan.</p>
+</li>
+<li>
+<p><strong>Rakenteinen tekoälyjäsennys (<em>LLM Structured Outputs</em>):</strong> Kun lähdemateriaali on vapaamuotoista tekstiä (esimerkiksi vanhoja luentomuistiinpanoja, PDF-kirjoja tai raakatekstiä ilman valmista taulukkorakennetta), käytetään nykyään tekoälymalleja yhdessä tiukan JSON-skeeman (Pydantic) kanssa. Tekoälylle annetaan raakateksti sekä tarkka malli, ja se pakotetaan palauttamaan vastaus 100 % validina JSON-datana.
+<strong>Esimerkki:</strong> Voit syöttää vanhan vapaamuotoisen luentomuistiinpanon Python-skriptille, joka pyytää tekoälyä jakamaan tekstin otsikko-, kappale- ja taulukkolohkoiksi täsmälleen oppimisalustamme JSON-rakenteen mukaisesti.</p>
+</li>
+<li>
+<p><strong>Hajautetut tiedonkäsittelykoneet (<em>Big Data</em> ja <em>JSON Lines</em>):</strong> Kun dataa on teratavuja (esimerkiksi miljardeja lokirivejä tai anturidataa), yksittäinen jätti-JSON-tiedosto kaataisi tietokoneen keskusmuistin, koska koko tiedosto pitäisi lukea muistiin kerralla. Ratkaisuna käytetään <code>JSONL</code>-muotoa (<em>JSON Lines</em>), jossa jokainen rivi on oma itsenäinen JSON-objektinsa ilman ympäröivää <code>[ ... ]</code>-listaa.
+<strong>Esimerkki:</strong> Apache Spark, DuckDB ja pilvipalveluiden tiedonkäsittelyputket käsittelevät miljoonia <code>JSONL</code>-rivejä sekunnissa yksi rivi kerrallaan.</p>
+</li>
+</ol>
+<hr />
+<h2>3. REST API – Miten Frontend ja Backend keskustelevat?</h2>
+<p>Kun meillä on data siististi JSON-muodossa palvelimen levyllä, miten käyttäjän selain saa sen näkyviin? Tähän tarvitaan <strong>API</strong> (<em>Application Programming Interface</em>, ohjelmointirajapinta) ja tarkemmin <strong>REST API</strong> (<em>Representational State Transfer</em>).</p>
+<h3>Ravintolavertaus: Näin REST API toimii käytännössä</h3>
+<p>Ajattele ravintolaa:</p>
+<ul>
+<li><strong>Sinä (Käyttäjä selaimessa / Next.js Frontend)</strong> istut pöydässä ja haluat annoksen (esimerkiksi oppitunnin <em>1.1 Sanajärjestys</em>). Et voi kävellä suoraan keittiöön penkomaan kattiloita.</li>
+<li><strong>Keittiö (Python FastAPI Backend)</strong> valmistaa annoksen ja hakee raaka-aineet varastosta (<code>content-modules/</code>-kansiosta).</li>
+<li><strong>Tarjoilija (REST API)</strong> kulkee pöydän ja keittiön väliä: vie tilauksesi (<em>HTTP Request</em>) keittiöön ja tuo valmiin annoksen (<em>HTTP Response</em>, joka sisältää JSON-datan) pöytääsi.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant FE as "Next.js Frontend (Selain)"
+    participant BE as "Python FastAPI Backend (Palvelin)"
+
+    FE-&gt;&gt;BE: "1. HTTP-pyyntö: GET /api/courses"
+    Note right of BE: "Lukee course.json-tiedostot levyltä"
+    BE--&gt;&gt;FE: "2. HTTP-vastaus: 200 OK + JSON-lista kursseista"
+
+    FE-&gt;&gt;BE: "3. HTTP-pyyntö: POST /api/progress/fast-english/01-01"
+    Note right of BE: "Tallentaa suorituksen progress.json-tiedostoon"
+    BE--&gt;&gt;FE: "4. HTTP-vastaus: 201 Created + päivitetty edistyminen"
+</code></pre></div>
+<h3>HTTP-metodit – Mitä haluamme tehdä datalle?</h3>
+<p>Jokaiseen API-pyyntöön liittyy <strong>HTTP-metodi</strong> (verbi), joka kertoo palvelimelle, millaisesta toimenpiteestä on kyse:</p>
+<ol>
+<li><strong><code>GET</code> (Hae / Lue):</strong> Pyytää palvelimelta tietoa muuttamatta mitään. Esimerkiksi kun avaat kurssisivun, selain lähettää <code>GET</code>-pyynnön.</li>
+<li><strong><code>POST</code> (Luo / Lähetä uutta):</strong> Lähettää palvelimelle uutta tietoa tallennettavaksi. Esimerkiksi kun klikkaat <em>"Merkitse oppitunti suoritetuksi"</em>, selain lähettää <code>POST</code>-pyynnön.</li>
+<li><strong><code>PUT</code> / <code>PATCH</code> (Päivitä / Muokkaa):</strong> Muuttaa jo olemassa olevaa tietoa. (<code>PUT</code> korvaa koko kohteen, <code>PATCH</code> muuttaa vain yksittäisen kentän, kuten asetuksen <code>"theme": "dark"</code>.)</li>
+<li><strong><code>DELETE</code> (Poista):</strong> Poistaa tiedon. Esimerkiksi jos painat <em>"Peru suoritusmerkintä"</em>, selain lähettää <code>DELETE</code>-pyynnön.</li>
+</ol>
+<h3>HTTP-tilakoodit (<em>Status Codes</em>) – Miten palvelin vastaa?</h3>
+<p>Palvelin liittää jokaiseen vastaukseensa kolminumeroisen <strong>tilakoodin</strong>, josta selain tietää heti, onnistuiko pyyntö vai menikö jotain pieleen:</p>
+<ul>
+<li><strong><code>200 OK</code>:</strong> Kaikki meni täydellisesti, ja pyydetty JSON-data on mukana vastauksessa.</li>
+<li><strong><code>201 Created</code>:</strong> Uusi merkintä (esimerkiksi oppitunnin suoritustieto) luotiin ja tallennettiin onnistuneesti.</li>
+<li><strong><code>404 Not Found</code>:</strong> Pyydettyä osoitetta, kurssia tai oppituntia ei ole olemassa palvelimella.</li>
+<li><strong><code>422 Unprocessable Entity</code>:</strong> Selain lähetti palvelimelle virheellistä tai puutteellista JSON-dataa, joka ei läpäissyt Pythonin Pydantic-tarkistusta.</li>
+<li><strong><code>500 Internal Server Error</code>:</strong> Palvelimen omassa Python-koodissa tapahtui odottamaton virhe.</li>
+</ul>
+<h3>Osoitteen rakenne (<em>Endpoint</em> ja <em>Query Parameter</em>)</h3>
+<p>REST API -osoite eli <strong>päätepiste (<em>Endpoint</em>)</strong> rakennetaan loogiseksi poluksi. Esimerkiksi:
+<code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi</code></p>
+<p>Puretaan tämä osoite osiin:
+* <code>/api/courses/</code> = Kertoo, että käsittelemme kursseja.
+* <code>fast-english-b1-c2</code> = Polkuparametri (<em>Path Parameter</em>), joka yksilöi tarkan kurssin.
+* <code>/lessons/01-01</code> = Yksilöi kyseisen kurssin oppitunnin <code>01-01</code>.
+* <code>?lang=fi</code> = Kyselyparametri (<em>Query Parameter</em>, alkaa aina <code>?</code>-merkillä), jolla selain kertoo suodattimen tai lisätoiveen: <em>"Anna tämän oppitunnin suomenkielinen versio."</em></p>
+<h3>Sovelluksemme keskeiset REST-rajapinnat (<em>Endpoints</em>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">HTTP-metodi</th>
+<th style="text-align: left;">Osoite (<em>Endpoint</em>)</th>
+<th style="text-align: left;">Tehtävä sovelluksessa</th>
+<th style="text-align: left;">Vastauksen tilakoodi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">Hakee kaikki <code>content-modules/</code>-kansion kurssit päänäkymään</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">Hakee yhden kurssin moduulit ja yhteenvedon</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}?lang=fi</code></td>
+<td style="text-align: left;">Hakee yksittäisen oppitunnin lohkot valitulla kielellä</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Merkitsee oppitunnin suoritetuksi <code>progress.json</code>-tiedostoon</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>201 Created</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Peruu oppitunnin suoritusmerkinnän</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Kertauskysymykset (<em>Self-Check</em>)</h2>
+<p>Testaa ymmärrystäsi pohtimalla näitä kolmea kysymystä ennen käytännön toteutukseen siirtymistä:</p>
+<ol>
+<li><strong>Syntaksi:</strong> Miksi seuraava JSON-pätkä aiheuttaa virheen?
+   <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li>
+<p><strong>HTTP-metodit:</strong> Jos käyttäjä haluaa <strong>perua</strong> oppitunnin suoritusmerkinnän, mitä HTTP-metodia selain käyttää? Entä kun hän <strong>avaa</strong> oppitunnin luettavaksi?</p>
+</li>
+<li>
+<p><strong>Parametrit:</strong> Mikä ero on osoitteen osilla <code>fast-english-b1-c2</code> ja <code>?lang=en</code> pyynnössä <code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=en</code>?</p>
+</li>
+</ol>
+<h3>Mallivastaukset</h3>
+<ol>
+<li>
+<p><strong>Syntaksi:</strong> Rivin <code>"estimated_minutes": 45,</code> lopussa on <strong>ylimääräinen pilkku (<em>Trailing Comma</em>)</strong>. JSON-sääntöjen mukaan objektin viimeisen rivin jälkeen ei saa olla pilkkua.</p>
+</li>
+<li>
+<p><strong>HTTP-metodit:</strong> Suoritusmerkinnän perumiseen käytetään <strong><code>DELETE</code></strong>-metodia (koska poistetaan olemassa oleva suoritusmerkintä). Oppitunnin avaamiseen luettavaksi käytetään <strong><code>GET</code></strong>-metodia (koska vain haetaan tietoa muuttamatta mitään).</p>
+</li>
+<li>
+<p><strong>Parametrit:</strong></p>
+</li>
+<li><code>fast-english-b1-c2</code> on <strong>polkuparametri (<em>Path Parameter</em>)</strong>, joka kuuluu kiinteästi osoitepolkuun ja yksilöi <strong>mikä resurssi</strong> (tarkka kurssi) haetaan.</li>
+<li><code>?lang=en</code> on <strong>kyselyparametri (<em>Query Parameter</em>)</strong>, joka lisätään osoitteen perään <code>?</code>-merkillä ja toimii suodattimena tai valintana: se kertoo <strong>missä muodossa tai kielellä</strong> (englanniksi) kyseinen oppitunti halutaan hakea.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">← 1.1 Git, GitHub & Terminaali</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 2.1: Python Environment, FastAPI & Pydantic - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html" class="active">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 2.1: Python Environment, FastAPI &amp; Pydantic</h1>
+<ul>
+<li><strong>Module:</strong> 2. Backend and REST API</li>
+<li><strong>Related to the application part:</strong> Server side application engine (<code>backend/</code>), virtual environment (<code>venv</code>), revision of the structure of JSON course packages (<code>schemas.py</code>) and HTTP interfaces (<code>main.py</code>).</li>
+</ul>
+<hr />
+<h2>1. Introduction: What does Backend or background system do?</h2>
+<p>When a user opens our learning platform in a browser, the browser (Frontend) is initially just an empty envelope: it has buttons, menus and layout, but not yet any course or information about student progress.</p>
+<p><strong>Backend</strong> is the Python program running on the server, which acts as "brain and warehouse manager" of the application. Its three main tasks are:</p>
+<ol>
+<li><strong>Information reading:</strong> It retrieves course folders from the hard drive (<code>content-modules/</code>) and lessons JSONfiles.</li>
+<li><strong>Data check:</strong> Before sending, it will ensure that JSONU does not lack important fields (such as title or blocks of lessons).</li>
+<li><strong>Record progress:</strong> When the student signs the lesson or changes the dark space, Backend stores the change permanently <code>data/progress.json</code>a report.</li>
+</ol>
+<hr />
+<h2>2. The Python Virtual Environment (<code>venv</code>) - My own insulated toolbox.</h2>
+<h3>Why do we need a virtual environment?</h3>
+<p>When you install Python on your computer, it's in its basic form, like an empty workshop. In order to build a web server we need external accessories, i.e. <strong>libraries</strong> (as <code>fastapi</code> and <code>uvicorn</code>).</p>
+<p>If you installed all the libraries directly into a shared Python, different projects would eventually start arguing with each other: one project would require version 1.0 of the library and another version 2.0.</p>
+<p><strong>Virtual environment (<code>venv</code>, <em>Virtual Environment</em>)</strong> solves this by creating a project in its own folder (<code>backend/venv/</code>) a fully insulated Python copy and a toolbox. All libraries installed in this project remain neatly inside this folder and never take them to GitHub (which is why we added <code>venv/</code>-row <code>.gitignore</code>(See report).</p>
+<h3>Three main commands at the terminal</h3>
+<ol>
+<li>
+<p><strong>Creating a virtual environment</strong> (do only once at the start of the project <code>backend/</code>In the folder):
+<strong>Example:</strong> <code>python -m venv venv</code></p>
+</li>
+<li>
+<p><strong>Activation of virtual environment</strong> (to be done whenever you open a new terminal for coding):
+<strong>Example (Windows Git Bash):</strong> <code>source venv/Scripts/activate</code></p>
+</li>
+<li>
+<p><strong>Installation of libraries</strong> (do not do until the end of the terminal line reads <code>(venv)</code>):
+<strong>Example:</strong> <code>pip install fastapi uvicorn pydantic pytest</code></p>
+</li>
+</ol>
+<hr />
+<h2>3. Python Data Types and Pydantic - Automated data models</h2>
+<h3>Python Basic Data Types in practice</h3>
+<p>Before we build data models, we need to tell Python what information each field contains. In our application we use five main types:</p>
+<ol>
+<li>
+<p><strong>Marker string (<code>str</code>):</strong> Regular text in quotes.
+<strong>Example:</strong> <code>course_id: str</code> (e.g. <code>"fast-english-b1-c2"</code>)</p>
+</li>
+<li>
+<p><strong>Total (<code>int</code>):</strong> A number without decimals to calculate.
+<strong>Example:</strong> <code>estimated_minutes: int</code> (e.g. <code>30</code>)</p>
+</li>
+<li>
+<p><strong>List (<code>List[...]</code>):</strong> Organized a set of same types of things in square brackets.
+<strong>Example:</strong> <code>available_languages: List[str]</code> (e.g. <code>["fi", "en"]</code>)</p>
+</li>
+<li>
+<p><strong>Dictionary (<code>Dict[avain, arvo]</code>):</strong> Key values pairs to implement multilingual translations.
+<strong>Example:</strong> <code>titles: Dict[str, str]</code> (e.g. <code>{"fi": "Sanajärjestys", "en": "Word Order"}</code>)</p>
+</li>
+<li>
+<p><strong>Optional field (<code>Optional[...] = None</code>):</strong> A field that doesn't have to be filled in every block. If there is no information, it will be empty (<code>None</code>) and the program will not fail.
+<strong>Example:</strong> <code>headers: Optional[List[str]] = None</code> (used only in tabular sections, not in ordinary text piece)</p>
+</li>
+</ol>
+<h3>What is Pydantic and how does it work as "doorkeeper"?</h3>
+<p>You remember from the last lecture, JSON is nothing but text. What if the author of the course writes? <code>01-01-sanajarjestys.json</code>text accidentally for the duration of the lesson <code>"kolmekymmentä"</code> number <code>30</code> Instead, or forget the title completely?</p>
+<p><strong>Pydantic</strong> is the Python library, which works with our application tight <strong>door guard (<em>Data Validation</em>)</strong>. Think of Python class (<code>class</code>) <strong>empty form base</strong>: when the class inherited Pydantic <code>BaseModel</code>-feature, the form base gets the ability to check the JSON data input to it automatically.</p>
+<ul>
+<li>If all fields are the right type, Pydantic will convert the JSON data into a secure Python object.</li>
+<li>If any mandatory information is missing or is of the wrong type, Pydantic immediately stops the incorrect data and returns a clear error message (<code>422 Unprocessable Entity</code>), before the interface falls.</li>
+</ul>
+<h3>Example of the Pydantic model in Python</h3>
+<pre><code># Tuodaan Optional valinnaisia kenttiä varten
+from typing import Optional
+# Tuodaan Pydanticista BaseModel-perusluokka tietomallien rakentamista varten
+from pydantic import BaseModel
+
+# Määritellään lomakepohja (skeema) yksittäiselle sisältölohkolle
+class ContentBlock(BaseModel):
+    id: str                        # Pakollinen tunniste, esim. "b1"
+    type: str                      # Pakollinen lohkon tyyppi, esim. "paragraph" tai "table"
+    text: Optional[str] = None     # Valinnainen teksti (taulukkolohkolla tätä ei ole)
+    level: Optional[int] = None    # Valinnainen otsikkotaso (käytetään vain otsikoissa)
+</code></pre>
+<hr />
+<h2>4. File path handling (<code>Path</code>) and JSONfile reading</h2>
+<h3>Why do we use <code>Path</code>- Library instead of string lines?</h3>
+<p>Windows uses a Kenoline in file paths (<code>\</code>), while Mac and Linux use a slash (<code>/</code>). If you wrote a fixed Windows path in the code <code>"F:\\00-learning-platform-app\\content-modules"</code>The program wouldn't work on any other computer.</p>
+<p>Python Modern <strong><code>pathlib.Path</code></strong>The tool will automatically solve this:</p>
+<ol>
+<li><code>Path(__file__).resolve()</code> determine the exact location of that Python file (<code>main.py</code>) lives on a hard drive.</li>
+<li><code>.parent</code> rises one folder upwards (from folder <code>backend/</code> project root directory <code>00-learning-platform-app/</code>).</li>
+<li>Through the Line <code>/</code> we connect the paths neatly, regardless of the operating system: <code>BASE_DIR / "content-modules"</code>.</li>
+</ol>
+<h3>How to read your JSONfile safely (<code>with open</code>)?</h3>
+<p>When Python reads the file from the disc, we always use it <code>with open(...)</code>-structure and we define the character set <code>utf-8</code>, in order to make Finnish language sounds (<code>ä</code>, <code>ö</code>, <code>å</code>) remain intact:</p>
+<pre><code># Tuodaan Pythonin sisäänrakennettu json-kirjasto ja Path-työkalu
+import json
+from pathlib import Path
+
+# Selvitetään projektin juurikansio ja kurssitiedoston polku
+BASE_DIR = Path(__file__).resolve().parent.parent
+manifest_path = BASE_DIR / "content-modules" / "fast-english-b1-c2" / "course.json"
+
+# Avataan tiedosto lukutilassa ("r") UTF-8-merkistöllä; "with" sulkee tiedoston automaattisesti
+with open(manifest_path, "r", encoding="utf-8") as file:
+    # Muutetaan JSON-teksti Pythonin sanakirjaksi (dictionary)
+    raw_data = json.load(file)
+</code></pre>
+<hr />
+<h2>5. FastAPI, Uvicorn and CORS - How does the server discuss with the browser?</h2>
+<h3>FastAPI and Uvicorn division of labour</h3>
+<ul>
+<li><strong>FastAPI</strong> is the web frame by which we write API routes (for example, <code>@app.get("/api/courses")</code>). In addition, FastAPI automatically creates at <code>http://localhost:8000/docs</code> Interactive <strong>Mr Swagger UI</strong> -a test page where you can test interfaces directly on the browser.</li>
+<li><strong>Uvicorn</strong> is a light web server that initiates the FastAPI code, opens the local port <code>8000</code> and listen to requests sent by the browser.</li>
+</ul>
+<h3>What happens under the hood during the request?</h3>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant Browser as "Selain (Swagger UI / Next.js)"
+    participant Uvicorn as "Uvicorn-palvelin (Portti 8000)"
+    participant FastAPI as "FastAPI-reitti (@app.get)"
+    participant Pydantic as "Pydantic-malli (CourseManifest)"
+
+    Browser-&gt;&gt;Uvicorn: "1. HTTP-pyyntö: GET /api/courses"
+    Uvicorn-&gt;&gt;FastAPI: "2. Ohjaa pyynnön oikealle Python-funktiolle"
+    FastAPI-&gt;&gt;Pydantic: "3. Lukee course.json-tiedoston ja tarkistaa rakenteen"
+    Pydantic--&gt;&gt;FastAPI: "4. Palauttaa tarkistetun datan"
+    FastAPI--&gt;&gt;Browser: "5. Lähettää JSON-vastauksen (200 OK)"
+</code></pre></div>
+<h3>CORS (<em>Cross- Origin Resource Sharing</em>) - Authorisation for browser and server discussion</h3>
+<p>During the development phase, two separate servers will rotate on your computer in different ports:</p>
+<ul>
+<li><strong>Next</strong> works at: <code>http://localhost:3000</code></li>
+<li><strong>FastAPI Backend</strong> works at: <code>http://localhost:8000</code></li>
+</ul>
+<p>Security reasons browser prevents default site (port <code>3000</code>) do not seek information from another address (port) <code>8000</code>). Therefore, we add FastAPI to the server <strong>CORS Intermediate Software (<em>CORSMiddleware</em>)</strong>which allows the browser to allow requests from: <code>localhost:3000</code>.</p>
+<hr />
+<h2>6. Query Questions (<em>Self-Check</em>)</h2>
+<p>Test your understanding by considering these four questions before moving to practical coding:</p>
+<ol>
+<li><strong>Virtual environment:</strong> Why <code>venv</code>The folder is created inside the project and why it is kept away from GitHub (<code>.gitignore</code>Do you have any other information?</li>
+<li><strong>Optional fields:</strong> Why <code>ContentBlock</code>-model <code>headers</code>- and <code>rows</code>-fields are marked in form <code>Optional[...] = None</code> And not mandatory?</li>
+<li><strong>Reading File:</strong> Why <code>open()</code>-command uses <code>with</code>-word and parameter <code>encoding="utf-8"</code>?</li>
+<li><strong>CORS:</strong> Why the FastAPI server must be specifically authorised to receive requests from: <code>http://localhost:3000</code>?</li>
+</ol>
+<h3>Model answers</h3>
+<ol>
+<li><strong>Virtual environment:</strong> <code>venv</code> isolate this project Python libraries from other computer projects, so library versions don't cross. It is kept out of GitHub because it contains thousands of operating system-specific files - GitHub only takes light <code>requirements.txt</code>A list of packages installed.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">- & REST API</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

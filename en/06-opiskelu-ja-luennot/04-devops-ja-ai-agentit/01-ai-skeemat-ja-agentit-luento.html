@@ -1,0 +1,454 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4.1: Initial Schemes & Agents in course content production - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html" class="active">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 4.1: Initial Schemes &amp; Agents in the production of course content</h1>
+<ul>
+<li><strong>Module:</strong> 4. DevOps, Test Automation and AI</li>
+<li><strong>Related to the application part:</strong> Course packages <code>content-modules/</code> production and translation: <code>course.json</code>, language specific lesson files, block structure and Pydantic validation. AI is not a running addiction of the app, but a tool for the content factory.</li>
+<li><strong>Condition:</strong> Lectures 1.2 (JSON) &amp; REST API), 2.1 (FastAPI &amp; Pydantic) and 2.2 (validation of scales). It is also good to know the Git workflow from 1.1.</li>
+</ul>
+<hr />
+<h2>1. Introduction: What does an AI agent need?</h2>
+<p>The architecture of the learning platform distinguishes two things: <strong>application engine</strong> and <strong>content</strong>. The engine can render titles, songs, tables and tips boxes, calculate progress and save space. The content in turn will <code>content-modules/</code>From the file as JSONK.</p>
+<p>Producing content is slow craftsmanship. One course may include dozens of lessons in two languages. Each lesson must be written, structured in blocks, translated and checked. In this job <strong>Large language model</strong> (<em>Large Language Model, LLM</em>) can significantly help: it can produce text, propose tables, summarize and translate.</p>
+<p>However, a simple request in the chat window is not enough. If the model produces free text, each file must be cleaned manually. If the model invents fields that the schema does not know, the application cannot read the file. That is why we need <strong>Common</strong>, <strong>validation;</strong> and <strong>agent</strong>which can operate within these limits.</p>
+<p>In this lecture, we build an idea of how an AI agent produces course content safely: the person determines the structure and accepts the outcome, the machine performs the repetition and checks the form. The aim is not to replace the teacher, but to remove the boring part of the work.</p>
+<hr />
+<h2>2. What can the language model and what can it not?</h2>
+<p>The language model predicts the next Token, the text clip. It is very good at producing smooth text, formulating tables and translating. However, it is not a database, calculator or source of truth.</p>
+<p>This leads to three important consequences.</p>
+<p><strong>The model can hallucinate</strong> (<em>sorbitan</em>). It can come up with a source, a statistic, or a grammatical rule that sounds credible, but it's wrong. That's why we need to check the contents, especially the facts.</p>
+<p><strong>The model is not deterministic.</strong> The same request may provide a different response at different times. This is good for creative work, but bad for testing. That is why the structure must not be left to the model, but must be forced by a scheme.</p>
+<p><strong>The model doesn't know the rules of the project.</strong> It does not know that <code>lesson_id</code> has form <code>01-01</code>that <code>files</code>-field indicates language versions or that the block <code>type</code> there shall be only certain values. These rules need to be told in the promp and checked with a code.</p>
+<p>Good division of labour is as follows: the model takes care of language and ideas, the code takes care of structure and validation, the person takes care of acceptance.</p>
+<hr />
+<h2>3. Course content schema</h2>
+<p>Before we ask for anything from the model, we need to know what the finished file looks like. The course package consists of two levels.</p>
+<p><strong>Course manifesto</strong> <code>course.json</code> tells the course metadata, modules and lessons references:</p>
+<pre><code>{
+  "course_id": "fast-english-b1-c2",
+  "available_languages": ["fi", "en"],
+  "default_language": "fi",
+  "titles": {
+    "fi": "Fast English (B1 → C2)",
+    "en": "Fast English (B1 → C2)"
+  },
+  "descriptions": {
+    "fi": "Kattava englannin teho-ohjelma.",
+    "en": "A comprehensive English program."
+  },
+  "estimated_hours": 36,
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "1. Lauseen perusrakenteet ja sanajärjestys",
+        "en": "1. Core Sentence Structures &amp; Word Order"
+      },
+      "lessons": [
+        {
+          "lesson_id": "01-01",
+          "order": 1,
+          "titles": {
+            "fi": "1.1 Sanajärjestys (SVOMPT)",
+            "en": "1.1 Word Order (SVOMPT)"
+          },
+          "files": {
+            "fi": "fi/01-perusrakenteet/01-01-sanajarjestys.json",
+            "en": "en/01-basic-structures/01-01-word-order.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p><strong>Learning File</strong> contains actual content as blocks:</p>
+<pre><code>{
+  "lesson_id": "01-01",
+  "language": "fi",
+  "title": "1.1 Sanajärjestys (SVOMPT)",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Englannin perussanajärjestys",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Englannissa peruslauseen sanajärjestys on yleensä subjekti + verbi + objekti."
+    }
+  ]
+}
+</code></pre>
+<p>Skeema defines the permissible fields and types. In the project it is written as Pydantic models in a file <code>backend/schemas.py</code>. Pydantic is not just documentation: it validates JSON and rejects the incorrect structure.</p>
+<p>Skeeman can also lead to JSON Schema:</p>
+<pre><code>from schemas import LessonDetail
+
+schema = LessonDetail.model_json_schema()
+</code></pre>
+<p>This schema can be shown to a model or tool that supports structural output (<em>Structured Outputs</em>). In this case, the model shall not be free to invent fields, but its response shall be forced into the form of a schema.</p>
+<hr />
+<h2>4. The Structure of the Prompt</h2>
+<p>A good prop is not a magic spell, it's a structured mission description. It's worth five parts.</p>
+<p><strong>Role and goal.</strong> Tell me what the model is, what it wants. For example, "You are a content designer of language teaching. Bring one lesson in JSON format."</p>
+<p><strong>Context.</strong> Give me the target audience, level, language, and course style. "The students are on level B1, the course is in Finnish and the examples are in English."</p>
+<p><strong>Structure.</strong> Please provide a schema or an example of the completed file. The model is happy to mimic the form given.</p>
+<p><strong>Restrictions.</strong> Tell me what not to do. "Don't add fields that aren't in the sketch. Do not use HTML. Don't invent sources."</p>
+<p><strong>Quality criteria.</strong> Tell me when the answer is good. "Each table contains headings and at least two rows. The tip box contains one concrete rule."</p>
+<p>Example of system message:</p>
+<pre><code>Olet kieltenopetuksen sisältösuunnittelija.
+Tuotat oppimateriaalia JSON-muodossa annetun skeeman mukaisesti.
+Et koskaan lisää kenttiä, joita skeemassa ei ole.
+Et keksi lähteitä etkä tilastoja.
+Vastaa vain JSONilla, ilman selittävää tekstiä.
+</code></pre>
+<p>In practice, you might want to keep the promoter under control. When the content is reproduced, the same prop produces a similar result. The change in Prompt is then a documented change, not a memorable experiment.</p>
+<hr />
+<h2>5. Structural Output and JSON Mode</h2>
+<p>Language models can produce JSON in two ways. The first is <strong>free form</strong>You ask for JSON, and you wish for the best. One is <strong>structural output</strong>: you give the schema, and the model or its interface forces the answer to the schema.</p>
+<p>Structural output is clearly more reliable. However, it does not remove validation. The interface can guarantee that JSON is syntactically valid and the fields are the right type, but it does not guarantee that the content is good or that the business rules are met.</p>
+<p>Therefore, two gates are required:</p>
+<ol>
+<li><strong>Syntactic port:</strong> Is the answer a valid JSON?</li>
+<li><strong>Semantic port:</strong> Does it pass Pydantic validation and project rules?</li>
+</ol>
+<p>Example of semantic rule: <code>lesson_id</code>The field must match the reference of the manifesto. <code>language</code>The field must be one of the language of the course. Pydantic checks the types, but these conflicts require their own code.</p>
+<hr />
+<h2>6. Validation loop</h2>
+<p>Just "generate and save" is a bad model. Better. <strong>Validation loop</strong> (<em>Validation Loop</em>): Generate, check, correct and check again. The newly approved result will be written on the disc.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["Prompt + skeema"] --&gt; B["Malli generoi JSONin"]
+    B --&gt; C{"Onko JSON kelvollinen?"}
+    C --&gt;|"Ei"| D["Palauta virhe mallille"]
+    D --&gt; B
+    C --&gt;|"Kyllä"| E{"Läpäiseekö Pydantic-validoinnin?"}
+    E --&gt;|"Ei"| D
+    E --&gt;|"Kyllä"| F{"Läpäiseekö projektin säännöt?"}
+    F --&gt;|"Ei"| D
+    F --&gt;|"Kyllä"| G["Tallenna luonnos"]
+    G --&gt; H["Ihmisen tarkistus"]
+</code></pre></div>
+<p>The loop has three important features.</p>
+<p><strong>A limited number of enterprises.</strong> Don't let the loop spin forever. For example, three attempts are sufficient; then the task is marked as a failure and considered by man.</p>
+<p><strong>Error report included.</strong> When you return the error to the model, tell us exactly which field and which rule was broken. "Field <code>blocks[2].level</code> missing "is much more useful than" JSON was wrong. "</p>
+<p><strong>No direct writing for production.</strong> Model to write draft (<code>drafts/</code>), no final course directory. Human acceptance and transfer of file <code>content-modules/</code>- The file.</p>
+<hr />
+<h2>7. What makes this tool an agent?</h2>
+<p>Term <strong>agent</strong> is fashionable, but has a rather precise meaning. An agent is a system that can observe the environment, make decisions and use tools to achieve the goal. The language model alone is not an agent, because it cannot operate independently.</p>
+<p>An agent typically has four parts:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Example of this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Objective</td>
+<td style="text-align: left;">What must be done</td>
+<td style="text-align: left;">"Bring lesson 01-02 in both languages"</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tools</td>
+<td style="text-align: left;">What an agent can do</td>
+<td style="text-align: left;">Read schema, validate JSON, write draft</td>
+</tr>
+<tr>
+<td style="text-align: left;">Memory</td>
+<td style="text-align: left;">What it remembers</td>
+<td style="text-align: left;">Previous errors, accepted examples</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decision making</td>
+<td style="text-align: left;">How it chooses the next step</td>
+<td style="text-align: left;">"Validate first, then correct"</td>
+</tr>
+</tbody>
+</table>
+<p>In this project, an agent doesn't have to be complicated. The simplest useful agent is <strong>tube</strong>, with fixed steps: read the manifesto, generate the lesson, validate, correct, save the draft. This is actually more reliable than an open agent who decides for himself what to do next.</p>
+<p>An open agent fits in with the investigation and the unclear tasks. The fixed tube is suitable for production because it is predictable, tested and cheap to drive.</p>
+<hr />
+<h2>8. Generator tube for this project</h2>
+<p>Below is the proposed pipeline that produces one lesson in both languages. It is not yet part of the application's running code, but a separate content tool.</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant H as "Ihminen"
+    participant O as "Orkestraattori"
+    participant M as "Kielimalli"
+    participant V as "Validaattori"
+    participant F as "Tiedostot"
+
+    H-&gt;&gt;O: "Tuota oppitunti 01-02"
+    O-&gt;&gt;F: "Lue course.json ja skeema"
+    F--&gt;&gt;O: "Manifesti + Pydantic-skeema"
+    O-&gt;&gt;M: "Prompt + skeema + esimerkki"
+    M--&gt;&gt;O: "JSON-luonnos (fi)"
+    O-&gt;&gt;V: "Validoi luonnos"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;M: "Käännä hyväksytty sisältö englanniksi"
+    M--&gt;&gt;O: "JSON-luonnos (en)"
+    O-&gt;&gt;V: "Validoi käännös ja kieliversioiden vastaavuus"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;F: "Kirjoita drafts/-kansioon"
+    F--&gt;&gt;H: "Luonnokset tarkistettavaksi"
+</code></pre></div>
+<p>In the pipeline, it is important that the translation is done <strong>from an approved source</strong>Not directly from the original idea. Otherwise, the Finnish and English versions can tell a different story. The translation phase will also check that the number and types of parcels are similar.</p>
+<hr />
+<h2>9. Example: Validation at Python</h2>
+<p>The following example shows how the generalized draft is validated before recording. The code is deliberately simple and illustrative.</p>
+<pre><code>import json
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from schemas import LessonDetail
+
+# Luetaan mallin tuottama JSON tekstitiedostosta.
+def load_draft(path: Path) -&gt; dict:
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+# Validoidaan rakenne ja tarkistetaan projektin omat säännöt.
+def validate_draft(draft: dict, expected_lesson_id: str,
+                   expected_language: str) -&gt; list[str]:
+    errors: list[str] = []
+
+    try:
+        lesson = LessonDetail(**draft)
+    except ValidationError as error:
+        # Pydantic kertoo tarkasti, mikä kenttä ja sääntö rikkoutui.
+        return [str(item) for item in error.errors()]
+
+    if lesson.lesson_id != expected_lesson_id:
+        errors.append(
+            f"lesson_id: odotettiin {expected_lesson_id}, "
+            f"saatiin {lesson.lesson_id}"
+        )
+
+    if lesson.language != expected_language:
+        errors.append(
+            f"language: odotettiin {expected_language}, "
+            f"saatiin {lesson.language}"
+        )
+
+    # Jokaisella lohkolla pitää olla yksilöllinen id.
+    block_ids = [block.id for block in lesson.blocks]
+    if len(block_ids) != len(set(block_ids)):
+        errors.append("blocks: lohkojen id-arvot eivät ole yksilöllisiä")
+
+    return errors
+
+# Vasta kun virhelista on tyhjä, luonnos hyväksytään.
+draft = load_draft(Path("drafts/01-02.fi.json"))
+problems = validate_draft(draft, "01-02", "fi")
+
+if problems:
+    print("Luonnos hylättiin:")
+    for problem in problems:
+        print("-", problem)
+else:
+    print("Luonnos hyväksyttiin tarkistettavaksi.")
+</code></pre>
+<p>Here are three lessons. First, Pydantic will check the types and mandatory fields. Second: the project's own rules (tags, language versions, individual sections) are written separately because they are not just types. Thirdly, errors are collected and returned in such a form that they can be returned to the model for correction.</p>
+<hr />
+<h2>10. Generating Translations</h2>
+<p>The course is bilingual. The translation is not just an exchange of text, but the whole content structure must be maintained. If the Finnish version contains a table and a tip box, the English version must have the same blocks in the same order.</p>
+<p>A good translation promoter includes the following instructions:</p>
+<ol>
+<li>Turn every text field, including the table cells and tip title.</li>
+<li>Do not add, remove or rearrange blocks.</li>
+<li>Store <code>id</code>values and <code>type</code>-fields unchanged.</li>
+<li>Turn <code>title</code> and <code>estimated_minutes</code>-field, maintaining its value.</li>
+<li>Just return JSON.</li>
+</ol>
+<p>After translation do <strong>structural comparison;</strong>: the number, types and id values of blocks must be the same as in the source. This is a cheap and effective check, which prevents the most common error: an additional block or missing table made by the model.</p>
+<hr />
+<h2>11. Quality assurance: machine and human</h2>
+<p>Quality assurance for AI- generated content is not one check, but a layer of gates.</p>
+<p><strong>Automatic gates</strong> are fast and reproducible:</p>
+<ol>
+<li>JSON is syntactically valid.</li>
+<li>Pydantic accepts the structure.</li>
+<li><code>lesson_id</code> and <code>language</code> equivalent to manifesto.</li>
+<li>blocks <code>id</code>values are individual.</li>
+<li>The block structure of the language versions is similar.</li>
+<li>File paths exist and are correctly referred to.</li>
+</ol>
+<p><strong>Human gates</strong> are slow but necessary:</p>
+<ol>
+<li>Linguistic fluency and correct language.</li>
+<li>The accuracy of the facts.</li>
+<li>Pedagogical rationality: does the lesson proceed logically?</li>
+<li>Target audience level: whether content is suitable for B1 learners.</li>
+<li>Coherence of style with other lessons.</li>
+</ol>
+<p>Automation does not replace man, but it liberates man to focus on these very things. The machine checks the shape, the person checks the meaning.</p>
+<hr />
+<h2>12. Security, Copyright and Costs</h2>
+<p>There are risks to the AII tool that need to be recognised before it is used in production.</p>
+<p><strong>Copyright.</strong> The text produced by the model can resemble existing material. Therefore, the content will be checked and, if necessary, modified. Sources are not copied as such.</p>
+<p><strong>Data protection.</strong> Do not enter personal data, secrets or unpublished business data into the templates unless you know how the service processes the data. In this project, feeds are public course material and schemas.</p>
+<p><strong>Prompt injection.</strong> If an external text is provided, such as the content of a web page, it may contain hidden instructions. Therefore, the agent's tools must be limited: it must not have access to files or commands that the task does not require.</p>
+<p><strong>Costs.</strong> The project aims at an infrastructure of EUR 0. Content generation is offline, so it does not increase the cost of the application during the run. Free or local models can be used for the regeneration, and the ready-made content is combined with the repository. So the app doesn't need an AI service to work.</p>
+<p><strong>Repeatability.</strong> Save Prompt, model name, parameters and draft version. When content is sometimes updated, we know how it is produced.</p>
+<hr />
+<h2>13. Summary</h2>
+<p>In this lecture, we learned the following lessons:</p>
+<ol>
+<li>Language model is good for producing language, but poor for guaranteeing structure and truth.</li>
+<li>Skeema defines the permissible fields, types and structure.</li>
+<li>Prompt should be divided into roles, context, structure, constraints and quality criteria.</li>
+<li>Structural output reduces errors but does not replace validation.</li>
+<li>The validation loop only generates, checks, fixes and stores the approved result.</li>
+<li>An agent is different from the model, with a goal, tools, memory and decision-making.</li>
+<li>A solid pipeline is more reliable in production than an open agent.</li>
+<li>The translation is made from an approved source and its structure is compared.</li>
+<li>Automatic gates check the shape, man checks the meaning.</li>
+<li>AI is a tool for the content factory, not the application's running dependence.</li>
+</ol>
+<hr />
+<h2>14. Review Questions and Model Answers</h2>
+<h3>Question 1: Why is the language model not enough to produce course content?</h3>
+<p><strong>Model answer:</strong> Because the language model produces free text and is not familiar with the project schema. It can invent fields, forget mandatory data, hallucinate facts and produce a different structure each time. We need schema, validation and human verification to ensure that the outcome is consistent and safe.</p>
+<h3>Question 2: What is the difference between syntactic and semantic validation?</h3>
+<p><strong>Model answer:</strong> Syntactic validation checks that the text is valid for JSON and that the fields are the correct type. Semantic validation checks meaning and business rules, e.g. that <code>lesson_id</code> corresponding to manifesto, language versions exist and blocks of id values are unique. We need both of them.</p>
+<h3>Question 3: Why do you think it's a good idea to keep the promoter under control?</h3>
+<p><strong>Model answer:</strong> Because the prop is part of the production process. When the same prop and the same model generate content, the results are comparable. If the prop is changed, the change can be seen and documented. Without version control, no one knows the instructions for producing a file.</p>
+<h3>Question 4: What does structural output mean and what does it not guarantee?</h3>
+<p><strong>Model answer:</strong> In structural output, the model is given a schema, and the interface forces the answer to its form. It usually ensures that JSON is syntactically acceptable and the fields are the right type. It does not guarantee the accuracy of the content, the quality of the language, or the fulfilment of the project's own rules.</p>
+<h3>Question 5: Why must there be a limited number of companies in the validation loop?</h3>
+<p><strong>Model answer:</strong> Because otherwise, the system may remain in an eternal repair attempt if the model cannot correct the error. A limited number of companies guarantee that the task is either successful or passed on to the human being. At the same time, unnecessary calculation and cost increases are prevented.</p>
+<h3>Question 6: What's the difference between an agent and a fixed pipe?</h3>
+<p><strong>Model answer:</strong> The agent can decide which tool and step it will use next. The fixed tube, on the other hand, progresses in a predefined order. In production, a fixed tube is often more reliable because it has to be predicted and tested. The agent is more suited to the investigation and the unclear tasks.</p>
+<h3>Question 7: Why do you have to make a translation from an approved source?</h3>
+<p><strong>Model answer:</strong> Because otherwise the Finnish and English versions can tell you a different story. If both versions are generated separately from the same idea, one may contain a table and the other may not, or examples may differ. Translation from an approved source and structural comparison keep the language versions uniform.</p>
+<h3>Question 8: What are the automatic gates checking, and what is left for the human being?</h3>
+<p><strong>Model answer:</strong> Automatic gates check JSON syntax, Pydantic structure, tags, language versions, and file paths. The linguistic fluidity, the accuracy of factual claims, pedagogical rationality, the level of the target audience and the consistency of style are left to man. Automation does not replace the assessment of significance.</p>
+<h3>Question 9: How can Prompt injection be prevented in an agent tool?</h3>
+<p><strong>Model answer:</strong> Let's limit the tools and privileges of the agent to a minimum. The agent will only be given the files and commands required for the task. The external text is treated as data, not as instructions. In addition, we will check what the agent is trying to do, and block the writings into the production files without human consent.</p>
+<h3>Question 10: Why is AI not the driving dependency of this application?</h3>
+<p><strong>Model answer:</strong> Because the application reads finished JSON content <code>content-modules/</code>-from the folder and does not invite the AI service at the request of the user. AI is an offline tool for producing and translating content. This will make the app cheap, fast and also functional without network connection or an AII service subscription.</p>
+<h3>Question 11: What are the risks associated with AIGeneralised Content?</h3>
+<p><strong>Model answer:</strong> Hallucination, that is, invented facts, copyright problems, data protection risks, style inconsistency, and a pattern tendency to produce different structures each time. These are managed through validation, verification of sources, human acceptance and standardised promoter.</p>
+<h3>Question 12: What should be done about the AI content pipeline next?</h3>
+<p><strong>Model answer:</strong> Next, you should define a precise schema and example lesson, write the validation script and try generation in one lesson. When the tube works in one lesson, it can be extended to the whole module. After this, it is advisable to automate the validation into the CI tube and document the promp versions.</p>
+<hr />
+<h2>15. Next step</h2>
+<p>The foundation of AIs and agents is now in place: we know how to limit the model by skepticism, how to validate the draft and how to keep the person involved in the approval.</p>
+<p>Next, we move to module 4.2, API testing on Postman. In it we learn to test the FastAPI interface routes systematically and take the same requests into the CI pipeline. In the meantime, it is good to have a small checkpoint and ensure that the concepts of this lecture are in hand.</p>
+<p>Practical Prompt and JSON bases and checklist can be found in the guide <a href="../../03-arkkitehtuuri/sisallon-luonti.html">Content creation</a>.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">- the implementation plan (Frontend);</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

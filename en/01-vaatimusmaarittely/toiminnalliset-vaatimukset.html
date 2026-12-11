@@ -1,0 +1,424 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional Requirements - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html" class="active">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>1. Definition of Requirements</h3>
+      <a href="../01-vaatimusmaarittely/index.html">Overview</a>
+      <a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html" class="active">Functional requirements</a>
+      <a href="../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.html">Non-functional requirements</a>
+      <a href="../01-vaatimusmaarittely/kayttajatarinat.html">User Stories (User Stories)</a>
+  </aside>
+  <article class="card">
+<h1>Functional requirements (<em>Functional Requirements</em>)</h1>
+<p>The functional requirements reflect the specific characteristics and functions that the user can perform in the system. The requirements have been prioritised <strong>MoSCOW method</strong> (<em>♪ But have ♪</em> = mandatory in MVP, <em>Should have</em> = important, <em>Could have</em> = Version 2.0 / 3.0).</p>
+<hr />
+<h2>1. Version 1.0 (MVP) - Core functions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-01</strong></td>
+<td style="text-align: left;"><strong>Three-step content hierarchy</strong></td>
+<td style="text-align: left;">The system supports the structure: <strong>Course</strong> (main view) → <strong>Study Component Module</strong> (main topics in the top menu) → <strong>Lesson</strong> (bottom pages of the left side bar).</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-02</strong></td>
+<td style="text-align: left;"><strong>Overall course view and status summary</strong></td>
+<td style="text-align: left;">The front page of the course shows a summary of the contents, all modules and clear space of the completed and uncompleted sections.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-03</strong></td>
+<td style="text-align: left;"><strong>Block-based content rendering</strong></td>
+<td style="text-align: left;">The application converts structured JSON lessons into HTML view, supports titles, text, code, tables, pictures and videos in the right places.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-04</strong></td>
+<td style="text-align: left;"><strong>Authentication completed</strong></td>
+<td style="text-align: left;">The user may mark the individual lesson as completed (<em>Completed</em>) or cancel (<em>Undo</em>) with one click.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-05</strong></td>
+<td style="text-align: left;"><strong>Progress Tracking</strong></td>
+<td style="text-align: left;">The user interface displays visual progress bars and percentages and <strong>single module</strong> that <strong>total course</strong> for.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-06</strong></td>
+<td style="text-align: left;"><strong>Automatic course identification (Plugin model)</strong></td>
+<td style="text-align: left;">When a new course folder is added to the content directory according to the standardised structure, the application will identify and download it without modifying the application code.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-07</strong></td>
+<td style="text-align: left;"><strong>Artificial intelligence-assisted content presentation (<em>Al- Ready</em>)</strong></td>
+<td style="text-align: left;">The design of the course packages is defined by an unambiguous schema so that artificial intelligence agents (such as Claude Code) can generate new teaching modules and translations directly into the platform directory.</td>
+<td style="text-align: left;">Should have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-08</strong></td>
+<td style="text-align: left;"><strong>Language selection and content localization</strong></td>
+<td style="text-align: left;">The user can change the user interface language (FI / EN) and choose a course between the language versions available in the course package. Supported languages include Finnish, English, Swedish, German, French, Spanish, Italian, Japanese, Chinese, Korean and other natural languages.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-09</strong></td>
+<td style="text-align: left;"><strong>Light and dark state (<em>Light / Dark Mode</em>)</strong></td>
+<td style="text-align: left;">The default is light space, and the top bar switch can switch to dark space.</td>
+<td style="text-align: left;">♪ But have ♪</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Version 2.0 and 3.0 - Further development requirements</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-10</strong></td>
+<td style="text-align: left;"><strong>Interactive exercises and games</strong></td>
+<td style="text-align: left;">Lessons can be accompanied by automatically checked gaps and multiple selection tasks, as well as translation exercises for vocabulary cards.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-11</strong></td>
+<td style="text-align: left;"><strong>Study timer (Pomodoro / 90 min rhythm)</strong></td>
+<td style="text-align: left;">Built-in timer that supports 45-120 minutes of study sessions and reminds you of a break halfway through.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-12</strong></td>
+<td style="text-align: left;"><strong>Lesson-specific notes</strong></td>
+<td style="text-align: left;">The user can write and record his or her own notes in connection with each lesson.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-13</strong></td>
+<td style="text-align: left;"><strong>Optional Artificial Intelligence Assistant (Opt-in)</strong></td>
+<td style="text-align: left;">The possibility to connect your own API key so that the basic usage functions completely without API costs.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-14</strong></td>
+<td style="text-align: left;"><strong>User accounts and cloud synchronisation</strong></td>
+<td style="text-align: left;">Registration, login and synchronization of study data with the cloud database between several devices.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-15</strong></td>
+<td style="text-align: left;"><strong>Backend and integration into your systems</strong></td>
+<td style="text-align: left;">The system provides a ready-made backend and integration interface: the course created on the platform can be embedded as such in the customer's own systems (e.g. a immersion view and API) or finalized by the course author's own brand (logo, colors and domain).</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-16</strong></td>
+<td style="text-align: left;"><strong>Artificial Intelligent Course Creation</strong></td>
+<td style="text-align: left;">The user brings material in different forms or as links to an artificial intelligence assistant and defines what he wants to study. AI- Professor builds a course to suit the needs: knowledge becomes a new learning path and clear notes.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-17</strong></td>
+<td style="text-align: left;"><strong>Course management and participants</strong></td>
+<td style="text-align: left;">Teacher's desk for the management of the course participants: increasing and inviting students, monitoring the progress of participants and managing open course participants from one view.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-18</strong></td>
+<td style="text-align: left;"><strong>Custom control panel</strong></td>
+<td style="text-align: left;">A user-specific view of your courses, progress and settings.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-19</strong></td>
+<td style="text-align: left;"><strong>Course certificates</strong></td>
+<td style="text-align: left;">A certificate to be downloaded from the course completed when all modules have been reviewed.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-20</strong></td>
+<td style="text-align: left;"><strong>Visibility of courses: public, private or intra-group</strong></td>
+<td style="text-align: left;">The course can be defined as open to all, call-based, private or restricted to a particular group. Visibility determines who sees the course and can participate in it.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-21</strong></td>
+<td style="text-align: left;"><strong>Artificial intelligence exercises and skill tests</strong></td>
+<td style="text-align: left;">The AI- Professor prepares the content of the course for exercises and experiments by which the student builds and tests his knowledge as the course progresses.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-22</strong></td>
+<td style="text-align: left;"><strong>Course categories and classification</strong></td>
+<td style="text-align: left;">Courses are classified into public categories with subcategories: languages and communication; technology and IT; business and working life; economy and society; creative sectors and media; health and well-being; home and everyday life; hobbies and leisure; nature, animals and environment; learning and personal development; tourism and culture; other topics. On the front page, the categories are presented in two sections: professional categories (languages and communication, technology and IT, business and working life, economy and society, studies and personal development), as well as leisure time and everyday life for individuals (remaining categories). Each course has one main category and free tags (up to 3-5) to keep public search and filtering tidy; more accurate hits (e.g. level, technology or purpose) can be found with searches and tags. Language and knowledge level are separate filters alongside the topics and purpose categories. The topics related to working life and familiarisation are primarily located in the Business and Work Category; organisational product or process training of the publisher at the discretion of the publisher in the same or appropriate category (e.g. Technology and IT).</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-23</strong></td>
+<td style="text-align: left;"><strong>Pricing packages and orders</strong></td>
+<td style="text-align: left;">The platform has graduated packages (Free, Pro, Creator, Team / Company): Public course study is free of charge at all levels, pay packages add private courses, deeper AI- search, course sales tools, management features and branding. The Creator subscriber can sell its courses via a platform (Commission 15%); the introduction of characteristics, trial periods and the recommended programme are described in the pricing model.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-24</strong></td>
+<td style="text-align: left;"><strong>Wake up from the profile page link (Wake- on-Visit)</strong></td>
+<td style="text-align: left;">The link or button on the GitHub Pages gives rise to a virtual machine via the Azure Function in the background, and the visitor is directed to the application when the health check responds. The server is dealted when it is not used; the night car-shutdown acts as a guarantee of cost management.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-25</strong></td>
+<td style="text-align: left;"><strong>Support for images, videos and documents</strong></td>
+<td style="text-align: left;">The lessons can be used with images, embedded videos and documentary references and attachments; schema, converter and rendering support these blocks and the recording of the assettes and the catering are arranged. This will put the FR03 promise into practice.</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-26</strong></td>
+<td style="text-align: left;"><strong>Voice and speech identification</strong></td>
+<td style="text-align: left;">Speech recognition with lessons (e.g. feedback of pronunciation exercises) and flat the audio track of videos into text (e.g. YouTube links) as a basis for course material.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-27</strong></td>
+<td style="text-align: left;"><strong>Imports of Teams and Zoom litterings</strong></td>
+<td style="text-align: left;">The flat lines (e.g. VTT, SRT, DOCX, TXT) can be introduced into the system and converted into course materials and notes.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-28</strong></td>
+<td style="text-align: left;"><strong>Course content management interface</strong></td>
+<td style="text-align: left;">Visual control interface for building course content on app pages: structured wood (course → modules → lessons), block editor (current supported blocks; media, link and flat sections according to their phase), preview in the pupil's view (light / dark space), storage space and validation results in the view. Content of the workflow: draft → revised → approved → exported → published; publication requires human consent. The visual demo is designed in document "Visual demo plan: course content management system v2."</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-29</strong></td>
+<td style="text-align: left;"><strong>Source and license registry management</strong></td>
+<td style="text-align: left;">Control view to maintain the source list: source with identifiers (e.g. SRC-XXX), source type, license information, state of public reference and source verification status. The source references for the lesson are selected from the register, and the view warns against the sources where license or publicity is missing.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-30</strong></td>
+<td style="text-align: left;"><strong>Media and Link Library</strong></td>
+<td style="text-align: left;">A common library for images, videos, documents and links between courses: re-use of files and links, preview, an alternative text requirement for images, and a check of broken links. Supports support for images, videos and documents (FR-25).</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-31</strong></td>
+<td style="text-align: left;"><strong>Language version management and translation mode</strong></td>
+<td style="text-align: left;">Translation mode matrix by lesson and language: status of language versions of each lesson (completed, translated, missing), list of missing language versions and follow-up. Build a practical basis for multilingual courses (FR-08).</td>
+<td style="text-align: left;">Version 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-32</strong></td>
+<td style="text-align: left;"><strong>Littling editor</strong></td>
+<td style="text-align: left;">Time-coded litterator with speaker ID: repair of automatic speech recognition (FR-26) and imported litterings (FR-27), selection of segments for lesson blocks and export in text and subtitles prior to material release.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-33</strong></td>
+<td style="text-align: left;"><strong>Color Selection</strong></td>
+<td style="text-align: left;">Text processing color selection in course management editing tools: the round color circle opens a GIMP-style dialog window, where the colour can be selected from the color palette or set in numerical values (RGB, HEX); the selected colour is applied to the selected block (color and accent). The window is first a visual demo before actual execution.</td>
+<td style="text-align: left;">Version 3.0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Set of course creation and management</h2>
+<p>This chapter together describes how the course will be created and maintained once the number-based MVP (FR-01-FR-09) is completed. Overall, there is a four-stage workflow: <strong>Create a course → more materials and sources → edit and check → accept and publish</strong>. Artificial intelligence (AI-professor, FR-16) prepares a draft and helps with exercises (FR-21), but man always modifies, checks and accepts the contents himself; the release does not happen automatically. The whole is implemented in stages: the visual demo is first done without functionality, the actual control interface follows in Version 3.0 (FR-28).</p>
+<h3>3.1 Front page of course creation</h3>
+<p>The user starts setting up a course on the front page of the platform, the introduction text of which tells you about <strong>"Create and Edit Course"</strong>: what course construction includes and how to proceed in three steps - 1) describe the course, 2) add materials, 3) edit and publish. The following functions can also be found on the front page:</p>
+<ul>
+<li><strong>Create a new course</strong> -button to open course control and AI- professor panel.</li>
+<li><strong>Your course list</strong> compile all user-generated courses in a single list with space labels (draft, pending, revision, approved). From the list goes directly to course modification.</li>
+</ul>
+<h3>3.2 View of course management</h3>
+<p>Course management (FR-28) is a three-panel workspace that is displayed on the MVP web pages of the app. Left menu reflects <strong>course theme menu</strong> (course → topics / study modules → sections / lessons; the module opens when clicking, as in the student's view). The middle part is: <strong>edit content area</strong>, where the lesson is based on blocks: currently titles, songs, tables and noteboxes; later also image, video, documentary, link and flat sections according to their stage (FR-25). The right panel gathers <strong>course editing tools</strong> by tab (3.3). The status of each lesson is progressing on the path draft → revised → approved → exported → published, and the release button is activated only for approved content.</p>
+<h3>3.3 Right panel tabs</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tab</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">FR references</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Sources and materials</strong></td>
+<td style="text-align: left;">Reference list with identification, licence and publicity information and check status (FR-29). Added materials to the course base: text files, PDF, tables, pictures, videos and direct web addresses to web pages and web documents. The YouTube video is added as the last material; its sound is littered into text and subtitles as the basis of course material (FR-26).</td>
+<td style="text-align: left;">FR-29, FR-25, FR-26, FR-30</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Create a course (AI- Professor)</strong></td>
+<td style="text-align: left;">Course creation management panel: course name; <strong>description and purpose of the promoter</strong> (what the course wants to learn and why); target group and starting level; target level; course language; number of study modules; choice of materials used (tabs 1 materials, website / links, videos and clipping); style and material base; choices of exercises and model responses and automatic source references; additional instructions for the promoter. The panel ends <strong>"Create a Course"</strong> -button that draws up a draft topic menu for you to edit and accept.</td>
+<td style="text-align: left;">FR-16, FR-21, FR-28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Editing Tools</strong></td>
+<td style="text-align: left;">Central region editing tools: text design (bold, italics, link, list, source reference), status path and storage mode, metadata (identification, subject, language, visibility), language versions and translation mode (FR-31), main category and tags (FR-22), colour selection with a palette and numeric window (FR-33) and validation results (e.g. missing license or language version) from a round circle.</td>
+<td style="text-align: left;">FR-28, FR-31, FR-22, FR-20, FR-33</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Sources, materials and media</h3>
+<p>Sources and materials form the evidence and raw material of the course. Each learning claim is linked to the source by means of an identifier (e.g.: <code>(Lähde: SRC-XXX)</code>), and the source register (FR-29) determines whether the source is licensed and whether it can be referred to publicly. Materials include text in different formats, PDF files, tables in different formats, direct web addresses and web documents, presentations and documents in links, and pictures and videos. The Media and Link Library (FR-30) considers the material to be reusable and the links to be operational; the images require an alternative text. Video audio recognition and flat-screen (FR-26, e.g. YouTube links) and imports of Teams and Zoom litterings (FR-27) produce text material, which is corrected in the litterator (FR-32), before being published as class blocks.</p>
+<h3>3.5 Implementation phase and demographic situation</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Total</th>
+<th style="text-align: left;">FR</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Situation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Front page of course creation and your course list</td>
+<td style="text-align: left;">FR-18, FR-28</td>
+<td style="text-align: left;">MVP Demo → 3.0</td>
+<td style="text-align: left;">Visual model made</td>
+</tr>
+<tr>
+<td style="text-align: left;">Course Manager (theme menu, editor, tools)</td>
+<td style="text-align: left;">FR-28</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Visual model made</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ali-professor creation panel (Create course)</td>
+<td style="text-align: left;">FR-16, FR-21</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">Source and license management</td>
+<td style="text-align: left;">FR-29</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media and Link Library, photos / videos / documents</td>
+<td style="text-align: left;">FR-30, FR-25</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language version management</td>
+<td style="text-align: left;">FR-31</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cutting and editing of videos</td>
+<td style="text-align: left;">FR-26, FR-32</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">Imports of Teams / Zoom litterings</td>
+<td style="text-align: left;">FR-27</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+</tbody>
+</table>
+<p>Visual model (static HTML demo, no recording) is implemented in material repo folder <code>kurssinluontimalli/</code> files <code>etusivu.html</code> (creation of front page and course list) and <code>malli.html</code> (complete control view with the right panel tab). A more detailed hardware and view plan is included <a href="../04-kayttoliittyma-ux/index.html">4. User interface and user experience</a>. This figure is a summary; the normative text of the individual requirements is in the above FRs.</p>
+    <div class="prevnext">
+      <span><a href="../01-vaatimusmaarittely/index.html">• Overview</a></span>
+      <span><a class="next" href="../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.html">Non-functional requirements →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

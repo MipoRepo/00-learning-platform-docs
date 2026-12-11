@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 3.3: Next.js & reititys — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../../en/06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html" class="active">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 3.3: Next.js &amp; reititys</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kolmiportainen sivurakenne (kurssikirjasto, kurssin etusivu, oppituntinäkymä), sivujen välinen navigaatio sekä käyttöliittymän kielen ja kurssin opetuskielen valinta.</li>
+<li><strong>Edellytys:</strong> Luennot 3.1 (JavaScript &amp; TypeScript) ja 3.2 (React-komponentit &amp; tila). Erityisesti komponentit, propsit, <code>useState</code>, <code>useEffect</code> ja <code>fetchJson&lt;T&gt;</code>.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Miksi Reactin päälle tarvitaan Next.js?</h2>
+<p>React on kirjasto käyttöliittymän rakentamiseen. Se ei kuitenkaan yksinään kerro, miten sovellus jaetaan sivuihin, miten osoitteet toimivat, miten sivut ladataan palvelimella tai miten tuotantoversio rakennetaan. Nämä asiat hoitaa <strong>Next.js</strong>, joka on Reactin päälle rakennettu <strong>kehys</strong> (<em>framework</em>).</p>
+<p>Next.js antaa meille neljä tärkeää asiaa:</p>
+<ol>
+<li><strong>Tiedostopohjainen reititys</strong> (<em>file-based routing</em>): jokainen <code>app</code>-kansion tiedosto vastaa jotain osoitetta.</li>
+<li><strong>Layoutit</strong>: yhteinen yläpalkki, sivupalkki ja alatunniste voidaan määritellä kerran.</li>
+<li><strong>Palvelin- ja asiakaskomponentit</strong>: osa koodista voidaan suorittaa palvelimella, osa selaimessa.</li>
+<li><strong>Tuotantovalmis rakennelma</strong>: kääntäminen, optimointi ja julkaisu ovat sisäänrakennettuja.</li>
+</ol>
+<p>Meidän sovelluksessamme Next.js mahdollistaa sen, että käyttäjä voi siirtyä suoraan osoitteeseen <code>http://localhost:3000/courses/fast-english-b1-c2/lessons/01-01</code> ja nähdä oikean oppitunnin. Ilman reititystä joutuisimme rakentamaan tämän logiikan itse.</p>
+<h3>Mitä tässä luennossa opitaan?</h3>
+<ol>
+<li>Next.js:n App Router -hakemistorakenne.</li>
+<li>Staattiset ja dynaamiset reitit.</li>
+<li>Layoutit, lataustilat ja virhesivut.</li>
+<li><code>Link</code>-komponentti ja ohjelmallinen navigaatio.</li>
+<li>Palvelin- ja asiakaskomponenttien ero.</li>
+<li>Kolmiportainen sivurakenne meidän projektissamme.</li>
+<li>Käyttöliittymän kielen ja kurssin opetuskielen ero.</li>
+<li>Kielivalinnan toteutusvaihtoehdot ja suositus MVP-versioon.</li>
+</ol>
+<hr />
+<h2>2. Next.js:n hakemistorakenne</h2>
+<h3>2.1 App Router</h3>
+<p>Next.js:n nykyaikainen reititys perustuu <strong>App Router</strong> -malliin, joka käyttää <code>app</code>-hakemistoa. Jokainen kansio ja tiedosto muodostaa osan osoitteesta.</p>
+<pre><code>frontend/
+  app/
+    layout.tsx
+    page.tsx
+    globals.css
+    courses/
+      [courseId]/
+        page.tsx
+        lessons/
+          [lessonId]/
+            page.tsx
+  public/
+  next.config.ts
+  package.json
+  tsconfig.json
+</code></pre>
+<p>Tärkeimmät tiedostot:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Merkitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/layout.tsx</code></td>
+<td style="text-align: left;">Koko sovelluksen juurilayout, joka ympäröi kaikki sivut</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/page.tsx</code></td>
+<td style="text-align: left;">Etusivu, osoite <code>/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/page.tsx</code></td>
+<td style="text-align: left;">Kurssilista, osoite <code>/courses</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+<td style="text-align: left;">Yksittäinen kurssi, osoite <code>/courses/fast-english-b1-c2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code></td>
+<td style="text-align: left;">Yksittäinen oppitunti, osoite <code>/courses/fast-english-b1-c2/lessons/01-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/loading.tsx</code></td>
+<td style="text-align: left;">Lataustila koko reitille</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/error.tsx</code></td>
+<td style="text-align: left;">Virhetila koko reitille</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/not-found.tsx</code></td>
+<td style="text-align: left;">404-sivu</td>
+</tr>
+</tbody>
+</table>
+<p>Hakemiston nimi <code>[courseId]</code> on <strong>dynaaminen segmentti</strong>. Se tarkoittaa, että sama sivu palvelee kaikkia kursseja. Segmentin arvo tulee sivukomponentin <code>params</code>-oliosta.</p>
+<h3>2.2 Ensimmäinen sivu</h3>
+<p>Etusivu on <code>app/page.tsx</code>. Se on oletuksena <strong>palvelinkomponentti</strong> (<em>Server Component</em>), joka voi olla <code>async</code> ja hakea dataa suoraan.</p>
+<pre><code>export default function HomePage() {
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Oppimisalusta&lt;/h1&gt;
+            &lt;p&gt;Valitse kurssi ja aloita opiskelu.&lt;/p&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Kun käynnistät kehityspalvelimen komennolla <code>npm run dev</code>, sivu löytyy osoitteesta <code>http://localhost:3000</code>.</p>
+<h3>2.3 Juurilayout</h3>
+<p><code>app/layout.tsx</code> on pakollinen. Se määrittelee koko sovelluksen perusrakenteen: <code>html</code>- ja <code>body</code>-elementit, fontit, yhteisen yläpalkin ja mahdollisen sivupalkin.</p>
+<pre><code>import type { ReactNode } from "react";
+import Link from "next/link";
+import "./globals.css";
+
+export const metadata = {
+    title: "Learning Platform",
+    description: "Modulaarinen oppimisalusta",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;html lang="fi"&gt;
+            &lt;body&gt;
+                &lt;header className="site-header"&gt;
+                    &lt;Link href="/"&gt;Learning Platform&lt;/Link&gt;
+                &lt;/header&gt;
+                &lt;div className="site-content"&gt;{children}&lt;/div&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}
+</code></pre>
+<p>Layout säilyy paikallaan, kun käyttäjä siirtyy sivulta toiselle. Siksi yläpalkkia ei tarvitse renderöidä uudelleen jokaisella navigaatiolla.</p>
+<h3>2.4 Sisäkkäiset layoutit</h3>
+<p>Layoutteja voi olla useita. Esimerkiksi kurssisivulla voi olla oma layout, joka lisää kurssin sivupalkin.</p>
+<pre><code>app/
+  layout.tsx
+  courses/
+    [courseId]/
+      layout.tsx
+      page.tsx
+      lessons/
+        [lessonId]/
+          page.tsx
+</code></pre>
+<p>Kurssin layout voi näyttää kurssin nimen ja moduulivalikon.</p>
+<pre><code>import type { ReactNode } from "react";
+
+export default function CourseLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;div className="course-layout"&gt;
+            &lt;aside className="course-sidebar"&gt;
+                &lt;p&gt;Kurssin navigaatio&lt;/p&gt;
+            &lt;/aside&gt;
+            &lt;section className="course-content"&gt;{children}&lt;/section&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Sisäkkäiset layoutit perivät ulomman layoutin. Juurilayout antaa <code>html</code>- ja <code>body</code>-rakenteen, ja kurssilayout antaa kurssikohtaisen asettelun.</p>
+<h3>2.5 <code>layout.tsx</code> ja <code>template.tsx</code> ero</h3>
+<p><code>layout.tsx</code> säilyttää tilansa navigaation aikana eikä renderöidy uudelleen. <code>template.tsx</code> puolestaan luo jokaisella navigaatiolla uuden ilmentymän, jolloin komponentin tila nollautuu.</p>
+<p>Käytä layoutia silloin, kun osan pitää pysyä paikallaan. Käytä templatea silloin, kun haluat esimerkiksi käynnistää animaation tai nollata lomakkeen joka kerta, kun sivu avataan.</p>
+<h3>2.6 Erityistiedostot</h3>
+<p>Next.js tunnistaa tietyt tiedostonimet automaattisesti.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Milloin se näytetään?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>loading.tsx</code></td>
+<td style="text-align: left;">Kun sivun dataa ladataan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>error.tsx</code></td>
+<td style="text-align: left;">Kun sivun renderöinnissä tapahtuu virhe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>not-found.tsx</code></td>
+<td style="text-align: left;">Kun kutsutaan <code>notFound()</code>-funktiota tai reittiä ei ole</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>global-error.tsx</code></td>
+<td style="text-align: left;">Kun virhe tapahtuu juurilayoutissa</td>
+</tr>
+</tbody>
+</table>
+<p>Nämä tiedostot parantavat käyttökokemusta, koska käyttäjä näkee selkeän tilan eikä tyhjää sivua.</p>
+<hr />
+<h2>3. Reititys</h2>
+<h3>3.1 Staattiset reitit</h3>
+<p>Staattinen reitti syntyy, kun kansio ja tiedosto nimetään kiinteästi.</p>
+<pre><code>app/page.tsx                          -&gt; /
+app/courses/page.tsx                  -&gt; /courses
+app/about/page.tsx                    -&gt; /about
+</code></pre>
+<p>Staattinen reitti sopii sivuille, joiden osoite ei riipu datasta.</p>
+<h3>3.2 Dynaamiset reitit</h3>
+<p>Dynaaminen reitti syntyy hakasulkeista.</p>
+<pre><code>app/courses/[courseId]/page.tsx       -&gt; /courses/:courseId
+app/courses/[courseId]/lessons/[lessonId]/page.tsx
+                                      -&gt; /courses/:courseId/lessons/:lessonId
+</code></pre>
+<p>Sivukomponentti saa segmenttien arvot <code>params</code>-propsina. Next.js 15:ssä ja uudemmissa <code>params</code> on <strong>Promise</strong>, joka täytyy odottaa.</p>
+<pre><code>type CoursePageProps = {
+    params: Promise&lt;{ courseId: string }&gt;;
+};
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Kurssi: {courseId}&lt;/h1&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Vanhemmissa Next.js-versioissa <code>params</code> oli tavallinen objekti. Jos luet vanhoja esimerkkejä, tarkista aina käytössä oleva versio. Meidän projektissamme käytämme uutta <code>Promise</code>-mallia.</p>
+<h3>3.3 <code>searchParams</code> ja kyselyparametrit</h3>
+<p>Kyselyparametrit eli osoitteen <code>?</code>-osan arvot tulevat <code>searchParams</code>-propsina. Myös se on Next.js 15:ssä Promise.</p>
+<pre><code>type LessonPageProps = {
+    params: Promise&lt;{ courseId: string; lessonId: string }&gt;;
+    searchParams: Promise&lt;{ lang?: string }&gt;;
+};
+
+export default async function LessonPage({
+    params,
+    searchParams,
+}: LessonPageProps) {
+    const { courseId, lessonId } = await params;
+    const { lang } = await searchParams;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;{lessonId}&lt;/h1&gt;
+            &lt;p&gt;Kieli: {lang ?? "fi"}&lt;/p&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Kyselyparametri sopii hyvin valinnaiseen tietoon, kuten kielivalintaan. Polkuparametri puolestaan yksilöi resurssin.</p>
+<h3>3.4 Route groups</h3>
+<p>Sulkeissa oleva kansion nimi on <strong>route group</strong>. Se ei näy osoitteessa, mutta sen avulla voidaan ryhmitellä sivuja ja layoutteja.</p>
+<pre><code>app/
+  (auth)/
+    login/page.tsx          -&gt; /login
+    register/page.tsx       -&gt; /register
+  (learning)/
+    courses/page.tsx        -&gt; /courses
+</code></pre>
+<p>Route group sopii esimerkiksi tilanteeseen, jossa kirjautumissivuilla on eri layout kuin opiskelusivuilla.</p>
+<h3>3.5 Catch-all-reitit</h3>
+<p>Kolmella pisteellä merkityt kansiot ottavat vastaan useita segmenttejä.</p>
+<pre><code>app/docs/[...slug]/page.tsx     -&gt; /docs/a, /docs/a/b, /docs/a/b/c
+app/docs/[[...slug]]/page.tsx   -&gt; myös /docs
+</code></pre>
+<p>Näitä tarvitaan harvemmin. Meidän kolmiportainen rakenteemme tulee toimeen tavallisilla dynaamisilla segmenteillä.</p>
+<h3>3.6 <code>notFound()</code> ja 404-sivu</h3>
+<p>Jos kurssia tai oppituntia ei löydy, sivu kannattaa ohjata 404-tilaan. Next.js:ssä se tehdään <code>notFound()</code>-funktiolla.</p>
+<pre><code>import { notFound } from "next/navigation";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const course = await response.json();
+
+    return &lt;h1&gt;{course.titles.fi}&lt;/h1&gt;;
+}
+</code></pre>
+<p><code>notFound()</code> pysäyttää renderöinnin ja näyttää lähimmän <code>not-found.tsx</code>-tiedoston sisällön.</p>
+<h3>3.7 Uudelleenohjaus</h3>
+<p>Palvelinkomponentissa voidaan käyttää <code>redirect()</code>-funktiota.</p>
+<pre><code>import { redirect } from "next/navigation";
+
+export default async function OldCoursePage() {
+    redirect("/courses/fast-english-b1-c2");
+}
+</code></pre>
+<p>Asiakaskomponentissa vastaava tehdään <code>useRouter</code>-hookilla.</p>
+<pre><code>"use client";
+
+import { useRouter } from "next/navigation";
+
+export function BackButton() {
+    const router = useRouter();
+
+    return (
+        &lt;button type="button" onClick={() =&gt; router.back()}&gt;
+            Takaisin
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<hr />
+<h2>4. Navigaatio</h2>
+<h3>4.1 <code>Link</code>-komponentti</h3>
+<p>Next.js:n <code>Link</code>-komponentti mahdollistaa nopean asiakaspuolen navigaation. Se esilataa (<em>prefetch</em>) näkyviin tulevia sivuja ja välttää koko sivun uudelleenlatauksen.</p>
+<pre><code>import Link from "next/link";
+
+export function CourseCard({ courseId, title }: { courseId: string; title: string }) {
+    return (
+        &lt;article&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;Link href={`/courses/${courseId}`}&gt;Avaa kurssi&lt;/Link&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p>Tavallinen <code>&lt;a&gt;</code>-elementti lataa koko sivun uudelleen. <code>Link</code> sen sijaan päivittää vain tarvittavan osan. Sisäisessä navigaatiossa käytetään siis aina <code>Link</code>-komponenttia.</p>
+<h3>4.2 Aktiivisen linkin korostaminen</h3>
+<p><code>usePathname</code>-hook kertoo nykyisen polun. Sen avulla voidaan korostaa aktiivinen valikko.</p>
+<pre><code>"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const links = [
+    { href: "/", label: "Kurssit" },
+    { href: "/progress", label: "Edistyminen" },
+];
+
+export function MainNav() {
+    const pathname = usePathname();
+
+    return (
+        &lt;nav&gt;
+            {links.map((link) =&gt; (
+                &lt;Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                &gt;
+                    {link.label}
+                &lt;/Link&gt;
+            ))}
+        &lt;/nav&gt;
+    );
+}
+</code></pre>
+<p><code>aria-current="page"</code> kertoo ruudunlukijalle, mikä linkki on aktiivinen. Pelkkä väri ei riitä.</p>
+<h3>4.3 Ohjelmallinen navigaatio</h3>
+<p>Lomakkeen lähettämisen jälkeen voidaan siirtyä toiselle sivulle <code>useRouter</code>-hookilla.</p>
+<pre><code>"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+export function SearchForm() {
+    const router = useRouter();
+    const [query, setQuery] = useState("");
+
+    function handleSubmit(event: React.FormEvent&lt;HTMLFormElement&gt;) {
+        event.preventDefault();
+        router.push(`/search?q=${encodeURIComponent(query)}`);
+    }
+
+    return (
+        &lt;form onSubmit={handleSubmit}&gt;
+            &lt;input
+                value={query}
+                onChange={(event) =&gt; setQuery(event.target.value)}
+            /&gt;
+            &lt;button type="submit"&gt;Etsi&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}
+</code></pre>
+<p><code>encodeURIComponent</code> varmistaa, että käyttäjän syöte ei riko URL-osoitetta.</p>
+<h3>4.4 Linkit ja saavutettavuus</h3>
+<p>Jokaisella linkillä täytyy olla ymmärrettävä teksti. Pelkkä "Lue lisää" ei kerro ruudunlukijalle, mihin linkki johtaa. Jos linkin visuaalinen teksti on lyhyt, <code>aria-label</code> voi tarkentaa sitä.</p>
+<pre><code>&lt;Link href={`/courses/${courseId}`} aria-label={`Avaa kurssi ${title}`}&gt;
+    Avaa
+&lt;/Link&gt;
+</code></pre>
+<hr />
+<h2>5. Palvelin- ja asiakaskomponentit</h2>
+<h3>5.1 Kaksi suoritusympäristöä</h3>
+<p>Next.js:n App Routerissa komponentit ovat oletuksena <strong>palvelinkomponentteja</strong> (<em>Server Components</em>). Ne suoritetaan palvelimella, eivätkä ne lähetä JavaScriptiä selaimeen. Palvelinkomponentti voi olla <code>async</code> ja hakea dataa suoraan.</p>
+<p><strong>Asiakaskomponentti</strong> (<em>Client Component</em>) merkitään tiedoston alussa direktiivillä <code>"use client"</code>. Se suoritetaan selaimessa ja voi käyttää Reactin hookeja sekä selaimen API-rajapintoja.</p>
+<pre><code>"use client";
+
+import { useState } from "react";
+
+export function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+        &lt;button type="button" onClick={() =&gt; setCount((previous) =&gt; previous + 1)}&gt;
+            {count}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3>5.2 Milloin tarvitaan <code>"use client"</code>?</h3>
+<p>Asiakaskomponentti tarvitaan, jos komponentti käyttää jotain seuraavista:</p>
+<ol>
+<li>Reactin hookeja, kuten <code>useState</code>, <code>useEffect</code> tai <code>useReducer</code>.</li>
+<li>Tapahtumankäsittelijöitä, kuten <code>onClick</code> tai <code>onChange</code>.</li>
+<li>Selaimen API-rajapintoja, kuten <code>window</code>, <code>document</code> tai <code>localStorage</code>.</li>
+<li>Next.js:n asiakaspuolen hookeja, kuten <code>useRouter</code>, <code>usePathname</code> tai <code>useSearchParams</code>.</li>
+</ol>
+<p>Pelkkä datan näyttäminen ei vaadi asiakaskomponenttia. Staattinen sisältö ja palvelimella haettu data kannattaa pitää palvelinkomponenteissa.</p>
+<h3>5.3 Asiakaskomponentin raja</h3>
+<p>Kun tiedostoon kirjoitetaan <code>"use client"</code>, kaikki sen tuomat komponentit kuuluvat asiakaspuolelle. Siksi direktiivi kannattaa sijoittaa mahdollisimman alas: vain se komponentti, joka oikeasti tarvitsee selainta.</p>
+<pre><code>// app/courses/[courseId]/page.tsx (palvelinkomponentti)
+import { CourseProgressPanel } from "./CourseProgressPanel";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+
+    return (
+        &lt;main&gt;
+            &lt;h1&gt;Kurssi&lt;/h1&gt;
+            &lt;CourseProgressPanel courseId={courseId} /&gt;
+        &lt;/main&gt;
+    );
+}
+
+// app/courses/[courseId]/CourseProgressPanel.tsx (asiakaskomponentti)
+"use client";
+
+export function CourseProgressPanel({ courseId }: { courseId: string }) {
+    // tässä voi käyttää useState- ja useEffect-hookeja
+    return &lt;p&gt;Kurssi: {courseId}&lt;/p&gt;;
+}
+</code></pre>
+<p>Näin suurin osa sivusta pysyy palvelinkomponenttina ja vain vuorovaikutteinen osa siirtyy selaimeen.</p>
+<h3>5.4 Propsien sarjoitettavuus</h3>
+<p>Palvelinkomponentista asiakaskomponenttiin voidaan välittää vain <strong>sarjoitettavia</strong> (<em>serializable</em>) arvoja: merkkijonoja, numeroita, taulukoita ja tavallisia objekteja. Funktioita ei voi välittää suoraan.</p>
+<pre><code>// Toimii: merkkijono ja taulukko
+&lt;CourseProgressPanel courseId={courseId} completedLessons={["01-01"]} /&gt;
+
+// Ei toimi: funktio palvelinkomponentista asiakaskomponenttiin
+&lt;CourseProgressPanel onComplete={() =&gt; {}} /&gt;
+</code></pre>
+<p>Jos tarvitaan callback, se määritellään asiakaskomponentin sisällä tai erillisessä asiakaspuolen tiedostossa.</p>
+<h3>5.5 Palvelinkomponentin <code>async</code></h3>
+<p>Palvelinkomponentti voi olla <code>async</code>, jolloin se voi odottaa verkkopyyntöä ennen renderöintiä.</p>
+<pre><code>export default async function CoursesPage() {
+    const response = await fetch("http://localhost:8000/api/courses", {
+        cache: "no-store",
+    });
+    const courses = await response.json();
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course: { course_id: string; titles: { fi: string } }) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Tämä on kätevää, mutta meidän projektissamme on yksi erityispiirre: backend pyörii eri portissa ja käyttäjän edistyminen muuttuu jatkuvasti. Siksi osa datasta haetaan asiakaspuolella.</p>
+<hr />
+<h2>6. Datan hakeminen Next.js:ssä</h2>
+<h3>6.1 Palvelin- vai asiakaspuoli?</h3>
+<p>Molemmilla tavoilla on etunsa.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tapa</th>
+<th style="text-align: left;">Edut</th>
+<th style="text-align: left;">Haitat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Palvelinkomponentti</td>
+<td style="text-align: left;">Nopea ensilataus, ei ylimääräistä JavaScriptiä, hyvä SEO</td>
+<td style="text-align: left;">Ei voi käyttää käyttäjän selaimen tilaa suoraan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asiakaskomponentti</td>
+<td style="text-align: left;">Reagoi käyttäjän toimintoihin, voi käyttää <code>localStorage</code>- ja selain-API:ta</td>
+<td style="text-align: left;">Vaatii JavaScriptiä, lataus näkyy käyttäjälle</td>
+</tr>
+</tbody>
+</table>
+<p>Meidän MVP-ratkaisumme:</p>
+<ol>
+<li>Kurssien ja oppituntien <strong>sisältö</strong> voidaan hakea palvelinpuolella, koska se on kaikille sama.</li>
+<li><strong>Edistyminen</strong> ja <strong>kielivalinta</strong> haetaan asiakaspuolella, koska ne riippuvat käyttäjästä.</li>
+<li>Yksinkertaisin ensimmäinen versio voi hakea kaiken asiakaspuolella, jolloin logiikka on yhdessä paikassa. Optimointi tehdään myöhemmin.</li>
+</ol>
+<h3>6.2 Välimuisti</h3>
+<p>Next.js 15:ssä <code>fetch</code> ei ole oletuksena välimuistissa. Voit pyytää välimuistia erikseen.</p>
+<pre><code>// Ei välimuistia: haetaan aina tuore data
+const response = await fetch("http://localhost:8000/api/courses", {
+    cache: "no-store",
+});
+
+// Välimuisti 60 sekunniksi
+const cachedResponse = await fetch("http://localhost:8000/api/courses", {
+    next: { revalidate: 60 },
+});
+</code></pre>
+<p>Kurssien sisältö muuttuu harvoin, joten välimuisti voi olla järkevä. Edistyminen sen sijaan muuttuu joka pyynnöllä, joten se kannattaa hakea ilman välimuistia.</p>
+<h3>6.3 Ympäristömuuttujat</h3>
+<p>Backendin osoite kannattaa laittaa ympäristömuuttujaan. Next.js:ssä <code>NEXT_PUBLIC_</code>-etuliitteellä alkavat muuttujat ovat selaimen nähtävissä.</p>
+<pre><code># .env.local
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+API_BASE_URL=http://localhost:8000
+</code></pre>
+<p><code>NEXT_PUBLIC_API_BASE_URL</code> sopii asiakaspuolen <code>fetch</code>-kutsuille. <code>API_BASE_URL</code> ilman etuliitettä on vain palvelimen käytössä. Älä koskaan laita salaisuuksia <code>NEXT_PUBLIC_</code>-muuttujaan, koska ne päätyvät selaimeen.</p>
+<pre><code>const API_BASE_URL =
+    process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+</code></pre>
+<h3>6.4 Lataus- ja virhetilat reitittimessä</h3>
+<p>Next.js näyttää <code>loading.tsx</code>-tiedoston automaattisesti, kun sivun dataa ladataan. <code>error.tsx</code> puolestaan näyttää virheen.</p>
+<pre><code>// app/courses/[courseId]/loading.tsx
+export default function Loading() {
+    return &lt;p&gt;Ladataan kurssia...&lt;/p&gt;;
+}
+
+// app/courses/[courseId]/error.tsx
+"use client";
+
+export default function Error({
+    error,
+    reset,
+}: {
+    error: Error;
+    reset: () =&gt; void;
+}) {
+    return (
+        &lt;div&gt;
+            &lt;h2&gt;Jotain meni pieleen&lt;/h2&gt;
+            &lt;p&gt;{error.message}&lt;/p&gt;
+            &lt;button type="button" onClick={reset}&gt;
+                Yritä uudelleen
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>error.tsx</code> on asiakaskomponentti, koska se tarvitsee <code>reset</code>-funktion ja painikkeen tapahtumankäsittelijän.</p>
+<hr />
+<h2>7. Kolmiportainen sivurakenne</h2>
+<h3>7.1 Kolme tasoa</h3>
+<p>Sovelluksemme sivurakenne koostuu kolmesta tasosta.</p>
+<ol>
+<li><strong>Kurssikirjasto:</strong> <code>/</code> näyttää kaikki kurssit kortteina.</li>
+<li><strong>Kurssin etusivu:</strong> <code>/courses/[courseId]</code> näyttää kurssin kuvauksen, moduulit ja edistymisen.</li>
+<li><strong>Oppituntinäkymä:</strong> <code>/courses/[courseId]/lessons/[lessonId]</code> näyttää yksittäisen oppitunnin lohkot ja suorituspainikkeen.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>flowchart TD
+    "Kurssikirjasto /" --&gt;|"Klikkaa kurssikorttia"| "Kurssin etusivu /courses/[courseId]"
+    "Kurssin etusivu /courses/[courseId]" --&gt;|"Klikkaa oppituntia"| "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]"
+    "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]" --&gt;|"Edellinen / seuraava"| "Oppituntinäkymä"
+    "Oppituntinäkymä /courses/[courseId]/lessons/[lessonId]" --&gt;|"Takaisin kurssille"| "Kurssin etusivu /courses/[courseId]"
+    "Kurssin etusivu /courses/[courseId]" --&gt;|"Takaisin kirjastoon"| "Kurssikirjasto /"
+</code></pre></div>
+<h3>7.2 Hakemistorakenne</h3>
+<pre><code>app/
+  layout.tsx
+  page.tsx
+  globals.css
+  courses/
+    [courseId]/
+      layout.tsx
+      page.tsx
+      loading.tsx
+      error.tsx
+      lessons/
+        [lessonId]/
+          page.tsx
+          not-found.tsx
+</code></pre>
+<p><code>app/page.tsx</code> on kurssikirjasto. <code>app/courses/[courseId]/page.tsx</code> on kurssin etusivu. <code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code> on oppituntinäkymä.</p>
+<h3>7.3 Kurssin etusivun komponentit</h3>
+<p>Kurssin etusivu kokoaa yhteen kurssin otsikon, kuvauksen, moduulit ja edistymisen.</p>
+<pre><code>import { notFound } from "next/navigation";
+import { CourseHeader } from "./CourseHeader";
+import { ModuleList } from "./ModuleList";
+import { CourseProgressPanel } from "./CourseProgressPanel";
+
+export default async function CoursePage({ params }: CoursePageProps) {
+    const { courseId } = await params;
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const course = await response.json();
+
+    return (
+        &lt;main&gt;
+            &lt;CourseHeader course={course} /&gt;
+            &lt;CourseProgressPanel courseId={courseId} /&gt;
+            &lt;ModuleList modules={course.modules} /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p><code>CourseHeader</code> ja <code>ModuleList</code> voivat olla palvelinkomponentteja, koska ne vain näyttävät dataa. <code>CourseProgressPanel</code> on asiakaskomponentti, koska se hakee ja päivittää edistymistä.</p>
+<h3>7.4 Oppituntinäkymän komponentit</h3>
+<p>Oppituntinäkymä hakee oppitunnin kieliversion ja näyttää lohkot.</p>
+<pre><code>import { notFound } from "next/navigation";
+import { LessonBlocks } from "@/components/LessonBlocks";
+import { LessonActions } from "./LessonActions";
+import { CourseLanguageSelector } from "./CourseLanguageSelector";
+
+export default async function LessonPage({ params, searchParams }: LessonPageProps) {
+    const { courseId, lessonId } = await params;
+    const { lang } = await searchParams;
+    const selectedLanguage = lang === "en" ? "en" : "fi";
+
+    const response = await fetch(
+        `http://localhost:8000/api/courses/${courseId}/lessons/${lessonId}?lang=${selectedLanguage}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+        notFound();
+    }
+
+    const lesson = await response.json();
+
+    return (
+        &lt;main&gt;
+            &lt;CourseLanguageSelector selectedLanguage={selectedLanguage} /&gt;
+            &lt;h1&gt;{lesson.title}&lt;/h1&gt;
+            &lt;LessonBlocks blocks={lesson.blocks} /&gt;
+            &lt;LessonActions courseId={courseId} lessonId={lessonId} /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>LessonBlocks</code> voi olla palvelinkomponentti, koska se vain renderöi lohkot. <code>LessonActions</code> ja <code>CourseLanguageSelector</code> ovat asiakaskomponentteja, koska ne käsittelevät käyttäjän toimintoja.</p>
+<h3>7.5 Murupolku</h3>
+<p>Kolmiportaisessa rakenteessa käyttäjän on helppo eksyä. <strong>Murupolku</strong> (<em>breadcrumb</em>) kertoo, missä ollaan.</p>
+<pre><code>Kursikirjasto / Fast English / 1.1 Sanajärjestys
+</code></pre>
+<p>Murupolku kannattaa rakentaa samoista tiedoista kuin sivun otsikko. Se ei ole erillinen totuuden lähde, vaan johdettu navigaatioapu.</p>
+<hr />
+<h2>8. Kielivalinta ja i18n</h2>
+<h3>8.1 Kaksi eri kielivalintaa</h3>
+<p>Meidän sovelluksessamme on kaksi toisistaan riippumatonta kielivalintaa.</p>
+<ol>
+<li><strong>Käyttöliittymän kieli:</strong> painikkeet, valikot ja virheilmoitukset ovat suomeksi tai englanniksi.</li>
+<li><strong>Kurssin opetuskieli:</strong> oppitunnin selitys ja sisältö ovat suomeksi tai englanniksi.</li>
+</ol>
+<p>Käyttäjä voi haluta suomenkielisen käyttöliittymän mutta englanninkielisen kurssin. Siksi valinnat täytyy pitää erillään. Backend tallentaa kurssikohtaisen valinnan kenttään <code>preferred_course_language</code>, ja käyttöliittymän kielelle on omat asetukset.</p>
+<h3>8.2 Vaihtoehdot</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tapa</th>
+<th style="text-align: left;">Edut</th>
+<th style="text-align: left;">Haitat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kyselyparametri <code>?lang=fi</code></td>
+<td style="text-align: left;">Yksinkertainen, näkyy URL:ssa, helppo välittää backendille</td>
+<td style="text-align: left;">Jokainen linkki täytyy rakentaa kieliparametrilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reittisegmentti <code>/fi/courses/...</code></td>
+<td style="text-align: left;">Selkeä, SEO-ystävällinen, jaettava linkki</td>
+<td style="text-align: left;">Monimutkaistaa kaikkia reittejä ja vaatii middlewarea</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eväste (<em>cookie</em>)</td>
+<td style="text-align: left;">Palvelin voi lukea kielen suoraan</td>
+<td style="text-align: left;">Vaatii palvelinpuolen käsittelyä ja evästeiden hallintaa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>localStorage</code></td>
+<td style="text-align: left;">Yksinkertainen asiakaspuolella</td>
+<td style="text-align: left;">Ei näy palvelimelle, aiheuttaa helposti hydraatio-ongelman</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Suositus MVP-versioon</h3>
+<p>MVP-versiossa suosittelen seuraavaa yhdistelmää:</p>
+<ol>
+<li><strong>Käyttöliittymän kieli</strong> pidetään Reactin kontekstissa ja tallennetaan <code>localStorage</code>-muistiin.</li>
+<li><strong>Kurssin opetuskieli</strong> pidetään kurssikohtaisena tilana ja välitetään backendille <code>?lang=fi|en</code>-parametrina.</li>
+<li><strong>URL-osoitteet</strong> pidetään kolmiportaisina ilman kielietuliitetta, jotta rakenne pysyy yksinkertaisena.</li>
+<li><strong>Myöhemmin</strong>, jos SEO tai jaettavat kielilinkit nousevat tärkeiksi, siirrytään reittipohjaiseen i18n-ratkaisuun <code>app/[lang]/...</code>.</li>
+</ol>
+<p>Tämä on tietoinen kompromissi: MVP:ssä yksinkertaisuus voittaa, mutta ratkaisu on suunniteltu niin, että kielietuliitteeseen siirtyminen on myöhemmin mahdollista.</p>
+<h3>8.4 Kielikonteksti</h3>
+<p>Käyttöliittymän kieli voidaan jakaa koko sovellukselle React-kontekstilla.</p>
+<pre><code>"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+type UiLanguage = "fi" | "en";
+
+type LanguageContextValue = {
+    language: UiLanguage;
+    setLanguage: (language: UiLanguage) =&gt; void;
+};
+
+const LanguageContext = createContext&lt;LanguageContextValue | null&gt;(null);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+    const [language, setLanguage] = useState&lt;UiLanguage&gt;("fi");
+
+    useEffect(() =&gt; {
+        const stored = window.localStorage.getItem("ui-language");
+        if (stored === "fi" || stored === "en") {
+            setLanguage(stored);
+        }
+    }, []);
+
+    useEffect(() =&gt; {
+        window.localStorage.setItem("ui-language", language);
+        document.documentElement.lang = language;
+    }, [language]);
+
+    return (
+        &lt;LanguageContext.Provider value={{ language, setLanguage }}&gt;
+            {children}
+        &lt;/LanguageContext.Provider&gt;
+    );
+}
+
+export function useLanguage(): LanguageContextValue {
+    const context = useContext(LanguageContext);
+
+    if (!context) {
+        throw new Error("useLanguage täytyy kutsua LanguageProviderin sisällä.");
+    }
+
+    return context;
+}
+</code></pre>
+<p>Provider kääritään juurilayoutin sisään asiakaskomponenttina.</p>
+<pre><code>// app/providers.tsx
+"use client";
+
+import type { ReactNode } from "react";
+import { LanguageProvider } from "./LanguageProvider";
+
+export function Providers({ children }: { children: ReactNode }) {
+    return &lt;LanguageProvider&gt;{children}&lt;/LanguageProvider&gt;;
+}
+
+// app/layout.tsx
+import { Providers } from "./providers";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;html lang="fi"&gt;
+            &lt;body&gt;
+                &lt;Providers&gt;{children}&lt;/Providers&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}
+</code></pre>
+<h3>8.5 Hydraatio ja <code>localStorage</code></h3>
+<p>Next.js renderöi sivun ensin palvelimella. Jos selaimessa luetaan <code>localStorage</code> heti renderöinnin aikana, palvelimen ja selaimen tulos voi erota. Tätä kutsutaan <strong>hydraatiovirheeksi</strong> (<em>hydration mismatch</em>).</p>
+<p>Siksi <code>localStorage</code>-arvo luetaan vasta <code>useEffect</code>-hookissa, joka suoritetaan selaimessa ensimmäisen renderöinnin jälkeen. Alkuarvo on aina turvallinen oletus, esimerkiksi <code>"fi"</code>. Vasta efektin jälkeen kieli vaihtuu, jos käyttäjällä oli aiempi valinta.</p>
+<h3>8.6 Kielivalitsin</h3>
+<p>Kielivalitsin on pieni asiakaskomponentti, joka käyttää kontekstia.</p>
+<pre><code>"use client";
+
+import { useLanguage } from "./LanguageProvider";
+
+export function LanguageToggle() {
+    const { language, setLanguage } = useLanguage();
+
+    return (
+        &lt;button
+            type="button"
+            onClick={() =&gt; setLanguage(language === "fi" ? "en" : "fi")}
+            aria-label="Vaihda käyttöliittymän kieltä"
+        &gt;
+            {language === "fi" ? "FI" : "EN"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Kurssin opetuskielen valitsin on erillinen komponentti, joka päivittää <code>?lang=</code>-parametrin ja tarvittaessa tallentaa valinnan backendiin tulevaisuudessa.</p>
+<pre><code>"use client";
+
+import { usePathname, useRouter } from "next/navigation";
+
+export function CourseLanguageSelector({
+    selectedLanguage,
+}: {
+    selectedLanguage: "fi" | "en";
+}) {
+    const router = useRouter();
+    const pathname = usePathname();
+
+    function changeLanguage(language: "fi" | "en") {
+        router.push(`${pathname}?lang=${language}`);
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;button
+                type="button"
+                onClick={() =&gt; changeLanguage("fi")}
+                aria-pressed={selectedLanguage === "fi"}
+            &gt;
+                Suomi
+            &lt;/button&gt;
+            &lt;button
+                type="button"
+                onClick={() =&gt; changeLanguage("en")}
+                aria-pressed={selectedLanguage === "en"}
+            &gt;
+                English
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>aria-pressed</code> kertoo, kumpi kieli on valittuna. Se on saavutettavuuden kannalta parempi kuin pelkkä väri.</p>
+<h3>8.7 Kielivalinnan tallentaminen backendiin</h3>
+<p>Backend palauttaa tällä hetkellä <code>preferred_course_language</code>-kentän, mutta sitä ei vielä voi päivittää erillisellä pyynnöllä. Kun kielivalinnan tallennus toteutetaan, se voidaan tehdä esimerkiksi <code>PATCH /api/progress/{course_id}</code> -pyynnöllä.</p>
+<pre><code>async function savePreferredLanguage(courseId: string, language: "fi" | "en") {
+    const response = await fetch(
+        `http://localhost:8000/api/progress/${courseId}`,
+        {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ preferred_course_language: language }),
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(`Kielen tallennus epäonnistui: ${response.status}`);
+    }
+
+    return await response.json();
+}
+</code></pre>
+<p>Tämä on seuraava backend-laajennus. Siihen asti kurssikieli voidaan säilyttää selaimen muistissa ja välittää <code>?lang=</code>-parametrina.</p>
+<hr />
+<h2>9. Suorituskyky ja hyvät käytännöt</h2>
+<h3>9.1 Pidä asiakaskomponentit pieninä</h3>
+<p>Mitä vähemmän JavaScriptiä selaimelle lähetetään, sitä nopeampi sivu on. Siksi <code>"use client"</code> kannattaa sijoittaa vain niihin komponentteihin, jotka tarvitsevat selainta.</p>
+<h3>9.2 Käytä <code>Link</code>-komponenttia</h3>
+<p>Sisäiset linkit tehdään <code>Link</code>-komponentilla. Se mahdollistaa esilatauksen ja välttää koko sivun uudelleenlatauksen.</p>
+<h3>9.3 Älä hae samaa dataa kahdesti</h3>
+<p>Jos palvelinkomponentti on jo hakenut kurssin tiedot, niitä ei kannata hakea uudelleen asiakaskomponentissa. Välitä data propsina. Jos data muuttuu käyttäjän toimesta, päivitä vain se osa, joka tarvitsee päivitystä.</p>
+<h3>9.4 Käytä <code>loading.tsx</code>- ja <code>error.tsx</code>-tiedostoja</h3>
+<p>Käyttäjä ei saa jäädä katsomaan tyhjää sivua. Lataustila ja virhetila ovat osa hyvää käyttökokemusta, eivät ylimääräinen koriste.</p>
+<h3>9.5 Vältä <code>useEffect</code>-hookia palvelindatalle</h3>
+<p>Jos data on sama kaikille käyttäjille, hae se palvelinkomponentissa. <code>useEffect</code>-haku asiakaspuolella lisää turhaa JavaScriptiä ja näyttää latausvälähdyksen.</p>
+<hr />
+<h2>10. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">App Router</td>
+<td style="text-align: left;">Next.js:n tiedostopohjainen reititys</td>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>layout.tsx</code></td>
+<td style="text-align: left;">Yhteinen rakenne, joka säilyy navigaatiossa</td>
+<td style="text-align: left;">Yläpalkki ja sivupalkki</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>page.tsx</code></td>
+<td style="text-align: left;">Yksittäisen reitin sisältö</td>
+<td style="text-align: left;">Kurssin etusivu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dynaaminen segmentti</td>
+<td style="text-align: left;">Reitin muuttuva osa</td>
+<td style="text-align: left;"><code>[courseId]</code>, <code>[lessonId]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>params</code></td>
+<td style="text-align: left;">Dynaamisen segmentin arvot</td>
+<td style="text-align: left;"><code>{ courseId: "fast-english-b1-c2" }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>searchParams</code></td>
+<td style="text-align: left;">Kyselyparametrien arvot</td>
+<td style="text-align: left;"><code>?lang=fi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Link</code></td>
+<td style="text-align: left;">Asiakaspuolen navigaatiolinkki</td>
+<td style="text-align: left;">Kurssikortin linkki</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useRouter</code></td>
+<td style="text-align: left;">Ohjelmallinen navigaatio</td>
+<td style="text-align: left;">Lomakkeen lähetyksen jälkeen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Server Component</td>
+<td style="text-align: left;">Palvelimella suoritettava komponentti</td>
+<td style="text-align: left;">Kurssin tietojen haku</td>
+</tr>
+<tr>
+<td style="text-align: left;">Client Component</td>
+<td style="text-align: left;">Selaimessa suoritettava komponentti</td>
+<td style="text-align: left;">Kielivalitsin ja suorituspainike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>"use client"</code></td>
+<td style="text-align: left;">Merkitsee tiedoston asiakaskomponentiksi</td>
+<td style="text-align: left;"><code>useState</code>-komponentit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notFound()</code></td>
+<td style="text-align: left;">Siirtää sivun 404-tilaan</td>
+<td style="text-align: left;">Olematon kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>loading.tsx</code></td>
+<td style="text-align: left;">Automaattinen lataustila</td>
+<td style="text-align: left;">Kurssin lataaminen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>error.tsx</code></td>
+<td style="text-align: left;">Automaattinen virhetila</td>
+<td style="text-align: left;">Verkkopyynnön epäonnistuminen</td>
+</tr>
+<tr>
+<td style="text-align: left;">i18n</td>
+<td style="text-align: left;">Kansainvälistäminen</td>
+<td style="text-align: left;">Käyttöliittymän ja kurssin kieli</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Miksi Next.js valitaan Reactin päälle?</h3>
+<p><strong>Mallivastaus:</strong> React on kirjasto käyttöliittymän rakentamiseen, mutta se ei yksinään tarjoa reititystä, layoutteja, palvelinrenderöintiä eikä tuotantovalmista rakennetta. Next.js antaa nämä valmiina. Se mahdollistaa tiedostopohjaisen reitityksen, yhteiset layoutit, palvelin- ja asiakaskomponentit sekä optimoidun tuotantoversion. Näin voimme keskittyä oppimisalustan ominaisuuksiin eikä infrastruktuurin rakentamiseen.</p>
+<h3>Kysymys 2: Miten tiedostopohjainen reititys toimii App Routerissa?</h3>
+<p><strong>Mallivastaus:</strong> <code>app</code>-hakemiston kansiot ja tiedostot muodostavat osoitteen. <code>app/page.tsx</code> vastaa juurta <code>/</code>, <code>app/courses/page.tsx</code> vastaa osoitetta <code>/courses</code> ja <code>app/courses/[courseId]/page.tsx</code> vastaa dynaamista osoitetta <code>/courses/:courseId</code>. Hakasulkeissa oleva nimi on dynaaminen segmentti, jonka arvo tulee sivukomponentin <code>params</code>-propsista.</p>
+<h3>Kysymys 3: Mikä ero on <code>layout.tsx</code>- ja <code>template.tsx</code>-tiedostoilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>layout.tsx</code> säilyttää tilansa ja pysyy paikallaan navigaation aikana, joten se sopii yläpalkille, sivupalkille ja muulle yhteiselle rakenteelle. <code>template.tsx</code> luo jokaisella navigaatiolla uuden ilmentymän, jolloin komponentin tila nollautuu. Templatea voidaan käyttää esimerkiksi silloin, kun halutaan käynnistää animaatio tai nollata lomake joka kerta.</p>
+<h3>Kysymys 4: Miten dynaaminen reitti <code>[courseId]</code> toimii?</h3>
+<p><strong>Mallivastaus:</strong> Hakasulkeissa oleva kansion nimi kertoo Next.js:lle, että kyseinen reitin osa on muuttuva. Kun käyttäjä avaa osoitteen <code>/courses/fast-english-b1-c2</code>, <code>courseId</code>-parametrin arvoksi tulee <code>"fast-english-b1-c2"</code>. Sivukomponentti saa arvon <code>params</code>-propsista ja voi käyttää sitä esimerkiksi backend-pyynnön rakentamiseen.</p>
+<h3>Kysymys 5: Miksi <code>params</code> on Next.js 15:ssä Promise?</h3>
+<p><strong>Mallivastaus:</strong> Next.js 15 muutti <code>params</code>- ja <code>searchParams</code>-propsit asynkronisiksi, jotta reititystä ja renderöintiä voidaan optimoida paremmin. Siksi sivukomponentissa täytyy kirjoittaa <code>const { courseId } = await params;</code>. Vanhemmissa versioissa sama arvo oli tavallinen objekti. Muutos kannattaa huomioida, kun luetaan vanhoja esimerkkejä.</p>
+<h3>Kysymys 6: Milloin komponentti tarvitsee <code>"use client"</code>-direktiivin?</h3>
+<p><strong>Mallivastaus:</strong> Komponentti tarvitsee <code>"use client"</code>-direktiivin, jos se käyttää Reactin hookeja, tapahtumankäsittelijöitä, selaimen API-rajapintoja tai Next.js:n asiakaspuolen hookeja. Pelkkä datan näyttäminen ei vaadi direktiiviä. Direktiivi kannattaa sijoittaa mahdollisimman alas, jotta mahdollisimman suuri osa sovelluksesta pysyy palvelinkomponentteina.</p>
+<h3>Kysymys 7: Mitä eroa on palvelin- ja asiakaskomponentilla?</h3>
+<p><strong>Mallivastaus:</strong> Palvelinkomponentti suoritetaan palvelimella, se voi olla <code>async</code> ja hakea dataa suoraan, eikä se lähetä JavaScriptiä selaimeen. Asiakaskomponentti suoritetaan selaimessa, ja se voi käyttää tilaa, efektejä ja selaimen API-rajapintoja. Palvelinkomponentti sopii sisällön näyttämiseen ja datan hakemiseen, asiakaskomponentti vuorovaikutteisiin osiin.</p>
+<h3>Kysymys 8: Miten <code>Link</code> eroaa tavallisesta <code>&lt;a&gt;</code>-elementistä?</h3>
+<p><strong>Mallivastaus:</strong> <code>Link</code>-komponentti mahdollistaa asiakaspuolen navigaation, esilataa linkin kohdesivua ja välttää koko sivun uudelleenlatauksen. Tavallinen <code>&lt;a&gt;</code>-elementti lataa koko sivun uudelleen, mikä on hitaampaa ja nollaa sovelluksen tilan. Sisäisessä navigaatiossa käytetään siksi <code>Link</code>-komponenttia. Ulkoisiin linkkeihin tavallinen <code>&lt;a&gt;</code> on edelleen oikea valinta.</p>
+<h3>Kysymys 9: Miten kolmiportainen sivurakenne toteutetaan?</h3>
+<p><strong>Mallivastaus:</strong> Rakenne toteutetaan kolmella reitillä. Kurssikirjasto on <code>app/page.tsx</code> eli <code>/</code>. Kurssin etusivu on <code>app/courses/[courseId]/page.tsx</code> eli <code>/courses/:courseId</code>. Oppituntinäkymä on <code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code> eli <code>/courses/:courseId/lessons/:lessonId</code>. Yhteinen yläpalkki ja sivupalkki voidaan toteuttaa layoutteina, ja dynaamiset segmentit välittävät kurssin ja oppitunnin tunnisteet sivukomponenteille.</p>
+<h3>Kysymys 10: Miten käyttöliittymän kieli ja kurssin opetuskieli eroavat toisistaan?</h3>
+<p><strong>Mallivastaus:</strong> Käyttöliittymän kieli kääntää painikkeet, valikot ja virheilmoitukset. Kurssin opetuskieli valitsee, millä kielellä oppitunnin sisältö näytetään. Ne ovat erillisiä valintoja, koska käyttäjä voi haluta suomenkielisen käyttöliittymän mutta englanninkielisen kurssin. Backend tallentaa kurssikohtaisen valinnan kenttään <code>preferred_course_language</code>, ja käyttöliittymän kielelle on omat asetukset.</p>
+<h3>Kysymys 11: Miksi <code>localStorage</code>-arvoa ei saa lukea suoraan renderöinnin aikana?</h3>
+<p><strong>Mallivastaus:</strong> Next.js renderöi sivun ensin palvelimella, jossa <code>localStorage</code> ei ole käytettävissä. Jos selaimessa luetaan <code>localStorage</code> suoraan renderöinnin aikana, palvelimen ja selaimen tuottama sisältö voi erota, jolloin syntyy hydraatiovirhe. Siksi arvo luetaan vasta <code>useEffect</code>-hookissa ensimmäisen renderöinnin jälkeen. Alkuarvona käytetään turvallista oletusta.</p>
+<h3>Kysymys 12: Miten <code>loading.tsx</code> ja <code>error.tsx</code> parantavat käyttökokemusta?</h3>
+<p><strong>Mallivastaus:</strong> <code>loading.tsx</code> näyttää lataustilan silloin, kun sivun dataa vielä haetaan, jolloin käyttäjä ei jää katsomaan tyhjää sivua. <code>error.tsx</code> puolestaan näyttää selkeän virheilmoituksen ja tarjoaa <code>reset</code>-funktion avulla mahdollisuuden yrittää uudelleen. Molemmat ovat osa hyvää käyttökokemusta ja vähentävät käyttäjän epävarmuutta siitä, mitä sovelluksessa tapahtuu.</p>
+<hr />
+<h2>12. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Next.js</td>
+<td style="text-align: left;">Reactin päälle rakennettu kehys, joka tarjoaa reitityksen ja tuotantovalmiin rakenteen</td>
+</tr>
+<tr>
+<td style="text-align: left;">App Router</td>
+<td style="text-align: left;">Next.js:n tiedostopohjainen reititysjärjestelmä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reitti (<em>route</em>)</td>
+<td style="text-align: left;">Osoite, jolla sivu avataan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dynaaminen segmentti</td>
+<td style="text-align: left;">Reitin muuttuva osa, merkitään hakasulkeilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;">Yhteinen rakenne, joka säilyy navigaatiossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Template</td>
+<td style="text-align: left;">Rakenne, joka luodaan uudelleen jokaisella navigaatiolla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Server Component</td>
+<td style="text-align: left;">Palvelimella suoritettava React-komponentti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Client Component</td>
+<td style="text-align: left;">Selaimessa suoritettava React-komponentti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydraatio</td>
+<td style="text-align: left;">Prosessi, jossa palvelimella renderöity sivu otetaan käyttöön selaimessa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydraatiovirhe</td>
+<td style="text-align: left;">Palvelimen ja selaimen renderöinnin eroavuus</td>
+</tr>
+<tr>
+<td style="text-align: left;">i18n</td>
+<td style="text-align: left;">Kansainvälistäminen (<em>internationalization</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locale</td>
+<td style="text-align: left;">Kieli- ja alueasetus, esimerkiksi <code>fi</code> tai <code>en</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Middleware</td>
+<td style="text-align: left;">Pyyntöjen välissä suoritettava funktio, esimerkiksi kielen tunnistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prefetch</td>
+<td style="text-align: left;">Linkin kohdesivun esilataus ennen klikkausta</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi Next.js:n reitityksen, layoutit, palvelin- ja asiakaskomponentit sekä kielivalinnan suunnittelun. Seuraavassa moduulissa (3.4) siirrymme CSS:ään ja Tailwind CSS:ään: miten ulkoasu rakennetaan, miten vaalea ja tumma teema toteutetaan ja miten responsiivisuus hoidetaan.</p>
+<p>Ennen seuraavaa moduulia kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Osaat selittää, miten <code>app</code>-hakemiston rakenne muodostaa osoitteet.</li>
+<li>Osaat kirjoittaa dynaamisen reitin ja lukea <code>params</code>-arvon.</li>
+<li>Ymmärrät, milloin komponentti tarvitsee <code>"use client"</code>-direktiivin.</li>
+<li>Osaat käyttää <code>Link</code>-komponenttia ja <code>useRouter</code>-hookia.</li>
+<li>Ymmärrät käyttöliittymän kielen ja kurssin opetuskielen eron.</li>
+<li>Tiedät, miksi <code>localStorage</code>-arvo luetaan vasta <code>useEffect</code>-hookissa.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">← 3.2 React-komponentit & tila</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,549 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan - Phase F7 (Playwright E2E testing) - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html" class="active">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Implementation plan - Phase F7 (Playwright E2E testing)</h1>
+<h2>1. Objective</h2>
+<p>Automation of manual user interface paths (TC-01... TC-07) using Playwright tests, isolation of test data from the right <code>data/progress.json</code>Connect the test drive to the project commands and the CI tube.</p>
+<p>The aim is not to cover the whole application with E2E tests, but to create reliable <strong>smoke test</strong> (<em>smoke test</em>) for seven critical user paths and two error paths. Detailed logic is still tested <code>pytest</code>- With tests.</p>
+<h2>2. Scope</h2>
+<h3>Included</h3>
+<ol>
+<li>Installation of Playwright in front project and <code>playwright.config.ts</code>your file.</li>
+<li>Isolation of the test data directory with an environmental variable.</li>
+<li>TC-01... TC-07 tests on your own <code>*.spec.ts</code>Distributed.</li>
+<li>Two error path tests: no course and no lesson.</li>
+<li>Auxiliary function for reset progress with API invitation.</li>
+<li><code>npm run test:e2e</code>-, <code>test:e2e:ui</code>- and <code>test:e2e:report</code>-commands.</li>
+<li>GitHub Actions workflow for E2E tests.</li>
+<li>Document update: test cases, test report, README, skills matrix and TODO.</li>
+</ol>
+<h3>Not involved at this stage</h3>
+<ol>
+<li>Visual regression testing (<em>visual regression</em>).</li>
+<li>Parallel projects of Firefox and WebKit browsers.</li>
+<li>Separate tests of the mobile view.</li>
+<li>Performance tests (Lighthouse is still run separately).</li>
+<li>Transferring Backend's own tests under Playwright.</li>
+</ol>
+<p>These may be implemented later in stage F8 or as part of the v2.0 publication.</p>
+<h2>3. Architecture and File Structure</h2>
+<p>The tests are placed under the front project because Playwright is installed there and uses the same Node environment.</p>
+<pre><code>frontend/
+  playwright.config.ts          # Testiajon asetukset
+  tests/
+    library.spec.ts             # TC-01
+    course.spec.ts              # TC-02, TC-03
+    lesson.spec.ts              # TC-04, TC-05
+    preferences.spec.ts         # TC-06, TC-07
+    not-found.spec.ts           # Virhepolut
+    support/
+      progress.ts               # API-apufunktiot testidatan nollaamiseen
+  playwright-report/            # HTML-raportti (ei versionhallintaan)
+  test-results/                 # Trace- ja kuvakaappaustiedostot (ei versionhallintaan)
+</code></pre>
+<p>The tests are divided according to the subject, not according to the test case number. This keeps the file readable even when tests are added. A test case identifier is written in the title of each test, for example: <code>test("TC-05: suoritusmerkintä säilyy päivityksen jälkeen", ...)</code>.</p>
+<h3>Isolation of test data</h3>
+<p>Current backend always reads and writes a file <code>data/progress.json</code>. The E2E tests must not change this file because it is the developer's correct local status and its modification would make the tests inconsistent.</p>
+<p>The solution is a small backend change: the data directory is read from an environmental variable whose default value is the current path.</p>
+<pre><code># backend/main.py
+import os
+from pathlib import Path
+
+# Datahakemisto voidaan ohittaa ympäristömuuttujalla.
+# Oletusarvo säilyttää nykyisen käyttäytymisen.
+DATA_DIR = Path(
+    os.environ.get(
+        "LEARNING_PLATFORM_DATA_DIR",
+        str(BASE_DIR / "data"),
+    )
+)
+</code></pre>
+<p>Playwright <code>webServer</code> Start backend with your own data directory:</p>
+<pre><code>env: {
+    LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+}
+</code></pre>
+<p>Index added <code>.gitignore</code>a report. This way the test drive does not apply to the right <code>progress.json</code>the report at all.</p>
+<p>In addition, each progress test zerofies the baseline explicit. It's done. <code>tests/support/progress.ts</code>file extension function, which invites backend <code>DELETE</code>- The way. The function is idempotent: the 404- answer is not an error because there was no marking then.</p>
+<pre><code>// tests/support/progress.ts
+import { APIRequestContext } from "@playwright/test";
+
+// Backend pyörii E2E-ajossa portissa 8100.
+const API_URL = "http://localhost:8100";
+
+// Poistaa oppitunnin suoritusmerkinnän ennen testiä.
+// 404 on hyväksyttävä: silloin merkintää ei ollut valmiiksi.
+export async function resetLessonProgress(
+    request: APIRequestContext,
+    courseId: string,
+    lessonId: string,
+): Promise&lt;void&gt; {
+    const response = await request.delete(
+        `${API_URL}/api/progress/${courseId}/${lessonId}`,
+    );
+
+    if (response.status() !== 200 &amp;&amp; response.status() !== 404) {
+        throw new Error(
+            `Edistymisen nollaus epäonnistui: ${response.status()}`,
+        );
+    }
+}
+</code></pre>
+<h2>4. Playwright Configuration</h2>
+<p>Configuration initiates both backend and front end. Frontend receives a backend address from an environmental variable so that the test drive is not dependent <code>.env.local</code>That's great.</p>
+<pre><code>import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+    testDir: "./tests",
+    fullyParallel: false,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : undefined,
+    reporter: [["html", { open: "never" }], ["list"]],
+    use: {
+        baseURL: "http://localhost:3000",
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+        video: "retain-on-failure",
+    },
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+        },
+    ],
+    webServer: [
+        {
+            command:
+                "../venv/Scripts/python.exe -m uvicorn main:app --host localhost --port 8100",
+            cwd: "../backend",
+            url: "http://localhost:8100/api/health",
+            reuseExistingServer: !process.env.CI,
+            timeout: 60_000,
+            env: {
+                LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+            },
+        },
+        {
+            command: "npm run dev",
+            url: "http://localhost:3000",
+            reuseExistingServer: !process.env.CI,
+            timeout: 120_000,
+            env: {
+                NEXT_PUBLIC_API_BASE_URL: "http://localhost:8100",
+            },
+        },
+    ],
+});
+</code></pre>
+<p>Justification for key choices:</p>
+<ol>
+<li><code>workers: 1</code> CI because tests share the same backend instance and the same data directory. The coexistence can be introduced at a later date when each worker receives his own data directory.</li>
+<li><code>retries: 2</code> CI only. The locally unstable test should be seen immediately, not covered with a retrial.</li>
+<li><code>trace: "on-first-retry"</code> gives full debug recording without each drive producing large files.</li>
+<li><code>reuseExistingServer</code> save time in local development, but CI always starts clean servers.</li>
+</ol>
+<h2>5. Test Cases and Automation</h2>
+<p>Below is the exact purpose of each test, the starting state and the expected result. Locators are built on the role and the name to be achieved as directed by lectures 4.3.</p>
+<h3>TC-01 Course Library download (<code>library.spec.ts</code>)</h3>
+<p>Test opens <code>/</code>wait for the title <code>Kurssikirjasto</code> and ensure that the course card <code>Fast English</code> See link. The test does not check the face of the card, but that the data came from the backend and rendered.</p>
+<h3>TC-02 Summary of course homepage (<code>course.spec.ts</code>)</h3>
+<p>Test click on the course card and make sure the address is <code>/courses/fast-english-b1-c2</code>, title <code>Moduulit</code> visible and module title <code>1. Lauseen perusrakenteet ja sanajärjestys</code> It's on the list.</p>
+<h3>TC-03 Modular and side beam navigation (<code>course.spec.ts</code>)</h3>
+<p>Test opens the course's front page, click on the lesson link and make sure the address changes to the lesson <code>/lessons/01-01</code>. Following this, it is ensured that navigation: <code>Moduulit</code> the inside module tab is marked as active (<code>aria-current="page"</code>) and that side bar lesson link <code>Sanajärjestys</code> I can see.</p>
+<h3>TC-04 Block-based content presentation (<code>lesson.spec.ts</code>)</h3>
+<p>Test opens English lesson <code>?lang=en</code>a heading, paragraph, table and tip box section. Test to ensure that the content area <code>#main-content</code> is <code>h1</code>-title, table and text <code>Key Rule</code>. This ensures that the blocks are rendered in the right order and in the right language.</p>
+<h3>TC-05 Performance offsetting and durability (<code>lesson.spec.ts</code>)</h3>
+<p>Test reset progress, open lesson, click <code>Merkitse suoritetuksi</code>, wait for the button to change to text <code>Poista suoritusmerkintä</code>, update the page and make sure that the space survived. Finally, the space shall be reset to ensure that the test does not leave a trace.</p>
+<h3>TC-06 Language Selection (<code>preferences.spec.ts</code>)</h3>
+<p>Test to change user interface language button <code>EN</code> and ensure that the title changes to form <code>Course Library</code>. The test will also check that the selection remains after the page update <code>localStorage</code>- Thanks to memory.</p>
+<h3>TC-07 Light and dark state (<code>preferences.spec.ts</code>)</h3>
+<p>Test reads <code>html</code>The current status of the element, click on the theme switch and make sure that the space changed to the opposite. The page will then be updated and the status reviewed. The test does not assume a light baseline, as the operating system may request a dark theme.</p>
+<h3>Error paths (<code>not-found.spec.ts</code>)</h3>
+<p>Test 1: Open a non-existent course <code>/courses/olematon-kurssi</code> and ensure that the page shows the text <code>Kurssia ei löytynyt</code> And then I linked back to the course library.</p>
+<p>Test 2: Open a non-existent lesson <code>/courses/fast-english-b1-c2/lessons/99-99</code> and ensure that the page shows the text <code>Oppituntia ei löytynyt</code>.</p>
+<p>Both tests ensure that Next.js: <code>not-found.tsx</code>files are and backend C4 responses are discussed correctly.</p>
+<h3>Summary</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Test core</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01</td>
+<td style="text-align: left;"><code>library.spec.ts</code></td>
+<td style="text-align: left;">Course Library renders course</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Course Home and Modules</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Module tab and side bar</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Contents and language version</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Performance marking and durability</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Language and durability of user interface</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Theme and persistence</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-08</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Unvalid course</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-09</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Non-existent lesson</td>
+<td style="text-align: left;">Planned</td>
+</tr>
+</tbody>
+</table>
+<p>A total of nine tests.</p>
+<h2>6. Command and Reports</h2>
+<p><code>frontend/package.json</code>the file is added three commands:</p>
+<pre><code>"test:e2e": "playwright test",
+"test:e2e:ui": "playwright test --ui",
+"test:e2e:report": "playwright show-report"
+</code></pre>
+<p>Normal driving:</p>
+<pre><code>npm run test:e2e
+</code></pre>
+<p>Interactive debug drive:</p>
+<pre><code>npm run test:e2e:ui
+</code></pre>
+<p>Opening HTML report:</p>
+<pre><code>npm run test:e2e:report
+</code></pre>
+<p>Reports and tracefiles are excluded from version management. <code>.gitignore</code>the following report is added:</p>
+<pre><code>.e2e-data/
+playwright-report/
+test-results/
+</code></pre>
+<h2>7. CI tube</h2>
+<p>Add to application repository <code>.github/workflows/e2e.yml</code>. The workflow is driven by everyone <code>main</code>A branch of push, and every bottle of request.</p>
+<pre><code>name: E2E tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    e2e:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - name: Asenna Python-riippuvuudet
+              run: pip install -r backend/requirements.txt
+            - name: Asenna frontend-riippuvuudet
+              run: npm ci
+              working-directory: frontend
+            - name: Asenna Playwright-selain
+              run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - name: Aja E2E-testit
+              run: npm run test:e2e
+              working-directory: frontend
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+</code></pre>
+<p>Comments:</p>
+<ol>
+<li><code>webServer</code>-command uses Windows pedal <code>../venv/Scripts/python.exe</code>. CI uses Linux, so configuration requires a platform selection: Windows <code>venv/Scripts/python.exe</code>, others <code>venv/bin/python</code>. This is done with a small auxiliary function in the configuration file.</li>
+<li>Backend dependencies are installed in the system Python, not in the virtual environment, to keep the CI command simple.</li>
+<li>The report is always loaded, including a failed drive.</li>
+</ol>
+<h2>8. Approval criteria</h2>
+<p>Step F7 is complete when all the following conditions are met.</p>
+<ol>
+<li><code>npm run test:e2e</code> Run nine tests, and everyone goes through.</li>
+<li>The tests also go through the second consecutive run without hand-made cleaning.</li>
+<li>Right <code>data/progress.json</code>the SHA-256- seal of the file does not change during the test run.</li>
+<li>The test drive does not require the developer to start the servers manually.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> still go through.</li>
+<li>The HTML report is born and your trace file is saved from a failed test.</li>
+<li>The CI workflow is in version management and its structure has been revised.</li>
+<li>The documentation has been updated: test cases, test report, README and the skills matrix.</li>
+</ol>
+<h2>9. Order of execution</h2>
+<p>This step is divided into five smaller parts, so that each change can be checked separately.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1</td>
+<td style="text-align: left;">Playwright installation, configuration and data directory insulation</td>
+<td style="text-align: left;"><code>npx playwright test --list</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2</td>
+<td style="text-align: left;">TC-01... TC-04</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3</td>
+<td style="text-align: left;">TC-05... TC-07 and error paths</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4</td>
+<td style="text-align: left;">Command, <code>.gitignore</code>, CI workflow</td>
+<td style="text-align: left;"><code>npm run test:e2e</code> twice</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5</td>
+<td style="text-align: left;">Documentation and final report</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>Traceability</td>
+</tr>
+</tbody>
+</table>
+<p>After each stage, run the tests and check that no previous test has broken. This is how the bug locates a small change, not the end of the entire phase.</p>
+<h2>10. Risks and their Management</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: left;">Management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Next.js' first translation takes over time-out</td>
+<td style="text-align: left;">The test fails in vain</td>
+<td style="text-align: left;"><code>webServer.timeout</code> 120 s and <code>reuseExistingServer</code> local</td>
+</tr>
+<tr>
+<td style="text-align: left;">Test changes right <code>progress.json</code>CONTENTS</td>
+<td style="text-align: left;">Developer's condition disappears</td>
+<td style="text-align: left;">Separate <code>LEARNING_PLATFORM_DATA_DIR</code> and seal check</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locator breaks with translation</td>
+<td style="text-align: left;">Test cannot find element</td>
+<td style="text-align: left;">Role and stable name; language switch <code>exact: true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Gate 8100 is booked</td>
+<td style="text-align: left;">Server will not start</td>
+<td style="text-align: left;">Pre-run check gate; CI clean environment</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parallel tests collide with the same data</td>
+<td style="text-align: left;">Random failures</td>
+<td style="text-align: left;"><code>workers: 1</code> E2E driving</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI and Windows differ in paths</td>
+<td style="text-align: left;">CI will not start</td>
+<td style="text-align: left;">The Python path per platform in configuration</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Documentation Updates</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: new subsection "Automatic E2E tests (Playwright)" and table TC-01... TC-07 + E2E-08... E2E-09.</li>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: F7 results, duration of test run and observations.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: line 4.3 → - and update of checkpoint.</li>
+<li><code>docs/todo.md</code>F7 ready and next step visible.</li>
+<li>Application Repository <code>README.md</code>: Driving E2E tests and required servers.</li>
+<li><code>mkdocs.yml</code>: adding this plan to the navel.</li>
+</ol>
+<h2>12. State of Implementation</h2>
+<p>The plan was implemented on 2 December 2026. All acceptance criteria are met.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1 Installation, configuration and data isolation</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;"><code>@playwright/test</code> installed, Chromium installed</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2 TC-01... TC-04</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Tests through</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3 TC-05... TC-07 and error paths</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Tests through</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4 Command, <code>.gitignore</code> and CI</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">9 / 9 twice, approximately 10 sts</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5 Documentation</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Test cases, report, README, TODO</td>
+</tr>
+</tbody>
+</table>
+<p>During implementation, two assumptions were corrected: the link between the crumpath and the module tab of the same name was delimited by the name of the navigation and the title of the module was specified to correspond to: <code>course.json</code>Oh, my God. In addition, the theme test was changed to compare the space before and after the click, so that the operating system's dark theme does not break the test.</p>
+<h2>13. The Next Step</h2>
+<p>Once this plan has been approved, start phase F7.1: Playwright installation, configuration and test data isolation. Before encoding it is ensured that the backend current 16 <code>pytest</code>- The test will go through, so it's proven that the output condition is intact.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">- - - - - - - Playwright</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & keyword-based testing →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

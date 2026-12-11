@@ -1,0 +1,584 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Deployment Manual - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testing and Publication</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Overview</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Test cases</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Release help and roll back</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html" class="active">Cloud Publication Manual</a>
+  </aside>
+  <article class="card">
+<h1>Cloud publication manual (<em>Cloud Deployment Manual</em>)</h1>
+<p>This manual provides click-specific instructions for publishing the learning platform. The primary path is: <strong>Supbase → Render → Vercel</strong>, which remains within the EUR 0 budget. At the end are AWS and Azure backup options.</p>
+<p>The manual is made for manual publishing. An A.I. agent can't create accounts, accept usage terms, or enter passwords for you. Instead, the agent can check the configurations, run the smoke test against the public address and record the results in the documentation.</p>
+<p><strong>Important rule:</strong> never attach passwords, database contact address or API keys to chat, email or git-commit. Use password control. If the secret is leaking, change it now.</p>
+<hr />
+<h2>1. Joint preparations</h2>
+<p>Do these before you open the cloud pages.</p>
+<ol>
+<li>Make sure you have a GitHub account and access to the repository <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Make sure that <code>main</code>-branch CI is green.</li>
+<li>Select publication option: A (recommendation), B or C.</li>
+<li>Open password manager and create entry <code>learning-platform-demo</code>.</li>
+<li>Select project name for example <code>learning-platform-demo</code>. The same name makes it easier to find services.</li>
+<li>Choose Europe as a region, for example Frankfurt (<code>eu-central-1</code>) or the nearest permitted area.</li>
+<li>Keep track of the values you collect in the table in section 5.</li>
+</ol>
+<p>Value to be collected:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Where it comes from</th>
+<th style="text-align: left;">Secret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Database contact address</td>
+<td style="text-align: left;">Subbase, AWS RDS or Azure PostgreSQL</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database password</td>
+<td style="text-align: left;">Database creation</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend Public URL</td>
+<td style="text-align: left;">Render, AWS App Runner or Azure Container Apps</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend Public URL</td>
+<td style="text-align: left;">Vercel, AWS Amplify or Azure</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Date of publication and version</td>
+<td style="text-align: left;">Git-tag and calendar</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoke test result</td>
+<td style="text-align: left;"><code>scripts/smoke_test.py</code></td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Option A: Subbase + Render + Vercel</h2>
+<p>This is the primary path. Order is important: the database is created first, backend second and front only when the backend address is known.</p>
+<h3>2.1 Support database</h3>
+<ol>
+<li>Open <code>https://supabase.com</code> and select <code>Start your project</code>.</li>
+<li>Log into the GitHubs account.</li>
+<li>Select <code>New project</code>.</li>
+<li>Choose an organization. If you don't have an organization, Supabase will create one.</li>
+<li>Enter project name <code>learning-platform-demo</code>.</li>
+<li>Enter a random password of at least 24 characters as a database password. Select <code>Generate a password</code> and copy the password to password control.</li>
+<li>Select Area <code>Central EU (Frankfurt)</code> or the nearest European region.</li>
+<li>Select as Plan <code>Free</code>.</li>
+<li>Select <code>Create new project</code> and wait 2-3 minutes for the project to complete.</li>
+<li>Open project settings and select <code>Database</code>.</li>
+<li>Search <code>Connection string</code> and select <code>URI</code>- A tab.</li>
+<li>Select <strong>Session pooler</strong> -connection. It works with IPv4 and fits with a long-term server like Render.</li>
+<li>Copy the contact address. It looks like this:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>postgresql://postgres.&lt;project-ref&gt;:&lt;salasana&gt;@aws-0-eu-central-1.pooler.supabase.com:5432/postgres
+</code></pre></div>
+<ol>
+<li>Replace <code>[YOUR-PASSWORD]</code> or equivalent entry with the correct password.</li>
+<li>Make sure that at the end of the address: <code>?sslmode=require</code>. If it doesn't exist, add it.</li>
+<li>Save completed address to password manager as <code>LEARNING_PLATFORM_DATABASE_URL</code>.</li>
+</ol>
+<p>The database does not need to run SQL commands manually. Backend creates the paintings with the first connection. You can check the connection to Supabase <code>SQL Editor</code> -in view with command:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>The paintings don't show up until the backend starts for the first time.</p>
+<p>If you can't find <code>Session pooler</code> -option, choose <code>Direct connection</code> and use the address given. If the connection fails with Render, go back and try the Pooler address.</p>
+<h3>2.2 Render-back</h3>
+<ol>
+<li>Open <code>https://render.com</code> and select <code>Get Started</code>.</li>
+<li>Log into the GitHub account and allow Render access to the repository.</li>
+<li>Select Up <code>New +</code> and then <code>Blueprint</code>.</li>
+<li>Merge Repository <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Select a branch <code>main</code>.</li>
+<li>Enter a name for Blueprint <code>learning-platform-demo</code> and select <code>Apply</code>.</li>
+<li>Render reads <code>render.yaml</code>file and creates a service <code>learning-platform-backend</code>.</li>
+<li>When Render asks for secrets, fill in <code>LEARNING_PLATFORM_DATABASE_URL</code>In the field, the full contact address of Supabase.</li>
+<li>Fill <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-temporarily <code>http://localhost:3000</code>. Update it to Vercel's address at point 2.4.</li>
+<li>Select an instance type <code>Free</code> and by Frankfurt or the nearest European region.</li>
+<li>Confirm creation and wait for the first build. It takes a few minutes to build a Docker picture.</li>
+<li>Open Service <code>Logs</code>- The view. Successful startup shows the line that reads <code>Uvicorn running on http://0.0.0.0:8000</code>.</li>
+<li>Copy the service's public address format <code>https://learning-platform-backend.onrender.com</code>.</li>
+<li>Open in browser <code>https://&lt;backend-url&gt;/api/health</code>.</li>
+<li>Make sure the answer is: <code>{"status":"ok","storage":"postgres"}</code>.</li>
+</ol>
+<p>If the health answer does not come, check the following:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Build fails</td>
+<td style="text-align: left;"><code>Logs</code>- the first error in the tab and <code>Dockerfile</code>-path</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage</code> is <code>sqlite</code></td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code> missing or wrong</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database error</td>
+<td style="text-align: left;">Contact address, password and <code>?sslmode=require</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Health Timeout</td>
+<td style="text-align: left;">Freelevel cold start; wait 60 seconds and try again</td>
+</tr>
+<tr>
+<td style="text-align: left;">502 or 503</td>
+<td style="text-align: left;">Service not yet started; follow <code>Logs</code>-view</td>
+</tr>
+</tbody>
+</table>
+<p>Render's free service will shut down after about 15 minutes of inactivity. The first request raises it, and the cold start can take about a minute.</p>
+<h3>2.3 Vercel- front</h3>
+<ol>
+<li>Open <code>https://vercel.com</code> and select <code>Sign Up</code>.</li>
+<li>Log into the GitHubs account.</li>
+<li>Select <code>Add New</code> and then <code>Project</code>.</li>
+<li>Search Repository <code>MipoRepo/learning-platform-app</code> and select <code>Import</code>.</li>
+<li>Enter project name <code>learning-platform-demo</code>.</li>
+<li>Select <code>Framework Preset</code> -point <code>Next.js</code>.</li>
+<li>Open <code>Root Directory</code> and select <code>frontend</code>.</li>
+<li>Leave <code>Build Command</code>, <code>Output Directory</code> and <code>Install Command</code> default values.</li>
+<li>Open <code>Environment Variables</code>.</li>
+<li>Add variable <code>NEXT_PUBLIC_API_BASE_URL</code> and to value Render's backend address without the finish line.</li>
+<li>Select as environments at least <code>Production</code>. You can also choose <code>Preview</code>.</li>
+<li>Select <code>Deploy</code> and wait for the build to finish.</li>
+<li>Copy production address in format <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Open the address on the browser. The front page should show you the course library.</li>
+</ol>
+<p>Next.js sink <code>NEXT_PUBLIC_</code>-initial variables for code build. If you change the backend address later, fine. <code>Deployments</code>-in view and select <code>Redeploy</code>so the new value will be included.</p>
+<p>If the page appears empty or the web request fails:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">404 front page</td>
+<td style="text-align: left;"><code>Root Directory</code> none <code>frontend</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Failed to fetch</code></td>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code> missing or wrong</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS error in console</td>
+<td style="text-align: left;">Render <code>LEARNING_PLATFORM_CORS_ORIGINS</code> does not match Vercel's address</td>
+</tr>
+<tr>
+<td style="text-align: left;">Old backend address</td>
+<td style="text-align: left;">Make a new release, just change the environmental variable is not enough</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 CORS Regulation and Final Review</h3>
+<ol>
+<li>Go back to Render and open the service <code>learning-platform-backend</code>.</li>
+<li>Select <code>Environment</code>.</li>
+<li>Other <code>LEARNING_PLATFORM_CORS_ORIGINS</code> value Vercel's production address, for example <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Don't add the finish line. Several addresses can be separated by comma.</li>
+<li>Save the change.</li>
+<li>Select <code>Manual Deploy</code> and <code>Deploy latest commit</code>In order for a new environmental variable to enter into force.</li>
+<li>Wait for the health answer to be again <code>ok</code>.</li>
+<li>Reopen the Vercel page and open the browser developer tools.</li>
+<li>Select <code>Network</code>-tab and reload page.</li>
+<li>Make sure that <code>/api/courses</code>- request to return the holding; <code>200</code> And there's no CORS error in the console.</li>
+<li>Mark one lesson completed.</li>
+<li>Update the page and make sure the entry is maintained.</li>
+<li>Run a smoke test against the backend address.</li>
+</ol>
+<p>Smoke test at PowerShell:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_test</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-base-url</span> <span class="n">https</span><span class="p">://</span><span class="n">learning-platform-backend</span><span class="p">.</span><span class="n">onrender</span><span class="p">.</span><span class="n">com</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">60</span>
+</code></pre></div>
+<p>Expected printing:</p>
+<div class="highlight"><pre><span></span><code>OK: GET /api/health - status=ok, storage=postgres
+OK: GET /api/courses - HTTP 200, kursseja 1
+OK: GET /api/progress/{course_id} - HTTP 200, kurssi fast-english-b1-c2
+Savutesti onnistui
+</code></pre></div>
+<h3>2.5 Adoption list for Option A</h3>
+<ol>
+<li>The supacase project is running and the connection address is saved.</li>
+<li>Render backend responding <code>/api/health</code>- on the route and <code>storage</code> is <code>postgres</code>.</li>
+<li>The Vercel front shows the course library.</li>
+<li>CORS allows Vercel's address.</li>
+<li>The performance marking for the lesson is maintained after the page update.</li>
+<li>The smoke test is green.</li>
+<li>The release is recorded in the version log.</li>
+</ol>
+<hr />
+<h2>Option B: AWS</h2>
+<p>AWS is suitable for study, but is not permanently free. $100 credits are temporary. Enable budget alerts before first resource.</p>
+<h3>3.1 Account security</h3>
+<ol>
+<li>Create an AWS account and log into the console.</li>
+<li>Take multi-stage identification (<code>MFA</code>).</li>
+<li>Create an IAM user with at least: <code>AdministratorAccess</code> For this demo.</li>
+<li>Do not use root for daily work.</li>
+<li>Use the budget in accordance with point 3.2.</li>
+</ol>
+<h3>3.2 Budget and alerts</h3>
+<ol>
+<li>Open <code>Billing and Cost Management</code>.</li>
+<li>Select <code>Budgets</code> and <code>Create budget</code>.</li>
+<li>Select <code>Use a template</code> and <code>Zero-Spend Budget</code> or <code>Monthly cost budget</code>.</li>
+<li>Name the budget <code>learning-platform-demo</code>.</li>
+<li>Set the monthly budget <code>1</code> $1 for the first alarm.</li>
+<li>Add the email address where the alarm will be sent.</li>
+<li>Create a second budget for $5 and a third budget for $10 if you want to step-by-step alarms.</li>
+<li>Mark all resources with tags <code>project=learning-platform</code> and <code>environment=demo</code>.</li>
+</ol>
+<h3>3.3 Database</h3>
+<p>Recommendation: also use Subabase free PostgreSQL for AWS. Then you avoid the RDS instance, VPC configuration and continuous billing. This is allowed because the database is an external service and does not bind the publication to one cloud.</p>
+<p>If you want to use RDS:</p>
+<ol>
+<li>Open <code>RDS</code> and select <code>Create database</code>.</li>
+<li>Select <code>Standard create</code> and as a database engine <code>PostgreSQL</code>.</li>
+<li>Select PostgreSQL 16 as version.</li>
+<li>Select <code>Templates</code>on <code>Free tier</code>If your account is entitled to it.</li>
+<li>Name the instance <code>learning-platform-db</code>.</li>
+<li>Enter the main user name <code>lpadmin</code>.</li>
+<li>Select <code>Auto generate a password</code> and save the password immediately.</li>
+<li>Select instance Size <code>db.t4g.micro</code> or <code>db.t3.micro</code>.</li>
+<li>Set the storage space 20 GiB and disable automatic scaling.</li>
+<li>Select default VPC and allow public access only if you understand the security risk. Otherwise use App Runner VPC.</li>
+<li>Crochet security team gate 5432 as accurately as possible.</li>
+<li>Copy the connection address and add to end <code>?sslmode=require</code>.</li>
+</ol>
+<p>RDS's free tier is temporary. Check the current conditions before putting in place.</p>
+<h3>3.4 Backend AWS App Runner</h3>
+<p>The easiest way is to build a Docker image on Amazon ECR and start it at App Runner. You need AWS CLI and Docker.</p>
+<ol>
+<li>Create an ECR repositor:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="n">create-repository</span> <span class="p">-</span><span class="n">-repository-name</span> <span class="n">learning-platform-backend</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span>
+</code></pre></div>
+<ol>
+<li>Log into Docker via ECR address. Replace <code>&lt;ACCOUNT_ID&gt;</code> with your account number:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="nb">get-login</span><span class="n">-password</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span> <span class="p">|</span> <span class="n">docker</span> <span class="n">login</span> <span class="p">-</span><span class="n">-username</span> <span class="n">AWS</span> <span class="p">-</span><span class="n">-password-stdin</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span>
+</code></pre></div>
+<ol>
+<li>Build and push image:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="n">-t</span> <span class="n">learning-platform-backend</span> <span class="p">.</span>
+<span class="n">docker</span> <span class="n">tag</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+<span class="n">docker</span> <span class="n">push</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+</code></pre></div>
+<ol>
+<li>Open <code>App Runner</code> and select <code>Create service</code>.</li>
+<li>Select Source <code>Container registry</code> and <code>Amazon ECR</code>.</li>
+<li>Select a newly inserted image and tag <code>latest</code>.</li>
+<li>Select <code>Deployment settings</code> on <code>Manual</code>.</li>
+<li>Set Service Gate <code>8000</code>.</li>
+<li>Set the health check path <code>/api/health</code>.</li>
+<li>Add Environmental Variables <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> and <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Select the minimum possible instance size.</li>
+<li>Create a service and copy a public URL.</li>
+<li>Run the smoke test the same way as under Option A.</li>
+</ol>
+<h3>3.5 Frontend AWS at Amplife</h3>
+<ol>
+<li>Open <code>AWS Amplify</code>.</li>
+<li>Select <code>New app</code> and <code>Host web app</code>.</li>
+<li>Connect GitHub and select repositor <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Select a branch <code>main</code>.</li>
+<li>Set monorepo root directory <code>frontend</code>.</li>
+<li>Select frame <code>Next.js</code>.</li>
+<li>Enter as Environmental Variable <code>NEXT_PUBLIC_API_BASE_URL</code> App Runner's address.</li>
+<li>Save and activate the deploy.</li>
+<li>Copy Amplify's public URL.</li>
+<li>Update App Runner's CORS setting to Amplify address.</li>
+<li>Drive the smoke test and check one performance mark on the browser.</li>
+</ol>
+<h3>3.6 Discharge and cost adjustment</h3>
+<ol>
+<li>Stop App Runner when the demo is not used.</li>
+<li>Remove or stop the RDS instance.</li>
+<li>Remove ECR images that you no longer need.</li>
+<li>Check <code>Billing</code>- the next day.</li>
+<li>Record the date of unloading and keep the information in the documentation.</li>
+</ol>
+<hr />
+<h2>Option C: Azure</h2>
+<p>Azure is fine if you want to practice cloud configuration through the portal. $100 credits are temporary.</p>
+<h3>4.1 Budget</h3>
+<ol>
+<li>Open <code>Cost Management + Billing</code>.</li>
+<li>Select <code>Budgets</code> and <code>Add</code>.</li>
+<li>Name the budget <code>learning-platform-demo</code>.</li>
+<li>Set monthly limit <code>1</code> euro or dollar.</li>
+<li>Add the alarm to the email.</li>
+<li>Mark resources with tags <code>project=learning-platform</code> and <code>environment=demo</code>.</li>
+</ol>
+<h3>4.2 Resource Group</h3>
+<ol>
+<li>Open <code>Resource groups</code> and select <code>Create</code>.</li>
+<li>Name <code>rg-learning-platform-demo</code>.</li>
+<li>Select Area <code>West Europe</code> or the nearest European region.</li>
+<li>Select <code>Review + create</code> and then <code>Create</code>.</li>
+</ol>
+<h3>4.3 PostgreSQL Flexible Server</h3>
+<ol>
+<li>Open <code>Azure Database for PostgreSQL flexible servers</code> and select <code>Create</code>.</li>
+<li>Select Resource Group <code>rg-learning-platform-demo</code>.</li>
+<li>Enter server name <code>learning-platform-db</code>.</li>
+<li>Select the same area as in the resource group.</li>
+<li>Select PostgreSQL 16 as version.</li>
+<li>Select work load <code>Development</code>.</li>
+<li>Select Performance Class <code>Burstable B1ms</code>.</li>
+<li>Set storage mode 32 GiB.</li>
+<li>Enter the main user name and strong password. Save password.</li>
+<li>Select <code>Networking</code>- from the tab <code>Public access</code>.</li>
+<li>Allow access to Azure services and add your own IP address.</li>
+<li>Create a server and copy the connection address.</li>
+<li>Add at the end of the address <code>?sslmode=require</code>.</li>
+</ol>
+<h3>4.4 Backend Azure Container Apps</h3>
+<p>Easiest way without a local Docker is building a picture with Azure Container Registry (ACR).</p>
+<ol>
+<li>Create Container Registry:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-resource-group</span> <span class="n">rg-learning-platform-demo</span> <span class="p">-</span><span class="n">-name</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-sku</span> <span class="n">Basic</span> <span class="p">-</span><span class="n">-location</span> <span class="n">westeurope</span>
+</code></pre></div>
+<ol>
+<li>Build a picture in the cloud with ACR Tacks:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">build</span> <span class="p">-</span><span class="n">-registry</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-image</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">.</span>
+</code></pre></div>
+<ol>
+<li>Open <code>Container Apps</code> and select <code>Create</code>.</li>
+<li>Select <code>Consumption</code>- Plan.</li>
+<li>Name <code>learning-platform-backend</code>.</li>
+<li>Select resource group and area.</li>
+<li>Select ACR as image <code>learning-platform-backend:latest</code>.</li>
+<li>Enable ingress and set as target port <code>8000</code>.</li>
+<li>Add Environmental Variables <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> and <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Set Health Probe Path <code>/api/health</code>.</li>
+<li>Create an application and copy a public URL.</li>
+<li>Run a smoke test.</li>
+</ol>
+<h3>4.5 In Frontend Azure</h3>
+<p>Azure Static Web Apps provides limited support to Next.js. If the app needs server side rendering, use Azure App Service (Linux, Node 22) instead of Static Web Apps.</p>
+<p>Static Web Apps Path:</p>
+<ol>
+<li>Open <code>Static Web Apps</code> and select <code>Create</code>.</li>
+<li>Select as Plan <code>Free</code>.</li>
+<li>Connect the GitHubrepositor and select <code>main</code>.</li>
+<li>Set the application as a location <code>frontend</code>.</li>
+<li>Select frame <code>Next.js</code>.</li>
+<li>Give <code>NEXT_PUBLIC_API_BASE_URL</code>- environmental variable.</li>
+<li>Create an app and wait for GitHub Actions.</li>
+<li>Copy the public URL and update the backend CORS.</li>
+</ol>
+<p>If Next.js' dynamic rendering doesn't work in Static Web Apps, switch to App Service:</p>
+<ol>
+<li>Create <code>Web App</code>, select <code>Code</code> and <code>Node 22 LTS</code>.</li>
+<li>Select <code>Linux</code> and, where possible, free <code>F1</code>- Level.</li>
+<li>Set as startup command <code>npm start</code>.</li>
+<li>Set <code>NEXT_PUBLIC_API_BASE_URL</code> The Commission has decided to initiate proceedings under Article 88 (2) of the EC Treaty.</li>
+<li>Publish GitHub Actions or Azure CLI.</li>
+</ol>
+<h3>4.6 Discharge and cost adjustment</h3>
+<ol>
+<li>Remove Container App when the demo is not used.</li>
+<li>Stop or remove PostgreSQL Flexible Server.</li>
+<li>Remove ACR if you do not need images.</li>
+<li>Check <code>Cost Management</code> - the next day.</li>
+<li>Record the date of unloading.</li>
+</ol>
+<hr />
+<h2>5. Registration of the publication</h2>
+<p>Please complete this table for each publication. Don't put secrets in the table.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Date</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Version and git-tag</td>
+<td style="text-align: left;"><code>v1.0.0-rc.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Committee</td>
+<td style="text-align: left;"><code>b292f49</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Option</td>
+<td style="text-align: left;">A / B / C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database area</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoke test result</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rollback needed</td>
+<td style="text-align: left;">Yes / No</td>
+</tr>
+</tbody>
+</table>
+<p>When the release is successful, create the final version tag:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">tag</span> <span class="n">-a</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span> <span class="n">-m</span> <span class="s2">"First cloud release"</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div>
+<hr />
+<h2>6. Security</h2>
+<ol>
+<li>Do not comite <code>.env</code>Oh, my God.</li>
+<li>Do not connect the database address to a chat or email.</li>
+<li>Use at least 24 characters random database password.</li>
+<li>Keep in touch with PostgreSQL <code>sslmode=require</code>.</li>
+<li>Limit CORS to the published front address only.</li>
+<li>Don't put personal information on the demon.</li>
+<li>If the secret is leaking, change the password and restart the service.</li>
+<li>Remove or stop the invoiced resources after the demo.</li>
+</ol>
+<hr />
+<h2>7. What an agent can do for you</h2>
+<p>An agent can do the following when you give out public URLs and results without secrets:</p>
+<ol>
+<li>Checking <code>render.yaml</code>- and <code>.env.example</code>Coherence of applications.</li>
+<li>Drive the smoke test against the public backend.</li>
+<li>Interpret health and error responses.</li>
+<li>Updates the publication log and the version plugin to the documentation.</li>
+<li>Fix CORS or configuration errors from code.</li>
+</ol>
+<p>An agent cannot create accounts, accept terms of use, enter payment information or read passwords.</p>
+<hr />
+<h2>8. Quick start: Option A</h2>
+<ol>
+<li>Create a Subbase project and copy the Session Pooler connection address.</li>
+<li>Add to: <code>?sslmode=require</code>.</li>
+<li>Create a Blueprint Repository in Render.</li>
+<li>Enter <code>LEARNING_PLATFORM_DATABASE_URL</code> and temporary CORS.</li>
+<li>Wait until <code>/api/health</code> returns <code>storage=postgres</code>.</li>
+<li>Create a Vercell project, select root directory <code>frontend</code>.</li>
+<li>Set <code>NEXT_PUBLIC_API_BASE_URL</code> Render's address.</li>
+<li>Update Render to CORS Vercel address and refresh the deploya.</li>
+<li>Run a smoke test.</li>
+<li>Book release and create <code>v1.0.0</code>- Tag.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/julkaisu.html">- -</a></span>
+      <span><a class="next" href="../06-opiskelu-ja-luennot/index.html">Overview →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

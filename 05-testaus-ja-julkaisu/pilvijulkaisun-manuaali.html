@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilvijulkaisun manuaali (Cloud Deployment Manual) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../en/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testaus ja julkaisu</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Yleiskatsaus</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Testitapaukset</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Julkaisuohje ja rollback</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html" class="active">Pilvijulkaisun manuaali</a>
+  </aside>
+  <article class="card">
+<h1>Pilvijulkaisun manuaali (<em>Cloud Deployment Manual</em>)</h1>
+<p>Tämä manuaali antaa klikkauskohtaiset ohjeet oppimisalustan julkaisemiseen. Ensisijainen polku on <strong>Supabase → Render → Vercel</strong>, joka pysyy 0 euron budjetissa. Lopussa ovat AWS- ja Azure-varavaihtoehdot.</p>
+<p>Manuaali on tehty käsin tehtävää julkaisua varten. Tekoälyagentti ei voi luoda tilejä, hyväksyä käyttöehtoja eikä syöttää salasanoja puolestasi. Agentti voi sen sijaan tarkistaa konfiguraatiot, ajaa savutestin julkista osoitetta vasten ja kirjata tulokset dokumentaatioon.</p>
+<p><strong>Tärkeä sääntö:</strong> älä koskaan liitä salasanoja, tietokannan yhteysosoitetta tai API-avaimia chattiin, sähköpostiin tai git-commitin. Käytä salasananhallintaa. Jos salaisuus vuotaa, vaihda se heti.</p>
+<hr />
+<h2>1. Yhteiset valmistelut</h2>
+<p>Tee nämä ennen kuin avaat pilvipalvelujen sivut.</p>
+<ol>
+<li>Varmista, että sinulla on GitHub-tili ja pääsy repositorioon <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Varmista, että <code>main</code>-haaran CI on vihreä.</li>
+<li>Valitse julkaisuvaihtoehto: A (suositus), B tai C.</li>
+<li>Avaa salasananhallinta ja luo merkintä <code>learning-platform-demo</code>.</li>
+<li>Valitse projektin nimeksi esimerkiksi <code>learning-platform-demo</code>. Sama nimi helpottaa palvelujen löytämistä.</li>
+<li>Valitse alueeksi Eurooppa, esimerkiksi Frankfurt (<code>eu-central-1</code>) tai lähin sallittu alue.</li>
+<li>Pidä kirjaa keräämistäsi arvoista kohdan 5 taulukkoon.</li>
+</ol>
+<p>Kerättävät arvot:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Arvo</th>
+<th style="text-align: left;">Mistä se tulee</th>
+<th style="text-align: left;">Salainen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tietokannan yhteysosoite</td>
+<td style="text-align: left;">Supabase, AWS RDS tai Azure PostgreSQL</td>
+<td style="text-align: left;">Kyllä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokannan salasana</td>
+<td style="text-align: left;">Tietokannan luonti</td>
+<td style="text-align: left;">Kyllä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin julkinen URL</td>
+<td style="text-align: left;">Render, AWS App Runner tai Azure Container Apps</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontendin julkinen URL</td>
+<td style="text-align: left;">Vercel, AWS Amplify tai Azure</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Julkaisupäivä ja versio</td>
+<td style="text-align: left;">Git-tag ja kalenteri</td>
+<td style="text-align: left;">Ei</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutestin tulos</td>
+<td style="text-align: left;"><code>scripts/smoke_test.py</code></td>
+<td style="text-align: left;">Ei</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Vaihtoehto A: Supabase + Render + Vercel</h2>
+<p>Tämä on ensisijainen polku. Järjestys on tärkeä: tietokanta luodaan ensin, backend toiseksi ja frontend vasta, kun backendin osoite on tiedossa.</p>
+<h3>2.1 Supabase-tietokanta</h3>
+<ol>
+<li>Avaa <code>https://supabase.com</code> ja valitse <code>Start your project</code>.</li>
+<li>Kirjaudu GitHub-tilillä.</li>
+<li>Valitse <code>New project</code>.</li>
+<li>Valitse organisaatio. Jos sinulla ei ole organisaatiota, Supabase luo sellaisen.</li>
+<li>Anna projektin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Anna tietokannan salasanaksi vähintään 24 merkin satunnainen salasana. Valitse <code>Generate a password</code> ja kopioi salasana salasananhallintaan.</li>
+<li>Valitse alueeksi <code>Central EU (Frankfurt)</code> tai lähin Euroopan alue.</li>
+<li>Valitse suunnitelmaksi <code>Free</code>.</li>
+<li>Valitse <code>Create new project</code> ja odota 2–3 minuuttia, että projekti valmistuu.</li>
+<li>Avaa projektin asetukset ja valitse <code>Database</code>.</li>
+<li>Etsi <code>Connection string</code> ja valitse <code>URI</code>-välilehti.</li>
+<li>Valitse <strong>Session pooler</strong> -yhteys. Se toimii IPv4-osoitteella ja sopii Renderin kaltaiselle pitkäkestoiselle palvelimelle.</li>
+<li>Kopioi yhteysosoite. Se näyttää suunnilleen tältä:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>postgresql://postgres.&lt;project-ref&gt;:&lt;salasana&gt;@aws-0-eu-central-1.pooler.supabase.com:5432/postgres
+</code></pre></div>
+<ol>
+<li>Korvaa <code>[YOUR-PASSWORD]</code> tai vastaava kohta oikealla salasanalla.</li>
+<li>Varmista, että osoitteen lopussa on <code>?sslmode=require</code>. Jos sitä ei ole, lisää se.</li>
+<li>Tallenna valmis osoite salasananhallintaan nimellä <code>LEARNING_PLATFORM_DATABASE_URL</code>.</li>
+</ol>
+<p>Tietokantaan ei tarvitse ajaa SQL-komentoja käsin. Backend luo taulut ensimmäisellä yhteydellä. Voit tarkistaa yhteyden Supabasen <code>SQL Editor</code> -näkymässä komennolla:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>Taulut ilmestyvät vasta, kun backend on käynnistynyt ensimmäisen kerran.</p>
+<p>Jos et löydä <code>Session pooler</code> -vaihtoehtoa, valitse <code>Direct connection</code> ja käytä annettua osoitetta. Jos yhteys epäonnistuu Renderistä, palaa takaisin ja kokeile pooler-osoitetta.</p>
+<h3>2.2 Render-backend</h3>
+<ol>
+<li>Avaa <code>https://render.com</code> ja valitse <code>Get Started</code>.</li>
+<li>Kirjaudu GitHub-tilillä ja salli Renderille pääsy repositorioon.</li>
+<li>Valitse ylhäällä <code>New +</code> ja sitten <code>Blueprint</code>.</li>
+<li>Yhdistä repositorio <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Valitse haaraksi <code>main</code>.</li>
+<li>Anna blueprintille nimi <code>learning-platform-demo</code> ja valitse <code>Apply</code>.</li>
+<li>Render lukee <code>render.yaml</code>-tiedoston ja luo palvelun <code>learning-platform-backend</code>.</li>
+<li>Kun Render kysyy salaisuuksia, täytä <code>LEARNING_PLATFORM_DATABASE_URL</code>-kenttään Supabasen koko yhteysosoite.</li>
+<li>Täytä <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-kenttään väliaikaisesti <code>http://localhost:3000</code>. Päivitä se Vercelin osoitteeseen kohdassa 2.4.</li>
+<li>Valitse instanssityypiksi <code>Free</code> ja alueeksi Frankfurt tai lähin Euroopan alue.</li>
+<li>Vahvista luonti ja odota ensimmäistä buildia. Docker-kuvan rakentaminen kestää muutaman minuutin.</li>
+<li>Avaa palvelun <code>Logs</code>-näkymä. Onnistunut käynnistys näyttää rivin, jossa lukee <code>Uvicorn running on http://0.0.0.0:8000</code>.</li>
+<li>Kopioi palvelun julkinen osoite muodossa <code>https://learning-platform-backend.onrender.com</code>.</li>
+<li>Avaa selaimessa <code>https://&lt;backend-url&gt;/api/health</code>.</li>
+<li>Varmista, että vastaus on <code>{"status":"ok","storage":"postgres"}</code>.</li>
+</ol>
+<p>Jos health-vastaus ei tule, tarkista seuraavat asiat:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Build epäonnistuu</td>
+<td style="text-align: left;"><code>Logs</code>-välilehden ensimmäinen virherivi ja <code>Dockerfile</code>-polku</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage</code> on <code>sqlite</code></td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code> puuttuu tai on väärä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokantavirhe</td>
+<td style="text-align: left;">Yhteysosoite, salasana ja <code>?sslmode=require</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Health aikakatkaisee</td>
+<td style="text-align: left;">Free-tason kylmäkäynnistys; odota 60 sekuntia ja yritä uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;">502 tai 503</td>
+<td style="text-align: left;">Palvelu ei ole vielä käynnistynyt; seuraa <code>Logs</code>-näkymää</td>
+</tr>
+</tbody>
+</table>
+<p>Renderin ilmainen palvelu sammuu noin 15 minuutin käyttämättömyyden jälkeen. Ensimmäinen pyyntö herättää sen, ja kylmäkäynnistys voi kestää noin minuutin.</p>
+<h3>2.3 Vercel-frontend</h3>
+<ol>
+<li>Avaa <code>https://vercel.com</code> ja valitse <code>Sign Up</code>.</li>
+<li>Kirjaudu GitHub-tilillä.</li>
+<li>Valitse <code>Add New</code> ja sitten <code>Project</code>.</li>
+<li>Etsi repositorio <code>MipoRepo/learning-platform-app</code> ja valitse <code>Import</code>.</li>
+<li>Anna projektin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Valitse <code>Framework Preset</code> -kohdaksi <code>Next.js</code>.</li>
+<li>Avaa <code>Root Directory</code> ja valitse <code>frontend</code>.</li>
+<li>Jätä <code>Build Command</code>, <code>Output Directory</code> ja <code>Install Command</code> oletusarvoihin.</li>
+<li>Avaa <code>Environment Variables</code>.</li>
+<li>Lisää muuttuja <code>NEXT_PUBLIC_API_BASE_URL</code> ja arvoksi Renderin backendin osoite ilman lopun vinoviivaa.</li>
+<li>Valitse ympäristöiksi vähintään <code>Production</code>. Voit valita myös <code>Preview</code>.</li>
+<li>Valitse <code>Deploy</code> ja odota, että build valmistuu.</li>
+<li>Kopioi tuotannon osoite muodossa <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Avaa osoite selaimessa. Etusivun pitäisi näyttää kurssikirjasto.</li>
+</ol>
+<p>Next.js upottaa <code>NEXT_PUBLIC_</code>-alkuiset muuttujat koodiin build-vaiheessa. Jos muutat backendin osoitetta myöhemmin, käy <code>Deployments</code>-näkymässä ja valitse <code>Redeploy</code>, jotta uusi arvo tulee mukaan.</p>
+<p>Jos sivu näyttää tyhjää tai verkkopyyntö epäonnistuu:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Oire</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">404 etusivulla</td>
+<td style="text-align: left;"><code>Root Directory</code> ei ole <code>frontend</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Failed to fetch</code></td>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code> puuttuu tai on väärä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS-virhe konsolissa</td>
+<td style="text-align: left;">Renderin <code>LEARNING_PLATFORM_CORS_ORIGINS</code> ei vastaa Vercelin osoitetta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vanha backend-osoite</td>
+<td style="text-align: left;">Tee uusi deploy, pelkkä ympäristömuuttujan muutos ei riitä</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 CORS-asetus ja lopputarkistus</h3>
+<ol>
+<li>Palaa Renderiin ja avaa palvelu <code>learning-platform-backend</code>.</li>
+<li>Valitse <code>Environment</code>.</li>
+<li>Muuta <code>LEARNING_PLATFORM_CORS_ORIGINS</code> arvoksi Vercelin tuotanto-osoite, esimerkiksi <code>https://learning-platform-demo.vercel.app</code>.</li>
+<li>Älä lisää loppuun vinoviivaa. Useita osoitteita voi erottaa pilkulla.</li>
+<li>Tallenna muutos.</li>
+<li>Valitse <code>Manual Deploy</code> ja <code>Deploy latest commit</code>, jotta uusi ympäristömuuttuja tulee voimaan.</li>
+<li>Odota, että health-vastaus on jälleen <code>ok</code>.</li>
+<li>Avaa Vercelin sivu uudelleen ja avaa selaimen kehittäjätyökalut.</li>
+<li>Valitse <code>Network</code>-välilehti ja lataa sivu uudelleen.</li>
+<li>Varmista, että <code>/api/courses</code>-pyyntö palauttaa tilan <code>200</code> eikä konsolissa ole CORS-virhettä.</li>
+<li>Merkitse yksi oppitunti suoritetuksi.</li>
+<li>Päivitä sivu ja varmista, että merkintä säilyy.</li>
+<li>Aja savutesti backendin osoitetta vasten.</li>
+</ol>
+<p>Savutesti PowerShellissä:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">scripts</span><span class="p">\</span><span class="n">smoke_test</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-base-url</span> <span class="n">https</span><span class="p">://</span><span class="n">learning-platform-backend</span><span class="p">.</span><span class="n">onrender</span><span class="p">.</span><span class="n">com</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">60</span>
+</code></pre></div>
+<p>Odotettu tulostus:</p>
+<div class="highlight"><pre><span></span><code>OK: GET /api/health - status=ok, storage=postgres
+OK: GET /api/courses - HTTP 200, kursseja 1
+OK: GET /api/progress/{course_id} - HTTP 200, kurssi fast-english-b1-c2
+Savutesti onnistui
+</code></pre></div>
+<h3>2.5 Vaihtoehdon A hyväksymislista</h3>
+<ol>
+<li>Supabase-projekti on käynnissä ja yhteysosoite on tallennettu.</li>
+<li>Renderin backend vastaa <code>/api/health</code>-reitillä ja <code>storage</code> on <code>postgres</code>.</li>
+<li>Vercelin frontend näyttää kurssikirjaston.</li>
+<li>CORS sallii Vercelin osoitteen.</li>
+<li>Oppitunnin suoritusmerkintä säilyy sivun päivityksen jälkeen.</li>
+<li>Savutesti on vihreä.</li>
+<li>Julkaisu on kirjattu versiolokiin.</li>
+</ol>
+<hr />
+<h2>3. Vaihtoehto B: AWS</h2>
+<p>AWS sopii opiskeluun, mutta ei ole pysyvästi ilmainen. 100 dollarin krediitit ovat määräaikaisia. Ota budjettihälytykset käyttöön ennen ensimmäistä resurssia.</p>
+<h3>3.1 Tilin turvallisuus</h3>
+<ol>
+<li>Luo AWS-tili ja kirjaudu konsoliin.</li>
+<li>Ota root-käyttäjälle monivaiheinen tunnistautuminen (<code>MFA</code>) käyttöön.</li>
+<li>Luo IAM-käyttäjä, jolla on vähintään <code>AdministratorAccess</code> tätä demoa varten.</li>
+<li>Älä käytä root-käyttäjää päivittäiseen työhön.</li>
+<li>Ota käyttöön budjetti kohdan 3.2 mukaisesti.</li>
+</ol>
+<h3>3.2 Budjetti ja hälytykset</h3>
+<ol>
+<li>Avaa <code>Billing and Cost Management</code>.</li>
+<li>Valitse <code>Budgets</code> ja <code>Create budget</code>.</li>
+<li>Valitse <code>Use a template</code> ja <code>Zero-Spend Budget</code> tai <code>Monthly cost budget</code>.</li>
+<li>Anna budjetin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Aseta kuukausibudjetiksi <code>1</code> dollari ensimmäistä hälytystä varten.</li>
+<li>Lisää sähköpostiosoite, johon hälytys lähetetään.</li>
+<li>Luo toinen budjetti 5 dollarille ja kolmas 10 dollarille, jos haluat porrastetut hälytykset.</li>
+<li>Merkitse kaikki resurssit tunnisteilla <code>project=learning-platform</code> ja <code>environment=demo</code>.</li>
+</ol>
+<h3>3.3 Tietokanta</h3>
+<p>Suositus: käytä myös AWS-vaihtoehdossa Supabasen ilmaista PostgreSQL:ää. Silloin vältät RDS-instanssin, VPC-konfiguraation ja jatkuvan laskutuksen. Tämä on sallittua, koska tietokanta on ulkoinen palvelu eikä sido julkaisua yhteen pilveen.</p>
+<p>Jos haluat käyttää RDS:ää:</p>
+<ol>
+<li>Avaa <code>RDS</code> ja valitse <code>Create database</code>.</li>
+<li>Valitse <code>Standard create</code> ja tietokantamoottoriksi <code>PostgreSQL</code>.</li>
+<li>Valitse versioksi PostgreSQL 16.</li>
+<li>Valitse <code>Templates</code>-kohdasta <code>Free tier</code>, jos tilisi on oikeutettu siihen.</li>
+<li>Anna instanssin nimeksi <code>learning-platform-db</code>.</li>
+<li>Anna pääkäyttäjän nimeksi <code>lpadmin</code>.</li>
+<li>Valitse <code>Auto generate a password</code> ja tallenna salasana heti.</li>
+<li>Valitse instanssikooksi <code>db.t4g.micro</code> tai <code>db.t3.micro</code>.</li>
+<li>Aseta tallennustilaksi 20 GiB ja poista automaattinen skaalaus käytöstä.</li>
+<li>Valitse oletus-VPC ja salli julkinen pääsy vain, jos ymmärrät tietoturvariskin. Muussa tapauksessa käytä App Runnerin VPC-yhdistintä.</li>
+<li>Rajaa turvaryhmän portti 5432 mahdollisimman tarkasti.</li>
+<li>Kopioi yhteysosoite ja lisää loppuun <code>?sslmode=require</code>.</li>
+</ol>
+<p>RDS:n free tier on määräaikainen. Tarkista ajantasaiset ehdot ennen käyttöönottoa.</p>
+<h3>3.4 Backend AWS App Runnerissa</h3>
+<p>Helpoin tapa on rakentaa Docker-kuva Amazon ECR:ään ja käynnistää se App Runnerissa. Tarvitset AWS CLI:n ja Dockerin.</p>
+<ol>
+<li>Luo ECR-repositorio:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="n">create-repository</span> <span class="p">-</span><span class="n">-repository-name</span> <span class="n">learning-platform-backend</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span>
+</code></pre></div>
+<ol>
+<li>Kirjaudu Dockeriin ECR-osoitteella. Korvaa <code>&lt;ACCOUNT_ID&gt;</code> omalla tilinumerollasi:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">aws</span> <span class="n">ecr</span> <span class="nb">get-login</span><span class="n">-password</span> <span class="p">-</span><span class="n">-region</span> <span class="n">eu-north</span><span class="p">-</span><span class="n">1</span> <span class="p">|</span> <span class="n">docker</span> <span class="n">login</span> <span class="p">-</span><span class="n">-username</span> <span class="n">AWS</span> <span class="p">-</span><span class="n">-password-stdin</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span>
+</code></pre></div>
+<ol>
+<li>Rakenna ja työnnä kuva:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="n">-t</span> <span class="n">learning-platform-backend</span> <span class="p">.</span>
+<span class="n">docker</span> <span class="n">tag</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+<span class="n">docker</span> <span class="n">push</span> <span class="p">&lt;</span><span class="n">ACCOUNT_ID</span><span class="p">&gt;.</span><span class="n">dkr</span><span class="p">.</span><span class="n">ecr</span><span class="p">.</span><span class="n">eu-north</span><span class="p">-</span><span class="n">1</span><span class="p">.</span><span class="n">amazonaws</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span>
+</code></pre></div>
+<ol>
+<li>Avaa <code>App Runner</code> ja valitse <code>Create service</code>.</li>
+<li>Valitse lähteeksi <code>Container registry</code> ja <code>Amazon ECR</code>.</li>
+<li>Valitse juuri työnnetty kuva ja tagi <code>latest</code>.</li>
+<li>Valitse <code>Deployment settings</code> -kohdasta <code>Manual</code>.</li>
+<li>Aseta palvelun portiksi <code>8000</code>.</li>
+<li>Aseta health check -poluksi <code>/api/health</code>.</li>
+<li>Lisää ympäristömuuttujat <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> ja <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Valitse pienin sallittu instanssikoko.</li>
+<li>Luo palvelu ja kopioi julkinen URL.</li>
+<li>Aja savutesti samalla tavalla kuin vaihtoehdossa A.</li>
+</ol>
+<h3>3.5 Frontend AWS Amplifyssa</h3>
+<ol>
+<li>Avaa <code>AWS Amplify</code>.</li>
+<li>Valitse <code>New app</code> ja <code>Host web app</code>.</li>
+<li>Yhdistä GitHub ja valitse repositorio <code>MipoRepo/learning-platform-app</code>.</li>
+<li>Valitse haaraksi <code>main</code>.</li>
+<li>Aseta monorepon juurihakemistoksi <code>frontend</code>.</li>
+<li>Valitse kehykseksi <code>Next.js</code>.</li>
+<li>Anna ympäristömuuttujaksi <code>NEXT_PUBLIC_API_BASE_URL</code> App Runnerin osoite.</li>
+<li>Tallenna ja käynnistä deploy.</li>
+<li>Kopioi Amplifyn julkinen URL.</li>
+<li>Päivitä App Runnerin CORS-asetus Amplifyn osoitteeseen.</li>
+<li>Aja savutesti ja tarkista selaimessa yksi suoritusmerkintä.</li>
+</ol>
+<h3>3.6 Purku ja kustannusten tarkistus</h3>
+<ol>
+<li>Pysäytä App Runner -palvelu, kun demoa ei käytetä.</li>
+<li>Poista RDS-instanssi tai pysäytä se.</li>
+<li>Poista ECR-kuvat, joita et enää tarvitse.</li>
+<li>Tarkista <code>Billing</code>-näkymä seuraavana päivänä.</li>
+<li>Kirjaa purkamispäivä ja säilytä tiedot dokumentaatiossa.</li>
+</ol>
+<hr />
+<h2>4. Vaihtoehto C: Azure</h2>
+<p>Azure sopii, jos haluat harjoitella portaalin kautta tehtävää pilvikonfiguraatiota. 100 dollarin krediitit ovat määräaikaisia.</p>
+<h3>4.1 Budjetti</h3>
+<ol>
+<li>Avaa <code>Cost Management + Billing</code>.</li>
+<li>Valitse <code>Budgets</code> ja <code>Add</code>.</li>
+<li>Anna budjetin nimeksi <code>learning-platform-demo</code>.</li>
+<li>Aseta kuukausirajaksi <code>1</code> euro tai dollari.</li>
+<li>Lisää hälytys sähköpostiin.</li>
+<li>Merkitse resurssit tunnisteilla <code>project=learning-platform</code> ja <code>environment=demo</code>.</li>
+</ol>
+<h3>4.2 Resurssiryhmä</h3>
+<ol>
+<li>Avaa <code>Resource groups</code> ja valitse <code>Create</code>.</li>
+<li>Anna nimeksi <code>rg-learning-platform-demo</code>.</li>
+<li>Valitse alueeksi <code>West Europe</code> tai lähin Euroopan alue.</li>
+<li>Valitse <code>Review + create</code> ja sitten <code>Create</code>.</li>
+</ol>
+<h3>4.3 PostgreSQL Flexible Server</h3>
+<ol>
+<li>Avaa <code>Azure Database for PostgreSQL flexible servers</code> ja valitse <code>Create</code>.</li>
+<li>Valitse resurssiryhmä <code>rg-learning-platform-demo</code>.</li>
+<li>Anna palvelimen nimeksi <code>learning-platform-db</code>.</li>
+<li>Valitse alueeksi sama kuin resurssiryhmässä.</li>
+<li>Valitse versioksi PostgreSQL 16.</li>
+<li>Valitse työkuormaksi <code>Development</code>.</li>
+<li>Valitse suorituskykyluokaksi <code>Burstable B1ms</code>.</li>
+<li>Aseta tallennustilaksi 32 GiB.</li>
+<li>Anna pääkäyttäjän nimi ja vahva salasana. Tallenna salasana.</li>
+<li>Valitse <code>Networking</code>-välilehdeltä <code>Public access</code>.</li>
+<li>Salli pääsy Azure-palveluista ja lisää oma IP-osoitteesi.</li>
+<li>Luo palvelin ja kopioi yhteysosoite.</li>
+<li>Lisää osoitteen loppuun <code>?sslmode=require</code>.</li>
+</ol>
+<h3>4.4 Backend Azure Container Appsissa</h3>
+<p>Helpoin tapa ilman paikallista Dockeria on rakentaa kuva Azure Container Registryn (ACR) avulla.</p>
+<ol>
+<li>Luo Container Registry:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">create</span> <span class="p">-</span><span class="n">-resource-group</span> <span class="n">rg-learning-platform-demo</span> <span class="p">-</span><span class="n">-name</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-sku</span> <span class="n">Basic</span> <span class="p">-</span><span class="n">-location</span> <span class="n">westeurope</span>
+</code></pre></div>
+<ol>
+<li>Rakenna kuva pilvessä ACR Tasks -toiminnolla:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">az</span> <span class="n">acr</span> <span class="n">build</span> <span class="p">-</span><span class="n">-registry</span> <span class="n">learningplatformacr</span> <span class="p">-</span><span class="n">-image</span> <span class="n">learning-platform-backend</span><span class="p">:</span><span class="n">latest</span> <span class="p">.</span>
+</code></pre></div>
+<ol>
+<li>Avaa <code>Container Apps</code> ja valitse <code>Create</code>.</li>
+<li>Valitse <code>Consumption</code>-suunnitelma.</li>
+<li>Anna nimeksi <code>learning-platform-backend</code>.</li>
+<li>Valitse resurssiryhmä ja alue.</li>
+<li>Valitse kuvaksi ACR:n <code>learning-platform-backend:latest</code>.</li>
+<li>Ota ingress käyttöön ja aseta kohdeportiksi <code>8000</code>.</li>
+<li>Lisää ympäristömuuttujat <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> ja <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Aseta health probe -poluksi <code>/api/health</code>.</li>
+<li>Luo sovellus ja kopioi julkinen URL.</li>
+<li>Aja savutesti.</li>
+</ol>
+<h3>4.5 Frontend Azuressa</h3>
+<p>Azure Static Web Apps tukee Next.js:ää rajoitetusti. Jos sovellus tarvitsee palvelinpuolen renderöintiä, käytä Azure App Serviceä (Linux, Node 22) Static Web Appsin sijaan.</p>
+<p>Static Web Apps -polku:</p>
+<ol>
+<li>Avaa <code>Static Web Apps</code> ja valitse <code>Create</code>.</li>
+<li>Valitse suunnitelmaksi <code>Free</code>.</li>
+<li>Yhdistä GitHub-repositorio ja valitse <code>main</code>.</li>
+<li>Aseta sovelluksen sijainniksi <code>frontend</code>.</li>
+<li>Valitse kehykseksi <code>Next.js</code>.</li>
+<li>Anna <code>NEXT_PUBLIC_API_BASE_URL</code>-ympäristömuuttuja.</li>
+<li>Luo sovellus ja odota GitHub Actions -deployta.</li>
+<li>Kopioi julkinen URL ja päivitä backendin CORS.</li>
+</ol>
+<p>Jos Next.js:n dynaaminen renderöinti ei toimi Static Web Appsissa, vaihda App Serviceen:</p>
+<ol>
+<li>Luo <code>Web App</code>, valitse <code>Code</code> ja <code>Node 22 LTS</code>.</li>
+<li>Valitse <code>Linux</code> ja mahdollisuuksien mukaan ilmainen <code>F1</code>-taso.</li>
+<li>Aseta startup-komennoksi <code>npm start</code>.</li>
+<li>Aseta <code>NEXT_PUBLIC_API_BASE_URL</code> build-aikaiseksi asetukseksi.</li>
+<li>Julkaise GitHub Actionsilla tai Azure CLI:llä.</li>
+</ol>
+<h3>4.6 Purku ja kustannusten tarkistus</h3>
+<ol>
+<li>Poista Container App, kun demoa ei käytetä.</li>
+<li>Pysäytä tai poista PostgreSQL Flexible Server.</li>
+<li>Poista ACR, jos et tarvitse kuvia.</li>
+<li>Tarkista <code>Cost Management</code> -näkymä seuraavana päivänä.</li>
+<li>Kirjaa purkamispäivä.</li>
+</ol>
+<hr />
+<h2>5. Julkaisun kirjaaminen</h2>
+<p>Täytä tämä taulukko jokaisesta julkaisusta. Älä kirjoita salaisuuksia taulukkoon.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kenttä</th>
+<th style="text-align: left;">Arvo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Päivämäärä</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Versio ja git-tag</td>
+<td style="text-align: left;"><code>v1.0.0-rc.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Commit</td>
+<td style="text-align: left;"><code>b292f49</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaihtoehto</td>
+<td style="text-align: left;">A / B / C</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontendin URL</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokannan alue</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutestin tulos</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rollback tarpeen</td>
+<td style="text-align: left;">Kyllä / Ei</td>
+</tr>
+</tbody>
+</table>
+<p>Kun julkaisu on onnistunut, luo lopullinen versiotagi:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">tag</span> <span class="n">-a</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span> <span class="n">-m</span> <span class="s2">"First cloud release"</span>
+<span class="n">git</span> <span class="n">push</span> <span class="n">origin</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div>
+<hr />
+<h2>6. Turvallisuus</h2>
+<ol>
+<li>Älä commitoi <code>.env</code>-tiedostoa.</li>
+<li>Älä liitä tietokannan yhteysosoitetta chattiin tai sähköpostiin.</li>
+<li>Käytä vähintään 24 merkin satunnaista tietokantasalasanaa.</li>
+<li>Pidä PostgreSQL-yhteydessä <code>sslmode=require</code>.</li>
+<li>Rajaa CORS vain julkaistuun frontend-osoitteeseen.</li>
+<li>Älä laita demoon henkilötietoja.</li>
+<li>Jos salaisuus vuotaa, vaihda salasana ja käynnistä palvelu uudelleen.</li>
+<li>Poista tai pysäytä laskutettavat resurssit demon jälkeen.</li>
+</ol>
+<hr />
+<h2>7. Mitä agentti voi tehdä puolestasi</h2>
+<p>Agentti voi tehdä seuraavat asiat, kun kerrot julkiset URL-osoitteet ja tulokset ilman salaisuuksia:</p>
+<ol>
+<li>Tarkistaa <code>render.yaml</code>- ja <code>.env.example</code>-tiedostojen yhdenmukaisuuden.</li>
+<li>Ajaa savutestin julkista backendia vasten.</li>
+<li>Tulkita health- ja virhevastauksia.</li>
+<li>Päivittää julkaisulokin ja versiotagin dokumentaatioon.</li>
+<li>Korjata CORS- tai konfiguraatiovirheitä koodista.</li>
+</ol>
+<p>Agentti ei voi luoda tilejä, hyväksyä käyttöehtoja, syöttää maksutietoja eikä lukea salasanoja.</p>
+<hr />
+<h2>8. Pika-aloitus: vaihtoehto A</h2>
+<ol>
+<li>Luo Supabase-projekti ja kopioi Session pooler -yhteysosoite.</li>
+<li>Lisää osoitteeseen <code>?sslmode=require</code>.</li>
+<li>Luo Renderissä Blueprint repositoriosta.</li>
+<li>Syötä <code>LEARNING_PLATFORM_DATABASE_URL</code> ja väliaikainen CORS-arvo.</li>
+<li>Odota, että <code>/api/health</code> palauttaa <code>storage=postgres</code>.</li>
+<li>Luo Vercel-projekti, valitse juurihakemistoksi <code>frontend</code>.</li>
+<li>Aseta <code>NEXT_PUBLIC_API_BASE_URL</code> Renderin osoitteeseen.</li>
+<li>Päivitä Renderin CORS Vercelin osoitteeseen ja deployaa uudelleen.</li>
+<li>Aja savutesti.</li>
+<li>Kirjaa julkaisu ja luo <code>v1.0.0</code>-tagi.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/julkaisu.html">← Julkaisuohje ja rollback</a></span>
+      <span><a class="next" href="../06-opiskelu-ja-luennot/index.html">Yleiskatsaus →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

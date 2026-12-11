@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 1.1: Git, GitHub & Terminaali — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../../en/06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html" class="active">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 1.1: Git, GitHub &amp; Terminaali</h1>
+<ul>
+<li><strong>Moduuli:</strong> 1. Perusteet ja työkalut</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Molempien repositorioiden (<code>00-learning-platform-docs</code> ja <code>00-learning-platform-app</code>) versionhallinta, varmuuskopiointi GitHubiin ja kehitysympäristön hallinta.</li>
+</ul>
+<hr />
+<h2>1. Ydinkäsitteet: Git vs. GitHub</h2>
+<p>Moni aloittelija sekoittaa Gitin ja GitHubin toisiinsa, mutta ne ovat kaksi eri asiaa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Missä toimii?</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Git</strong></td>
+<td style="text-align: left;">Omalla tietokoneellasi (paikallisesti)</td>
+<td style="text-align: left;">Seuraa tiedostojen muutoksia rivi riviltä ja tallentaa versionhistorian (<em>commits</em>). Toimii ilman nettiyhteyttä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GitHub</strong></td>
+<td style="text-align: left;">Pilvessä (<code>github.com</code>)</td>
+<td style="text-align: left;">Etäpalvelin (<em>Remote</em>), jonne Git-historia synkronoidaan. Mahdollistaa varmuuskopioinnin, tiimityön, GitHub Pages -julkaisut ja CI/CD-automaation.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Gitin kolme aluetta (<em>Working Directory → Staging → Repository</em>)</h2>
+<p>Kun muokkaat tiedostoa ja tallennat sen Gitiin, tieto kulkee kolmen vaiheen kautta:</p>
+<div class="highlight"><pre><span></span><code>[1. Working Directory]  ──( git add )──►  [2. Staging Area]  ──( git commit )──►  [3. Local Repo]  ──( git push )──►  [4. GitHub]
+  Muokatut tiedostot                        Valitut muutokset                      Pysyvä tilannekuva                   Pilvivarmuuskopio
+</code></pre></div>
+<ol>
+<li><strong>Working Directory (Työhakemisto):</strong> Kansio koneellasi, jossa muokkaat koodia VS Codessa.</li>
+<li><strong>Staging Area (Valmistelualue):</strong> Välivaihe, johon poimit ne tiedostot (<code>git add</code>), jotka haluat niputtaa seuraavaan loogiseen kokonaisuuteen.</li>
+<li><strong>Local Repository (<code>.git</code>-kansio):</strong> Paikallinen tietokanta, johon <code>git commit</code> tallentaa pysyvän tilannekuvan aikaleiman ja viestin kera.</li>
+</ol>
+<hr />
+<h2>3. Tärkeimmät terminaali- ja Git-komennot</h2>
+<h3>Liikkuminen terminaalissa</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span><span class="w">               </span><span class="c1"># Näyttää nykyisen kansion täyden polun (Print Working Directory)</span>
+ls<span class="w"> </span>-la<span class="w">            </span><span class="c1"># Listaa kaikki tiedostot, myös piilotetut (esim. .git, .gitignore)</span>
+<span class="nb">cd</span><span class="w"> </span>kansio<span class="w">         </span><span class="c1"># Siirtyy alikansioon</span>
+<span class="nb">cd</span><span class="w"> </span>..<span class="w">             </span><span class="c1"># Palaa yhden tason ylöspäin</span>
+</code></pre></div>
+<h3>Uuden projektin kytkeminen Gitiin ja GitHubiin</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>init<span class="w">                              </span><span class="c1"># 1. Alustaa Gitin nykyiseen kansioon</span>
+git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main<span class="w">                    </span><span class="c1"># 2. Nimeää päähaaran standardin mukaisesti 'main'-nimiseksi</span>
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w">                             </span><span class="c1"># 3. Lisää kaikki tiedostot valmistelualueelle</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Initial commit"</span><span class="w">        </span><span class="c1"># 4. Luo ensimmäisen tallennuspisteen</span>
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>&lt;GITHUB-URL&gt;<span class="w">    </span><span class="c1"># 5. Kytkee paikallisen kansion GitHub-repositorioon</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main<span class="w">               </span><span class="c1"># 6. Lähettää koodin GitHubiin</span>
+</code></pre></div>
+<h3>Päivittäinen työnkulku</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>status<span class="w">                            </span><span class="c1"># Tarkista aina ensin mitä on muuttunut</span>
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w">                             </span><span class="c1"># Valmistele muutokset</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Lisätty kurssinäkymä"</span><span class="w">  </span><span class="c1"># Tallenna selkeällä viestillä</span>
+git<span class="w"> </span>push<span class="w">                              </span><span class="c1"># Päivitä muutokset GitHubiin</span>
+</code></pre></div>
+<hr />
+<h2>4. <code>.gitignore</code> – Mitä EI koskaan viedä Gitiin?</h2>
+<p><code>.gitignore</code>-tiedosto kertoo Gitille, mitkä kansiot ja tiedostot jätetään huomiotta:
+* <strong>Salaisuudet ja API-avaimet:</strong> <code>.env</code>, <code>.claude/settings.local.json</code>, SSH-avaimet.
+* <strong>Virtuaaliympäristöt ja riippuvuudet:</strong> <code>venv/</code>, <code>.venv/</code>, <code>node_modules/</code> (nämä ovat satoja megatavuja ja asennetaan aina <code>requirements.txt</code>- tai <code>package.json</code>-tiedostosta).
+* <strong>Käännetyt tulosteet ja välimuistit:</strong> <code>site/</code>, <code>.next/</code>, <code>__pycache__/</code>.</p>
+<hr />
+<h2>5. Kertauskysymykset (<em>Self-Check</em>)</h2>
+<ol>
+<li>Mikä ero on komennoilla <code>git commit</code> ja <code>git push</code>?</li>
+<li>Miksi <code>venv/</code>- ja <code>node_modules/</code>-kansioita ei koskaan tallenneta GitHubiin, ja miten toinen kehittäjä (tai sinä toisella koneella) saa ne asennettua?</li>
+<li>Mitä <code>git status</code> -komento kertoo sinulle?</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/index.html">← Yleiskatsaus</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

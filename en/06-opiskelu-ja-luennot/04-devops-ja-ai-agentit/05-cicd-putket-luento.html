@@ -1,0 +1,576 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4.5: GitHub Actions, GitLab CI / CD & Automatic Pipes - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html" class="active">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 4.5: GitHub Actions, GitLab CI / CD &amp; Automatic piping</h1>
+<ul>
+<li><strong>Module:</strong> 4. DevOps, Test Automation and AI</li>
+<li><strong>Related to the application part:</strong> Phase F7 started <code>.github/workflows/e2e.yml</code>-workflow, backend <code>pytest</code>-tests, front lint, typecock, build, and future cloud publication.</li>
+<li><strong>Condition:</strong> Lectures 4.3 (Playwright) and 4.4 (Robot Framework), <code>pytest</code>-basics from 2.2 and Git's basic commands from 1.1.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why do tests have to run automatically?</h2>
+<p>In previous chapters we have built three test layers: backend <code>pytest</code>-tests, Frontend Playwright E2E tests and a tool independent image of Robot Framework. Everyone works when they're manually driven by the developer's computer.</p>
+<p>However, hand driving is subject to human error. In a hurry, the tests will not be driven, the wrong command will be forgotten or the test will be run in the wrong environment. Worst-case scenario, a broken change ends up in the end. <code>main</code>-to the branch and, from there, to the publication, because no one noticed to run the checks.</p>
+<p><strong>CI</strong> (<em>Continuous Integration</em>) refers to the practice of combining each change with the main branch through automatic checks. When the developer opens the bottle request or pushes the commit, the server takes a change, install dependencies, run tests and tells the result. If something breaks, it will be noticed in minutes, not weeks later.</p>
+<p><strong>CD</strong> can mean two things. <em>Continuous Delivery</em> means that each approved change is ready to be published with one push of the button. <em>Continuous Deployment</em> automatically takes the change up to production. The aim of this project is first Continuous Delivery: the tube builds and tests, but taking a separate decision is still required.</p>
+<p>In this lecture we learn how to build a tube with GitHub Actions and how to implement the same idea with GitLab CI / CD. Both are modern, with free levels of tools for this project.</p>
+<hr />
+<h2>2. Structure of the CI / CD tube</h2>
+<p>The tube consists of steps that progress in sequence. If a phase fails, the next one will not be driven. This saves time and provides quick feedback.</p>
+<div class="highlight"><pre><span></span><code>graph LR
+    A["git push / pull request"] --&gt; B["Riippuvuuksien asennus"]
+    B --&gt; C["Lint &amp; typecheck"]
+    C --&gt; D["Yksikkö- ja API-testit"]
+    D --&gt; E["E2E-testit"]
+    E --&gt; F["Build"]
+    F --&gt; G["Artefaktit &amp; raportit"]
+    G --&gt; H["Julkaisu (valinnainen)"]
+</code></pre></div>
+<p>The graph contains an important principle: <strong>quick checks first</strong>. Lint and typecheck take seconds, <code>pytest</code> less than a second and Playwright about ten seconds. Building and E2E tests are the slowest. When the slowest stage is the last, the developer gets a useful error message quickly and does not wait for nothing.</p>
+<p>The pipeline has three key concepts:</p>
+<p><strong>Trigger</strong> Which means the trigger will tell you when to run the pipe. The most common are push, pull request, schedule and manual startup.</p>
+<p><strong>Job</strong> is an independent work unit driven by one driver (<em>Runner</em>). Jobs can be interdependent (<code>needs</code>), where they are driven in order or side by side.</p>
+<p><strong>Step</strong> is a single command inside the Job. The steps are driven in the same environment in a row, and they divide the working directory.</p>
+<hr />
+<h2>3. GitHub Actions: Concepts and Structure</h2>
+<p>GitHub Actions is a built-in CI / CD service for GitHub. The cost of the job is YAMLIA and the repository <code>.github/workflows/</code>- In the file. Each file is one workflow.</p>
+<p>Main concepts:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">One of your YAML file, for example <code>e2e.yml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Event</td>
+<td style="text-align: left;">A trigger, for example: <code>push</code> or <code>pull_request</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Job</td>
+<td style="text-align: left;">An independent task run by a runner</td>
+</tr>
+<tr>
+<td style="text-align: left;">Step</td>
+<td style="text-align: left;">Individual command or ready action</td>
+</tr>
+<tr>
+<td style="text-align: left;">Action</td>
+<td style="text-align: left;">Reusable function, e.g.: <code>actions/checkout</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Runner</td>
+<td style="text-align: left;">A virtual machine that performs a Job</td>
+</tr>
+<tr>
+<td style="text-align: left;">Artifact</td>
+<td style="text-align: left;">File to be saved after driving</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secret</td>
+<td style="text-align: left;">Secret value not shown in logs</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matrix</td>
+<td style="text-align: left;">Same Job with multiple parameter combinations</td>
+</tr>
+</tbody>
+</table>
+<p>The basic workflow frame looks like this:</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - run: echo "Tämä on ensimmäinen askel"
+</code></pre>
+<p><code>on</code>- The section tells us the triggers. <code>permissions</code> limit the rights of automatic token. <code>runs-on</code> select the operating system. <code>steps</code>The list will be pushed down from above.</p>
+<hr />
+<h2>4. First workflow for this project</h2>
+<p>Let's build a tube to check back and front. The goal is that one pull request cannot go through if tests, lens or build fail.</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    backend:
+        name: Backend tests
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - run: python -m pytest backend/tests -q
+
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - run: npm ci
+              working-directory: frontend
+            - run: npm run lint
+              working-directory: frontend
+            - run: npm run typecheck
+              working-directory: frontend
+            - run: npm run build
+              working-directory: frontend
+              env:
+                  NEXT_PUBLIC_API_BASE_URL: http://localhost:8100
+</code></pre>
+<p>Jobit <code>backend</code> and <code>frontend</code> drive side by side, because neither has <code>needs</code>- addiction. This will shorten the overall time.</p>
+<p><code>concurrency</code>-setting cancels the old drive if a new committee comes in the same branch. In this way, it is avoided that outdated driving takes runner time and produces misleading results.</p>
+<p><code>cache</code>-setting to save pip and npm cache. Without it, dependencies are reinstalled in every drive. The cache is not mandatory, but it speeds up the pipeline significantly.</p>
+<p>Note that build needs <code>NEXT_PUBLIC_API_BASE_URL</code>-environmental variable, because Next.js submerge it into the code in the build phase. Here it points to the local backend gate, because build does not make the right online requests.</p>
+<hr />
+<h2>5. Dependencies, cache and artifacts</h2>
+<h3>Installation of dependencies</h3>
+<p>Python is used to <code>pip install -r requirements.txt</code>. Node is used <code>npm ci</code>- command, no <code>npm install</code>- Command. The difference is important: <code>npm ci</code> install exactly <code>package-lock.json</code>the versions and will fail, in accordance with your lock file, and <code>package.json</code> are in conflict. It is the desired feature in the CI environment, because it makes the installation reproducible.</p>
+<h3>Cache</h3>
+<p>GitHub Actions defines cache <code>setup-*</code>-action <code>cache</code>- by regulation. The key is usually a lock file seal. When dependencies do not change, cache hits and installation is fast.</p>
+<p>In GitLab, you do that. <code>cache:</code>-in block:</p>
+<pre><code>cache:
+    key:
+        files:
+            - frontend/package-lock.json
+    paths:
+        - frontend/node_modules/
+</code></pre>
+<h3>Artefacts</h3>
+<p>Artefacts are files stored after driving. These include test reports, screenshots and build products. Without the artefacts, the data on the failed drive will disappear when the runner goes out.</p>
+<pre><code>- uses: actions/upload-artifact@v4
+  if: always()
+  with:
+      name: playwright-report
+      path: frontend/playwright-report/
+      retention-days: 7
+</code></pre>
+<p><code>if: always()</code> is crucial here. Without it, the artifact will only be downloaded from a successful drive, just when it is needed least.</p>
+<hr />
+<h2>6. Secrets, Environmental Variables and Rights</h2>
+<p>The CI pipeline often deals with secrets: API keys, database passwords and release codes. They are never written in the repository or the YAML file.</p>
+<p>In GitHub, secrets are stored in the repository settings <strong>Settings → Secrets and variants → Actions</strong>. They are referred to in the course of work <code>secrets</code>-in context:</p>
+<pre><code>env:
+    DATABASE_URL: ${{ secrets.DATABASE_URL }}
+</code></pre>
+<p>In GitLab, the equivalent is: <strong>Settings → CI / CD → Variables</strong>. The variable shall be marked: <em>Protected</em>-by choice, if it can only be seen in protected branches, and <em>Masked</em>-by choice if the value has to be hidden from the logs.</p>
+<p>In addition to secrets, it's good to follow <strong>the principle of minimum law;</strong> (<em>Least Privilege</em>). The Token of GitHub Actions assumes extensive rights. Therefore, it is worth writing at the beginning of the workflow:</p>
+<pre><code>permissions:
+    contents: read
+</code></pre>
+<p>If the workflow needs more rights, they are given only to the Job that needs them. For example, commenting on a pull request requires <code>pull-requests: write</code> -justice, but the test job doesn't need it for anything.</p>
+<p>The third safety issue is: <strong>conversion of activities;</strong>. <code>actions/checkout@v4</code> is safer than <code>actions/checkout@main</code>, because <code>v4</code>-the identifier will not change without a new release. The toughest option is to attach the action to the commit seal, but it requires active maintenance.</p>
+<hr />
+<h2>7. Matrix, dependencies and coexistence</h2>
+<p>If the application needs to be tested with several Node or Python versions, use: <strong>matrix</strong>- strategy. It creates its own Job for each combination.</p>
+<pre><code>jobs:
+    backend:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                python-version: ["3.11", "3.12"]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: ${{ matrix.python-version }}
+            - run: pip install -r backend/requirements.txt
+            - run: python -m pytest backend/tests -q
+</code></pre>
+<p><code>fail-fast: false</code> means that failure of one version does not cancel others. It is useful because we want to know if the application works with all versions.</p>
+<p>The Matrix increases the number of runners. At the free level, only those versions that are actually supported should be tested. This project Python 3.11 and Node 22 are enough.</p>
+<p>Iobia interdependencies are defined <code>needs</code>- Key word:</p>
+<pre><code>deploy:
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+        - run: echo "Julkaistaan vasta kun testit ovat läpi"
+</code></pre>
+<p>This way the release cannot start until the tests have been successful.</p>
+<hr />
+<h2>8. GitLab CI / CD: the same idea with different syntax</h2>
+<p>GitLab CI / CD uses <code>.gitlab-ci.yml</code>It's at the base of the repository. The concepts are the same, but the names differ slightly.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">GitHub Actions</th>
+<th style="text-align: left;">GitLab CI / CD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">Pipeline</td>
+</tr>
+<tr>
+<td style="text-align: left;">Job</td>
+<td style="text-align: left;">Job</td>
+</tr>
+<tr>
+<td style="text-align: left;">Step</td>
+<td style="text-align: left;">Script Line</td>
+</tr>
+<tr>
+<td style="text-align: left;">Runner</td>
+<td style="text-align: left;">Runner</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secret</td>
+<td style="text-align: left;">CI / CD Variable</td>
+</tr>
+<tr>
+<td style="text-align: left;">Artifact</td>
+<td style="text-align: left;">Artifact</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matrix</td>
+<td style="text-align: left;">Parallel matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Environment</td>
+<td style="text-align: left;">Environment</td>
+</tr>
+</tbody>
+</table>
+<p>Below is the corresponding tube in GitLab format:</p>
+<pre><code>stages:
+    - test
+    - build
+
+variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+default:
+    image: python:3.11
+
+backend:
+    stage: test
+    cache:
+        key:
+            files:
+                - backend/requirements.txt
+        paths:
+            - .cache/pip
+    script:
+        - pip install -r backend/requirements.txt
+        - python -m pytest backend/tests -q
+    artifacts:
+        when: always
+        reports:
+            junit: backend/test-results.xml
+
+frontend:
+    stage: test
+    image: node:22
+    cache:
+        key:
+            files:
+                - frontend/package-lock.json
+        paths:
+            - frontend/node_modules/
+    script:
+        - cd frontend
+        - npm ci
+        - npm run lint
+        - npm run typecheck
+        - npm run build
+    artifacts:
+        when: always
+        paths:
+            - frontend/playwright-report/
+
+deploy:
+    stage: build
+    rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'
+    script:
+        - echo "Julkaisu tehdään myöhemmin"
+</code></pre>
+<p>GitLab <code>stages</code> define order. Jobis in the same station are driven side by side. <code>rules</code> replace the old <code>only</code>/<code>except</code>-syntax and allows for clear writing of terms.</p>
+<p><code>artifacts.reports.junit</code> is useful because GitLab can show JUnit test results directly in the Merge request summary. The same idea works in GitHub if the test results are published in a separate action.</p>
+<hr />
+<h2>9. Pull request and branch protection</h2>
+<p>The value of CI will only be created when it prevents the combination of broken change. Just driving tests isn't enough if no one watches the result.</p>
+<p>GitHub is where we do this. <strong>branch protection</strong> - Rules. <code>main</code>requirements may be set for the branch:</p>
+<ol>
+<li>Pull request required before connecting.</li>
+<li>At least one approval is required.</li>
+<li>Ci tube has to go through before we connect.</li>
+<li>The obsolete approvals will be cancelled when the new committees arrive.</li>
+<li>Direct push <code>main</code>-branch is blocked.</li>
+</ol>
+<p>In GitLab the corresponding attribute is: <strong>Merge request applicants</strong> and <strong>Protected branches</strong>. Both ideas are that the main branch has always been tested and approved.</p>
+<p>There is one security risk in the Pull request: the bottle request from the fork can modify the workflow file and try to steal secrets. GitHub will not, by default, give the fork-bottle request secrets, and <code>pull_request_target</code>- the event should be used with extreme caution. This project has enough ordinary <code>pull_request</code>-event and <code>contents: read</code> - Justice.</p>
+<hr />
+<h2>10. Publication pipeline and environments</h2>
+<p>When the tests go through, the next step is publication. The publication can take place at three levels:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Environment</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Typical trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Preview</td>
+<td style="text-align: left;">Preview every bottle request</td>
+<td style="text-align: left;">Pull request</td>
+</tr>
+<tr>
+<td style="text-align: left;">Staging</td>
+<td style="text-align: left;">Testing before production</td>
+<td style="text-align: left;"><code>main</code>-branch push</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Real users</td>
+<td style="text-align: left;">Manual approval</td>
+</tr>
+</tbody>
+</table>
+<p>GitHub Actions define the environment <code>environment</code>- Key word. The environment can be accompanied by an approval requirement, in which case the publication is waiting for the human signature.</p>
+<pre><code>deploy:
+    needs: [backend, frontend]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+        name: production
+        url: https://example.com
+    steps:
+        - run: echo "Julkaise tähän"
+</code></pre>
+<p>In this project, the actual cloud publication is still pending. The plan is to take the front to Vercel and the backend to Render or similar free service. F9.4 prepared this by wrapping the backend into a Docker image and adding a smoke test that CI runs against the activated container. The tube can then publish a preview of each bottle request and the production version only after approval.</p>
+<p>The publication is always accompanied by: <strong>rollback</strong>- Plan. If the new version breaks the application, you must be able to return to the previous one. The simplest way is to keep the previous successful build artifact and document how it will be reintroduced.</p>
+<hr />
+<h2>11. Costs and Free Levels</h2>
+<p>The project aims at an infrastructure of EUR 0. CI / CD succeeds at free levels, but you have to know the limitations.</p>
+<p>The free level of GitHub Actions provides an unlimited number of minutes for public repostors and a fixed monthly quota for private repostors. In this project, work costs are light: <code>pytest</code> It takes less than a second, Playwright about ten seconds and build less than a minute. The monthly quota is good enough for development.</p>
+<p>The free level of GitLab includes a limited amount of calculation time per month. There, too, light test runs fit in a very free level.</p>
+<p>Principles for cost management:</p>
+<ol>
+<li>Do not run heavy tests on each commit if a lighter check is sufficient.</li>
+<li>Use <code>concurrency</code>-regulation to cancel obsolete driving.</li>
+<li>Use cache for addictions.</li>
+<li>Limit matrix to supported versions only.</li>
+<li>Set a storage period for artifacts, for example 7 days.</li>
+</ol>
+<p>These are not just cost issues. A fast pipeline provides faster feedback, and quick feedback improves the quality of development.</p>
+<hr />
+<h2>12. Debugger the tube</h2>
+<p>The failure of the CI pipeline can be due to three things: the code is broken, the environment differs from the local one or the pipe configuration is wrong.</p>
+<p><strong>The code's broken.</strong> This is the easiest case. Run the same command locally and correct the error. If you're going through locally, but you're not going to the CI, move to the next spot.</p>
+<p><strong>The environment is different.</strong> Common reasons include a different Python or Node version, a missing environmental variable, a different operating system and a different script for file paths. On Windows, the paths can work, but in Linux, the letter size is significant. Therefore, use the same versions as in production in CI.</p>
+<p><strong>The configuration is wrong.</strong> YAML is accurate in syntax: indentation, double points and quotes. Good way to debugata is to drive the workflow manually <code>workflow_dispatch</code>-trigger and add temporary <code>echo</code>-steps that print environmental information.</p>
+<p>GitHub Actions shows logs under every job and step. The failed step is shown in red, and you can open a more accurate log. In GitLab, the corresponding view is irobi <strong>Trace</strong>- A tab.</p>
+<p>Useful commands for local testing:</p>
+<pre><code>act -j backend
+gitlab-runner exec shell backend
+</code></pre>
+<p><code>act</code> is a tool that drives GitHub Actions locally at Docker. It's not perfect, but it helps with a quick experiment. In GitLab, the corresponding local driving is more limited: the older Runner versions had <code>exec</code>-command, but it's been removed in the latest. GitLab's CI Lint tool helps at least to check syntax.</p>
+<hr />
+<h2>13. Best Practices</h2>
+<p>A good CI / CD tube is fast, reliable and understandable. The following principles help.</p>
+<ol>
+<li>Keep the pipe fast. A tube of less than 10 minutes is good; a tube of more than half an hour is easily ignored.</li>
+<li>Run the fast checks first, and the slowest ones last.</li>
+<li>Use cache, but don't trust it blindly. The cache must be able to be invalidated when the dependencies change.</li>
+<li>Save reports and artefacts also from failed times.</li>
+<li>Never enter secrets into the log.</li>
+<li>Minimise the rights of the Token.</li>
+<li>Use <code>concurrency</code>-regulation, so that old drives can be cancelled.</li>
+<li>Test the tube yourself. Break the test and make sure the tube fails.</li>
+<li>Keep the job costs low. One huge file is difficult to maintain; several small workflows are clearer.</li>
+<li>Documentation of what the pipe does and how to drive it again.</li>
+</ol>
+<p>The last point is important because CI is part of the project infrastructure. If only one person understands the tube, it's a risk. A good pipeline is one that a new developer can read and understand.</p>
+<hr />
+<h2>14. Summary</h2>
+<p>In this lecture, we learned the following lessons:</p>
+<ol>
+<li>CI means automatic revision for each modification; CD means readiness to publish or to publish automatically.</li>
+<li>The pipe consists of a trigger, a irobi, and steps.</li>
+<li>The workflow at GitHub Actions is your YAMLfile <code>.github/workflows/</code>- In the file.</li>
+<li>GitLab CI / CD uses <code>.gitlab-ci.yml</code>A little bit of a stage split.</li>
+<li>Cache speeds up installation, artefacts keep reports.</li>
+<li>Secrets are kept out of the repository, and the rights of Token are limited.</li>
+<li>Branch protection and mandatory checks prevent a broken code from being combined.</li>
+<li>The publication can be divided into preview, staging and production environments.</li>
+<li>Free levels are sufficient for this project when the tube is kept light.</li>
+<li>The tube must debugate as any code: read the logs, repeat locally and correct the cause, not the symptom.</li>
+</ol>
+<hr />
+<h2>15. Review Questions and Model Answers</h2>
+<h3>Question 1: What's the difference between CI and CD?</h3>
+<p><strong>Model answer:</strong> CI (<em>Continuous Integration</em>) means that each change is combined with the main branch through automatic checks. CD means either: <em>Continuous Delivery</em> a model where the change is always ready to be published, or <em>Continuous Deployment</em> -a model where the change is automatically exported to production. This project aims first at the Continuous Delivery model, as production publication still requires a separate decision.</p>
+<h3>Question 2: What's the difference between a Job and a Step?</h3>
+<p><strong>Model answer:</strong> Job is an independent work unit driven by its own runners. Step is a single command inside the Job. Steps belonging to the same Job are driven in the same environment in a row and share a working directory. Different Jobs can drift side by side and can depend on each other <code>needs</code>- Key word.</p>
+<h3>Question 3: Why <code>npm ci</code> is better than <code>npm install</code> In the CI environment?</h3>
+<p><strong>Model answer:</strong> Because <code>npm ci</code> install exactly <code>package-lock.json</code>versions according to your file and no other lockfisheries. It will fail if your lock file and <code>package.json</code> are in conflict. This makes the installation reproducible: the same committees produce the same dependencies in each drive. <code>npm install</code> can update dependencies and cause differences between environments.</p>
+<h3>Question 4: Why do artefacts also need to be saved from a failed drive?</h3>
+<p><strong>Model answer:</strong> Because the reports and screenshots of a failed drive are exactly the information needed to solve the problem. If the artefacts are only saved from successful driving, there is nothing to study after failure. Therefore, use is <code>if: always()</code> - conditions.</p>
+<h3>Question 5: What <code>concurrency</code>-regulation does?</h3>
+<p><strong>Model answer:</strong> It limits simultaneous driving to the same group. When a new committee enters the same branch, the old drive can be cancelled because it would produce an outdated result. This saves runner time and gives the developer a faster fresh result.</p>
+<h3>Question 6: Why can't you write the YAML report?</h3>
+<p><strong>Model answer:</strong> Because the secret written in the repository is visible to all repository readers and will go into history, even if it is later removed. Secrets are stored in separate secrets management, from which they are injected as environmental variables during driving. In addition, the logs must be designed in such a way that they do not result in secrets by accident.</p>
+<h3>Question 7: What good is brand protection rules?</h3>
+<p><strong>Model answer:</strong> They prevent a broken or unapproved code from entering the main branch. When <code>main</code>-branch requires a pull-request, approval and passed-through CI tube, the main branch remains always tested. This makes publications safer and makes it easier to track errors, because every change has gone through the same process.</p>
+<h3>Question 8: Why should fast amendments be promoted before slow?</h3>
+<p><strong>Model answer:</strong> Because the developer gets a useful error message quickly. Lint and typecheck errors are detected in seconds, while E2E tests and build take minutes. When the rapid checks are first, there will be no false expectation. At the same time, the runner time will be saved, because slow steps will not be driven at all if the fast phase fails.</p>
+<h3>Question 9: What is the difference between GitHub Actions and GitLab CI / CD?</h3>
+<p><strong>Model answer:</strong> The idea is the same, but the names are different. GitHub has a workflow, job, step and runner; GitLab has a pipe, a job, a script and a runner. In GitHub, triggers are defined <code>on</code>- in GitLab. <code>rules</code>- under conditions. Both have cache, artifacts, secrets and environments. When you learn one, you learn one quickly.</p>
+<h3>Question 10: How should the pipeline be divided into preview, staging and production environments?</h3>
+<p><strong>Model answer:</strong> The Preview environment is created by each pull request and allows to view the change before combining. Staging is <code>main</code>the test environment of the branch, which allows for wider tests to be run. Production is the right production environment for which publication takes place only after approval. This separation reduces the risk and allows for detection of problems before users.</p>
+<h3>Question 11: What are the risks associated with major matrix strategies?</h3>
+<p><strong>Model answer:</strong> Each matrix combination is its own Job, which consumes runner time. If there are many versions and operating systems, the pipeline slows down and costs increase. Therefore, it is worth testing only those versions that are actually supported. <code>fail-fast: false</code> is useful if you want to know the status of all versions, but that also increases driving time.</p>
+<h3>Question 12: What's next worth doing with this project's CI / CD pipeline?</h3>
+<p><strong>Model answer:</strong> Next, you should combine the current E2E workflow and <code>pytest</code>-tests in the same CI tube, add branch protection <code>main</code>-to the branch and make sure that the pull request cannot go through without the past pipe. After this, a preview publication can be built and a production publication can be designed with free services. Finally, the operation of the tube is tested by deliberately breaking the test.</p>
+<hr />
+<h2>16. Next step</h2>
+<p>The basis of the CI / CD is now in hand: we know how to build a pipeline, how to manage secrets and rights, and how to step up the publication. Next, we will go back to project work and draw up a phase F8 implementation plan, which will extend the current E2E workflow to the whole project's CI pipeline.</p>
+<p>In the meantime, it is good to have a small checkpoint and ensure that the concepts of this lecture are in hand.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4. Robot Framework & key word-based testing</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

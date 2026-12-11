@@ -1,0 +1,171 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application and Customer Management - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html" class="active">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../08-admin-hallinta/index.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../en/08-admin-hallinta/index.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>8. Admin Management</h3>
+      <a href="../08-admin-hallinta/index.html" class="active">Overall image</a>
+      <a href="../08-admin-hallinta/backend.html">Backend</a>
+      <a href="../08-admin-hallinta/asiakkuudet.html">Customers</a>
+      <a href="../08-admin-hallinta/kehitys.html">Development and publications</a>
+      <a href="../08-admin-hallinta/infra.html">Infraa and driving</a>
+      <a href="../08-admin-hallinta/backend-demo.html">Admin Panel (web)</a>
+  </aside>
+  <article class="card">
+<h1>Application and Customer Management</h1>
+<p>This folder describes Knowvera Learning Platform <strong>control system</strong>: what is managed, how backend works and is controlled, how customers and orders are managed, how the application is developed and published, and how the infrastructure, data and safety are managed. The pages are a plan presentation - implementation is progressing in stages (step 0-4 below).</p>
+<h2>What to control - seven areas</h2>
+<h3>1. Users and Access Rights</h3>
+<p>Recognition, sessions and roles (administrator, organisational admin, trainer / creator, learner). All control functions require the right role.</p>
+<p><a href="backend.html">Backend and roles →</a></p>
+<h3>2. Customers and orders</h3>
+<p>Organisations, membership, participation groups, packages (Free / Pro / Creator / Team), trial periods, billing and Creator sales.</p>
+<p><a href="asiakkuudet.html">Customer management →</a></p>
+<h3>3. Contents</h3>
+<p>Courses, modules and lessons, tests and tests, sources and licences, visibility and categories, as well as publication rooms.</p>
+<p><a href="kehitys.html">Content publication tube →</a></p>
+<h3>4. Application Development and Publications</h3>
+<p>Three repos, a list of demands as a source of truth, CI ports, versions and change log, roll back and environments (dev → CI → production).</p>
+<p><a href="kehitys.html">Development process →</a></p>
+<h3>5. Infraa and Driving</h3>
+<p>Azure VM and Docker services, automatic shutdown and alarm from the visit, environmental variables and secrets, costs.</p>
+<p><a href="infra.html">Infraa and driving →</a></p>
+<h3>6. Data, Control and Backups</h3>
+<p>PostgreSQL and content packages, logs and alarms, audit log, scheduled backup and return instructions.</p>
+<p><a href="backend.html">Visibility and backup →</a></p>
+<h3>7. Support, Communication and Documentation</h3>
+<p>User support by customer cards, bug reports and status communication, maintenance of docs site and user instructions.</p>
+<p><a href="asiakkuudet.html">Support and data protection →</a></p>
+<h2>Current situation and objective</h2>
+<table>
+<thead>
+<tr>
+<th>Sub-area</th>
+<th>State of play (11.12.2026)</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Course and progress interfaces, SQLite / JSON + PostgreSQL readiness, Health Check</td>
+<td>Control interfaces with roles, auditing, background work, supervision</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>No accounts - login is a visual demo</td>
+<td>Recognition, roles, organisational membership and groups</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>No orders; pricing model documented</td>
+<td>Packages and orders (Stripe), trial periods, billing view</td>
+</tr>
+<tr>
+<td>Contents</td>
+<td>Hub pipeline works (draft → approved → JSON → export to app)</td>
+<td>Content management in the app, source and license register, publishing premises under control</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>CI ports in use in all packs, publications by hand pushing</td>
+<td>Versions, change log, roll back practice and staging environment</td>
+</tr>
+<tr>
+<td>Infraa</td>
+<td>Azure VM acquired, local driving works; release next step</td>
+<td>Production with VM, wake up visit, cost and space control</td>
+</tr>
+</tbody>
+</table>
+<h2>Phasing</h2>
+<p><strong>Step 0 - Current status management.</strong> This plan, requirements and architecture updates, operating and return instructions.</p>
+<p><strong>Step 1 - Backend Management Base.</strong> Login and roles, <code>/api/admin</code>-frame, audit log, configuration, log and backup process.</p>
+<p><strong>Step 2 - Customer and order model.</strong> User / organisation / membership information model, groups and invitations, packages and Stripe orders.</p>
+<p><strong>Step 3 - Control panel.</strong> View of the administrator (overview, customer loyalty, orders, content, development, infrastructure, settings) and the trainer's desk.</p>
+<p><strong>Step 4 - Infraautomation.</strong> Wake- is-a-Visit, control and alarm automation, return exercises and cost monitoring.</p>
+<h2>How to read pages</h2>
+<p>The pages of the top menu deepen the areas: <a href="backend.html">Backend</a> describes the basis for the operation and management of the service, <a href="asiakkuudet.html">Customers</a> customer and order lifecycle, <a href="kehitys.html">Development and publications</a> repositorios, CI ports and content release tube, and <a href="infra.html">Infraa and driving</a> servers, alarm, cost and return process. Menu Last Tab <a href="backend-demo.html">Admin Panel (web)</a> is the actual admin-demonstration page for system management: it gathers all management sections (overview, customers, content, interfaces, development and publications, logs, background work, infrastructure and security) with its own tabs when other tabs present content.</p>
+    <div class="prevnext">
+      <span><a href="../07-kaytto-ja-asennus/azure-asennus.html">- Azure- Installation</a></span>
+      <span><a class="next" href="../08-admin-hallinta/backend.html">Backend →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,414 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Study and Lectures (Learning Hub) & Skill Matrix) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../06-opiskelu-ja-luennot/index.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../en/06-opiskelu-ja-luennot/index.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../06-opiskelu-ja-luennot/index.html" class="active">Overview</a>
+      <a href="../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>6. Study and Lectures (<em>Learning Hub &amp; Skill Matrix</em>)</h1>
+<p>This section brings together all the theory and teaching materials needed for the construction, testing and automation of the application.</p>
+<h2>Working rule (<em>Study First, Code Second</em>)</h2>
+<p>Before we encode any feature in the application repositor (<code>00-learning-platform-app</code>), going through the related lecture (<code>*-luento.md</code>), we will discuss its policy logic and complete learning (<code>jatka</code>). Only then will an implementation plan be drawn up and a code written.</p>
+<hr />
+<h2>Competence matrix (<em>Skill Matrix</em>)</h2>
+<p>Status entries: - Hallu / ready, - mid, - Waiting.</p>
+<h3>1. Reasons and Tools</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module &amp; Purpose</th>
+<th style="text-align: left;">Lecture file</th>
+<th style="text-align: left;">Which part of the application is involved?</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1.1 Git, GitHub &amp; Terminal</strong></td>
+<td style="text-align: left;"><code>01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.md</code></td>
+<td style="text-align: left;">Repository management; <code>.gitignore</code> and export code to GitHub from the start</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1.2 JSON &amp; REST API</strong></td>
+<td style="text-align: left;"><code>01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.md</code></td>
+<td style="text-align: left;">Course packages (<code>course.json</code>), language versions (<code>fi</code> / <code>en</code>) and <code>progress.json</code></td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Backend and REST API</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module &amp; Purpose</th>
+<th style="text-align: left;">Lecture file</th>
+<th style="text-align: left;">Which part of the application is involved?</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>2.1 Python Environment, FastAPI &amp; Pydantic</strong></td>
+<td style="text-align: left;"><code>02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.md</code></td>
+<td style="text-align: left;">Virtual environment (<code>venv</code>), <code>schemas.py</code>, <code>main.py</code>, <code>GET /api/health</code> and <code>GET /api/courses</code></td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2.1b Implementation plan (Backend v0.1.0)</strong></td>
+<td style="text-align: left;"><code>02-backend-ja-api/02-toteutussuunnitelma-v01.md</code></td>
+<td style="text-align: left;">Implementation instructions for the first version of Backend</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">• Approved</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2.2 REST Endpoints, File Processing &amp; <code>pytest</code></strong></td>
+<td style="text-align: left;"><code>02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.md</code></td>
+<td style="text-align: left;">Search for course and lesson (<code>?lang=fi/en</code>), progress <code>GET</code> / <code>POST</code> / <code>DELETE</code> and automatic tests</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2.2b Implementation plan (Module 2.2)</strong></td>
+<td style="text-align: left;"><code>02-backend-ja-api/03-toteutussuunnitelma-m22.md</code></td>
+<td style="text-align: left;">Module 2.2 files, acceptance criteria and code examples</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">• Approved</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Combination of modules 2.3 and 2.4</p>
+<p>Separate modules in the previous plan <strong>2.3 Pydantic data models</strong> and <strong>2.4 <code>pytest</code>-testing</strong> practical implementation in the context of Modules 2.1 and 2.2. That's why they no longer have their own ranks in the skills matrix.</p>
+</div>
+<h3>3. Frontend (Next, React &amp; TypeScript)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module &amp; Purpose</th>
+<th style="text-align: left;">Lecture file</th>
+<th style="text-align: left;">Which part of the application is involved?</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>3.1 JavaScript &amp; TypeScript</strong></td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/01-javascript-ja-typescript-luento.md</code></td>
+<td style="text-align: left;">Application logic and type safety</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.2 React components &amp; status</strong></td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md</code></td>
+<td style="text-align: left;">Lokolenders (text, table, picture, video)</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.3 Next &amp; routing</strong></td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/03-nextjs-reititys-luento.md</code></td>
+<td style="text-align: left;">Three-step side structure and language selection (<code>i18n</code>)</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.4 CSS &amp; Tailwind CSS</strong></td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/04-css-ja-tailwind-luento.md</code></td>
+<td style="text-align: left;">User interface layout and Light / Dark Mode</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.5 Frontend</strong></td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md</code></td>
+<td style="text-align: left;">Route, component allocation, API agreement, i18n, theme and steps F0-F6</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">• Approved</td>
+</tr>
+</tbody>
+</table>
+<h3>4. DevOps, Test Automation and AI</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module &amp; Purpose</th>
+<th style="text-align: left;">Lecture file</th>
+<th style="text-align: left;">Which part of the application is involved?</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>4.1 Preindications &amp; Agents</strong></td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md</code></td>
+<td style="text-align: left;">Generating courses and translations with artificial intelligence agents</td>
+<td style="text-align: left;">MVP (v1.0)</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.2 API testing: Postman</strong></td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md</code></td>
+<td style="text-align: left;">Systemic testing of FastAPI interfaces</td>
+<td style="text-align: left;">v2.0</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.3 E2E testing: Playwright</strong></td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md</code></td>
+<td style="text-align: left;">Browser automation and user path testing</td>
+<td style="text-align: left;">v2.0</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.4 Robot Framework</strong></td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/04-robot-framework-luento.md</code></td>
+<td style="text-align: left;">Key word-based test automation</td>
+<td style="text-align: left;">v2.0</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.5 GitHub Actions &amp; GitLab CI / CD</strong></td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/05-cicd-putket-luento.md</code></td>
+<td style="text-align: left;">Automatic test and inspection tubes</td>
+<td style="text-align: left;">v2.0</td>
+<td style="text-align: left;">In Hallu</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Next checkpoint</h2>
+<p>Module 2.2 is complete: Backend v0.2.0 has been taken to GitHub, the test series covers 52 tests, and the lecture includes a comprehensive theoretical section as well as model answers to repetitive questions. The four front lectures of Module 3, the implementation plan and steps F0-F6 have been completed. Frontend is MVP-ready and quality assurance is documented. Module 4.3 (Playwright) includes a lecture, an approved implementation plan and the E2E tests performed (9 / 9). Module 4.1 (ALs) &amp; Agents), 4.2 (API testing: Postman), 4.4 (Robot Framework) and 4.5 (CI / CD) have been repeated and are ready. F8 has been implemented: the CI pipeline covers backend, front end, E2E and API tests, as well as coontijob, and the release capability has been documented. F9.1-F9.5 has been implemented: storage interface, SQLite default, PostgreSQL implementation, validated JSON migration, JSON reserve path, PostgreSQL integration tests in CI, Docker packaging and smoke test, as well as release instructions, environmental variables and roll back instruction. The F9.6 click-specific release manual is complete, and the actual cloud release awaits user accounts. The publication options are Vercel + Render + Supbase, AWS and Azure.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Next step</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Complementary test cases (TC-08... TC-16) and new <code>pytest</code>-tests</td>
+<td style="text-align: left;"><code>05-testaus-ja-julkaisu/testitapaukset.md</code>, <code>backend/tests/</code></td>
+<td style="text-align: left;">- Ready (52 tests)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 3.1 lecture (JavaScript) &amp; TypeScript)</td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/01-javascript-ja-typescript-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 3.2 lecture (React components &amp; State)</td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 3.3 lecture (Next.js) &amp; routing)</td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/03-nextjs-reititys-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 3.4 lecture (CSS) &amp; Tailwind CSS)</td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/04-css-ja-tailwind-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 4.1 lecture (AIs) &amp; Agents)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 4.2 lecture (API testing: Postman)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 4.3 lecture (E2E testing: Playwright)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7 Implementation Plan (Playwright E2E)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.md</code></td>
+<td style="text-align: left;">• Approved</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7 - Playwright E2E tests and CI</td>
+<td style="text-align: left;"><code>frontend/tests/</code>, <code>frontend/playwright.config.ts</code>, <code>.github/workflows/ci.yml</code></td>
+<td style="text-align: left;">- Ready (9 / 9)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 4.4 lecture (Robot Framework)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/04-robot-framework-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">Module 4.5 lecture (GitHub Actions) &amp; GitLab CI / CD)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/05-cicd-putket-luento.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8 implementation plan (CI pipeline) &amp; Publication capability)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md</code></td>
+<td style="text-align: left;">• Implementation complete (F8.1-F8.6)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9 implementation plan (publication) &amp; permanent storage)</td>
+<td style="text-align: left;"><code>04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md</code></td>
+<td style="text-align: left;">- F9.1-F9.5 completed, F9.6 manual completed</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend implementation plan (before coding)</td>
+<td style="text-align: left;"><code>03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md</code></td>
+<td style="text-align: left;">• Approved</td>
+</tr>
+<tr>
+<td style="text-align: left;">F0 - Project body and tools</td>
+<td style="text-align: left;"><code>frontend/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F1 - Design system, layout, theme and i18n frame</td>
+<td style="text-align: left;"><code>frontend/app/</code>, <code>frontend/components/</code>, <code>frontend/contexts/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F2 - Course Library</td>
+<td style="text-align: left;"><code>frontend/app/</code>, <code>frontend/components/courses/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F3 - Course Home and Progress</td>
+<td style="text-align: left;"><code>frontend/app/courses/[courseId]/</code>, <code>frontend/components/courses/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F4 - Learning outlook and blocks</td>
+<td style="text-align: left;"><code>frontend/app/courses/[courseId]/lessons/</code>, <code>frontend/components/lessons/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F5 - Language selection, theme and finishing</td>
+<td style="text-align: left;"><code>frontend/app/</code>, <code>frontend/components/</code>, <code>frontend/contexts/</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+<tr>
+<td style="text-align: left;">F6 - Quality assurance and documentation</td>
+<td style="text-align: left;"><code>frontend/</code>, <code>README.md</code></td>
+<td style="text-align: left;">- Ready</td>
+</tr>
+</tbody>
+</table>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">- Cloud release manual</a></span>
+      <span><a class="next" href="../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

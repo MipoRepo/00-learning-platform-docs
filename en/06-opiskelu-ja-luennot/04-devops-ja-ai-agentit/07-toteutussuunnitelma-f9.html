@@ -1,0 +1,834 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan - Phase F9 (Publication and permanent recording) - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html" class="active">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Implementation plan - Phase F9 (Publication and permanent recording)</h1>
+<h2>1. Objective</h2>
+<p>The F9 takes the application from the local development version into a demo to be published and replaces the temporary JSONR-based record of progress with the correct database. The aim is to maintain progress beyond the restart of the server and the new release.</p>
+<p>The phase has two equally important parts:</p>
+<ol>
+<li><strong>Permanent recording:</strong> progress is recorded in a database that works both locally and in the cloud.</li>
+<li><strong>Publication:</strong> the front and backend are exported to a free or credits-covered cloud service and the publication can be repeated according to documented instructions.</li>
+</ol>
+<p>The actual cloud extraction is the final, manual phase. It requires user accounts and secrets that cannot be stored in the repository. Before that, everything else can be implemented and tested in this environment.</p>
+<p>The objective is not to build a multi-user service at production level. F9 produces <strong>the demo to be published;</strong>with one shared user profile. The user identification and user-specific progress are included in version 3.0.</p>
+<h2>2. Scope</h2>
+<h3>Included</h3>
+<ol>
+<li>A storage layer that separates interface logic from database implementation.</li>
+<li>SQLite implementation for local development and tests.</li>
+<li>PostgreSQL implementation for cloud release.</li>
+<li>Automatic migration from existing <code>data/progress.json</code>From the database.</li>
+<li>JSON implementation as a contingency, so you can return to the old storage in case of a problem.</li>
+<li>Transactions and processing of simultaneous writings.</li>
+<li>Docker image for backend and release configuration for selected cloud.</li>
+<li>Frontend release configuration for selected cloud.</li>
+<li>Smoke test script against published environment.</li>
+<li>Release Help, Rollback Help and version.</li>
+<li>Extension of CI tube: PostgreSQL integration test and Docker image building.</li>
+<li>Document update: architecture, data model, test cases, README and TODO.</li>
+</ol>
+<h3>Not involved at this stage</h3>
+<ol>
+<li>User ID, passwords and multi-user support.</li>
+<li>User-specific progress and profiling management.</li>
+<li>Priced cloud services, fixed monthly costs or run-time AI- dependency.</li>
+<li>Database management interface.</li>
+<li>Automatic Continuous Deployment without human approval.</li>
+<li>Mobile app.</li>
+<li>Visual regression testing and multiple browser matrix.</li>
+</ol>
+<p>One shared profile is a conscious delimitation. The public demo shows the same progress for all visitors, so the demo is not suitable for proper teaching prior to identification.</p>
+<h2>3. Current Status and Baseline</h2>
+<p>After F8 the app is MVP-ready and the CI tube is green. Further progress will be recorded <code>data/progress.json</code>the report, and the publication is not done.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-area</th>
+<th style="text-align: left;">State of play</th>
+<th style="text-align: left;">Deficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Recording</td>
+<td style="text-align: left;"><code>data/progress.json</code>, read and burn the whole file at once</td>
+<td style="text-align: left;">No transactions, no database, no persistence in the cloud</td>
+</tr>
+<tr>
+<td style="text-align: left;">Storage interface</td>
+<td style="text-align: left;"><code>read_progress_data</code> and <code>write_progress_data</code> <code>main.py</code>Luxembourg</td>
+<td style="text-align: left;">The interface logic and storage are connected</td>
+</tr>
+<tr>
+<td style="text-align: left;">Migration</td>
+<td style="text-align: left;">No migration</td>
+<td style="text-align: left;">Existing progress must be carried over manually</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend Packaging</td>
+<td style="text-align: left;">Local <code>uvicorn</code>-command</td>
+<td style="text-align: left;">No Docker image and no release configuration</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend publication</td>
+<td style="text-align: left;">Local <code>next dev</code> and <code>next build</code></td>
+<td style="text-align: left;">No publication configuration and no release instructions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">No database</td>
+<td style="text-align: left;">In the cloud, your JSONfile disappears in a re-release</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoke test</td>
+<td style="text-align: left;">Manual <code>GET /api/health</code></td>
+<td style="text-align: left;">No replicable script</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">5 Jobs, SQLite missing</td>
+<td style="text-align: left;">No PostgreSQL integration test and no Docker build</td>
+</tr>
+</tbody>
+</table>
+<p>Baseline status is confirmed before the first code change: <code>pytest</code> 19/19, <code>lint</code>, <code>typecheck</code>, <code>build</code>E2E 9 / 9 and Newman 14 / 14. In addition: <code>data/progress.json</code>A SHA-256seal and a backup copy shall be taken from the vial.</p>
+<h2>4. Architecture: storage layer and release</h2>
+<p>The recording is divided into three layers. The interface functions no longer know whether your JSONfile, SQLite or PostgreSQL is saved.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["FastAPI-reitit"] --&gt; B["ProgressRepository-rajapinta"]
+    B --&gt; C["SqliteProgressRepository"]
+    B --&gt; D["PostgresProgressRepository"]
+    B --&gt; E["JsonProgressRepository (varatie)"]
+    C --&gt; F["data/progress.db"]
+    D --&gt; G["Pilvi: PostgreSQL"]
+    E --&gt; H["data/progress.json"]
+</code></pre></div>
+<p>The components are separate services:</p>
+<div class="highlight"><pre><span></span><code>graph LR
+    A["Selain"] --&gt; B["Pilvi: Next.js frontend"]
+    B --&gt; C["Pilvi: FastAPI backend"]
+    C --&gt; D["Pilvi: PostgreSQL"]
+    C --&gt; E["content-modules: kurssien JSON"]
+</code></pre></div>
+<p>The image above is Provider neutral. Under option A, front end is in Vercel, backend render, and database in supacase. Under options B and C, the same roles will be performed with AWS or Azure services.</p>
+<p>Justification:</p>
+<ol>
+<li><strong>Vercel</strong> Suitable for Next.js and offers free Hobby level.</li>
+<li><strong>Render</strong> drive the FastAPI backend in Docker at the free web service level.</li>
+<li><strong>Subbase</strong> provides a free PostgreSQL database that remains beyond the server reboot.</li>
+<li><strong>SQLite</strong> keeps local development fast and does not require a separate server.</li>
+<li><strong>JSON freeway</strong> allows for a return to the old storage without changing the code.</li>
+<li><strong>AWS and Azure</strong> are alternative target platforms if credits or infra-learning weigh more than EUR 0.</li>
+</ol>
+<p>Under option A, Render's free web service is extinguished after inactivity. The first request may take dozens of seconds. This is an approved demo restriction, not a mistake.</p>
+<h2>5. Data Model</h2>
+<p>The database has three paintings. The percentage is not recorded as it can always be calculated on the basis of the total number of lessons and courses completed.</p>
+<pre><code>preferences
+    id INTEGER PRIMARY KEY
+    ui_language TEXT NOT NULL
+    theme TEXT NOT NULL
+
+courses
+    course_id TEXT PRIMARY KEY
+    preferred_course_language TEXT NOT NULL
+    last_accessed_lesson TEXT NULL
+
+completed_lessons
+    course_id TEXT NOT NULL
+    lesson_id TEXT NOT NULL
+    completed_at TEXT NOT NULL
+    PRIMARY KEY (course_id, lesson_id)
+    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+</code></pre>
+<p><code>preferences</code>The table contains exactly one line (<code>id = 1</code>). It maintains the current <code>progress.json</code>-general structure settings, although the front store language and theme so far in the browser.</p>
+<p><code>completed_lessons</code>The main key connected to the board prevents the same lesson from being marked twice. <code>completed_at</code> store the UTC time in ISO 8601 format and allow for a later timeline without modification of the schema.</p>
+<p>SQLite database is located by default in the path <code>data/progress.db</code>. The PostgreSQL connection is formed from an environmental variable.</p>
+<h2>6. Storage interface and migration</h2>
+<p>New File <code>backend/storage.py</code> includes interface and implementation. The interface shall specify at least the following operations:</p>
+<ol>
+<li><code>get_preferences()</code> returns user interface settings.</li>
+<li><code>update_preferences(ui_language, theme)</code> save settings.</li>
+<li><code>get_course_progress(course_id, default_language)</code> to restore progress in the course.</li>
+<li><code>mark_completed(course_id, lesson_id)</code> marks the lesson completed.</li>
+<li><code>unmark_completed(course_id, lesson_id)</code> delete the performance marking.</li>
+<li><code>import_from_json(path)</code> transfer the old JSON data to the database.</li>
+<li><code>health()</code> indicates the status of the recording and the database connection.</li>
+</ol>
+<p>The routes will only use the interface in the future. They do not open the file and do not write SQL directly. This keeps <code>main.py</code>short file and makes adding new storage methods controlled.</p>
+<h3>Environmental variables</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code></td>
+<td style="text-align: left;"><code>sqlite</code></td>
+<td style="text-align: left;">Record: <code>sqlite</code>, <code>postgres</code> or <code>json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;"><code>data/</code></td>
+<td style="text-align: left;">SQLite and JSON Backup Directory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATABASE_URL</code></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">PostgreSQL connection, e.g. Supbase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;"><code>http://localhost:3000,http://localhost:8000</code></td>
+<td style="text-align: left;">Allowed browser original addresses</td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL connection requires SSL (<code>sslmode=require</code>). The password is never in the repository or default.</p>
+<h3>Migration flow</h3>
+<ol>
+<li>The application starts and reads the recording method.</li>
+<li>The SQLite database will be created if it does not exist.</li>
+<li>If the database is empty and <code>data/progress.json</code> exists, the file is validated with the Pydantic model.</li>
+<li>Validated courses, lessons and settings are written in one transaction.</li>
+<li>The original JSON is left in place as a backup.</li>
+<li>Migration records the number of courses and lessons transferred to the logs.</li>
+<li>If migration fails, the transaction will be cancelled and half of the data will not be left in the database.</li>
+</ol>
+<p>Migration is idealistic. The second startup does not copy the same lines again, because the main keys to the paintings prevent duplicates.</p>
+<p>Separate command <code>python backend/migrate_progress.py</code> allows for manual driving of migration before release. The command prints the summary and returns the error code if validation fails.</p>
+<h3>Emergency road</h3>
+<p>If a problem is detected in the database after publication, the storage method can be changed back by setting the JSON file by <code>LEARNING_PLATFORM_STORAGE=json</code>. This does not require a new code release, only an environmental variable change and service restart. It is one of the criteria for the approval of the F9.</p>
+<h2>7. PostgreSQL and CI</h2>
+<p>PostgreSQL implementation uses the SQLAlchemy 2.0 core interface and <code>psycopg</code>- Driver. New dependencies are added <code>backend/requirements.txt</code>a report.</p>
+<p>SQLite and PostgreSQL share the same schema and the same queries. SQLAlchemy takes care of differences between parameters and transactions. No separate ORM model layer is needed because there are only three paintings.</p>
+<p>In the CI tube add PostgreSQL service container:</p>
+<pre><code>services:
+    postgres:
+        image: postgres:16
+        env:
+            POSTGRES_USER: test
+            POSTGRES_PASSWORD: test
+            POSTGRES_DB: learning_platform_test
+        ports:
+            - 5432:5432
+        options: &gt;-
+            --health-cmd pg_isready
+            --health-interval 10s
+            --health-timeout 5s
+            --health-retries 5
+</code></pre>
+<p>The tests shall be run in two runs:</p>
+<ol>
+<li>Default time against SQLite database.</li>
+<li>PostgreSQL drive with environmental variable <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>.</li>
+</ol>
+<p>PostgreSQL tests are passed (<code>skip</code>) where an environmental variable is not set. This allows a local developer to run a fast test series without a database server.</p>
+<p>The same backend Job builds a Docker image and checks it starts. The Docker image will not be entered in any register at this stage, as the platform can build a picture directly from the GitHub Repository.</p>
+<h2>8. Publication Architecture and Cloud Options</h2>
+<p>The published parts of the application are considered to be independent of the cloud service: a Docker image of the backend is built, configuration is given by environmental variables and the database is PostgreSQL. Therefore, the same implementation can be taken to Vercel and Render, AWS or Azure without any code changes. The cloud-specific configuration will only be done in F9.6 once the publication target has been selected.</p>
+<h3>8.1 Comparison of options</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Frontend</th>
+<th style="text-align: left;">Backend</th>
+<th style="text-align: left;">Database</th>
+<th style="text-align: left;">Cost</th>
+<th style="text-align: left;">workload</th>
+<th style="text-align: left;">Suitability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A: Vercel + Render + Supbase</td>
+<td style="text-align: left;">Vercel Hobby</td>
+<td style="text-align: left;">Render Free</td>
+<td style="text-align: left;">Subbase Free</td>
+<td style="text-align: left;">0 €</td>
+<td style="text-align: left;">Small</td>
+<td style="text-align: left;">Primary Demo</td>
+</tr>
+<tr>
+<td style="text-align: left;">B: AWS</td>
+<td style="text-align: left;">Amplify Hosting or S3 + CloudFront</td>
+<td style="text-align: left;">App Runner or ECS Fargate</td>
+<td style="text-align: left;">RDS PostgreSQL</td>
+<td style="text-align: left;">100 $credits, after billing</td>
+<td style="text-align: left;">Large</td>
+<td style="text-align: left;">Infra- learning</td>
+</tr>
+<tr>
+<td style="text-align: left;">C: Azure</td>
+<td style="text-align: left;">Static Web Apps or Container Apps</td>
+<td style="text-align: left;">Container Apps</td>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">100 $credits, after billing</td>
+<td style="text-align: left;">Large</td>
+<td style="text-align: left;">Azure Learning</td>
+</tr>
+</tbody>
+</table>
+<p>The $100 credits from AWS and Azure are <strong>temporary advantage</strong>, not permanently free level. Once the credits are exhausted, the resources can be billed. Therefore, they are suitable for study and a fixed-term demos, not for long-term maintenance of EUR 0 without a cost watch.</p>
+<h3>8.2 Recommendation</h3>
+<p>The priority for publication is: <strong>Option A</strong>because it is the cheapest, fastest, and requires the least knowledge of cloud infrastructure. It fits F9's demos goal.</p>
+<p>Options B and C are justified when the aim is to learn about the AWS or Azure environment or when credits are to be exploited. A budget alert will be introduced, resources will be identified and dismantled after the demo. The code and Docker image remain the same for all options.</p>
+<h3>8.3 Option A: Vercel + Render + Supbase</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Air level</th>
+<th style="text-align: left;">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Vercel</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Hobby</td>
+<td style="text-align: left;">Commercial use limited</td>
+</tr>
+<tr>
+<td style="text-align: left;">Render</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Free web service</td>
+<td style="text-align: left;">Shutdown after inactivity</td>
+</tr>
+<tr>
+<td style="text-align: left;">Subbase</td>
+<td style="text-align: left;">PostgreSQL</td>
+<td style="text-align: left;">Free</td>
+<td style="text-align: left;">The database can stop after long inactivity</td>
+</tr>
+<tr>
+<td style="text-align: left;">GitHub Actions</td>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">Public Repo</td>
+<td style="text-align: left;">Public repository minutes free</td>
+</tr>
+</tbody>
+</table>
+<p>Progress of the publication:</p>
+<ol>
+<li>The supacase project will be created and the database contact address will be copied.</li>
+<li>Render creates web service from the repositor <code>render.yaml</code>a file.</li>
+<li>Render is set <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> and <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Backend will be published and <code>GET /api/health</code> Check.</li>
+<li>Vercel is associated with a repository <code>frontend/</code>- directory.</li>
+<li>Vercel is set <code>NEXT_PUBLIC_API_BASE_URL</code> point to Render's backend.</li>
+<li>Frontend will be published and CORS will be updated to match Vercel's address.</li>
+<li>Drive the smoke test script against the published environment.</li>
+<li>Record the version, date and result of the smoke test.</li>
+</ol>
+<h3>8.4 Option B: AWS</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS Amplify Hosting</td>
+<td style="text-align: left;">Next</td>
+<td style="text-align: left;">Supports SSR; S3 + CloudFront only if front is exported in static mode</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS App Runner</td>
+<td style="text-align: left;">Docker-back</td>
+<td style="text-align: left;">The simplest way to drive a FastAPI container</td>
+</tr>
+<tr>
+<td style="text-align: left;">Amazon RDS for PostgreSQL</td>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Free tier is a fixed-term; make sure the conditions before deployment</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS Budgets</td>
+<td style="text-align: left;">The editor</td>
+<td style="text-align: left;">Alarm for example 1, 5 and 10 dollars</td>
+</tr>
+</tbody>
+</table>
+<p>The cost risks associated with AWS relate in particular to the RDS instance, NAT Gateway service, load carriers and constantly running containers. Demo is kept as low as possible: one backend container, one small database and static front if the SSR is not necessary.</p>
+<h3>8.5 Option C: Azure</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Azure Static Web Apps</td>
+<td style="text-align: left;">Next</td>
+<td style="text-align: left;">Check Next.js support limitations before release</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Container Apps</td>
+<td style="text-align: left;">Docker-back</td>
+<td style="text-align: left;">Scales to zero, but can still charge a minimum amount</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Flexible Server; select the smallest level of development</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Cost Management</td>
+<td style="text-align: left;">The editor</td>
+<td style="text-align: left;">Budget and alarm before first release</td>
+</tr>
+</tbody>
+</table>
+<p>Azure's interest is the prebuilt management of environments and secrets. The disadvantage is that there is a greater amount of configured resources and that the credits for the free account are fixed-term.</p>
+<h3>8.6 Joint implementation across all options</h3>
+<p>Regardless of the cloud, the same building blocks are used:</p>
+<ol>
+<li>Backend run as Docker image and listen to environmental variable <code>PORT</code> the gate indicated.</li>
+<li>Database connection given by variable <code>LEARNING_PLATFORM_DATABASE_URL</code>.</li>
+<li>Save option selected with variable <code>LEARNING_PLATFORM_STORAGE=postgres</code>.</li>
+<li>The CORS only allows the address of the published front.</li>
+<li>The health check is: <code>GET /api/health</code>.</li>
+<li>Smoke test run <code>scripts/smoke_test.py</code>With a script.</li>
+<li>Secrets are given only as environmental variables of cloud computing.</li>
+</ol>
+<p>This allows F9.1-F9.5 to be implemented without a decision on the cloud. Only the F9.6 selects A, B or C and makes the configuration of the service concerned.</p>
+<h3>8.7 Smoke test</h3>
+<p>New File <code>scripts/smoke_test.py</code> use only Python Standard Library. It does not require dependencies to be installed.</p>
+<p>The script checks:</p>
+<ol>
+<li><code>GET /api/health</code> returns <code>200</code> and status <code>ok</code>.</li>
+<li><code>GET /api/courses</code> return at least one course.</li>
+<li><code>GET /api/progress/{course_id}</code> restore the structure of the valid.</li>
+<li>The recording is reported in the health response.</li>
+</ol>
+<p>The script does not write the data, so it can run against production safely. It returns error code <code>1</code>if any check fails.</p>
+<h3>8.8 Rollback</h3>
+<p>If the release fails:</p>
+<ol>
+<li>In Frontend, we return to the previous successful deployment.</li>
+<li>Back at Backend, you go back to your last image or your commission.</li>
+<li>If the bug is in the database, change <code>LEARNING_PLATFORM_STORAGE=json</code> and restart backend.</li>
+<li>In addition, AWS and Azure check that the failed publication did not release the resources to be invoiced.</li>
+<li>Record cause and corrective action.</li>
+</ol>
+<p>The database schema is compatible with the background: the F9 does not remove columns or change the meaning of existing columns. Therefore, the old backend version can read the same database.</p>
+<h2>9. Security and access rights</h2>
+<ol>
+<li>Secrets are given only as environmental variables on the platform.</li>
+<li>No addition to the repository <code>.env</code>Not the password to the database.</li>
+<li>PostgreSQL connection requires SSL.</li>
+<li>Backend does not reveal passwords or a connection address in the health answer.</li>
+<li>CORS only allows known front addresses.</li>
+<li>The public demo does not contain personal data or identification.</li>
+<li>Only course identifiers and lesson identifiers are written into the database, not the text entered by the user.</li>
+</ol>
+<p>Because there is no identification, anyone can change the shared progress. This is an approved demo-restriction and is recorded in both the README report and the publication instructions.</p>
+<h2>10. Costs</h2>
+<p>The priority remains the EUR 0 infrastructure. Option A stays there.</p>
+<ol>
+<li>Vercel Hobby is free.</li>
+<li>Render's free web service is free.</li>
+<li>The supbase free level is enough for a single user demo.</li>
+<li>GitHub Actions is free in the public repository.</li>
+<li>The Docker image is built in CI, not with a separate payment service.</li>
+<li>The database is located in Supasola, so Render doesn't need a pay record.</li>
+</ol>
+<p>The $100 credits from AWS and Azure do not change the goal of sustainability. They are a fixed-term study and demos budget. When credits run out, resources can be charged according to the normal price.</p>
+<p>Cost Guardians will be introduced before publication of Option B or C:</p>
+<ol>
+<li>Budget alert for $1, $5 and $10.</li>
+<li>All resources are identified by: <code>project=learning-platform</code> and <code>environment=demo</code>.</li>
+<li>Avoid NAT Gateway, loaders and other constantly charged backlash resources.</li>
+<li>The database is kept in the smallest development size and stopped when the demo is not used.</li>
+<li>Resources are dismantled after the demo or transferred back to option A.</li>
+<li>Prior to publication, the current air conditions of the service are reviewed as they may change.</li>
+</ol>
+<p>The cost risk arises from the fact that the cloud service changes its air level, the credits run out in the middle of the demo or some background resource remains in operation. Therefore, each B / C publication is recorded separately and set the date of unloading.</p>
+<h2>11. Approval Criteria</h2>
+<p>F9 will be ready when all the following conditions are met.</p>
+<ol>
+<li>The storage interface is separated <code>main.py</code>It's used in combination with routes.</li>
+<li>SQLite is a local default and API acts as before.</li>
+<li>PostgreSQL implementation works and tests run in CI.</li>
+<li>JSON migration transfers existing progress and is idempotent.</li>
+<li>The JSON freeway works with an environmental variable without changing the code.</li>
+<li>The simultaneous writings do not disappear or break the database.</li>
+<li>All previous tests and new recording and migration tests are going through.</li>
+<li><code>data/progress.json</code>the SHA-256 file does not change during the test run.</li>
+<li>The Docker image is built in CI and starts.</li>
+<li>The smoke test script works against the local backend.</li>
+<li>The release guide, roll back guide and environmental variables are documented.</li>
+<li>The cloud publication is based on the chosen option (A, B or C) and the smoke test is recorded with results.</li>
+<li><code>mkdocs build --strict</code> And traceability goes through.</li>
+<li>All changes are commited and CI is green.</li>
+<li>If the target for publication is B or C, the budget alarm and the decommissioning plan are documented.</li>
+</ol>
+<p>Point 12 is manual, because it requires user cloud accounts and secrets. If the accounts are not available, the F9 may be closed in box 11 and marked as a separate open task.</p>
+<h2>12. Order of execution</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F9.1</td>
+<td style="text-align: left;">Storage interface, SQLite proof and schema</td>
+<td style="text-align: left;"><code>pytest</code>, API tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.2</td>
+<td style="text-align: left;">JSON migration, contingency and migration command</td>
+<td style="text-align: left;">Migration tests, SHA comparison</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.3</td>
+<td style="text-align: left;">PostgreSQL Implementation and CI Service Container</td>
+<td style="text-align: left;">PostgreSQL tests in CI</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.4</td>
+<td style="text-align: left;">Dockerfile, Provider neutral release configuration and smoke test</td>
+<td style="text-align: left;">Docker build, smoke test</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.5</td>
+<td style="text-align: left;">Publication instructions (A / B / C), roll back, version and documentation</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.6</td>
+<td style="text-align: left;">Publication of selected cloud and smoke test</td>
+<td style="text-align: left;">Published demo, recorded result</td>
+</tr>
+</tbody>
+</table>
+<p>Each phase ends with local checks and a separate commit. This is how the bug locates a small change, not the whole publishing chain.</p>
+<h2>13. Risks and their Management</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: left;">Management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Migration is losing data</td>
+<td style="text-align: left;">User progress vanishes</td>
+<td style="text-align: left;">Backup, validation, transaction, ideological import</td>
+</tr>
+<tr>
+<td style="text-align: left;">SQLite and PostgreSQL behave differently</td>
+<td style="text-align: left;">Tests only pass on another platform</td>
+<td style="text-align: left;">Same schema and same tests for both</td>
+</tr>
+<tr>
+<td style="text-align: left;">Airlevel's going out.</td>
+<td style="text-align: left;">The first request slows down</td>
+<td style="text-align: left;">Documentation of the demographic restriction, not used for production</td>
+</tr>
+<tr>
+<td style="text-align: left;">A: The supacase project stops</td>
+<td style="text-align: left;">Database failure</td>
+<td style="text-align: left;">Awakening is advised; health tells status</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alan: Render's free service reset</td>
+<td style="text-align: left;">Environmental variables disappear</td>
+<td style="text-align: left;">Publication instructions <code>render.yaml</code> versioning</td>
+</tr>
+<tr>
+<td style="text-align: left;">The secret ends up in the repository.</td>
+<td style="text-align: left;">Security breach</td>
+<td style="text-align: left;"><code>.gitignore</code>, environmental variables, checking of secrets</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docker is not locally</td>
+<td style="text-align: left;">Packing cannot be tested manually</td>
+<td style="text-align: left;">CI builds image of each change</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cloud accounts missing</td>
+<td style="text-align: left;">No publication can be made</td>
+<td style="text-align: left;">F9.6 marked as manual; other preparation completed</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS / Azure credits run out</td>
+<td style="text-align: left;">Unexpected landing</td>
+<td style="text-align: left;">Budget alarm, minimum resource size, demolition plan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cloud service air level changes</td>
+<td style="text-align: left;">Cost or lack of publication</td>
+<td style="text-align: left;">The conditions will be checked before publication; option "A" in reserve</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS / Azure configuration complex</td>
+<td style="text-align: left;">Publication delayed</td>
+<td style="text-align: left;">Docker and environmental variables are considered Provider-neutral; step-by-step guide</td>
+</tr>
+<tr>
+<td style="text-align: left;">The background resource is still running.</td>
+<td style="text-align: left;">Continuous invoicing</td>
+<td style="text-align: left;">Tags, budget alarm and separate discharge phase</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON freeway and database divisible</td>
+<td style="text-align: left;">Data looks different.</td>
+<td style="text-align: left;">One source at a time, no parallel writing</td>
+</tr>
+</tbody>
+</table>
+<h2>14. Documentation Updates</h2>
+<ol>
+<li><code>docs/03-arkkitehtuuri/tietomalli.md</code>: database schema and storage layer.</li>
+<li><code>docs/03-arkkitehtuuri/teknologiavalinnat.md</code>: SQLite, PostgreSQL and publishing services.</li>
+<li><code>docs/05-testaus-ja-julkaisu/index.md</code>: F9 test and release results.</li>
+<li><code>docs/05-testaus-ja-julkaisu/testitapaukset.md</code>: recording and migration test cases.</li>
+<li><code>docs/05-testaus-ja-julkaisu/julkaisu.md</code>: publication and roll back instructions for options A, B and C.</li>
+<li><code>docs/06-opiskelu-ja-luennot/index.md</code>: skills matrix and checkpoint.</li>
+<li><code>docs/todo.md</code>: F9 sub-stages and open points.</li>
+<li>Application Repository <code>README.md</code>: recording, migration, Docker and publication.</li>
+<li><code>mkdocs.yml</code>: Navigation of F9 and release instructions.</li>
+</ol>
+<h2>15. State and Next Step</h2>
+<p>This plan was drawn up on 3 December 2026. It was updated on the same day by adding AWS and Azure release options as well as cost guards. F9.1-F9.3 was implemented on 3.12.2026, F9.4 on 4.12.2026 and F9.5 on 4.12.2026.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F9.1 Storage interface and SQLite</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;"><code>ProgressRepository</code>, SQLite / PostgreSQL implementation and automatic JSON import; commit <code>f59ea28</code>CI 5 / 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.2 JSON migration and contingency</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Validated <code>migrate_progress.py</code>, the API test and BOM support for the freeway; commit <code>bc1efd4</code>CI 5 / 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.3 PostgreSQL and CI</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;"><code>psycopg</code>-driver, URL normalisation, 8 integration tests and <code>postgres:16</code>-service container; committee <code>d0074c2</code>CI 5 / 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.4 Packaging and publication configuration</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;"><code>Dockerfile</code>, <code>render.yaml</code>, <code>.env.example</code>, <code>.dockerignore</code> and smoke test; commit <code>5f463f7</code>CI 5 / 5 (driving <code>47242860595</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.5 Information and documentation</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Release guide A / B / C, environmental variables, version <code>v1.0.0-rc.1</code> and roll-back instruction; <code>julkaisu.md</code>, committee <code>b292f49</code>CI 5 / 5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.6 Cloud publication and smoke test</td>
+<td style="text-align: left;">• Prepared</td>
+<td style="text-align: left;">Clicking Specific <code>pilvijulkaisun-manuaali.md</code> ready; wait for user accounts and release</td>
+</tr>
+</tbody>
+</table>
+<h3>F9.1 proof of implementation</h3>
+<p>F9.1 added <code>backend/storage.py</code>the file storage interface and three implementations: SQLite, PostgreSQL and JSON. <code>main.py</code> use the interface via the Lazy object, so tests can change the data directory without a global database connection.</p>
+<p>With the first database usage old <code>data/progress.json</code> is automatically imported if the database is empty. <code>storage_meta</code>-the table is recorded <code>json_import_completed</code>so imports only take place once. Your old JSONfile will remain in its seat as a backup.</p>
+<p>Local checks:</p>
+<ul>
+<li><code>pytest</code> 27 / 27 of which 8 new recording and migration tests.</li>
+<li>E2E 9 / 9 and Newman 52 / 52.</li>
+<li><code>lint</code>, <code>typecheck</code> and <code>build</code> through.</li>
+<li><code>data/progress.json</code> SHA256 remained the same: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> did not end up in version management.</li>
+</ul>
+<p>CI driving <code>47047025616</code> Completed in 5 / 5 Job green. The F9.2 then finalized the migration command, validation and contingency tests.</p>
+<h3>F9.2 proof of implementation</h3>
+<p>F9.2 added <code>backend/migrate_progress.py</code>- A command tool. It validates <code>data/progress.json</code>a file with Pydantic before opening a database connection, supports <code>--dry-run</code>-space and use <code>auto_import=False</code>-setting, so the command can tell the migration result itself.</p>
+<p>Migration is idealistic. If <code>storage_meta</code>-the painting already has a label on it <code>json_import_completed</code>The command doesn't change the database. Broken JSON returns error code <code>1</code> And doesn't write anything into the database. UTF-8 BOM is accepted because Windows tools can add it to the start of the file.</p>
+<p>The JSON freeway is tested at API level: <code>LEARNING_PLATFORM_STORAGE=json</code> guide progress; <code>data/progress.json</code>file, does not create an SQLite database and reports a way of recording in the health response <code>json</code>.</p>
+<p>Local checks:</p>
+<ul>
+<li><code>pytest</code> 42 / 42 of which 15 new migration and validation tests.</li>
+<li>E2E 9 / 9 and Newman 52 / 52.</li>
+<li><code>lint</code>, <code>typecheck</code> and <code>build</code> through.</li>
+<li><code>data/progress.json</code> SHA256 remained the same: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> did not end up in version management.</li>
+</ul>
+<p>CI driving <code>47048781911</code> Completed in 5 / 5 Job green. Next F9.3 introduced PostgreSQL driver and integration tests in CI.</p>
+<h3>F9.3 proof of implementation</h3>
+<p>F9.3 introduced <code>psycopg</code>-Driver and PostgreSQL integration tests. <code>storage.py</code> received <code>normalize_database_url</code>-an auxiliary function that converts cloud service <code>postgres://</code>- and <code>postgresql://</code>-addresses in format <code>postgresql+psycopg://</code>. Without this SQLAlchemy would try to use a psychopg2 driver that is not installed.</p>
+<p><code>backend/tests/test_postgres.py</code> includes eight integration tests: health response, driver selection, marking and removal, default unknown course values, JSON migration, migration idempotence, user interface configuration recycling, and <code>is_empty</code>- change of space. The tests shall be bypassed if: <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code> missing, so the local fast test set works without a database server.</p>
+<p>CI backend Job received <code>postgres:16</code>-a service container and a separate phase that drives PostgreSQL tests and saves <code>pytest-postgres-report</code>- An artifact. This is how the PostgreSQL validation takes place against the right server in each drive.</p>
+<p>Local checks:</p>
+<ul>
+<li><code>pytest</code> 44 / 44 and 8 bypassed without a test database.</li>
+<li>E2E 9 / 9 and Newman 52 / 52.</li>
+<li><code>lint</code>, <code>typecheck</code> and <code>build</code> through.</li>
+<li><code>data/progress.json</code> SHA256 remained the same: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> did not end up in version management.</li>
+<li>Local PostgreSQL was missing (no Docker or <code>psql</code>-command), so the actual PostgreSQL validation took place in CI.</li>
+</ul>
+<p>CI driving <code>47049917845</code> Completed in 5 / 5 Job green. Backend Job Stage <code>Aja PostgreSQL-integraatiotestit</code> successful and <code>pytest-postgres-report</code>The artifact was born. The complete test series is now 52 tests: 21 API, 17 recording, 6 migration and 8 PostgreSQL tests.</p>
+<h3>F9.4 proof of implementation</h3>
+<p>F9.4 wrapped the backend into a Docker image and added a non-edited publication configuration. <code>Dockerfile</code> use <code>python:3.11-slim</code>-image, install dependencies <code>backend/requirements.txt</code>File & Copy <code>backend/</code>- and <code>content-modules/</code>- directories. The image is not driven as a root user, and it starts with an environmental variable <code>PORT</code> point to the gate. Health check uses <code>/api/health</code>- The way.</p>
+<p><code>render.yaml</code> contains Render's Blueprint, which uses the same Dockerfile. Database connection and CORS address are asked when creating the service (<code>sync: false</code>), so secrets don't end up in the repository. <code>.env.example</code> document all environmental variables, and <code>.dockerignore</code> keeps the built context small.</p>
+<p><code>scripts/smoke_test.py</code> Check the health, course and progress routes at the Python Standard Library alone. It does not write data and returns error code <code>1</code>if any check fails. <code>--wait</code>-the option can wait for free cloud services to start slowly.</p>
+<p>CI's backend Job builds a Docker image, launches a container and drives a smoke test against the correct container.</p>
+<p>Local checks:</p>
+<ul>
+<li><code>pytest</code> 44 / 44 and 8 bypassed without a test database.</li>
+<li>E2E 9 / 9 and Newman 52 / 52.</li>
+<li><code>lint</code>, <code>typecheck</code> and <code>build</code> through.</li>
+<li>Smoke test against local background: health, class list and progress OK; error path returned error code <code>1</code>.</li>
+<li><code>actionlint</code> approved <code>.github/workflows/ci.yml</code>a file.</li>
+<li><code>data/progress.json</code> SHA256 remained the same: <code>C727E61B...4517A4</code>.</li>
+<li>Local Docker was missing, so Docker build and container smoke test were validated in CI.</li>
+</ul>
+<p>CI driving <code>47242860595</code> Committee <code>22d49a5</code>) graduated with 5 / 5 Job green. Backend Job Docker build and smoke test were successful. At the same time, GitHub Actions had a momentary disturbance, which led to the cancellation of the first runs; the final green driving was made after the disruption was resolved.</p>
+<h3>F9.5 proof of implementation</h3>
+<p>F9.5 wrote an overall guide to the publication to a file <code>docs/05-testaus-ja-julkaisu/julkaisu.md</code>. The guide covers pre-preparation, environmental variables, option A (Vercel + Render + Supbase) step by step, options B (AWS) and C (Azure), and cost monitoring, post-release smoke test, version, roll back, security and known limitations.</p>
+<p>Environmental variables were documented both in the release manual and in the application report <code>.env.example</code>- and <code>README.md</code>I'm in the middle of something. Secrets are given only as environmental variables on the platform, and the PostgreSQL connection requires <code>sslmode=require</code>- regulation.</p>
+<p>Versions introduced with git-tag <code>v1.0.0-rc.1</code>, pointing to the committee <code>22d49a5</code>. Final <code>v1.0.0</code> created only after the F9.6 cloud release and smoke test have been successful. The release guide contains a version log in which each release and roll back are recorded.</p>
+<p>The Rollback Guide progresses in order of front, backend, database and cost adjustment. The database schema is backwards compatible, so the old backend version can read the same database. If the database is down, temporary <code>LEARNING_PLATFORM_STORAGE=json</code> keep the application running during repair.</p>
+<p>Documentation checks:</p>
+<ul>
+<li><code>mkdocs build --strict</code> passed.</li>
+<li>Traceability: 37 navigation paths and 20 lecture files, no missing files.</li>
+<li><code>git diff --check</code> passed.</li>
+<li>Release help added <code>mkdocs.yml</code>-navigation and the documentation list of the test section.</li>
+</ul>
+<p>Application Repository <code>README.md</code> completed by the main stages of the publication and the summary of the roll back. The change was combined (<code>b292f49</code>) and CI driving <code>47244886601</code> Completed in 5 / 5 Job green.</p>
+<h3>F9.6 preparation</h3>
+<p>The execution of F9.6 requires user cloud accounts and secrets, so the actual release is manual. The preparation was written <code>docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md</code>, which gives click-specific instructions for the primary path Supbase → Render → Vercel as well as for AWS and Azure.</p>
+<p>The manual covers the creation of accounts, Supapase Session pooler, Render Blueprint and environmental variables, Vercel root directory and built-time <code>NEXT_PUBLIC_API_BASE_URL</code>The variable, the update of the CORS Regulation, the smoke test, the AWS budgets and the ECR / App Runner path, the Azure Resource Group and the Container Apps Path, as well as the recording and the handling of secrets.</p>
+<p>Manual added <code>mkdocs.yml</code>-navigation and the documentation list of the test section. The next step is that the user will complete the steps of the chosen option and deliver public URLs without secrets. The smoke test is then run against the published background and the result is recorded.</p>
+<p>F9.6 will then perform the actual cloud release manually and record the result of the smoke test. Publication requires user cloud accounts and secrets.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">- Implementation plan (F8)</a></span>
+      <span><a class="next" href="../../07-kaytto-ja-asennus/index.html">Overview →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

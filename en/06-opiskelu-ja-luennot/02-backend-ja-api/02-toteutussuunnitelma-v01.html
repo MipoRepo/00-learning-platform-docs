@@ -1,0 +1,343 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan 2.1: Base body of Backend (v0.1.0) - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html" class="active">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Implementation plan 2.1: Base of Backend (<code>v0.1.0</code>)</h1>
+<ul>
+<li><strong>Module:</strong> 2. Backend and REST API</li>
+<li><strong>Objective:</strong> Set up a Python virtual environment (<code>venv</code>), define Pydantic data models (<code>schemas.py</code>) and build the first functioning FastAPI server (<code>main.py</code>), which reads and validates the course package from the disk.</li>
+<li><strong>Target Repository:</strong> <code>00-learning-platform-app/backend/</code></li>
+</ul>
+<hr />
+<h2>1. Architecture and responsibility sharing (<em>Secretariat of Concerns</em>)</h2>
+<p>Instead of all program code being written into a single file, the background server will be divided into clear areas of responsibility:</p>
+<ul>
+<li><strong><code>requirements.txt</code>:</strong> Written list of project Python dependencies (<code>fastapi</code>, <code>uvicorn</code>, <code>pydantic</code>, <code>pytest</code>). Make sure the environment is easy to repeat anywhere.</li>
+<li><strong><code>schemas.py</code> (Data Models / "Doorguard"):</strong> Includes Pydantic classes that define <code>course.json</code>- <code>progress.json</code>The exact structure and data types of the files.</li>
+<li><strong><code>main.py</code> (Server and interfaces):</strong> Includes FastAPI application initiator, CORS security settings for browser and first <code>GET</code>- End points.</li>
+</ul>
+<h3>Information in the first version (<code>v0.1.0</code>)</h3>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant Browser as "Selain / Swagger UI (/docs)"
+    participant API as "FastAPI (main.py)"
+    participant Schema as "Pydantic (schemas.py)"
+    participant Disk as "Levymuisti (course.json)"
+
+    Browser-&gt;&gt;API: "GET /api/courses"
+    API-&gt;&gt;Disk: "Lukee content-modules/fast-english-b1-c2/course.json"
+    Disk--&gt;&gt;API: "Raaka JSON-teksti"
+    API-&gt;&gt;Schema: "Validoi rakenteen (CourseManifest)"
+    Schema--&gt;&gt;API: "Tarkistettu Python-objekti"
+    API--&gt;&gt;Browser: "200 OK + Validoidut kurssitiedot (JSON)"
+</code></pre></div>
+<hr />
+<h2>2. The First Version (<code>v0.1.0</code>) definition and characteristics</h2>
+<p>In line with the principle of Iterative Development, we consider the first stage of implementation to be small, clear and easy to test:</p>
+<ol>
+<li><strong>Virtual environment erect:</strong> Creating isolated <code>backend/venv/</code>- the environment and the installation of four basic libraries (<code>fastapi</code>, <code>uvicorn</code>, <code>pydantic</code>, <code>pytest</code>).</li>
+<li><strong>Health check route (<code>GET /api/health</code>):</strong> Make sure the server is running and find the project at the root <code>content-modules/</code>- The file.</li>
+<li><strong>course path (<code>GET /api/courses</code>):</strong> Go through it. <code>content-modules/</code>subdirectories of the folder, reads <code>course.json</code>files are in UTF-8 and check their structure <code>CourseManifest</code>-model.</li>
+<li><strong>Limits to the following step (Module 2.2):</strong> Search for a single lesson using language selection (<code>?lang=fi/en</code>), storage of user progress (<code>POST</code>/<code>DELETE</code>) and automated <code>pytest</code>- unit tests will only be carried out once this base body has been found to work.</li>
+</ol>
+<hr />
+<h2>3. Quality assurance and testing strategy</h2>
+<p>Before moving to Module 2.2, we will ensure that implementation works through three amendments:</p>
+<ul>
+<li><strong>Code readability:</strong> Each Python file is written with beginner-friendly explanatory comments in Finnish (<code># ...</code>).</li>
+<li><strong>Interactive interface testing (<code>/docs</code>):</strong> Start server locally (<code>uvicorn main:app --reload</code>) and tested <code>GET /api/courses</code> -invite a browser in Swagger UI view. The acceptance criterion is the status code <code>200 OK</code> and valid <code>fast-english-b1-c2</code>- course data.</li>
+<li><strong>Version Manager:</strong> Ensure that: <code>venv/</code>-file stays <code>.gitignore</code>-filter away from GitHub and only source code (<code>requirements.txt</code>, <code>schemas.py</code>, <code>main.py</code>) is taken to the repository.</li>
+</ul>
+<hr />
+<h1>Step 1: Base Python virtual environment (venv) and install libraries</h1>
+<p>Open the terminal (Git Bash) 00-learning- platform-app in the root folder and run the following commands one by one:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Siirry backend-kansioon</span>
+<span class="nb">cd</span><span class="w"> </span>backend
+
+<span class="c1"># 2. Luo eristetty Python-virtuaaliympäristö kansioon "venv"</span>
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+
+<span class="c1"># 3. Aktivoi virtuaaliympäristö (Windows Git Bash)</span>
+<span class="nb">source</span><span class="w"> </span>venv/Scripts/activate
+</code></pre></div>
+<p>Make sure that an entry (venv) appeared at the beginning of the command line. Then install four basic libraries and save their version of the requirements.txtfile:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 4. Asenna FastAPI (web-kehys), Uvicorn (palvelin), Pydantic (tietomallit) ja Pytest (testaus)</span>
+pip<span class="w"> </span>install<span class="w"> </span>fastapi<span class="w"> </span>uvicorn<span class="w"> </span>pydantic<span class="w"> </span>pytest
+
+<span class="c1"># 5. Tallenna asennettujen pakettien lista tiedostoon</span>
+pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</code></pre></div>
+<h1>Step 2: Create Pydantic Data Models (backend / schemas.py)</h1>
+<p>Create a schemas.py file in the backend / directory and copy the code below. This file defines the data structures of the application and acts as "door guard" for JSONs.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan Pythonin tyypitystyökalut listojen, sanakirjojen ja valinnaisten kenttien määrittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="c1"># Tuodaan Pydanticista BaseModel-perusluokka tietomallien (skeemojen) rakentamista varten</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+
+<span class="c1"># --- 1. YKSITTÄISEN OPPITUNNIN SISÄLTÖLOHKOT ---</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ContentBlock</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Määrittelee yhden sisältölohkon (otsikko, kappale, taulukko, vinkkilaatikko jne.) rakenteen."""</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>                                <span class="c1"># Lohkon yksilöllinen tunniste, esim. "b1"</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>                              <span class="c1"># Lohkon tyyppi: "heading", "paragraph", "table" tai "callout"</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>             <span class="c1"># Varsinainen tekstisisältö (valinnainen, esim. taulukolla ei ole tätä)</span>
+    <span class="n">level</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>            <span class="c1"># Otsikkotaso (esim. 2 -&gt; H2), käytetään vain "heading"-lohkoissa</span>
+    <span class="n">headers</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>    <span class="c1"># Taulukon sarakeotsikot listana, käytetään "table"-lohkoissa</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># Taulukon rivit (lista listoista), käytetään "table"-lohkoissa</span>
+    <span class="n">variant</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>          <span class="c1"># Vinkkilaatikon tyyli (esim. "tip"), käytetään "callout"-lohkoissa</span>
+    <span class="n">title</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>            <span class="c1"># Vinkkilaatikon oma otsikko</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LessonDetail</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Määrittelee yksittäisen kielikohtaisen oppituntitiedoston (esim. 01-01-sanajarjestys.json) rakenteen."""</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># Oppitunnin tunniste, esim. "01-01"</span>
+    <span class="n">language</span><span class="p">:</span> <span class="nb">str</span>                          <span class="c1"># Oppitunnin kielikoodi, esim. "fi" tai "en"</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>                             <span class="c1"># Oppitunnin otsikko valitulla kielellä</span>
+    <span class="n">estimated_minutes</span><span class="p">:</span> <span class="nb">int</span>                 <span class="c1"># Arvioitu opiskeluaika minuutteina (kokonaisluku)</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ContentBlock</span><span class="p">]</span>             <span class="c1"># Lista oppitunnin sisältölohkoista oikeassa järjestyksessä</span>
+
+
+<span class="c1"># --- 2. KURSSIN YLEISRAKENTEEN TIETOMALLIT (course.json) ---</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LessonReference</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Määrittelee oppitunnin viitetiedot kurssin yleiskartassa (course.json)."""</span>
+    <span class="n">lesson_id</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># Oppitunnin tunniste, esim. "01-01"</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>                             <span class="c1"># Järjestysnumero moduulin sisällä</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>                 <span class="c1"># Käännetyt otsikot sanakirjana, esim. {"fi": "...", "en": "..."}</span>
+    <span class="n">files</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>                  <span class="c1"># Polut kielikohtaisiin JSON-tiedostoihin, esim. {"fi": "fi/..."}</span>
+    <span class="n">estimated_minutes</span><span class="p">:</span> <span class="nb">int</span>                 <span class="c1"># Arvioitu kesto minuutteina</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ModuleInfo</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Määrittelee yhden kurssimoduulin rakenteen course.json-tiedostossa."""</span>
+    <span class="n">module_id</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># Moduulin tunniste, esim. "01-perusrakenteet"</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span>                             <span class="c1"># Moduulin järjestysnumero kurssissa</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>                 <span class="c1"># Moduulin nimet eri kielillä</span>
+    <span class="n">lessons</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">LessonReference</span><span class="p">]</span>         <span class="c1"># Lista moduuliin kuuluvista oppitunneista</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CourseManifest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Määrittelee koko kurssin pääasetustiedoston (course.json) rakenteen."""</span>
+    <span class="n">course_id</span><span class="p">:</span> <span class="nb">str</span>                         <span class="c1"># Kurssin yksilöllinen tunniste, esim. "fast-english-b1-c2"</span>
+    <span class="n">available_languages</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>         <span class="c1"># Lista tuetuista kielistä, esim. ["fi", "en"]</span>
+    <span class="n">default_language</span><span class="p">:</span> <span class="nb">str</span>                  <span class="c1"># Kurssin oletuskieli, esim. "fi"</span>
+    <span class="n">titles</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>                 <span class="c1"># Kurssin otsikot eri kielillä</span>
+    <span class="n">descriptions</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>           <span class="c1"># Kurssin kuvaukset eri kielillä</span>
+    <span class="n">estimated_hours</span><span class="p">:</span> <span class="nb">int</span>                   <span class="c1"># Kurssin kokonaiskesto tunteina</span>
+    <span class="n">modules</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ModuleInfo</span><span class="p">]</span>              <span class="c1"># Lista kurssin moduuleista</span>
+
+
+<span class="c1"># --- 3. KÄYTTÄJÄN ASETUKSET JA EDISTYMINEN (data/progress.json) ---</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UserPreferences</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Käyttäjän yleiset käyttöliittymäasetukset."""</span>
+    <span class="n">ui_language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fi"</span>                <span class="c1"># Käyttöliittymän kieli ("fi" tai "en")</span>
+    <span class="n">theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"light"</span>                   <span class="c1"># Ulkoasuteema ("light" tai "dark")</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CourseProgress</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yhden kurssin tallennettu edistyminen ja kielivalinta."""</span>
+    <span class="n">preferred_course_language</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fi"</span>  <span class="c1"># Käyttäjän valitsema opiskelukieli tälle kurssille</span>
+    <span class="n">completed_lessons</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>      <span class="c1"># Lista suoritettujen oppituntien tunnisteista, esim. ["01-01"]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ProgressData</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Koko data/progress.json-tiedoston ylätason rakenne."""</span>
+    <span class="n">preferences</span><span class="p">:</span> <span class="n">UserPreferences</span>           <span class="c1"># Käyttäjän yleiset asetukset</span>
+    <span class="n">courses</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CourseProgress</span><span class="p">]</span>     <span class="c1"># Kurssikohtaiset edistymistiedot kurssin ID:llä avainnettuna</span>
+</code></pre></div>
+<h1>Step 3: Create the first FastAPI server (backend / main.py)</h1>
+<p>Create a file main.py in the backend / directory and copy the code below. This will start the application engine, connect the CORS settings and open the first two interfaces (/ api / health and / api / courses).</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Tuodaan Pythonin sisäänrakennettu json-kirjasto JSON-tiedostojen lukemiseen</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="c1"># Tuodaan Path-työkalu, jolla tiedostopolut toimivat siististi kaikissa käyttöjärjestelmissä</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="c1"># Tuodaan List-tyyppi palautusarvojen määrittelyyn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+
+<span class="c1"># Tuodaan FastAPI-pääluokka ja HTTPException virheilmoitusten lähettämiseen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">HTTPException</span>
+<span class="c1"># Tuodaan CORS-väliohjelmisto, jotta selain (localhost:3000) saa ottaa yhteyttä palvelimeen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.middleware.cors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORSMiddleware</span>
+
+<span class="c1"># Tuodaan omat Pydantic-tietomallimme tiedostosta schemas.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">CourseManifest</span>
+
+<span class="c1"># Luodaan FastAPI-sovellus ja annetaan sille nimi ja kuvaus /docs-sivua varten</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Learning Platform API"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Modulaarisen oppimisalustan REST API -rajapinta"</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Sallitaan HTTP-pyynnöt Next.js-kehityspalvelimelta (portti 3000)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"http://localhost:3000"</span><span class="p">,</span> <span class="s2">"http://localhost:8000"</span><span class="p">],</span>
+    <span class="n">allow_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span>  <span class="c1"># Sallitaan kaikki HTTP-metodit (GET, POST, PUT, DELETE)</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span>  <span class="c1"># Sallitaan kaikki HTTP-otsikkotiedot</span>
+<span class="p">)</span>
+
+<span class="c1"># Määritellään projektin juurikansio suhteessa tähän main.py-tiedostoon (backend/ -&gt; juuri)</span>
+<span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+<span class="c1"># Määritellään polku kurssipakettien kansioon</span>
+<span class="n">CONTENT_DIR</span> <span class="o">=</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"content-modules"</span>
+
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/health"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">health_check</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Tarkistaa, että taustapalvelin on käynnissä ja löytää kurssikansion."""</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span>
+        <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"FastAPI-taustapalvelin toimii!"</span><span class="p">,</span>
+        <span class="s2">"content_dir_exists"</span><span class="p">:</span> <span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span>
+    <span class="p">}</span>
+
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/courses"</span><span class="p">,</span> <span class="n">response_model</span><span class="o">=</span><span class="n">List</span><span class="p">[</span><span class="n">CourseManifest</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_all_courses</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Lukee kaikki content-modules/-kansiosta löytyvät kurssit ja tarkistaa ne Pydanticilla."""</span>
+    <span class="c1"># Jos kurssikansiota ei löydy levyltä, palautetaan selkeä 404-virhe</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">HTTPException</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">404</span><span class="p">,</span> <span class="n">detail</span><span class="o">=</span><span class="s2">"Kurssikansiota (content-modules) ei löytynyt."</span><span class="p">)</span>
+
+    <span class="n">courses</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CourseManifest</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Käydään läpi kaikki alikansiot content-modules/-kansiossa aakkosjärjestyksessä</span>
+    <span class="k">for</span> <span class="n">course_folder</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">CONTENT_DIR</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()):</span>
+        <span class="c1"># Tarkistetaan, että kohde on kansio ja sen sisältä löytyy course.json-tiedosto</span>
+        <span class="n">manifest_path</span> <span class="o">=</span> <span class="n">course_folder</span> <span class="o">/</span> <span class="s2">"course.json"</span>
+        <span class="k">if</span> <span class="n">course_folder</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="n">manifest_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="c1"># Avataan course.json UTF-8-merkistöllä, jotta ääkköset (ä, ö) toimivat oikein</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+                <span class="n">raw_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+                <span class="c1"># Pydantic tarkistaa JSON-datan rakenteen ja muuntaa sen CourseManifest-objektiksi</span>
+                <span class="n">validated_course</span> <span class="o">=</span> <span class="n">CourseManifest</span><span class="p">(</span><span class="o">**</span><span class="n">raw_data</span><span class="p">)</span>
+                <span class="n">courses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">validated_course</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">courses</span>
+</code></pre></div>
+<h1>Step 4: Start the server, test the browser, take it to GitHub</h1>
+<p>Make sure you are at the terminal in the backend / folder and (venv) is active. Start server:</p>
+<div class="highlight"><pre><span></span><code>uvicorn<span class="w"> </span>main:app<span class="w"> </span>--reload
+</code></pre></div>
+<p>Open your browser and check these two addresses:</p>
+<ol>
+<li>http: / / localhost: 8000 / api / courses - You can see in your browser the course data read on your course.json file and checked by Pydantic.</li>
+<li>http: / / localhost: 8000 / docs - Open GET / api / courses → try it out → Executive and make sure the response code is 200.</li>
+</ol>
+<p>Finally, stop the server at the terminal by pressing Ctrl + C, return to the project root and take the new files to GitHub:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>..
+git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: initialize FastAPI backend with Pydantic schemas (v0.1.0)"</span>
+git<span class="w"> </span>push
+</code></pre></div>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">The Python environment, FastAPI & Pydantic</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

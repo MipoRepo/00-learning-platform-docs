@@ -1,0 +1,586 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data model and content schema (Data Model & Schema) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html" class="active">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../03-arkkitehtuuri/tietomalli.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>3. Architecture</h3>
+      <a href="../03-arkkitehtuuri/index.html">Overview</a>
+      <a href="../03-arkkitehtuuri/teknologiavalinnat.html">Technology Options</a>
+      <a href="../03-arkkitehtuuri/tietomalli.html" class="active">Data model</a>
+      <a href="../03-arkkitehtuuri/sisallon-luonti.html">Content creation</a>
+  </aside>
+  <article class="card">
+<h1>Data model and content scheme (<em>Data Model &amp; Schema</em>)</h1>
+<p>Since the platform should present text, tables, code, images and videos in the right places in both web and mobile applications, course content is stored <strong>as a block-based JSON structure (<em>Block-Based Content Model</em>)</strong>.</p>
+<p>This structure acts as the same agreement (<em>Schema</em>), on the basis of which artificial intelligence agents (such as Claude Code) generate new course packages and their language versions directly for platform use. The canonical execution of Skeema is in the application repositor file <code>backend/schemas.py</code>.</p>
+<p>The practical guide to doing a new lesson is in the file <a href="sisallon-luonti.html">Content creation</a>.</p>
+<hr />
+<h2>1. Folder structure of the multilingual course package (<code>00-learning-platform-app</code>)</h2>
+<div class="highlight"><pre><span></span><code>content-modules/
+└── fast-english-b1-c2/                 &lt;-- Kurssin tunniste (slug)
+    ├── course.json                     &lt;-- Kurssin metatiedot, kielet ja moduulien järjestys
+    ├── assets/                         &lt;-- Valinnainen: jaetut kuvat ja mediatiedostot
+    │   └── svompt-diagram.png
+    ├── fi/                             &lt;-- Opetuskieli: Suomi
+    │   └── 01-perusrakenteet/          &lt;-- Moduulikansio
+    │       └── 01-01-sanajarjestys.json
+    └── en/                             &lt;-- Opetuskieli: Englanti
+        └── 01-basic-structures/
+            └── 01-01-word-order.json
+</code></pre></div>
+<p>Language folders (<code>fi/</code>, <code>en/</code>) are located directly at the base of the course folder. Module folders names may be language specific because: <code>course.json</code> points to each file separately <code>files</code>- On the map. The paths are relative to the course folder.</p>
+<p><code>assets/</code>The folder is reserved for shared images and videos. It is not yet used because the types of images and videos are at a later stage.</p>
+<hr />
+<h2>2. Course metadata (<code>course.json</code>)</h2>
+<p><code>course.json</code> is the manifesto of the course. It describes the course identifier, supported languages, titles, descriptions, overall duration and modules and the order of lessons.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"course_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast-english-b1-c2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"available_languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"en"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"default_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fast English (B1 → C2) – Tehokurssi"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fast English (B1 → C2) – Intensive Course"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"descriptions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Kattava ja tiivis englannin kielen teho-ohjelma keskitasolta (B1) natiivimaiselle C2-tasolle."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A comprehensive, high-impact English program designed to take you from intermediate (B1) to near-native (C2) fluency."</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"estimated_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"module_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-perusrakenteet"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1. Lauseen perusrakenteet ja sanajärjestys"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1. Core Sentence Structures &amp; Word Order"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"lessons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Sanajärjestys (SVOMPT)"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Word Order (SVOMPT)"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi/01-perusrakenteet/01-01-sanajarjestys.json"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en/01-basic-structures/01-01-word-order.json"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>2.1 Course fields</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>course_id</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Unique course identifier that also serves as a folder path</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>available_languages</code></td>
+<td style="text-align: left;">list string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Language support, e.g.: <code>["fi", "en"]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>default_language</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Default language that must be found <code>available_languages</code>From the list.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>titles</code></td>
+<td style="text-align: left;">dictionary</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Course title in each supported language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>descriptions</code></td>
+<td style="text-align: left;">dictionary</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Description of course in each supported language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>estimated_hours</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Estimated total course duration in hours</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>modules</code></td>
+<td style="text-align: left;">list</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Course modules in order</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Module fields</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>module_id</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Unique module identifier within course</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>order</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Module sequence number</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>titles</code></td>
+<td style="text-align: left;">dictionary</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Module title in each supported language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lessons</code></td>
+<td style="text-align: left;">list</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Module lessons in order</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Fields of the course reference</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>lesson_id</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Lesson identification, for example: <code>01-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>order</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Order number of the lesson within the module</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>titles</code></td>
+<td style="text-align: left;">dictionary</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Title of lesson in each supported language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>files</code></td>
+<td style="text-align: left;">dictionary</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Language code → tutorial path to course directory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>estimated_minutes</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Estimated duration of the lesson in minutes</td>
+</tr>
+</tbody>
+</table>
+<p><code>files</code>The keys to the map are language codes. Every key must be found <code>available_languages</code>-from the list, and each path must point to an existing file. This is checked by the pytest <code>test_all_content_json_files_validate</code>.</p>
+<hr />
+<h2>3. A block-based data model for the lesson</h2>
+<p>Each lesson is its own language-specific JSONinformation. It consists of a set of tables (<code>blocks</code>), where each block has an individual <code>id</code> and type (<code>type</code>). The blocks are used to render the contents in exactly the right order, and the language versions remain synchronized thanks to the same block ID.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Sanajärjestys (SVOMPT)"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blocks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"heading"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Englannin perussanajärjestys"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paragraph"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Englannissa peruslauseen sanajärjestys on yleensä subjekti + verbi + objekti."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b3"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Kirjain"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Osa"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Kysymys"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Esimerkki"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"rows"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Subject"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Who / what?"</span><span class="p">,</span><span class="w"> </span><span class="s2">"She"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"V"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Verb"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Does what?"</span><span class="p">,</span><span class="w"> </span><span class="s2">"studied"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"O"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span><span class="w"> </span><span class="s2">"What / whom?"</span><span class="p">,</span><span class="w"> </span><span class="s2">"English grammar"</span><span class="p">]</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b4"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"callout"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Älä koskaan laita ajanmäärettä verbin ja objektin väliin."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"variant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tip"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Muistisääntö"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>3.1 Lesson fields</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>lesson_id</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Lesson ID to match the reference of the manifesto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>language</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">File language code to answer <code>files</code>-map key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Title of lesson in this language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>estimated_minutes</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Estimated duration of the lesson in minutes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>blocks</code></td>
+<td style="text-align: left;">list</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Lesson content blocks in the right order</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Common fields for blocks</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Mandatory</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Unique block identifier within the lesson, for example <code>b1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>type</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Block type that determines other fields</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Text content for title, paragraph and tip box</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>level</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Header level, for example <code>2</code> means the H2 header</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>headers</code></td>
+<td style="text-align: left;">list string</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Table column headings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rows</code></td>
+<td style="text-align: left;">list lists</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Table rows where each row has a list of cells</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>variant</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Tip box style, for example <code>tip</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">The tip box's own title</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Supported block types</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Fields to be used</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>heading</code></td>
+<td style="text-align: left;"><code>text</code>, <code>level</code></td>
+<td style="text-align: left;">Intermediate title</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paragraph</code></td>
+<td style="text-align: left;"><code>text</code></td>
+<td style="text-align: left;">Bread text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>table</code></td>
+<td style="text-align: left;"><code>headers</code>, <code>rows</code></td>
+<td style="text-align: left;">Table with at least headings and one row</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>callout</code></td>
+<td style="text-align: left;"><code>text</code>, <code>variant</code>, <code>title</code></td>
+<td style="text-align: left;">Raised tip or warning</td>
+</tr>
+</tbody>
+</table>
+<p><code>image</code> and <code>video</code> designed for the data model, but with: <strong>not yet supported</strong> The current Pydantic scenario, not the front. Before use <code>ContentBlock</code>-to add fields (<code>src</code>, <code>alt</code>, <code>caption</code>, <code>provider</code>, <code>video_id</code>) and in front of you, your own rendering. Until then, the content must not be written in blocks of images or video.</p>
+<h3>3.4 Rules for validation</h3>
+<p>Pydantic validates known fields and their types. The unknown fields are ignored, so they alone do not overturn the validation, but they do not end up rendering.</p>
+<p>The Pytest test also checks the following points.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Checker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Each <code>course.json</code> exists</td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Each <code>files</code>-path points to an existing file</td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lesson <code>lesson_id</code> • <code>lesson_id</code>-value</td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lesson <code>language</code> answer <code>files</code>-map language code</td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Types and mandatory fields</td>
+<td style="text-align: left;">Pydantic <code>CourseManifest</code>, <code>LessonDetail</code>, <code>ContentBlock</code></td>
+</tr>
+</tbody>
+</table>
+<p>The following are conventions that are not controlled by the schema. It's still worth keeping in shape.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Convention</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">blocks <code>id</code>-tags are the same in the language versions</td>
+<td style="text-align: left;">Comparing translations and later adding images remain under control</td>
+</tr>
+<tr>
+<td style="text-align: left;">Each lesson has at least one block</td>
+<td style="text-align: left;">An empty lesson looks broken to the user</td>
+</tr>
+<tr>
+<td style="text-align: left;">Header level starts at level 2</td>
+<td style="text-align: left;">Page H1 comes from the title of the lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;">The table contains the headings and at least one row</td>
+<td style="text-align: left;">The table makes sense.</td>
+</tr>
+<tr>
+<td style="text-align: left;">File name starts <code>lesson_id</code>-using an identifier</td>
+<td style="text-align: left;">Files remain in order and can be found</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. User Progress Storage Model (F9)</h2>
+<p>In F9, progress was transferred from JSONEL to the database. Local default is SQLite (<code>data/progress.db</code>) and cloud publications use PostgreSQL. Your JSONfile remains a booking and backup.</p>
+<h3>4.1 Database schema</h3>
+<p>The database has four paintings. The percentage is not recorded as it can be calculated on the basis of the total number of lessons and courses completed.</p>
+<pre><code>preferences
+    id INTEGER PRIMARY KEY
+    ui_language TEXT NOT NULL
+    theme TEXT NOT NULL
+
+courses
+    course_id TEXT PRIMARY KEY
+    preferred_course_language TEXT NOT NULL
+    last_accessed_lesson TEXT NULL
+
+completed_lessons
+    course_id TEXT NOT NULL
+    lesson_id TEXT NOT NULL
+    completed_at TEXT NOT NULL
+    PRIMARY KEY (course_id, lesson_id)
+    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+
+storage_meta
+    key TEXT PRIMARY KEY
+    value TEXT NOT NULL
+</code></pre>
+<p><code>preferences</code>The table contains exactly one line (<code>id = 1</code>). <code>completed_lessons</code>The main key connected to the board prevents the same lesson from being marked twice. <code>completed_at</code> record UTC time in ISO 8601 format. <code>storage_meta</code> maintain the system's own markings, such as: <code>json_import_completed</code>.</p>
+<p>Skeema is created on the SQLAlchemy Core interface. SQLite and PostgreSQL use the same tables and queries, so changing the method of recording does not require changes to the routes. PostgreSQL connection uses <code>psycopg</code>-driver, and CI run integration tests <code>postgres:16</code>- Service Container.</p>
+<p>Known restriction: <code>last_accessed_lesson</code> up to date only when the lesson is marked as completed. It will not be reset when the performance is removed, nor will it be dated when watching the lesson alone. These items are listed in the mission list.</p>
+<h3>4.2 JSON Vice-Path and Migration</h3>
+<p>The JSON freeway structure remains compatible with the old file:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"preferences"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"ui_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"theme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"courses"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fast-english-b1-c2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"preferred_course_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"completed_lessons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"01-01"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"last_accessed_lesson"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>With the first database usage old <code>data/progress.json</code> validate with the Pydantic model and automatically import if the database is empty. <code>storage_meta</code>-the table will be marked <code>json_import_completed</code>so imports only take place once.</p>
+<p>Migration can also be driven manually before release:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">backend</span><span class="p">\</span><span class="n">migrate_progress</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-dry-run</span>
+<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">backend</span><span class="p">\</span><span class="n">migrate_progress</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>The first command validates the file without writing. The latter will transfer the data to the database and print the summary. If validation fails, command returns error code <code>1</code> And doesn't write anything into the database.</p>
+<p>Save option selected with environmental variable <code>LEARNING_PLATFORM_STORAGE</code>. Value <code>json</code> returns the old file entry without changing the code. This is meant to be a temporary contingency, not a parallel storage.</p>
+    <div class="prevnext">
+      <span><a href="../03-arkkitehtuuri/teknologiavalinnat.html">- Technology choices</a></span>
+      <span><a class="next" href="../03-arkkitehtuuri/sisallon-luonti.html">Content creation →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

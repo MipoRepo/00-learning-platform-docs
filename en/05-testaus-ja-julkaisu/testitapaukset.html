@@ -1,0 +1,482 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Cases - MVP v1.0 - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../05-testaus-ja-julkaisu/testitapaukset.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../en/05-testaus-ja-julkaisu/testitapaukset.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testing and Publication</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Overview</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html" class="active">Test cases</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Release help and roll back</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>
+  </aside>
+  <article class="card">
+<h1>Test cases (<em>Test Cases - MVP v1.0</em>)</h1>
+<p>Each Version 1.0 (MVP) function is tested according to the test cases below before the version is marked.</p>
+<hr />
+<h2>1. Functional Test Cases (Browser &amp; UI)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Related to the requirement</th>
+<th style="text-align: left;">Test name</th>
+<th style="text-align: left;">Measures (<em>Steps</em>)</th>
+<th style="text-align: left;">Expected outcome (<em>Expected Reserve</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-01</strong></td>
+<td style="text-align: left;">FR-01, FR-06</td>
+<td style="text-align: left;"><strong>Course Library Download</strong></td>
+<td style="text-align: left;">1. Make sure that <code>content-modules/</code>-directory has at least one standardised course folder.<br>2. Open the Home Page of the Application (<code>/</code>).</td>
+<td style="text-align: left;">All <code>content-modules/</code>-directory courses appear as cards in the main view without code changes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-02</strong></td>
+<td style="text-align: left;">FR-02</td>
+<td style="text-align: left;"><strong>Summary of course front page</strong></td>
+<td style="text-align: left;">1. Click on the course card in the main view.</td>
+<td style="text-align: left;">The front page of the course opens up and shows the summary, all modules and performed / unperformed sections.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-03</strong></td>
+<td style="text-align: left;">FR-01</td>
+<td style="text-align: left;"><strong>Modular and side beam navigation</strong></td>
+<td style="text-align: left;">1. Select the study module.<br>2. Change the main topic from the top menu and learn from the left side bar.</td>
+<td style="text-align: left;">The top menu changes the active main topic and the left side bar updates the sub-pages of the module.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-04</strong></td>
+<td style="text-align: left;">FR-03</td>
+<td style="text-align: left;"><strong>Block-based content presentation</strong></td>
+<td style="text-align: left;">1. Open a lesson that contains a title, a paragraph, a table and a tip box.</td>
+<td style="text-align: left;">All implemented blocks are rendered in the right order. Images and videos are currently excluded from MVP.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-05</strong></td>
+<td style="text-align: left;">FR-04, FR-05, NFR-02</td>
+<td style="text-align: left;"><strong>Performance offsetting and durability</strong></td>
+<td style="text-align: left;">1. Click <em>"Mark as Completed"</em>.<br>2. Update the browser (<code>F5</code>).</td>
+<td style="text-align: left;">The lesson is marked as completed, the module and course progress indicators are updated and the status is maintained after the update (<code>progress.json</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-06</strong></td>
+<td style="text-align: left;">FR-08</td>
+<td style="text-align: left;"><strong>Language selection (<code>FI / EN</code>)</strong></td>
+<td style="text-align: left;">1. Change the user interface language from the top bar <code>FI</code> → <code>EN</code>.<br>2. Change course from your language selector.</td>
+<td style="text-align: left;">The user interface texts change in English. The course's teaching language changes separately, and the options remain in the browser update.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-07</strong></td>
+<td style="text-align: left;">FR-09</td>
+<td style="text-align: left;"><strong>Light and dark state</strong></td>
+<td style="text-align: left;">1. Click on the theme switch in the top bar (<code>☀️ / 🌙</code>).</td>
+<td style="text-align: left;">The appearance changes from light to dark and the selection remains in the browser update.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.1 Frontend test results (F6)</h3>
+<p>Functional test cases TC-01... TC-07 were run through on 1.12.2026 Edge browser with CDP control. All cases are.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Course Library renders <code>content-modules/</code>-directory courses.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">The course's front page shows the description, modules and progress.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">The module tabs and the side bar navigate to the right lesson.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Header, track, table and tip box blocks are rendered in order.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">The performance label was optimally updated and maintained after the page was updated.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">The interface language and the course's teaching language changed separately and remained.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">The theme changed and survived after the page update.</td>
+</tr>
+</tbody>
+</table>
+<p>In addition, display widths 375, 768, 1024 and 1440 pixels were checked, console correctness, contrast relationships and Lighthouse inspection. Lighthouse gave course library 97 / 100 / 100 / 100 and lesson page 98 / 100 / 100 / 100 (performance / accessibility / good practice / SEO). Results and corrected observations are recorded in the file <code>05-testaus-ja-julkaisu/index.md</code>.</p>
+<hr />
+<h2>2. Automatic Unit and Scene Tests (<code>pytest</code>)</h2>
+<p>The status of the table refers to the background version 0.2.0. The tests are located in the files <code>backend/tests/test_api.py</code>, <code>backend/tests/test_storage.py</code>, <code>backend/tests/test_migrate_progress.py</code> and <code>backend/tests/test_postgres.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Related to the requirement</th>
+<th style="text-align: left;">Test name</th>
+<th style="text-align: left;">Description (<code>pytest</code>)</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-08</strong></td>
+<td style="text-align: left;">FR-07</td>
+<td style="text-align: left;"><strong>Validation of JSON course and lesson scenario</strong></td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code> Read all <code>course.json</code>files, follow the learning files they refer to and validate them with Pydantic models. At the same time ensure that the file <code>lesson_id</code> and <code>language</code> equivalent to manifesto.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-09</strong></td>
+<td style="text-align: left;">FR-05</td>
+<td style="text-align: left;"><strong>Calculation of the percentage of progress</strong></td>
+<td style="text-align: left;"><code>test_calculate_completion_percentage</code> test cases 0 / 10 = 0%, 5 / 10 = 50%, 10 / 10 = 100% and 0 / 0 = 0% (inhibition of zero distribution).</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-10</strong></td>
+<td style="text-align: left;">FR-08</td>
+<td style="text-align: left;"><strong>Search for language version (<code>?lang=fi/en</code>)</strong></td>
+<td style="text-align: left;"><code>test_get_lesson_with_language_query</code> ensure that the Finnish and English lessons return in the right language.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-11</strong></td>
+<td style="text-align: left;">FR-01, FR-08</td>
+<td style="text-align: left;"><strong>Error situations and C4 responses</strong></td>
+<td style="text-align: left;"><code>test_get_nonexistent_lesson_returns_404</code>, <code>test_get_nonexistent_course_returns_404</code>, <code>test_get_lesson_with_unsupported_language_returns_404</code>, <code>test_get_progress_for_nonexistent_course_returns_404</code>, <code>test_progress_post_for_nonexistent_course_returns_404</code>, <code>test_progress_post_for_nonexistent_lesson_returns_404</code> and <code>test_progress_delete_for_nonexistent_lesson_returns_404</code> ensure the path of error.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-12</strong></td>
+<td style="text-align: left;">FR-04, FR-05</td>
+<td style="text-align: left;"><strong>Recording of progress, idealism and elimination</strong></td>
+<td style="text-align: left;"><code>test_get_progress_defaults_to_zero</code>, <code>test_progress_post_is_idempotent</code> and <code>test_progress_delete</code> ensure baseline, recording, repeat <code>POST</code>- a request, separate <code>GET</code>- Confirmation and removal.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-13</strong></td>
+<td style="text-align: left;">NFR- 01</td>
+<td style="text-align: left;"><strong>Reading the CORS Regulation on an environmental variable</strong></td>
+<td style="text-align: left;"><code>test_cors_default_origins_include_localhost</code>, <code>test_cors_origins_are_trimmed</code> and <code>test_cors_middleware_allows_localhost_origin</code> ensure default values, tidying up the comma-separated list and returning the intermediate software <code>access-control-allow-origin</code>- Heading.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-14</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>Storage interface and JSON migration</strong></td>
+<td style="text-align: left;"><code>test_storage.py</code> ensure the import of SQLite from an existing JSON, import ideintensity, marking and deletion, default values for unknown course, JSON freeway and incorrect storage method. <code>test_sqlite_imports_existing_json_on_first_request</code> check with the same API level.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-15</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>Migratory command, validation and API test for the reserve path</strong></td>
+<td style="text-align: left;"><code>test_migrate_progress.py</code> ensure successful migration, idempotence, <code>--dry-run</code>The status, the missing file, and the broken JSON error code. <code>test_storage.py</code> covers Pydantic validation and UTF-8 BOM. <code>test_json_storage_fallback_writes_progress_json</code> ensure that: <code>LEARNING_PLATFORM_STORAGE=json</code> writes the JSON file and does not create a database.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-16</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>PostgreSQL integration and driver normalisation</strong></td>
+<td style="text-align: left;"><code>test_postgres.py</code> ensure a healthcare response, <code>psycopg</code>-driver selection, marking and removal, default values for unknown course, JSON migration, migration idempotence, configuration recycling and <code>is_empty</code>- The farm. <code>test_storage.py</code> test <code>postgres://</code>- and <code>postgresql://</code>- normalization of addresses. The tests shall be passed without: <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>-variable and run in CI <code>postgres:16</code>- Service Container.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-17</strong></td>
+<td style="text-align: left;">NFR- 01, NFR- 04</td>
+<td style="text-align: left;"><strong>Docker packaging and release smoke test</strong></td>
+<td style="text-align: left;"><code>Dockerfile</code> build a driving image of the background that does not drive as a root user and starts <code>PORT</code>- to the gate of the environmental variable. <code>scripts/smoke_test.py</code> check the health, course and progress routes at the standard library and restore the error code <code>1</code> A mistake. CI backend Job builds a picture, starts a container and runs a smoke test.</td>
+<td style="text-align: left;">• Implementation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Automatic E2E Tests (Playwright)</h2>
+<p>In F7, TC-01... TC-07 was automated with Playwright and two error path tests were added alongside them. Tests are located in the application repository <code>frontend/tests/</code>-in the directory and run under command <code>npm run test:e2e</code>.</p>
+<p>The test drive will start back to gate 8100 and front gate 3000. Backend uses separate <code>.e2e-data/</code>-directory, so tests do not change the correct <code>data/progress.json</code>Oh, my God.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Test name</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-01</strong></td>
+<td style="text-align: left;"><code>tests/library.spec.ts</code></td>
+<td style="text-align: left;">Course Library Download</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-02</strong></td>
+<td style="text-align: left;"><code>tests/course.spec.ts</code></td>
+<td style="text-align: left;">Summary of course front page</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-03</strong></td>
+<td style="text-align: left;"><code>tests/course.spec.ts</code></td>
+<td style="text-align: left;">Modular and side beam navigation</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-04</strong></td>
+<td style="text-align: left;"><code>tests/lesson.spec.ts</code></td>
+<td style="text-align: left;">Block-based content presentation</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-05</strong></td>
+<td style="text-align: left;"><code>tests/lesson.spec.ts</code></td>
+<td style="text-align: left;">Performance offsetting and durability</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-06</strong></td>
+<td style="text-align: left;"><code>tests/preferences.spec.ts</code></td>
+<td style="text-align: left;">Language selection (<code>FI / EN</code>)</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-07</strong></td>
+<td style="text-align: left;"><code>tests/preferences.spec.ts</code></td>
+<td style="text-align: left;">Light and dark state</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2E-08</strong></td>
+<td style="text-align: left;"><code>tests/not-found.spec.ts</code></td>
+<td style="text-align: left;">The non-existent course shows the 404page</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2E-09</strong></td>
+<td style="text-align: left;"><code>tests/not-found.spec.ts</code></td>
+<td style="text-align: left;">The non-existent lesson shows the 404page</td>
+<td style="text-align: left;">-</td>
+</tr>
+</tbody>
+</table>
+<p>The test series was run twice in a row with a Chromium browser on 2.12.2026. Both times the result was 9 / 9 through and the driving time was about 10 seconds. Right <code>data/progress.json</code>the SHA-256 seal of the file was maintained <code>C727E61B…</code>.</p>
+<hr />
+<h2>4. API Tests (Postman) &amp; Mr</h2>
+<p>In the F8 phase, a Postman collection was built on the border, which is driven by Newman at both local and CI levels. The collection is located in the application repository <code>postman/</code>- in the directory. Each request contains at least one test and a total of 52 tests.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Identification</th>
+<th style="text-align: left;">Request</th>
+<th style="text-align: left;">Method and path</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>API-01</strong></td>
+<td style="text-align: left;">Health</td>
+<td style="text-align: left;"><code>GET /api/health</code></td>
+<td style="text-align: left;">Returns 200 and the holding <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-02</strong></td>
+<td style="text-align: left;">List</td>
+<td style="text-align: left;"><code>GET /api/courses</code></td>
+<td style="text-align: left;">Returns at least one course</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-03</strong></td>
+<td style="text-align: left;">Get course</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}</code></td>
+<td style="text-align: left;">Course ID and modules match</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-04</strong></td>
+<td style="text-align: left;">Lesson en</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=fi</code></td>
+<td style="text-align: left;">English content</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-05</strong></td>
+<td style="text-align: left;">Lesson en</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=en</code></td>
+<td style="text-align: left;">Content in English</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-06</strong></td>
+<td style="text-align: left;">Lesson default language</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}</code></td>
+<td style="text-align: left;">Default language without <code>lang</code>parameter</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-07</strong></td>
+<td style="text-align: left;">Reset progress</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Baseline before test</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-08</strong></td>
+<td style="text-align: left;">Get progress</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Initial value 0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-09</strong></td>
+<td style="text-align: left;">Mark lesson completed</td>
+<td style="text-align: left;"><code>POST /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">The label is created and the percentage is updated</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-10</strong></td>
+<td style="text-align: left;">Get progress after POST</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">The label remains in a separate request</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-11</strong></td>
+<td style="text-align: left;">Unmark lesson completed</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">The label is removed and the percentage returns</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-12</strong></td>
+<td style="text-align: left;">Missing course return 404</td>
+<td style="text-align: left;"><code>GET /api/courses/olematon-kurssi</code></td>
+<td style="text-align: left;">C4 error</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-13</strong></td>
+<td style="text-align: left;">Missing lesson return 404</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/99-99</code></td>
+<td style="text-align: left;">C4 error</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-14</strong></td>
+<td style="text-align: left;">Unknown language return 404</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">C4 error</td>
+</tr>
+</tbody>
+</table>
+<p>The collection was driven two times in a row against the local environment on 2 December 2026. In both cases the result was 14 / 14 requests and 52 / 52 tests. In CI, the driving is separate <code>ci.postman_environment.json</code>- environment and <code>.postman-data/</code>- directory.</p>
+<hr />
+<h2>5. Driving Tests</h2>
+<p>Backend tests run from the root of the application repositor with the command:</p>
+<pre><code>python -m pytest backend/tests -q
+</code></pre>
+<p>Expected result at present:</p>
+<pre><code>44 passed, 8 skipped
+</code></pre>
+<p>Eight PostgreSQL tests shall be passed if: <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code> not set. You drive them in the CI. <code>postgres:16</code>-with a service container, which makes the entire series 52 tests.</p>
+<p>Tests used <code>pytest</code>Library <code>tmp_path</code>-fixture, so they don't change the real thing. <code>data/progress.json</code>Oh, my God. Each progress test will receive its own interim file.</p>
+<p>E2E tests run <code>frontend</code>From folder with command <code>npm run test:e2e</code>. API tests run <code>postman</code>From folder with command <code>npm run test:api:local</code>When the backend answers gate 8000.</p>
+<hr />
+<h2>6. The following tests:</h2>
+<p>Frontend has been implemented and functional test cases TC-01... TC-07 were first manually tested in the F6 phase. In the F7 phase they were automated with Playwright; the results are in section 3. In the F8 phase, the tests on the interface were transferred to the Postman collection and the CI pipeline. F9.4 added Docker packaging and publication smoke test (TC-17), which is run in CI as part of backend Job.</p>
+<p>Next, E2E tests should be extended to backend errors, mobile vision and visual regression testing. For Backend, the following extension is to permanently enter the language chosen by the user in the database.</p>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/index.html">• Overview</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/julkaisu.html">Release help and roll back →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

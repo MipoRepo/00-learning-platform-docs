@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testitapaukset (Test Cases – MVP v1.0) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../en/05-testaus-ja-julkaisu/testitapaukset.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testaus ja julkaisu</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html">Yleiskatsaus</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html" class="active">Testitapaukset</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Julkaisuohje ja rollback</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaali</a>
+  </aside>
+  <article class="card">
+<h1>Testitapaukset (<em>Test Cases – MVP v1.0</em>)</h1>
+<p>Jokainen Versio 1.0 (MVP) -toiminto testataan alla olevien testitapausten mukaisesti ennen kuin versio merkitään valmiiksi.</p>
+<hr />
+<h2>1. Toiminnalliset testitapaukset (Selain &amp; UI)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Liittyy vaatimukseen</th>
+<th style="text-align: left;">Testin nimi</th>
+<th style="text-align: left;">Toimenpiteet (<em>Steps</em>)</th>
+<th style="text-align: left;">Odotettu lopputulos (<em>Expected Result</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-01</strong></td>
+<td style="text-align: left;">FR-01, FR-06</td>
+<td style="text-align: left;"><strong>Kurssikirjaston lataus</strong></td>
+<td style="text-align: left;">1. Varmista, että <code>content-modules/</code>-hakemistossa on vähintään yksi standardoitu kurssikansio.<br>2. Avaa sovelluksen etusivu (<code>/</code>).</td>
+<td style="text-align: left;">Kaikki <code>content-modules/</code>-hakemiston kurssit näkyvät kortteina päänäkymässä ilman koodimuutoksia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-02</strong></td>
+<td style="text-align: left;">FR-02</td>
+<td style="text-align: left;"><strong>Kurssin etusivun yhteenveto</strong></td>
+<td style="text-align: left;">1. Klikkaa kurssikorttia päänäkymässä.</td>
+<td style="text-align: left;">Kurssin etusivu avautuu ja näyttää yhteenvedon, kaikki moduulit sekä suoritetut/suorittamattomat osiot.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-03</strong></td>
+<td style="text-align: left;">FR-01</td>
+<td style="text-align: left;"><strong>Moduuli- ja sivupalkkinavigaatio</strong></td>
+<td style="text-align: left;">1. Valitse opinto-osamoduuli.<br>2. Vaihda pääaihetta ylävalikosta ja oppituntia vasemmasta sivupalkista.</td>
+<td style="text-align: left;">Ylävalikko vaihtaa aktiivisen pääaiheen ja vasen sivupalkki päivittää moduulin alasivut.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-04</strong></td>
+<td style="text-align: left;">FR-03</td>
+<td style="text-align: left;"><strong>Lohkopohjaisen sisällön esitys</strong></td>
+<td style="text-align: left;">1. Avaa oppitunti, joka sisältää otsikon, kappaleen, taulukon ja vinkkilaatikon.</td>
+<td style="text-align: left;">Kaikki toteutetut lohkot renderöityvät oikeassa järjestyksessä. Kuvat ja videot on rajattu toistaiseksi MVP:n ulkopuolelle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-05</strong></td>
+<td style="text-align: left;">FR-04, FR-05, NFR-02</td>
+<td style="text-align: left;"><strong>Suorituksen kuittaus ja pysyvyys</strong></td>
+<td style="text-align: left;">1. Klikkaa <em>"Merkitse suoritetuksi"</em>.<br>2. Päivitä selain (<code>F5</code>).</td>
+<td style="text-align: left;">Oppitunti merkitään suoritetuksi, moduulin ja kurssin edistymismittarit päivittyvät ja tila säilyy päivityksen jälkeen (<code>progress.json</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-06</strong></td>
+<td style="text-align: left;">FR-08</td>
+<td style="text-align: left;"><strong>Kielivalinta (<code>FI / EN</code>)</strong></td>
+<td style="text-align: left;">1. Vaihda käyttöliittymän kieli yläpalkista <code>FI</code> → <code>EN</code>.<br>2. Vaihda kurssin opetuskieli kurssin omasta kielivalitsimesta.</td>
+<td style="text-align: left;">Käyttöliittymän tekstit vaihtuvat englanniksi. Kurssin opetuskieli vaihtuu erikseen, ja valinnat säilyvät selaimen päivityksessä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-07</strong></td>
+<td style="text-align: left;">FR-09</td>
+<td style="text-align: left;"><strong>Vaalea ja tumma tila</strong></td>
+<td style="text-align: left;">1. Klikkaa teemakytkintä yläpalkissa (<code>☀️ / 🌙</code>).</td>
+<td style="text-align: left;">Ulkoasu vaihtuu vaaleasta tilasta tummaan tilaan ja valinta säilyy selaimen päivityksessä.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.1 Frontendin testien tulokset (F6)</h3>
+<p>Toiminnalliset testitapaukset TC-01…TC-07 käytiin läpi 1.12.2026 Edge-selaimella CDP-ohjauksella. Kaikki tapaukset ovat 🟢.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Tulos</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Kurssikirjasto renderöi <code>content-modules/</code>-hakemiston kurssit.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Kurssin etusivu näyttää kuvauksen, moduulit ja edistymisen.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Moduulivälilehdet ja sivupalkki navigoivat oikeaan oppituntiin.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Otsikko-, kappale-, taulukko- ja vinkkilaatikkolohkot renderöityvät järjestyksessä.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Suoritusmerkintä päivittyi optimistisesti ja säilyi sivun päivityksen jälkeen.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Käyttöliittymän kieli ja kurssin opetuskieli vaihtuivat erikseen ja säilyivät.</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07</td>
+<td style="text-align: left;">🟢 Läpi</td>
+<td style="text-align: left;">Teema vaihtui ja säilyi sivun päivityksen jälkeen.</td>
+</tr>
+</tbody>
+</table>
+<p>Lisäksi tarkistettiin näyttöleveydet 375, 768, 1024 ja 1440 pikseliä, konsolin virheettömyys, kontrastisuhteet sekä Lighthouse-tarkastus. Lighthouse antoi kurssikirjastolle 97 / 100 / 100 / 100 ja oppituntisivulle 98 / 100 / 100 / 100 (suorituskyky / saavutettavuus / hyvät käytännöt / SEO). Tulokset ja korjatut havainnot on kirjattu tiedostoon <code>05-testaus-ja-julkaisu/index.md</code>.</p>
+<hr />
+<h2>2. Automaattiset yksikkö- ja skeematestit (<code>pytest</code>)</h2>
+<p>Taulukon tila viittaa backend-versioon 0.2.0. Testit sijaitsevat tiedostoissa <code>backend/tests/test_api.py</code>, <code>backend/tests/test_storage.py</code>, <code>backend/tests/test_migrate_progress.py</code> ja <code>backend/tests/test_postgres.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Liittyy vaatimukseen</th>
+<th style="text-align: left;">Testin nimi</th>
+<th style="text-align: left;">Kuvaus (<code>pytest</code>)</th>
+<th style="text-align: left;">Tila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-08</strong></td>
+<td style="text-align: left;">FR-07</td>
+<td style="text-align: left;"><strong>Kurssi- ja oppitunti-JSON-skeeman validointi</strong></td>
+<td style="text-align: left;"><code>test_all_content_json_files_validate</code> lukee kaikki <code>course.json</code>-tiedostot, seuraa niiden viittaamat oppituntitiedostot ja validoi ne Pydantic-malleilla. Samalla varmistetaan, että tiedoston <code>lesson_id</code> ja <code>language</code> vastaavat manifestia.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-09</strong></td>
+<td style="text-align: left;">FR-05</td>
+<td style="text-align: left;"><strong>Edistymisprosentin laskenta</strong></td>
+<td style="text-align: left;"><code>test_calculate_completion_percentage</code> testaa tapaukset 0/10 = 0 %, 5/10 = 50 %, 10/10 = 100 % ja 0/0 = 0 % (nollalla jakamisen esto).</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-10</strong></td>
+<td style="text-align: left;">FR-08</td>
+<td style="text-align: left;"><strong>Kieliversion haku (<code>?lang=fi/en</code>)</strong></td>
+<td style="text-align: left;"><code>test_get_lesson_with_language_query</code> varmistaa, että suomen- ja englanninkielinen oppitunti palautuvat oikealla kielellä.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-11</strong></td>
+<td style="text-align: left;">FR-01, FR-08</td>
+<td style="text-align: left;"><strong>Virhetilanteet ja 404-vastaukset</strong></td>
+<td style="text-align: left;"><code>test_get_nonexistent_lesson_returns_404</code>, <code>test_get_nonexistent_course_returns_404</code>, <code>test_get_lesson_with_unsupported_language_returns_404</code>, <code>test_get_progress_for_nonexistent_course_returns_404</code>, <code>test_progress_post_for_nonexistent_course_returns_404</code>, <code>test_progress_post_for_nonexistent_lesson_returns_404</code> ja <code>test_progress_delete_for_nonexistent_lesson_returns_404</code> varmistavat virhepolut.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-12</strong></td>
+<td style="text-align: left;">FR-04, FR-05</td>
+<td style="text-align: left;"><strong>Edistymisen tallennus, idempotenssi ja poisto</strong></td>
+<td style="text-align: left;"><code>test_get_progress_defaults_to_zero</code>, <code>test_progress_post_is_idempotent</code> ja <code>test_progress_delete</code> varmistavat alkutilan, tallennuksen, toistetun <code>POST</code>-pyynnön, erillisen <code>GET</code>-varmistuksen ja poiston.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-13</strong></td>
+<td style="text-align: left;">NFR-01</td>
+<td style="text-align: left;"><strong>CORS-asetuksen lukeminen ympäristömuuttujasta</strong></td>
+<td style="text-align: left;"><code>test_cors_default_origins_include_localhost</code>, <code>test_cors_origins_are_trimmed</code> ja <code>test_cors_middleware_allows_localhost_origin</code> varmistavat oletusarvot, pilkulla erotetun listan siistimisen ja väliohjelmiston palauttaman <code>access-control-allow-origin</code>-otsakkeen.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-14</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>Tallennusrajapinta ja JSON-migraatio</strong></td>
+<td style="text-align: left;"><code>test_storage.py</code> varmistaa SQLite-tuonnin olemassa olevasta JSONista, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien ja virheellisen tallennustavan. <code>test_sqlite_imports_existing_json_on_first_request</code> tarkistaa saman API-tason kautta.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-15</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>Migraatiokomento, validointi ja varatien API-testi</strong></td>
+<td style="text-align: left;"><code>test_migrate_progress.py</code> varmistaa onnistuneen migraation, idempotenssin, <code>--dry-run</code>-tilan, puuttuvan tiedoston ja rikkinäisen JSONin virhekoodin. <code>test_storage.py</code> kattaa Pydantic-validoinnin ja UTF-8 BOM:n. <code>test_json_storage_fallback_writes_progress_json</code> varmistaa, että <code>LEARNING_PLATFORM_STORAGE=json</code> kirjoittaa JSON-tiedostoon eikä luo tietokantaa.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-16</strong></td>
+<td style="text-align: left;">FR-04, NFR-01</td>
+<td style="text-align: left;"><strong>PostgreSQL-integraatio ja ajurin normalisointi</strong></td>
+<td style="text-align: left;"><code>test_postgres.py</code> varmistaa health-vastauksen, <code>psycopg</code>-ajurin valinnan, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-migraation, migraation idempotenssin, asetusten kierrätyksen ja <code>is_empty</code>-tilan. <code>test_storage.py</code> testaa <code>postgres://</code>- ja <code>postgresql://</code>-osoitteiden normalisoinnin. Testit ohitetaan ilman <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>-muuttujaa ja ajetaan CI:ssä <code>postgres:16</code>-palvelucontainerilla.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-17</strong></td>
+<td style="text-align: left;">NFR-01, NFR-04</td>
+<td style="text-align: left;"><strong>Docker-paketointi ja julkaisun savutesti</strong></td>
+<td style="text-align: left;"><code>Dockerfile</code> rakentaa backendistä ajokelpoisen kuvan, joka ei aja juurikäyttäjänä ja käynnistyy <code>PORT</code>-ympäristömuuttujan porttiin. <code>scripts/smoke_test.py</code> tarkistaa health-, kurssilista- ja edistymisreitit standardikirjastolla ja palauttaa virhekoodin <code>1</code> virheestä. CI:n backend-job rakentaa kuvan, käynnistää kontin ja ajaa savutestin.</td>
+<td style="text-align: left;">🟢 Toteutettu</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Automaattiset E2E-testit (Playwright)</h2>
+<p>F7-vaiheessa TC-01…TC-07 automatisoitiin Playwrightilla ja niiden rinnalle lisättiin kaksi virhepolkutestiä. Testit sijaitsevat sovellusrepositorion <code>frontend/tests/</code>-hakemistossa ja ajetaan komennolla <code>npm run test:e2e</code>.</p>
+<p>Testiajo käynnistää backendin porttiin 8100 ja frontendin porttiin 3000. Backend käyttää erillistä <code>.e2e-data/</code>-hakemistoa, joten testit eivät muuta oikeaa <code>data/progress.json</code>-tiedostoa.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Testin nimi</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TC-01</strong></td>
+<td style="text-align: left;"><code>tests/library.spec.ts</code></td>
+<td style="text-align: left;">Kurssikirjaston lataus</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-02</strong></td>
+<td style="text-align: left;"><code>tests/course.spec.ts</code></td>
+<td style="text-align: left;">Kurssin etusivun yhteenveto</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-03</strong></td>
+<td style="text-align: left;"><code>tests/course.spec.ts</code></td>
+<td style="text-align: left;">Moduuli- ja sivupalkkinavigaatio</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-04</strong></td>
+<td style="text-align: left;"><code>tests/lesson.spec.ts</code></td>
+<td style="text-align: left;">Lohkopohjaisen sisällön esitys</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-05</strong></td>
+<td style="text-align: left;"><code>tests/lesson.spec.ts</code></td>
+<td style="text-align: left;">Suorituksen kuittaus ja pysyvyys</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-06</strong></td>
+<td style="text-align: left;"><code>tests/preferences.spec.ts</code></td>
+<td style="text-align: left;">Kielivalinta (<code>FI / EN</code>)</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TC-07</strong></td>
+<td style="text-align: left;"><code>tests/preferences.spec.ts</code></td>
+<td style="text-align: left;">Vaalea ja tumma tila</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2E-08</strong></td>
+<td style="text-align: left;"><code>tests/not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon kurssi näyttää 404-sivun</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>E2E-09</strong></td>
+<td style="text-align: left;"><code>tests/not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon oppitunti näyttää 404-sivun</td>
+<td style="text-align: left;">🟢 Läpi</td>
+</tr>
+</tbody>
+</table>
+<p>Testisarja ajettiin 2.12.2026 kahteen kertaan peräkkäin Chromium-selaimella. Molemmilla kerroilla tulos oli 9/9 läpi ja ajo kesti noin 10 sekuntia. Oikean <code>data/progress.json</code>-tiedoston SHA-256-tiiviste säilyi arvossa <code>C727E61B…</code>.</p>
+<hr />
+<h2>4. API-testit (Postman &amp; Newman)</h2>
+<p>F8-vaiheessa rajapinnalle rakennettiin Postman-kokoelma, joka ajetaan Newmanilla sekä paikallisesti että CI:ssä. Kokoelma sijaitsee sovellusrepositorion <code>postman/</code>-hakemistossa. Jokainen pyyntö sisältää vähintään yhden testin, ja yhteensä testejä on 52.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Pyyntö</th>
+<th style="text-align: left;">Metodi ja polku</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>API-01</strong></td>
+<td style="text-align: left;">Health</td>
+<td style="text-align: left;"><code>GET /api/health</code></td>
+<td style="text-align: left;">Palauttaa 200 ja tilan <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-02</strong></td>
+<td style="text-align: left;">List courses</td>
+<td style="text-align: left;"><code>GET /api/courses</code></td>
+<td style="text-align: left;">Palauttaa vähintään yhden kurssin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-03</strong></td>
+<td style="text-align: left;">Get course</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}</code></td>
+<td style="text-align: left;">Kurssin tunniste ja moduulit täsmäävät</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-04</strong></td>
+<td style="text-align: left;">Lesson fi</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=fi</code></td>
+<td style="text-align: left;">Suomenkielinen sisältö</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-05</strong></td>
+<td style="text-align: left;">Lesson en</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=en</code></td>
+<td style="text-align: left;">Englanninkielinen sisältö</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-06</strong></td>
+<td style="text-align: left;">Lesson default language</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}</code></td>
+<td style="text-align: left;">Oletuskieli ilman <code>lang</code>-parametria</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-07</strong></td>
+<td style="text-align: left;">Reset progress</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Lähtötila ennen testiä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-08</strong></td>
+<td style="text-align: left;">Get progress</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Alkuarvo 0 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-09</strong></td>
+<td style="text-align: left;">Mark lesson completed</td>
+<td style="text-align: left;"><code>POST /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Merkintä syntyy ja prosentti päivittyy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-10</strong></td>
+<td style="text-align: left;">Get progress after POST</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Merkintä säilyy erillisessä pyynnössä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-11</strong></td>
+<td style="text-align: left;">Unmark lesson completed</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Merkintä poistuu ja prosentti palautuu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-12</strong></td>
+<td style="text-align: left;">Missing course returns 404</td>
+<td style="text-align: left;"><code>GET /api/courses/olematon-kurssi</code></td>
+<td style="text-align: left;">404-virhe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-13</strong></td>
+<td style="text-align: left;">Missing lesson returns 404</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/99-99</code></td>
+<td style="text-align: left;">404-virhe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API-14</strong></td>
+<td style="text-align: left;">Unknown language returns 404</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">404-virhe</td>
+</tr>
+</tbody>
+</table>
+<p>Kokoelma ajettiin 2.12.2026 kaksi kertaa peräkkäin paikallista ympäristöä vasten. Molemmilla kerroilla tulos oli 14/14 pyyntöä ja 52/52 testiä. CI:ssä ajo käyttää erillistä <code>ci.postman_environment.json</code>-ympäristöä ja <code>.postman-data/</code>-hakemistoa.</p>
+<hr />
+<h2>5. Testien ajaminen</h2>
+<p>Backendin testit ajetaan sovellusrepositorion juuresta komennolla:</p>
+<pre><code>python -m pytest backend/tests -q
+</code></pre>
+<p>Odotettu tulos tällä hetkellä:</p>
+<pre><code>44 passed, 8 skipped
+</code></pre>
+<p>Kahdeksan PostgreSQL-testiä ohitetaan, jos <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code> ei ole asetettu. CI:ssä ne ajetaan <code>postgres:16</code>-palvelucontainerilla, jolloin koko sarja on 52 testiä.</p>
+<p>Testit käyttävät <code>pytest</code>-kirjaston <code>tmp_path</code>-fixturea, joten ne eivät muuta oikeaa <code>data/progress.json</code>-tiedostoa. Jokainen edistymistä käsittelevä testi saa oman väliaikaisen tiedostonsa.</p>
+<p>E2E-testit ajetaan <code>frontend</code>-kansiosta komennolla <code>npm run test:e2e</code>. API-testit ajetaan <code>postman</code>-kansiosta komennolla <code>npm run test:api:local</code>, kun backend vastaa portissa 8000.</p>
+<hr />
+<h2>6. Seuraavat testit</h2>
+<p>Frontend on otettu käyttöön ja toiminnalliset testitapaukset TC-01…TC-07 testattiin ensin manuaalisesti F6-vaiheessa. F7-vaiheessa ne automatisoitiin Playwrightilla; tulokset ovat kohdassa 3. F8-vaiheessa rajapinnan testit siirrettiin Postman-kokoelmaan ja CI-putkeen. F9.4 lisäsi Docker-paketoinnin ja julkaisun savutestin (TC-17), jotka ajetaan CI:ssä osana backend-jobia.</p>
+<p>Seuraavaksi E2E-testejä kannattaa laajentaa backendin virhetilanteisiin (backend ei vastaa), mobiilinäkymään sekä visuaaliseen regressiotestaukseen. Backendin osalta seuraava laajennus on käyttäjän valitseman kielen tallentaminen pysyvästi tietokantaan.</p>
+    <div class="prevnext">
+      <span><a href="../05-testaus-ja-julkaisu/index.html">← Yleiskatsaus</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/julkaisu.html">Julkaisuohje ja rollback →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

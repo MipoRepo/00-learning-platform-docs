@@ -1,0 +1,682 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4.2: API testing at Postman - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html" class="active">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 4.2: API testing at Postman</h1>
+<ul>
+<li><strong>Module:</strong> 4. DevOps, Test Automation and AI</li>
+<li><strong>Related to the application part:</strong> FastAPI backend (<code>backend/main.py</code>), its routes <code>/api/courses</code>, <code>/api/courses/{course_id}/lessons/{lesson_id}</code> and <code>/api/progress/{course_id}/{lesson_id}</code> and <code>pytest</code>- A series of tests.</li>
+<li><strong>Condition:</strong> Lectures 1.2 (JSON) &amp; REST API), 2.1 (FastAPI &amp; Pydantic) and 2.2 (validation of scales). In addition, it is good to know lecture 4.5 (CI / CD) because we are taking Postman to the pipeline.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why should API be tested separately?</h2>
+<p>The interface test looks at the application with the user's eyes: click on the button, wait for the answer, check whether the correct text appears. It's valuable, but it's slow and indirect. If the button doesn't work, the reason may be in style, JavaScript, network connection or background service.</p>
+<p><strong>API test</strong> gets right to the point. It sends a HTTP request to the background service and checks the answer: status code, titles and JSON body. This will provide rapid and precise information as to whether the agreement will work exactly as agreed.</p>
+<p>In this project this is particularly important because the front and back are separate applications. They only communicate through the HTTP interface. If the interface accidentally changes, the front end will break even if its own code is intact. The API test is the guardian of the contract.</p>
+<p><strong>Postman</strong> is a tool to build, store, share and run API requests automatically. It is not just a "browser curl," but a whole test environment: collections, environmental variables, test scripts and command line to run <strong>Newman</strong>.</p>
+<p>In this lecture we will build a Postman collection for this project API. We learn to do positive and negative tests, chain requests and take the collection into the CI tube. At the same time, we learn when Postman is the right tool and when <code>pytest</code> Better.</p>
+<hr />
+<h2>2. What is the API test?</h2>
+<p>The API test consists of a request and a expected response. The request always has the same structure.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Method</td>
+<td style="text-align: left;">What do you want to do?</td>
+<td style="text-align: left;"><code>GET</code>, <code>POST</code>, <code>DELETE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;">What address does the request go to?</td>
+<td style="text-align: left;"><code>http://localhost:8000/api/courses</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Headings</td>
+<td style="text-align: left;">Further information on request</td>
+<td style="text-align: left;"><code>Accept: application/json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Body</td>
+<td style="text-align: left;">Data to be transmitted</td>
+<td style="text-align: left;">In the JSON POST request</td>
+</tr>
+<tr>
+<td style="text-align: left;">Questionnaire parameters</td>
+<td style="text-align: left;">Filters in URL</td>
+<td style="text-align: left;"><code>?lang=en</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three things will be checked.</p>
+<p><strong>Status code</strong> tell me if the request was successful. <code>2xx</code> means success, <code>4xx</code> customer error; and <code>5xx</code> server error.</p>
+<p><strong>Body</strong> contains the actual data. In this project, it's always JSON.</p>
+<p><strong>Headings</strong> indicate, inter alia, the type of content. <code>Content-Type: application/json</code> tells me the body is JSON.</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant C as "Testaaja"
+    participant P as "Postman"
+    participant B as "FastAPI"
+    participant D as "JSON-tiedostot"
+
+    C-&gt;&gt;P: "Valitse pyyntö ja paina Send"
+    P-&gt;&gt;B: "HTTP-pyyntö (metodi + URL + otsikot)"
+    B-&gt;&gt;D: "Lue course.json tai progress.json"
+    D--&gt;&gt;B: "Raakadata"
+    B-&gt;&gt;B: "Validoi Pydantic-mallilla"
+    B--&gt;&gt;P: "HTTP-vastaus (status + JSON)"
+    P-&gt;&gt;P: "Aja testiskriptit"
+    P--&gt;&gt;C: "Tulos: PASS tai FAIL"
+</code></pre></div>
+<p>Important idea: the test does not just check that the request is successful. It checks that the answer is: <strong>just the right shape</strong>. Only <code>200 OK</code> not sufficient if field <code>completion_percentage</code> missing or <code>completed_lessons</code> is a string instead of a list.</p>
+<hr />
+<h2>3. Basics of Postman</h2>
+<p>There are four concepts associated with the use of Postman, which are worth learning from the outset.</p>
+<p><strong>Workspace</strong> is the workspace to which collections and environments belong. One workshop is sufficient for this project, for example <code>Learning Platform</code>.</p>
+<p><strong>Collection</strong> is a collection of requests. It's like a folder that can be shared, versioned and run as a whole. For this project we will make a collection <code>Learning Platform API</code>.</p>
+<p><strong>Request</strong> is a single request within the collection. It has a method, a URL, headlines, body, and test scripts.</p>
+<p><strong>Environment</strong> is the designated variables that change according to the environment. For example: <code>baseUrl</code> is local <code>http://localhost:8000</code> and CI <code>http://localhost:8100</code>.</p>
+<p>Postman also has: <strong>Collection Variables</strong>which belong to the collection, and <strong>Global Variables</strong>which are available everywhere. Good practice is to use environmental variables for environmental values and collection variables for divided constants.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable type</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Environment</td>
+<td style="text-align: left;">Address and secrets of the environment</td>
+<td style="text-align: left;"><code>baseUrl</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Collection</td>
+<td style="text-align: left;">Common constants for collection</td>
+<td style="text-align: left;"><code>courseId</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Global</td>
+<td style="text-align: left;">Rarely necessary common values</td>
+<td style="text-align: left;"><code>userAgent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Local</td>
+<td style="text-align: left;">One-run values</td>
+<td style="text-align: left;"><code>lessonId</code></td>
+</tr>
+</tbody>
+</table>
+<p>The variables are referred to by double wave brackets: <code>{{baseUrl}}/api/health</code>. Postman will replace the reference before sending the request.</p>
+<hr />
+<h2>4. Project API Agreement</h2>
+<p>Before we write any tests, we'll see what the interface promises. The contract can be found in the code and in Swagger documentation at: <code>http://localhost:8000/docs</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/health</code></td>
+<td style="text-align: left;">Server status</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">All courses</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">One course</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}</code></td>
+<td style="text-align: left;">Content of one lesson</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;"><code>/api/progress/{course_id}</code></td>
+<td style="text-align: left;">Course Progress</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Mark lesson completed</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr>
+<td style="text-align: left;">DELETE</td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Remove performance marking</td>
+<td style="text-align: left;">200</td>
+</tr>
+</tbody>
+</table>
+<p>All the answers are JSON. In error situations FastAPI returns <code>detail</code>Field:</p>
+<pre><code>{
+  "detail": "Kurssia 'olematon-kurssi' ei löytynyt."
+}
+</code></pre>
+<p>This is an important detail in testing. The error has both status code and human readable message. The test can check both.</p>
+<hr />
+<h2>5. First request: health</h2>
+<p>Let's start with the simplest route. Create a new request and set:</p>
+<ul>
+<li>Method: <code>GET</code></li>
+<li>URL: <code>{{baseUrl}}/api/health</code></li>
+<li>Test script: code below</li>
+</ul>
+<p>Postman <strong>Tests</strong>"JavaScript" is written on the tab, which is run when the answer is received. The code is not JavaScript of the browser, it's Postman's own. <code>pm</code>- Interface.</p>
+<pre><code>pm.test("Health palauttaa 200 OK", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Vastaus on JSONia", function () {
+    pm.response.to.be.json;
+});
+
+pm.test("Status-kenttä on ok", function () {
+    const body = pm.response.json();
+    pm.expect(body.status).to.eql("ok");
+});
+
+pm.test("Vastausaika on alle 500 ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+</code></pre>
+<p>The first test will check the status code. The other one will make sure the hull is JSON. The third reads the field and compares the value. The fourth is <strong>performance test</strong> Start: it does not tell much yet, but will alert if the server slows down clearly.</p>
+<p>When you press <strong>Send</strong>, Postman displays green or red results <strong>Test Results</strong> - On the tab. One request may include several tests, all of which are reported separately.</p>
+<hr />
+<h2>6. Path Parameters and Query Parameters</h2>
+<p>Next request for one course. Path parameter <code>course_id</code> is part of the URL:</p>
+<pre><code>GET {{baseUrl}}/api/courses/{{courseId}}
+</code></pre>
+<p>The test script may verify that the answer corresponds to the identification requested:</p>
+<pre><code>const body = pm.response.json();
+
+pm.test("Kurssi löytyi", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Course id vastaa pyyntöä", function () {
+    pm.expect(body.course_id).to.eql(pm.collectionVariables.get("courseId"));
+});
+
+pm.test("Kurssilla on vähintään yksi moduuli", function () {
+    pm.expect(body.modules).to.be.an("array").that.is.not.empty;
+});
+
+pm.test("Kurssilla on molemmat kielet", function () {
+    pm.expect(body.available_languages).to.include.members(["fi", "en"]);
+});
+</code></pre>
+<p>A request for lessons requires two path parameters and one query parameter:</p>
+<pre><code>GET {{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}?lang=en
+</code></pre>
+<p>Questionnaire parameter <code>lang</code> select the language version. If not given, backend will use the default course language. It is good to test this separately because the default value is easy to break unnoticed.</p>
+<pre><code>const body = pm.response.json();
+
+pm.test("Oppitunti löytyi", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Kieli on englanti", function () {
+    pm.expect(body.language).to.eql("en");
+});
+
+pm.test("Lohkot ovat lista", function () {
+    pm.expect(body.blocks).to.be.an("array").that.is.not.empty;
+});
+
+pm.test("Jokaisella lohkolla on id ja type", function () {
+    body.blocks.forEach(function (block) {
+        pm.expect(block).to.have.property("id");
+        pm.expect(block).to.have.property("type");
+    });
+});
+</code></pre>
+<p>The final test is an example <strong>on the screening level</strong>. It checks not only one field, but it goes through the list and ensures that every embryo follows the structure. This allows Postman to mimic part of what Pydantic does on the server.</p>
+<hr />
+<h2>7. POST and DELETE: change of status</h2>
+<p>The GET requests don't change anything. POST and DELETE are moving <code>progress.json</code>So, they have to be tested with special care.</p>
+<p>POST marks the lesson completed:</p>
+<pre><code>POST {{baseUrl}}/api/progress/{{courseId}}/{{lessonId}}
+</code></pre>
+<p>The request does not require a frame because the necessary information is in the URL. The answer is an updated progress project:</p>
+<pre><code>{
+  "preferred_course_language": "fi",
+  "completed_lessons": ["01-01"],
+  "last_accessed_lesson": "01-01",
+  "completion_percentage": 100.0
+}
+</code></pre>
+<p>The test script can check both the change of status and the percentage calculation:</p>
+<pre><code>const body = pm.response.json();
+const lessonId = pm.collectionVariables.get("lessonId");
+
+pm.test("Merkintä onnistui", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Oppitunti on suoritettujen listassa", function () {
+    pm.expect(body.completed_lessons).to.include(lessonId);
+});
+
+pm.test("Viimeksi käsitelty on sama oppitunti", function () {
+    pm.expect(body.last_accessed_lesson).to.eql(lessonId);
+});
+
+pm.test("Prosentti on 0 ja 100 välillä", function () {
+    pm.expect(body.completion_percentage).to.be.within(0, 100);
+});
+</code></pre>
+<p>DELETE deletes the entry:</p>
+<pre><code>DELETE {{baseUrl}}/api/progress/{{courseId}}/{{lessonId}}
+
+const body = pm.response.json();
+const lessonId = pm.collectionVariables.get("lessonId");
+
+pm.test("Poisto onnistui", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Oppitunti ei ole enää listassa", function () {
+    pm.expect(body.completed_lessons).to.not.include(lessonId);
+});
+</code></pre>
+<p>Here is an important test principle: <strong>POST and DELETE must be driven in pairs</strong>. If the test marks the lesson completed and does not remove the marking, the next run starts in a different mode. In the Postman collection, this is resolved by order: POST first, revision, DELETE end.</p>
+<p>Another way is to use a separate data directory. Backend supports <code>LEARNING_PLATFORM_DATA_DIR</code>-environment variable, so the Postman drive can be directed to a directory that is not correct <code>data/</code>folder:</p>
+<pre><code>$env:LEARNING_PLATFORM_DATA_DIR = ".postman-data"
+.\venv\Scripts\python.exe -m uvicorn main:app --reload --host localhost --port 8000
+</code></pre>
+<p>Thus, the test drive does not change the real progress file. The same principle applies to Playwright tests using: <code>.e2e-data/</code>- directory.</p>
+<hr />
+<h2>8. Structure of test scripts</h2>
+<p>Postman's test script is JavaScript, which is run after every response. It usually consists of three parts.</p>
+<p><strong>Preparation.</strong> Read the answer frame and the necessary variables.</p>
+<pre><code>const body = pm.response.json();
+const expectedId = pm.collectionVariables.get("courseId");
+</code></pre>
+<p><strong>Checks.</strong> Writing <code>pm.test</code>-blocks, each of which tests one thing.</p>
+<pre><code>pm.test("Status on 200", function () {
+    pm.response.to.have.status(200);
+});
+</code></pre>
+<p><strong>Further use.</strong> Record values for subsequent requests.</p>
+<pre><code>pm.collectionVariables.set("firstCourseId", body[0].course_id);
+</code></pre>
+<p>A good test tests one thing and gives an understandable name. If the test fails, the name must tell you what contract broke. Name <code>"Testi 1"</code> none; name <code>"Kurssin course_id vastaa pyyntöä"</code> Tell me everything.</p>
+<p>There are also ready-made skemas in Postman. <strong>Response body: JSON</strong> The validator will check that the body is JSON. <strong>Status code: Code is 200</strong> The validator checks the status code. They are a good start, but they do not replace field level checks.</p>
+<hr />
+<h2>9. Variables and environments in practice</h2>
+<p>The cocoded values are the most common reason that the collection works on one machine but not on the other. Therefore, all environmental data are taken to variables.</p>
+<p>Local environment <code>Local</code>:</p>
+<pre><code>{
+  "baseUrl": "http://localhost:8000",
+  "courseId": "fast-english-b1-c2",
+  "lessonId": "01-01"
+}
+</code></pre>
+<p>CI- environment <code>CI</code>:</p>
+<pre><code>{
+  "baseUrl": "http://localhost:8100",
+  "courseId": "fast-english-b1-c2",
+  "lessonId": "01-01"
+}
+</code></pre>
+<p>This is how the same collection works both in the developer's computer and in the pipeline. The environment is selected from Postman's top right corner or Newman command <code>-e</code>- with a parameter.</p>
+<p>Variable values can also result from each other <strong>Pre- request Script</strong> -script:</p>
+<pre><code>// Jos lessonId puuttuu, käytetään oletusta.
+if (!pm.collectionVariables.get("lessonId")) {
+    pm.collectionVariables.set("lessonId", "01-01");
+}
+</code></pre>
+<p>This is useful, but it should be used with caution. The hidden default value can make the test difficult to understand. A clearer way is to define assumptions for the environment and keep scripts simple.</p>
+<hr />
+<h2>10. Chaining and Collection Runner</h2>
+<p>The main advantage of Postman compared to individual curl commands is: <strong>chains</strong>. The request may record the value of its reply which the following request reads.</p>
+<p>Typical chain for this project:</p>
+<ol>
+<li><code>GET /api/health</code> ensure that the server is running.</li>
+<li><code>GET /api/courses</code> retrieve course list and save first <code>course_id</code>n</li>
+<li><code>GET /api/courses/{{courseId}}</code> apply for this course.</li>
+<li><code>GET /api/courses/{{courseId}}/lessons/{{lessonId}}</code> Get a lesson.</li>
+<li><code>POST /api/progress/{{courseId}}/{{lessonId}}</code> indicate that it has been completed.</li>
+<li><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code> return the farm.</li>
+</ol>
+<p>In the second request, the recording looks like this:</p>
+<pre><code>const courses = pm.response.json();
+
+pm.test("Kurssilista ei ole tyhjä", function () {
+    pm.expect(courses).to.be.an("array").that.is.not.empty;
+});
+
+// Tallennetaan ensimmäinen kurssi seuraavia pyyntöjä varten.
+pm.collectionVariables.set("courseId", courses[0].course_id);
+</code></pre>
+<p><strong>Collection Runner</strong> run all the requests of the collection in the selected order. It shows a summary of how many tests were run, how many went through and how many failed. The same can be done on the command line with Newman.</p>
+<p>Order is important. If DELETE is driven before POST, the test may go through for the wrong reason or fall in vain. Therefore, the order of the collection is documented and named in such a way that it indicates the course: <code>01 Health</code>, <code>02 List courses</code>, <code>03 Get course</code> and so on.</p>
+<hr />
+<h2>11. Negative Tests</h2>
+<p>A positive test indicates that things work properly. A negative test indicates that they fail correctly. The latter is often more important because the error paths are easily untested.</p>
+<p>Negative tests relevant to this project:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Request</th>
+<th style="text-align: left;">Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /api/courses/olematon</code></td>
+<td style="text-align: left;">404 and <code>detail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}/lessons/99-99</code></td>
+<td style="text-align: left;">404 and <code>detail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">404 and <code>detail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /api/progress/olematon/01-01</code></td>
+<td style="text-align: left;">404 and <code>detail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/99-99</code></td>
+<td style="text-align: left;">404 and <code>detail</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example of the C4 test:</p>
+<pre><code>pm.test("Olematon kurssi palauttaa 404", function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test("Virheellä on detail-viesti", function () {
+    const body = pm.response.json();
+    pm.expect(body).to.have.property("detail");
+    pm.expect(body.detail).to.be.a("string").and.not.empty;
+});
+</code></pre>
+<p>Another important negative test is the wrong language. Backend returns 404 if there is no requested language version for the lesson. This is different from the fact that the language is completely unknown: in both cases the answer is 404, but the message is different.</p>
+<pre><code>GET {{baseUrl}}/api/courses/{{courseId}}/lessons/{{lessonId}}?lang=xx
+
+pm.test("Tuntematon kieli palauttaa 404", function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test("Viesti mainitsee kielen", function () {
+    const body = pm.response.json();
+    pm.expect(body.detail).to.include("xx");
+});
+</code></pre>
+<p>Negative tests often reveal that the error is returned with the correct status code but with the wrong message. That too is a breach of contract if the front end shows the message to the user.</p>
+<hr />
+<h2>12. Postman or pytest?</h2>
+<p>Postman and <code>pytest</code> not competing. They serve a different purpose, and in a good project both are used.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Angle of view</th>
+<th style="text-align: left;">Postman</th>
+<th style="text-align: left;">pytest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Purpose</td>
+<td style="text-align: left;">Examination, documentation, manual check</td>
+<td style="text-align: left;">Regression testing in code</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rate of writing</td>
+<td style="text-align: left;">Fast start</td>
+<td style="text-align: left;">A little slower.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Version management</td>
+<td style="text-align: left;">JSON Collection</td>
+<td style="text-align: left;">Python code</td>
+</tr>
+<tr>
+<td style="text-align: left;">Integration with CI</td>
+<td style="text-align: left;">Newman</td>
+<td style="text-align: left;">Straight <code>pytest</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Database fiction</td>
+<td style="text-align: left;">Restricted</td>
+<td style="text-align: left;">Flexible</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reporting</td>
+<td style="text-align: left;">Visual</td>
+<td style="text-align: left;">Text based, JUnit</td>
+</tr>
+</tbody>
+</table>
+<p>In this project <strong>pytest is the primary regression tool</strong>. It drives fast, uses <code>TestClient</code>-customer without separate server and can use <code>tmp_path</code>-fixture for isolated data. The Postman completes this in two ways.</p>
+<p>First of all, Postman is good <strong>study</strong>. When a new route is built, it is faster to try it at Postman than to write a test first.</p>
+<p>Second, Postman's good. <strong>documentation of the contract;</strong>. The collection shows what the interface promises, and you can share it with someone who doesn't read the Python code.</p>
+<p>The third possibility is to run the same collection with Newman in CI. It will provide additional certainty, especially in an environment where the server is actually launched and not just <code>TestClient</code>In this respect, it should be noted that: This is useful because: <code>TestClient</code> overrides part of the network layer.</p>
+<hr />
+<h2>13. Newman and Automatic Driving</h2>
+<p><strong>Newman</strong> is Postman's command line tool. It drives the collection without a graphical interface, so it fits the CI tube.</p>
+<p>Installation:</p>
+<pre><code>npm install --global newman
+</code></pre>
+<p>Driving:</p>
+<pre><code>newman run learning-platform.postman_collection.json \
+  -e local.postman_environment.json \
+  --reporters cli,junit \
+  --reporter-junit-export results/newman-report.xml
+</code></pre>
+<p><code>--reporters cli,junit</code> produces both the text report to be read and the JUnit-XML report. JUnit is useful because GitHub Actions and GitLab can show it as test results.</p>
+<p>Typical Newman phase in CI tube:</p>
+<pre><code>- name: Start backend
+  run: |
+      cd backend
+      python -m uvicorn main:app --host localhost --port 8100 &amp;
+      sleep 2
+
+- name: Run Postman collection
+  run: |
+      newman run postman/learning-platform.postman_collection.json \
+        -e postman/ci.postman_environment.json \
+        --reporters cli,junit \
+        --reporter-junit-export results/newman-report.xml
+
+- name: Upload report
+  if: always()
+  uses: actions/upload-artifact@v4
+  with:
+      name: newman-report
+      path: results/newman-report.xml
+</code></pre>
+<p>There are three important details here. We need to turn Backend back on, wait for it to respond. The report must also be recorded for a failed drive. And we need to isolate the test data, as described in the previous chapter.</p>
+<p>On Windows, the start of the background process is slightly different from in Linux. CI usually uses Linux, so: <code>&amp;</code>- It works. Locally, start backend at its own terminal and drive Newman in another.</p>
+<hr />
+<h2>14. Information Security and Good Practice</h2>
+<p>The Postman collection is code, and it is subject to the same rules as other codes.</p>
+<p><strong>Don't keep secrets in the collection.</strong> API keys, tokens and passwords are part of an environment that is not connected. An example environment with empty values can be included in the repository.</p>
+<p><strong>Use <code>.gitignore</code>Oh, my God.</strong> Postman can store local environments in files that contain the right symbols. They need to be left out of version control.</p>
+<p><strong>Do not use production as a test environment.</strong> The POST and DELETE requests change the data. They must be driven into a local or separate test environment, not into production.</p>
+<p><strong>Name the requests clearly.</strong> <code>GET kurssi</code> is better than <code>Request 3</code>. The collection is documentation, and it must be read.</p>
+<p><strong>Keep the tests independent.</strong> If the test requires another test, it is fragile. The chain is acceptable when it describes the correct path, but each test should still check its own agreement.</p>
+<p><strong>Check the headlines, too.</strong> <code>Content-Type: application/json</code> and the correct status code are part of the contract. Just checking the hull is not enough.</p>
+<p><strong>Documenting how the collection is run.</strong> The new developer must be able to run the collection without asking for advice. A short README collection is enough.</p>
+<hr />
+<h2>15. Summary</h2>
+<p>In this lecture, we learned the following lessons:</p>
+<ol>
+<li>The API test directly checks the HTTP contract: status code, titles and JSON body.</li>
+<li>Postman's basic concepts are workspace, collection, request and environment.</li>
+<li>Variables remove hard-coded addresses and make the collection transferable.</li>
+<li><code>pm.test</code>-blocks are driven after the answer and reported separately.</li>
+<li>The path parameters and query parameters should be tested separately, including default values.</li>
+<li>POST and DELETE change the space, so they need to be driven in pairs and isolated from the test data.</li>
+<li>Negative tests will ensure that errors are correctly returned.</li>
+<li>Postman is suitable for research and documentation, <code>pytest</code> regression testing.</li>
+<li>Newman will take the collection to the CI tube and produce the JUnit report.</li>
+<li>Secrets are kept out of the collection and production is not used as a test environment.</li>
+</ol>
+<hr />
+<h2>16. Review Questions and Model Answers</h2>
+<h3>Question 1: Why isn't just checking the status code enough for an API test?</h3>
+<p><strong>Model answer:</strong> Because <code>200 OK</code> merely states that the request was technically successful. It does not indicate that the answer is structured correctly. The fields may be missing, the types may be wrong, or the values may be wrong. Therefore, you must also check the frame, the fields and, where appropriate, the headings.</p>
+<h3>Question 2: What is the difference between environmental and collection?</h3>
+<p><strong>Model answer:</strong> The environmental variable belongs to the selected environment and changes between, for example, local and CI environment. The Collection variable is part of the collection and is the same in all environments. The environmental address should be placed in the environment and distributed constants, such as course identifier, in the collection.</p>
+<h3>Question 3: Why do POST and DELETE tests have to be run in pairs?</h3>
+<p><strong>Model answer:</strong> Because they change permanent space. If POST marks the lesson as completed and DELETE does not delete the marking, the next test run starts in a different mode and can give the wrong result. The couple will return the baseline, make the test reproducible.</p>
+<h3>Question 4: How is it worth isolating the test data in this project?</h3>
+<p><strong>Model answer:</strong> Start backend <code>LEARNING_PLATFORM_DATA_DIR</code>-with an environmental variable, where progress is written into a separate directory, for example: <code>.postman-data/</code>. Thus, the tests do not change the right development <code>data/progress.json</code>Oh, my God.</p>
+<h3>Question 5: What does a negative test mean?</h3>
+<p><strong>Model answer:</strong> A test to confirm the error path. For example, a non-existent course must be returned to 404 and an error message. A negative test does not expect success, but a real failure.</p>
+<h3>Question 6: Why is testing default language important?</h3>
+<p><strong>Model answer:</strong> Because the default value is easy to break without being noticed. If <code>lang</code>The parameter is missing, backend uses the default course language. If the default changes by mistake, the user will receive the wrong language version, even if no explicit language request is broken.</p>
+<h3>Question 7: When is Postman better than the pytest?</h3>
+<p><strong>Model answer:</strong> When you want to study the interface quickly, document the contract visually or distribute the collection to someone who doesn't read the Python code. Postman is also handy for manual checking before writing the test.</p>
+<h3>Question 8: When is the pytest better than Postman?</h3>
+<p><strong>Model answer:</strong> When tests are run frequently and are part of a regression sequence. <code>pytest</code> integrates directly into the code, uses fixtures and works quickly without a separate server. It's a better tool for repetitive automation.</p>
+<h3>Question 9: What's Newman doing?</h3>
+<p><strong>Model answer:</strong> Newman runs the Postman collection from the command line without a graphical interface. It fits the CI tube and can produce different formats of reports, such as JUnit-XML, which the CI system can display.</p>
+<h3>Question 10: Why should secrets not be stored in the collection?</h3>
+<p><strong>Model answer:</strong> Because the collection is commuted to the repository and it goes down in history. The secret would be visible to everyone, even if it was later removed. Secrets belong to an environment that is not versioned, or to the management of the secrets of the CI system.</p>
+<h3>Question 11: What is the point of clearly identifying the tests?</h3>
+<p><strong>Model answer:</strong> Because the failed test must be able to be quickly identified. Name <code>"Kurssin course_id vastaa pyyntöä"</code> Tell me immediately what contract broke. Name <code>"Testi 3"</code> Force me to read the code, find out what was tested.</p>
+<h3>Question 12: What is next worth doing for the API test of this project?</h3>
+<p><strong>Model answer:</strong> Next, you should create a Postman collection with requests for health, course, lessons and progress, both positive and negative tests. After that, the collection will be taken to a data directory isolated by the Newman CI pipeline and the report will be stored as an artifact. Finally, it is checked that the same agreement is also covered <code>pytest</code>- With tests.</p>
+<hr />
+<h2>17. Next step</h2>
+<p>The basis for API testing is now in place: we know how the request is built, how the answer is checked and how the collection is taken to automatic drive. Postman does not replace <code>pytest</code>-tests but supplement them as a tool for research and documentation.</p>
+<p>This was the last lecture in module 4. Next, we will move on to project work and draw up a phase F8 implementation plan, which will extend the current E2E workflow to the entire project's CI- pipeline and cover the API agreement and <code>pytest</code>- Newman tests.</p>
+<p>In the meantime, it is good to have a small checkpoint and ensure that the concepts of this lecture are in hand.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">- & Agents</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

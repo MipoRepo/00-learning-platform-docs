@@ -1,0 +1,1491 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan - Frontend (Next, React, TypeScript) & Tailwind CSS) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html" class="active">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Implementation plan - Frontend (Next, React, TypeScript) &amp; Tailwind CSS)</h1>
+<ul>
+<li><strong>Module:</strong> 3. Frontend (Next, React &amp; TypeScript)</li>
+<li><strong>Related to the application part:</strong> Three-step interface, course content rendering, progress monitoring, language selection and light / dark theme.</li>
+<li><strong>Condition:</strong> Lectures 3.1-3.4 and backend v0.2.0 (16 passes <code>pytest</code>-test).</li>
+<li><strong>Status:</strong> Plan approved. Steps F0-F6 have been implemented and tested; front is MVP-ready.</li>
+</ul>
+<hr />
+<h2>1. Objective</h2>
+<p>Build <code>00-learning-platform-app</code>- <code>frontend/</code>-directory Next.js application that implements a three-step user interface that meets MVP requirements:</p>
+<ol>
+<li><strong>Course Library</strong> at <code>/</code>.</li>
+<li><strong>Course Home</strong> at <code>/courses/[courseId]</code>.</li>
+<li><strong>Lesson View</strong> at <code>/courses/[courseId]/lessons/[lessonId]</code>.</li>
+</ol>
+<p>The application will search for content in the existing FastAPI backend, display section-based lesson content, save performance labels <code>progress.json</code>the file and supports the interface language, the course's teaching language and the light / dark theme.</p>
+<p>This document is: <strong>plan</strong>, not execution. The coding won't start until the plan is approved.</p>
+<hr />
+<h2>2. Limitation and Baseline</h2>
+<h3>2.1 Current situation</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">v0.2.0, 7 routes, 16 <code>pytest</code>Test</td>
+</tr>
+<tr>
+<td style="text-align: left;">Course package</td>
+<td style="text-align: left;"><code>content-modules/fast-english-b1-c2/</code>, 1 module and 1 lesson in languages <code>fi</code> and <code>en</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend Folder</td>
+<td style="text-align: left;"><code>frontend/</code> includes Next.js body and steps F0-F3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;">v23.9.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">10.9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">3.11.9</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Current backend routes</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Route</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/health</code></td>
+<td style="text-align: left;">Server status check</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">List of all courses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">One course metadata and modules</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}?lang=fi\|en</code></td>
+<td style="text-align: left;">Language content of the lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}</code></td>
+<td style="text-align: left;">Course Progress</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Indication of hours of study completed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Removal of the performance marking</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Which is part of this phase</h3>
+<ol>
+<li>Next.js project frame, TypeScript, Tailwind CSS and development tools.</li>
+<li>Three main-level views and navigation between them.</li>
+<li>Rendering blocks for types <code>heading</code>, <code>paragraph</code>, <code>table</code> and <code>callout</code>.</li>
+<li>Search, marking and deletion of progress.</li>
+<li>Interface language (<code>fi</code> / <code>en</code>) and course teaching language (<code>?lang=fi|en</code>).</li>
+<li>Light and dark theme with memory.</li>
+<li>Responsive layout, accessibility basics and error modes.</li>
+<li>Manual approval testing for TC-01... TC-07.</li>
+</ol>
+<h3>2.4 Which is not part of this phase</h3>
+<ol>
+<li>Login and user accounts.</li>
+<li>Database; MVP continues to use local JSONES.</li>
+<li>Artificial intelligent content production.</li>
+<li>Image and video blocks; they require backend schema extension.</li>
+<li><code>PATCH /api/progress/{course_id}</code> -route to permanent recording of language selection.</li>
+<li>Playwright automation, CI pipeline, production release.</li>
+<li>Multi-purpose progress or cloud synchronization.</li>
+</ol>
+<hr />
+<h2>3. Technology and Tool Decisions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">Selection</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frame</td>
+<td style="text-align: left;">Next.js 16 + App Router</td>
+<td style="text-align: left;">Route and layout according to lecture 3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language</td>
+<td style="text-align: left;">TypeScript <code>strict</code>-mode</td>
+<td style="text-align: left;">Type (s) corresponding to Backend schemas</td>
+</tr>
+<tr>
+<td style="text-align: left;">External Library</td>
+<td style="text-align: left;">React</td>
+<td style="text-align: left;">Default of Nex.js 16</td>
+</tr>
+<tr>
+<td style="text-align: left;">Style</td>
+<td style="text-align: left;">Tailwind CSS v4</td>
+<td style="text-align: left;">According to lecture 3.4 <code>@theme</code>Model</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind integration</td>
+<td style="text-align: left;"><code>@tailwindcss/turbopack</code></td>
+<td style="text-align: left;">Next.js 16 Turbopack based assumption</td>
+</tr>
+<tr>
+<td style="text-align: left;">Package management</td>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">Pre-installed, no additional dependencies</td>
+</tr>
+<tr>
+<td style="text-align: left;">Status management</td>
+<td style="text-align: left;">React Context + <code>useState</code></td>
+<td style="text-align: left;">No external statistics library in MVP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Forms</td>
+<td style="text-align: left;">No form library</td>
+<td style="text-align: left;">Only buttons and choices in the user interface</td>
+</tr>
+<tr>
+<td style="text-align: left;">Icones</td>
+<td style="text-align: left;">Textiles or small SVGs</td>
+<td style="text-align: left;">Avoid heavy iconic library</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testing</td>
+<td style="text-align: left;"><code>tsc</code>, ESLint, <code>next build</code>, manual TC</td>
+<td style="text-align: left;">Playwright Later</td>
+</tr>
+</tbody>
+</table>
+<h3>3.1 Additional dependencies</h3>
+<p>Production dependency is avoided. Let's just think of two little help libraries:</p>
+<ol>
+<li><code>clsx</code> the combination of conditional categories.</li>
+<li><code>tailwind-merge</code> the resolution of conflicting categories of Tailwind.</li>
+</ol>
+<p>Both are small, free and operate without online service. If <code>cn</code>-no auxiliary function required, these can also be omitted.</p>
+<h3>3.2 Environmental variables</h3>
+<pre><code># frontend/.env.local
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+</code></pre>
+<p>Browser only uses <code>NEXT_PUBLIC_</code>- a prefix address. You don't put secrets in this file. Add: <code>frontend/.env.local.example</code>with the same example without correct values.</p>
+<hr />
+<h2>4. Architecture and Responsibility</h2>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    "Selain" --&gt;|"HTTP"| "Next.js (localhost:3000)"
+    "Next.js (localhost:3000)" --&gt;|"Palvelinkomponentit: GET"| "FastAPI (localhost:8000)"
+    "Next.js (localhost:3000)" --&gt;|"Asiakaskomponentit: GET/POST/DELETE"| "FastAPI (localhost:8000)"
+    "FastAPI (localhost:8000)" --&gt;|"Luku ja kirjoitus"| "content-modules/ ja data/progress.json"
+</code></pre></div>
+<h3>4.1 Worksharing of server and customer components</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Liability</th>
+<th style="text-align: left;">Place of execution</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Course list and course metadata</td>
+<td style="text-align: left;">Server component</td>
+<td style="text-align: left;">Same for everyone, good first download</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language content of the lesson</td>
+<td style="text-align: left;">Server component</td>
+<td style="text-align: left;">Same for everyone. <code>?lang=</code> read <code>searchParams</code>- Props</td>
+</tr>
+<tr>
+<td style="text-align: left;">Search for progress</td>
+<td style="text-align: left;">Customer component</td>
+<td style="text-align: left;">User specific mode and update</td>
+</tr>
+<tr>
+<td style="text-align: left;">Performance label <code>POST</code> / <code>DELETE</code></td>
+<td style="text-align: left;">Customer component</td>
+<td style="text-align: left;">User function and optimal update</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interface Language</td>
+<td style="text-align: left;">Customer context</td>
+<td style="text-align: left;">Saving <code>localStorage</code>- of memory</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme</td>
+<td style="text-align: left;">Customer context</td>
+<td style="text-align: left;">Saving <code>localStorage</code>- of memory</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language of course</td>
+<td style="text-align: left;">URL parameter <code>?lang=</code></td>
+<td style="text-align: left;">Sharing link and backend compatibility</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Principle of data retrieval</h3>
+<ol>
+<li>Server components search content <code>fetch</code>- by invitation and <code>cache: "no-store"</code> - by regulation.</li>
+<li>Customer components search for progress <code>useEffect</code>- Hook, then update the local space.</li>
+<li>The incorrect HTTP response is treated as a visible error mode, not an empty page.</li>
+<li>When Backend is turned off, the user is given clear instructions to start <code>uvicorn</code>.</li>
+<li>Next.js 16 Cache Components mode to roll dynamic search <code>Suspense</code>-limit, so that the static frame of the page can be prerenderloped and the courses streimed after.</li>
+</ol>
+<hr />
+<h2>5. Index Structure</h2>
+<pre><code>frontend/
+  app/
+    layout.tsx
+    page.tsx
+    loading.tsx
+    globals.css
+    providers.tsx
+    not-found.tsx
+    error.tsx
+    courses/
+      [courseId]/
+        layout.tsx
+        page.tsx
+        loading.tsx
+        error.tsx
+        not-found.tsx
+        lessons/
+          [lessonId]/
+            page.tsx
+            loading.tsx
+            error.tsx
+            not-found.tsx
+  components/
+    layout/
+      AppHeader.tsx
+      MobileMenu.tsx
+      LanguageToggle.tsx
+      ThemeToggle.tsx
+      SkipLink.tsx
+    courses/
+      CourseCard.tsx
+      CourseGrid.tsx
+      CourseGridSkeleton.tsx
+      CourseLibraryIntro.tsx
+      CourseLibrarySkeleton.tsx
+      CourseHeader.tsx
+      CourseLanguageSelector.tsx
+      CourseLanguageSync.tsx
+      CoursePageSkeleton.tsx
+      CourseProgressBadge.tsx
+      CourseProgressPanel.tsx
+      ContinueButton.tsx
+      ModuleList.tsx
+    lessons/
+      ModuleTabs.tsx
+      LessonSidebar.tsx
+      LessonHeader.tsx
+      LessonPageSkeleton.tsx
+      LessonBlocks.tsx
+      LessonActions.tsx
+    ui/
+      Breadcrumbs.tsx
+      Button.tsx
+      ProgressBar.tsx
+      Callout.tsx
+      EmptyState.tsx
+      ErrorState.tsx
+      NotFoundState.tsx
+      TranslatedText.tsx
+  contexts/
+    LanguageProvider.tsx
+    ThemeProvider.tsx
+  lib/
+    api.ts
+    types.ts
+    i18n.ts
+    cn.ts
+    progress.ts
+    preferences.ts
+    theme.ts
+    courseLanguage.ts
+  public/
+  .env.local.example
+  next.config.ts
+  package.json
+  tsconfig.json
+</code></pre>
+<h3>5.1 Responsibilities of files</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/layout.tsx</code></td>
+<td style="text-align: left;">Root layout, fonts, theme initialization script and providers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/providers.tsx</code></td>
+<td style="text-align: left;">Kiurai <code>LanguageProvider</code>- and <code>ThemeProvider</code>- Context</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/globals.css</code></td>
+<td style="text-align: left;">Import of Tailwind, design tokens and <code>dark</code>-variant</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/page.tsx</code></td>
+<td style="text-align: left;">Course Library</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+<td style="text-align: left;">Course Home</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code></td>
+<td style="text-align: left;">Lesson View</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/api.ts</code></td>
+<td style="text-align: left;">All <code>fetch</code>The invitations and normalisation of errors</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/types.ts</code></td>
+<td style="text-align: left;">Type of TypeScript corresponding to Backend Scene</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/i18n.ts</code></td>
+<td style="text-align: left;">Interface translations and <code>t</code>-auxiliary function</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/progress.ts</code></td>
+<td style="text-align: left;">Progress aids and next lesson selection</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/cn.ts</code></td>
+<td style="text-align: left;">Merging of conditional Tailwind categories</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Route and URL Structure</h2>
+<h3>6.1 Main-level routes</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Route</th>
+<th style="text-align: left;">Page</th>
+<th style="text-align: left;">Main content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/</code></td>
+<td style="text-align: left;">Course Library</td>
+<td style="text-align: left;">Course cards and total promotion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/courses/[courseId]</code></td>
+<td style="text-align: left;">Course Home</td>
+<td style="text-align: left;">Description, modules, progress and extension button</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/courses/[courseId]/lessons/[lessonId]?lang=fi</code></td>
+<td style="text-align: left;">Lesson View</td>
+<td style="text-align: left;">Module tabs, side bar, blocks and performance button</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Decision: <code>lessons</code>-segment</h3>
+<p>In the iron wire model, the path of the course reading mode is marked <code>/courses/[courseId]/[moduleId]/[lessonId]</code>. This plan ends in form <code>/courses/[courseId]/lessons/[lessonId]</code>.</p>
+<p>Justification:</p>
+<ol>
+<li>The route corresponds to the background structure <code>/api/courses/{course_id}/lessons/{lesson_id}</code>.</li>
+<li>The module can be found in the course metadata, so it is not needed in the path.</li>
+<li>The shorter path is easier to share and test.</li>
+<li>Lecture 3.3 uses the same structure.</li>
+</ol>
+<p>The wire model should be updated to meet this decision at a later date.</p>
+<h3>6.3 Language parameter</h3>
+<p>The course's teaching language is a survey parameter <code>?lang=fi</code> or <code>?lang=en</code>.</p>
+<ol>
+<li>If there is no parameter, use the course <code>default_language</code>-value.</li>
+<li>If the parameter is unknown, drop safely into the default language.</li>
+<li>The interface language does not run in the URL, but in the React context.</li>
+</ol>
+<h3>6.4 Special files</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/not-found.tsx</code></td>
+<td style="text-align: left;">General 404page</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/error.tsx</code></td>
+<td style="text-align: left;">Root level error status</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/loading.tsx</code></td>
+<td style="text-align: left;">Course charging mode</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/error.tsx</code></td>
+<td style="text-align: left;">Course Error Status</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/not-found.tsx</code></td>
+<td style="text-align: left;">Unknown course</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/loading.tsx</code></td>
+<td style="text-align: left;">Lesson charging mode</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. API Agreement and Types</h2>
+<h3>7.1 Types</h3>
+<p>Type to be written manually <code>lib/types.ts</code>the report and similar <code>backend/schemas.py</code>file models. Automatic code generation shall not be included in MVP.</p>
+<pre><code>export type Language = "fi" | "en";
+
+export type ContentBlock = {
+    id: string;
+    type: "heading" | "paragraph" | "table" | "callout";
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: "info" | "tip" | "warning";
+    title?: string;
+};
+
+export type LessonReference = {
+    lesson_id: string;
+    order: number;
+    titles: Record&lt;Language, string&gt;;
+    files: Record&lt;Language, string&gt;;
+    estimated_minutes: number;
+};
+
+export type ModuleInfo = {
+    module_id: string;
+    order: number;
+    titles: Record&lt;Language, string&gt;;
+    lessons: LessonReference[];
+};
+
+export type CourseManifest = {
+    course_id: string;
+    available_languages: Language[];
+    default_language: Language;
+    titles: Record&lt;Language, string&gt;;
+    descriptions: Record&lt;Language, string&gt;;
+    estimated_hours: number;
+    modules: ModuleInfo[];
+};
+
+export type LessonDetail = {
+    lesson_id: string;
+    language: Language;
+    title: string;
+    estimated_minutes: number;
+    blocks: ContentBlock[];
+};
+
+export type CourseProgress = {
+    preferred_course_language: Language;
+    completed_lessons: string[];
+    last_accessed_lesson: string | null;
+    completion_percentage: number;
+};
+</code></pre>
+<h3>7.2 Treatment of unknown blocks</h3>
+<p>Backend <code>ContentBlock.type</code> there is a string, so there may be new block types in the future. I don't want Frontend falling into the unknown.</p>
+<ol>
+<li>The unknown block is passed in the production version.</li>
+<li>In the development environment, a small remark can be made.</li>
+<li>The new block type is added to both the background and <code>types.ts</code>a report.</li>
+</ol>
+<h3>7.3 Error normalisation</h3>
+<p><code>lib/api.ts</code> convert all errors into one <code>ApiError</code>- for a type with: <code>status</code> and <code>message</code>. This does not allow components to handle: <code>fetch</code>-errors in different ways across the application.</p>
+<pre><code>export class ApiError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.status = status;
+    }
+}
+</code></pre>
+<h3>7.4 Updating progress</h3>
+<p>The performance marking shall be carried out in an optimistic manner:</p>
+<ol>
+<li>User weighs "Mark as completed."</li>
+<li>The user interface updates the status immediately.</li>
+<li><code>POST</code>The request will be sent to the backend.</li>
+<li>If the request fails, the status will be returned and an error message displayed.</li>
+<li><code>DELETE</code> acting on the same principle.</li>
+</ol>
+<hr />
+<h2>8. Component Distribution</h2>
+<h3>8.1 Layout components</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>AppHeader</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Top bar, logo, navigation and language selector. Use the language context, so the component is the customer component.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LanguageToggle</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Change of interface language</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ThemeToggle</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Blond / dark theme change</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MobileMenu</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Mobile Burger Menu</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Course Library components</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CourseGrid</code></td>
+<td style="text-align: left;">Server</td>
+<td style="text-align: left;">Responsive grid</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseCard</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Course title, description, languages and link. Use the language context, so the component is the customer component.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseProgressBadge</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Course Card progress rate</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLibraryIntro</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Title of the course library and description of the language context</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Course front page components</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CourseHeader</code></td>
+<td style="text-align: left;">Server</td>
+<td style="text-align: left;">Title, description and language labelling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ModuleList</code></td>
+<td style="text-align: left;">Server</td>
+<td style="text-align: left;">Modules and their lessons</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseProgressPanel</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Progress bar and continuation button</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ContinueButton</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Moving on to the last or next unfinished lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLanguageSelector</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Exchange of course language <code>?lang=</code>-parameter and selection recording</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLanguageSync</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Returns course language after hydration</td>
+</tr>
+</tbody>
+</table>
+<h3>8.4 Lesson View Components</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ModuleTabs</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Modules tabs and selection of active module</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonSidebar</code></td>
+<td style="text-align: left;">Server</td>
+<td style="text-align: left;">Active module lessons and performance marks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonBlocks</code></td>
+<td style="text-align: left;">Server</td>
+<td style="text-align: left;">Rendering the order of blocks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonActions</code></td>
+<td style="text-align: left;">Customer</td>
+<td style="text-align: left;">Performance marking and previous / subsequent navigation</td>
+</tr>
+</tbody>
+</table>
+<h3>8.5 Common UIs</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Button</code></td>
+<td style="text-align: left;">Primary and secondary button</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ProgressBar</code></td>
+<td style="text-align: left;">Progress bar <code>role="progressbar"</code>- Attribute</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Callout</code></td>
+<td style="text-align: left;">Info, Tip and Warning Box</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EmptyState</code></td>
+<td style="text-align: left;">Status of empty list or missing content</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ErrorState</code></td>
+<td style="text-align: left;">Error notification and rebusiness button</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NotFoundState</code></td>
+<td style="text-align: left;">View of course and lesson 404</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Breadcrumbs</code></td>
+<td style="text-align: left;">Crush path and current page <code>aria-current</code>-entry</td>
+</tr>
+</tbody>
+</table>
+<h3>8.6 Lokorerder</h3>
+<p><code>LessonBlocks</code> use <code>switch</code>-structure and rendering each block with its own sub-component.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Block type</th>
+<th style="text-align: left;">Rendering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>heading</code></td>
+<td style="text-align: left;"><code>h2</code> or <code>h3</code> block <code>level</code>by value</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paragraph</code></td>
+<td style="text-align: left;">Track keeping line changes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>table</code></td>
+<td style="text-align: left;">Semantic <code>table</code>wrapped in a horizontal rectangle</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>callout</code></td>
+<td style="text-align: left;"><code>Callout</code>component according to variant</td>
+</tr>
+<tr>
+<td style="text-align: left;">unknown</td>
+<td style="text-align: left;">Skip or display a development clue</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Status, data and error processing</h2>
+<h3>9.1 Breakdown</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Location</th>
+<th style="text-align: left;">Shelf life</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Interface Language</td>
+<td style="text-align: left;"><code>LanguageProvider</code></td>
+<td style="text-align: left;"><code>localStorage</code>: <code>ui-language</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme</td>
+<td style="text-align: left;"><code>ThemeProvider</code></td>
+<td style="text-align: left;"><code>localStorage</code>: <code>theme</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Language of course</td>
+<td style="text-align: left;">URL <code>?lang=</code></td>
+<td style="text-align: left;">Shared link and <code>localStorage</code>: <code>course-language:&lt;courseId&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Course Progress</td>
+<td style="text-align: left;">Page Client Component</td>
+<td style="text-align: left;">Backend <code>progress.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Active module</td>
+<td style="text-align: left;"><code>ModuleTabs</code></td>
+<td style="text-align: left;">Component status</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mobile menu status</td>
+<td style="text-align: left;"><code>MobileMenu</code></td>
+<td style="text-align: left;">Component status</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Calculation of progress</h3>
+<p>The rate of progress always comes from the backend. Frontend won't recalculate it itself, so logic stays in one place.</p>
+<ol>
+<li><code>GET /api/progress/{course_id}</code> returns <code>completed_lessons</code>- The list and the percentage.</li>
+<li><code>POST</code> and <code>DELETE</code> return updated <code>CourseProgress</code>- The creature.</li>
+<li>The user interface replaces the local space with a backend response.</li>
+</ol>
+<h3>9.3 Selection of next lesson</h3>
+<p>The "Continue Study" button selects the item in the following order:</p>
+<ol>
+<li><code>last_accessed_lesson</code>If it exists and can be found in the course.</li>
+<li>The first lesson that has not been completed.</li>
+<li>First lesson of the course.</li>
+</ol>
+<p>Logic placement <code>lib/progress.ts</code>report and test manually because it is easy to do wrong.</p>
+<h3>9.4 Error situations</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">Conduct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend is not responding</td>
+<td style="text-align: left;"><code>ErrorState</code>, where the instructions start <code>uvicorn</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">No course found</td>
+<td style="text-align: left;"><code>notFound()</code> and 40 pages</td>
+</tr>
+<tr>
+<td style="text-align: left;">No lesson found</td>
+<td style="text-align: left;"><code>notFound()</code> and 40 pages</td>
+</tr>
+<tr>
+<td style="text-align: left;">No language version found</td>
+<td style="text-align: left;">Drop to default language and note</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code> / <code>DELETE</code> fails</td>
+<td style="text-align: left;">Cancellation of the optimal update and error message</td>
+</tr>
+<tr>
+<td style="text-align: left;">Empty course list</td>
+<td style="text-align: left;"><code>EmptyState</code> and instructions to add a course package</td>
+</tr>
+</tbody>
+</table>
+<p>Next.js 16 <code>app/error.tsx</code> use <code>retry</code>-propia <code>reset</code>Instead of: <code>retry</code> try to rerendering the incorrect subtree, while re-retrieving the data of the server components. Course Library's own <code>catch</code>-branch shows <code>ErrorState</code>the component, which maintains the top bar and the side structure.</p>
+<hr />
+<h2>10. Internationalisation (i18n)</h2>
+<h3>10.1 Two language choices</h3>
+<ol>
+<li><strong>Interface Language</strong> translate buttons, titles, error messages and navigation.</li>
+<li><strong>Language of course</strong> select which language version backend returns.</li>
+</ol>
+<p>Options are kept separate because the user may want a Finnish user interface and an English language course.</p>
+<h3>10.2 Translation of the user interface</h3>
+<p>Translations are stored together <code>lib/i18n.ts</code>I'm on it.</p>
+<pre><code>export const translations = {
+    fi: {
+        appName: "Oppimisalusta",
+        courseLibrary: "Kurssikirjasto",
+        openCourse: "Avaa kurssi",
+        markCompleted: "Merkitse suoritetuksi",
+        markIncomplete: "Poista suoritusmerkintä",
+        continueLearning: "Jatka opiskelua",
+        loading: "Ladataan...",
+    },
+    en: {
+        appName: "Learning Platform",
+        courseLibrary: "Course Library",
+        openCourse: "Open course",
+        markCompleted: "Mark as completed",
+        markIncomplete: "Remove completion",
+        continueLearning: "Continue learning",
+        loading: "Loading...",
+    },
+} as const;
+</code></pre>
+<p>The translations are small and static, so no heavy i18n library is needed.</p>
+<h3>10.3 Recording course language</h3>
+<p>In the MVP course language is saved in the browser <code>localStorage</code>-memory with key <code>course-language:&lt;courseId&gt;</code>. Backend <code>preferred_course_language</code>The field is read, but it is not yet updated.</p>
+<p>Permanent recording will take place later <code>PATCH /api/progress/{course_id}</code> - On the route. Until then, the URL parameter is the primary source of truth.</p>
+<h3>10.4 Hydration inhibition</h3>
+<p><code>localStorage</code>-value is not included in server rendering. The browser value is read <code>useSyncExternalStore</code>-with a separate Hooki <code>serverSnapshot</code>. A safe assumption is used on the server and during hydration (<code>fi</code> and <code>light</code>), after which React moves to the real value of the browser without any hydrate error.</p>
+<p>The solution was chosen because React 19's Lint Rule <code>react-hooks/set-state-in-effect</code> prohibit <code>setState</code>- You're going straight to the effect frame. <code>useSyncExternalStore</code> is a method recommended by React to read the external state of the browser.</p>
+<hr />
+<h2>11. Theme and Design System</h2>
+<h3>11.1 Design tokens</h3>
+<p>Colours are defined as semantic CSS variables <code>app/globals.css</code>I'm on it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Light</th>
+<th style="text-align: left;">Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--background</code></td>
+<td style="text-align: left;"><code>#ffffff</code></td>
+<td style="text-align: left;"><code>#020617</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--foreground</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--muted</code></td>
+<td style="text-align: left;"><code>#475569</code></td>
+<td style="text-align: left;"><code>#94a3b8</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--surface</code></td>
+<td style="text-align: left;"><code>#f8fafc</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--border</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;"><code>#1e293b</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--accent</code></td>
+<td style="text-align: left;"><code>#4f46e5</code></td>
+<td style="text-align: left;"><code>#818cf8</code></td>
+</tr>
+</tbody>
+</table>
+<h3>11.2 Tailwind v4 Options</h3>
+<ol>
+<li><code>@import "tailwindcss";</code></li>
+<li><code>@custom-variant dark (&amp;:where(.dark, .dark *));</code></li>
+<li><code>@theme inline</code> semantic colors.</li>
+<li>Typography plugin only if <code>prose</code>It is decided to use the categories.</li>
+</ol>
+<h3>11.3 Change of theme</h3>
+<ol>
+<li><code>ThemeProvider</code> reads a stored theme or system setting <code>useSyncExternalStore</code>- Hooki.</li>
+<li><code>html</code>Add or remove the element <code>dark</code>- Class.</li>
+<li>Save Selection <code>localStorage</code>-memory and change is sent to your browser event.</li>
+<li>Small Inline script <code>head</code>-section prevents the wrong theme from flashing.</li>
+<li>Theme icons change with CSS <code>dark:</code>-variant, so that the first rendering does not depend on React's thematic status.</li>
+</ol>
+<h3>11.4 Responsibility</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Width</th>
+<th style="text-align: left;">Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Less than 768 px</td>
+<td style="text-align: left;">One column, hamburger menu, side bar hidden</td>
+</tr>
+<tr>
+<td style="text-align: left;">768-1023 px</td>
+<td style="text-align: left;">Two columns in course cards, side bar still hidden</td>
+</tr>
+<tr>
+<td style="text-align: left;">1024 px and over</td>
+<td style="text-align: left;">Fixed side bar and three columns in the course library</td>
+</tr>
+</tbody>
+</table>
+<p>Test widths: 375 px, 768 px, 1024 px and 1440 px.</p>
+<hr />
+<h2>12. Accessibility and Performance</h2>
+<h3>12.1 Accessibility</h3>
+<ol>
+<li>Each page has exactly one <code>h1</code>- The title.</li>
+<li>Navigation uses <code>nav</code>-element and <code>aria-label</code>Attribute.</li>
+<li>Active link marked <code>aria-current="page"</code>- Attribute.</li>
+<li>The buttons are visible <code>focus-visible</code>-alignment.</li>
+<li>Theme exchange and language selection are not just based on colour.</li>
+<li>The images are: <code>alt</code>-text when photo support is sometimes added.</li>
+<li>The contrast ratio is at least 4.5: 1 for the usual text.</li>
+<li>The page works with a 200% zoom without horizontal separation.</li>
+</ol>
+<h3>12.2 Performance</h3>
+<ol>
+<li>The server components keep the browser JavaScript small.</li>
+<li>The customer components are limited to individual functional components.</li>
+<li>Retrieving content <code>cache: "no-store"</code> -regulation at the MVP to make the changes immediately visible.</li>
+<li>The cache can later be added to course metadata.</li>
+<li>Loading fonts <code>next/font</code>-function if the adapted font is activated.</li>
+<li>Dimensions are reserved so that layout does not jump during download.</li>
+</ol>
+<hr />
+<h2>13. Implementation stages and acceptance criteria</h2>
+<p>Each step will be completed and tested before the next. Steps will not be combined without a separate decision.</p>
+<h3>F0 - Project body and tools</h3>
+<p>Tasks:</p>
+<ol>
+<li>Create Next.js project <code>frontend/</code>-directory on TypeScript and App Router.</li>
+<li>Install Tailwind CSS v4 with Next.js 16 Turbopack integration (<code>@tailwindcss/turbopack</code>).</li>
+<li>Configure <code>strict</code>-mode, ESLint and npm scripts <code>dev</code>, <code>build</code>, <code>lint</code> and <code>typecheck</code>.</li>
+<li>Add <code>.env.local.example</code> and <code>lib/types.ts</code> preliminary frame.</li>
+<li>Make sure the backend <code>GET /api/health</code> Come in.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li><code>npm run dev</code> Start application at: <code>http://localhost:3000</code>.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> go through.</li>
+<li>The front page will be rendered without any errors.</li>
+</ol>
+<h3>F1 - Design system, layout, theme and i18n frame</h3>
+<p>Tasks:</p>
+<ol>
+<li>Apply color variables <code>dark</code>- Variant and typography.</li>
+<li>Execute <code>ThemeProvider</code>, <code>ThemeToggle</code> and Fouc inhibition.</li>
+<li>Execute <code>LanguageProvider</code>, <code>LanguageToggle</code> and the basic structure of translations.</li>
+<li>Execute <code>AppHeader</code>, <code>MobileMenu</code>, <code>Button</code>, <code>ProgressBar</code> and <code>Callout</code>.</li>
+<li>Take root lines and wrap the providers.</li>
+<li>Execute <code>SkipLink</code> and <code>main-content</code>- anchor for keyboard users.</li>
+<li>Read browser settings <code>lib/preferences.ts</code>file <code>useSyncExternalStore</code>- Hookies.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>The theme changes and remains after the page update.</li>
+<li>There's no flash of the wrong theme on the page.</li>
+<li>The interface language changes without redownloading the page.</li>
+<li>The keyboard alignment is shown in all buttons.</li>
+<li>The top bar works at 375 pixel width.</li>
+</ol>
+<h3>F2 - Course Library</h3>
+<p>Tasks:</p>
+<ol>
+<li>Search courses in server component <code>GET /api/courses</code>- The route.</li>
+<li>Execute <code>CourseGrid</code> and <code>CourseCard</code>.</li>
+<li>Execute <code>CourseProgressBadge</code> as a customer component.</li>
+<li>Execute empty mode and error mode.</li>
+<li>Implement links to the course's homepage.</li>
+<li>Roll dynamic search <code>Suspense</code>-limit and display during download light skeleton.</li>
+<li>Apply root <code>error.tsx</code> Next.js 16 <code>retry</code>-Prop.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>TC-01: courses appear as cards without code changes.</li>
+<li>The card shows the title, description, languages and progress.</li>
+<li>The grid is one, two or three columns depending on the screen width.</li>
+<li>When Backend is turned off, the user sees a clear error message.</li>
+</ol>
+<h3>F3 - Course Home and Progress</h3>
+<p>Tasks:</p>
+<ol>
+<li>Search course in server component <code>GET /api/courses/{course_id}</code>- The route.</li>
+<li>Execute <code>CourseHeader</code> and <code>ModuleList</code>.</li>
+<li>Execute <code>CourseProgressPanel</code> and <code>ProgressBar</code>.</li>
+<li>Execute <code>ContinueButton</code> and the choice of the next lesson.</li>
+<li>Execute 404s for unknown course.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>TC-02: The course's front page shows summary and all modules.</li>
+<li>The percentage of progress and lessons completed are shown correctly.</li>
+<li>"Continue studying" chooses the right lesson.</li>
+<li>The unknown course leads to the 404th page.</li>
+</ol>
+<p>F3 implementation solutions:</p>
+<ul>
+<li>Course metadata are retrieved in the server component and the dynamic search is <code>Suspense</code>-within the border, so that the body of the page can be prerendered.</li>
+<li>The language of the course is resolved <code>?lang=</code>- Parameter. Unknown or missing language drops <code>course.default_language</code>- Language.</li>
+<li><code>CourseHeader</code> and <code>ModuleList</code> remain server components. The small texts of the user interface will be rendered render <code>TranslatedText</code>-with the customer component, so that the language context works without turning the whole component into a customer component.</li>
+<li><code>CourseProgressPanel</code> and <code>ContinueButton</code> are customer components because progress is user-specific and updates without page reloading.</li>
+<li>The order of the next lesson is: <code>last_accessed_lesson</code>, the first ongoing lesson and finally the first lesson of the course.</li>
+<li><code>notFound()</code> is called only after the data search and <code>try/catch</code>- Outside the block. When the strime begins, Next.js considers HTTP status <code>200</code>, rendering the 404 view and more <code>noindex</code>- A metatagi. Prior to stripping, the equivalent situation would restore HTTP <code>404</code>- The code.</li>
+<li>The unknown course was confirmed from the browser DOM: <code>Kurssia ei löytynyt</code> And the return link becomes rendered. The HTML source alone does not contain 404 text, as React delivers the content of the border in the RSC stream.</li>
+<li><code>last_accessed_lesson</code> update only so far <code>POST</code>- in the request, not when watching the lesson. This is enshrined in the open decision O2.</li>
+</ul>
+<h3>F4 - Learning outlook and blocks</h3>
+<p>Tasks:</p>
+<ol>
+<li>Find a lesson in server component <code>?lang=</code>- with a parameter.</li>
+<li>Execute <code>ModuleTabs</code>, <code>LessonSidebar</code> and <code>LessonBlocks</code>.</li>
+<li>Apply blocks: <code>heading</code>, <code>paragraph</code>, <code>table</code> and <code>callout</code>.</li>
+<li>Execute <code>LessonActions</code> by performance marking and previous / subsequent navigation.</li>
+<li>Execute download and error modes.</li>
+<li>Implement safe handling of unknown block.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>TC-03: module tabs and sidebar work.</li>
+<li>TC-04: All existing block types become rendered in the right order.</li>
+<li>TC-05: the performance marking is updated and maintained after the page update.</li>
+<li>The previous / next buttons work correctly at course borders.</li>
+<li>In the mobile, the side bar opens as a menu.</li>
+</ol>
+<p>F4 implementation solutions:</p>
+<ul>
+<li>Lesson retrieved in server component <code>GET /api/courses/{course_id}/lessons/{lesson_id}?lang=fi|en</code> -route and dynamic search is <code>Suspense</code>- Within the border.</li>
+<li>If the selected language does not have a lesson file, the search will automatically attempt a course <code>default_language</code>- languages and looks <code>Callout</code>- A warning. The links to the sidebar and navigation will then also change to the default language.</li>
+<li><code>ContentBlock.type</code> has been extended to string because the backend schema uses <code>str</code>- The type. Unidentified blocks are passed in production and shown as a small remark in development.</li>
+<li><code>ModuleTabs</code> Renderize modules as tabs. The active tab points to the current lesson and other tabs to the first lesson of the module. Activity marked <code>aria-current="page"</code>- Attribute.</li>
+<li><code>LessonSidebar</code> is the server component. Progress is sought on the server, so the performance marks are right in the first rendering. The same side bar opens in the mobile <code>&lt;details&gt;</code>- The element.</li>
+<li><code>LessonActions</code> is the customer component. The performance label is updated optimally, in error the status is restored and after success called <code>router.refresh()</code>to update the side bar.</li>
+<li>The previous / next navigation shall be calculated in the overall sequence of the course, thus exceeding the module limits. The missing direction of the course is shown as a non-active button.</li>
+<li>The error in the search for progress does not prevent reading the lesson: the empty progress is used and the sidebar shows zero space.</li>
+<li>Unknown lesson and unknown course in the lesson-URLs rendering the nearest <code>not-found</code>-limit (<code>Oppituntia ei löytynyt</code>) and <code>noindex</code>- A metatagi. When the stratum begins, HTTP status is: <code>200</code>Like F3.</li>
+<li><code>O5</code> solved with own block styles: <code>prose</code>-categories were not introduced to ensure that each block type remains independently controlled.</li>
+<li>F4 tests: <code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> pass through; backend 16 <code>pytest</code>-test remains green; EN / EN content, table, callout, 404-DOM, backend failure, warning of non-language version and performance label <code>POST</code>/<code>DELETE</code> were tested. <code>progress.json</code> was returned to the original state and its SHA-256 remained.</li>
+</ul>
+<h3>F5 - Language selection, theme and finishing</h3>
+<p>Tasks:</p>
+<ol>
+<li>Execute <code>CourseLanguageSelector</code> and <code>?lang=</code>- Parameter update.</li>
+<li>Save course language <code>localStorage</code>- I remember.</li>
+<li>Finish the translations for all views.</li>
+<li>Implement the crumbs path and return links.</li>
+<li>Execute <code>not-found</code>, <code>error</code> and <code>loading</code> files are found on all routes.</li>
+<li>Check contrast and keyboard usage on both themes.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>TC-06: the language of the interface and the teaching language of the course change.</li>
+<li>TC-07: theme changes and stays.</li>
+<li>Unknown <code>?lang=</code> Drop to default language.</li>
+<li>All views have a clear title and a return path.</li>
+<li>There are no hydration warnings in the console.</li>
+</ol>
+<p>Implementation solutions:</p>
+<ul>
+<li><code>CourseLanguageSelector</code> invested <code>components/courses/</code>-directory because the same option is displayed on both the front page of the course and the lesson view. The file tree of the plan was updated to match the implementation.</li>
+<li>URL parameter <code>?lang=</code> is the primary source of truth. Select to update the URL <code>router.replace</code>-call without reset the page and save the selection with the key <code>course-language:&lt;courseId&gt;</code>.</li>
+<li><code>CourseLanguageSync</code> restore the stored language only after hydration and only when the URL is not available <code>?lang=</code>- parameter. Valid <code>?lang=</code> recorded, but unknown or missing language is left in the default language and does not overwrite the previous selection.</li>
+<li>The instant flash of default content is accepted because the server cannot read <code>localStorage</code>- Memory. If the user can click on another language before the transition, the new selection will win the saved one.</li>
+<li>The language selector will be hidden if there is only one language version of the course.</li>
+<li>The crumbs path is a customer component, because its title and home link require the language context of the user interface. Last level to be marked <code>aria-current="page"</code>Attribute and home link points to the course library.</li>
+<li>The module sections got the anchors. <code>id="module-&lt;moduleId&gt;"</code> and <code>scroll-mt-24</code>-class, so that the log path module link does not fall under the fixed top bar.</li>
+<li>Root added <code>app/loading.tsx</code> and reusable <code>CourseGridSkeleton</code>- and <code>CourseLibrarySkeleton</code>components. Course and lesson <code>loading</code>-, <code>error</code>- and <code>not-found</code>files were finalised.</li>
+<li>F5 tests: <code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> go through. In Edge / CDP, 12 checks passed: language selection and URL, <code>localStorage</code>, saved language restoration, interface and course language segregation, unknown <code>?lang=</code>, crumbs and anchors, endurance of the theme, contrasts, keyboard focus, 404 views and the purity of the console. After Backend passed out, the course page showed the error status and the reenterprise button. <code>progress.json</code> was unchanged.</li>
+</ul>
+<h3>F6 - Quality assurance and documentation</h3>
+<p>Tasks:</p>
+<ol>
+<li>Drive <code>lint</code>, <code>typecheck</code> and <code>build</code>.</li>
+<li>Go through TC-01... TC-07 manually.</li>
+<li>Drive the Lighthouse to check accessibility and performance.</li>
+<li>Test the width of 375, 768, 1024 and 1440 pixels.</li>
+<li>Update <code>README.md</code> Start-up instructions.</li>
+<li>Commit changes to the app repository.</li>
+</ol>
+<p>Approval criteria:</p>
+<ol>
+<li>All commands go through.</li>
+<li>All seven manual test cases are ·.</li>
+<li>There are no mistakes or warnings in the console.</li>
+<li>There are instructions for starting operations in README.</li>
+<li>The workwood is clean, and the commission is done.</li>
+</ol>
+<p>Results (1.12.2026):</p>
+<ol>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> go through.</li>
+<li>In Edge / CDP drive 9 / 9 checks passed: TC-01... TC-07, display widths 375 / 768 / 1024 / 1440 pixels and console purity.</li>
+<li>Lighthouse: course library 97 / 100 / 100 / 100 and lesson page 98 / 100 / 100 / 100 (performance / accessibility / good practices / SEO).</li>
+<li>Lighthouse observations were corrected: <code>app/icon.svg</code>-favicon, the name that can be obtained from the language buttons corresponds to visible text, extra course card <code>aria-label</code> removed and lesson content received <code>lang</code>- Attribute.</li>
+<li><code>README.md</code> and <code>frontend/README.md</code> include start-up, testing and debugging instructions.</li>
+<li><code>data/progress.json</code> returned after the test run and its SHA256 remained in value <code>C727E61B…</code>.</li>
+<li>Changes were combined and pushed <code>main</code>to a joint (commit) <code>a3c44e6</code>).</li>
+</ol>
+<hr />
+<h2>14. Test Plan</h2>
+<h3>14.1 Test case mapping</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Test case</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Test method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01 Course Library Download</td>
+<td style="text-align: left;">F2</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02 Summary of course homepage</td>
+<td style="text-align: left;">F3</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03 Modular and side beam navigation</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04 Block-based content presentation</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05 Performance offsetting and durability</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06 Language Selection</td>
+<td style="text-align: left;">F5</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07 Light and dark state</td>
+<td style="text-align: left;">F5</td>
+<td style="text-align: left;">Manual</td>
+</tr>
+</tbody>
+</table>
+<p>During F4, TC-03... TC-05 was manually tested: module tabs and sidebar navigate correctly, all four block types rendered, and the performance marking was saved and maintained after the page update.</p>
+<p>During F5, TC-06 and TC-07 were manually tested with Edge / CDP: course language changed with URL parameter and maintained <code>localStorage</code>-memory, interface language changed separately, unknown <code>?lang=</code> dropped into the default language, the crumbs and anchors worked, and the theme changed and remained over the download.</p>
+<h3>14.2 Technical inspections</h3>
+<ol>
+<li><code>npm run lint</code> does not make mistakes.</li>
+<li><code>npm run typecheck</code> does not make mistakes.</li>
+<li><code>npm run build</code> produce a production version.</li>
+<li>The browser does not show any hydration or network errors.</li>
+<li><code>progress.json</code> Keep intact and update correctly.</li>
+<li>Backend 16 <code>pytest</code>The test remains green.</li>
+</ol>
+<h3>14.3 Subsequent automation</h3>
+<p>Playwright tests will be added at a later stage. They shall cover at least:</p>
+<ol>
+<li>The download of the course library.</li>
+<li>Opening a course.</li>
+<li>The opening of the lesson and the performance marking.</li>
+<li>Changing language selection.</li>
+<li>Changing and preserving the theme.</li>
+</ol>
+<hr />
+<h2>15. Risks and Management</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: left;">Management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend not running</td>
+<td style="text-align: left;">Pages show error status</td>
+<td style="text-align: left;">Clear instructions and <code>health</code>-revision</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS block</td>
+<td style="text-align: left;">Browser does not receive data</td>
+<td style="text-align: left;">Backend allows <code>localhost:3000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydration error</td>
+<td style="text-align: left;">Warnings are coming to the console.</td>
+<td style="text-align: left;"><code>localStorage</code> read only <code>useEffect</code>- Hook</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skeema and types differ</td>
+<td style="text-align: left;">False field names</td>
+<td style="text-align: left;">One <code>types.ts</code>, which mirrors <code>schemas.py</code>CONTENTS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Only one lesson</td>
+<td style="text-align: left;">Navigation may be broken.</td>
+<td style="text-align: left;">Do not cocode amounts; test one lesson case</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unknown block type</td>
+<td style="text-align: left;">Rendering is going down.</td>
+<td style="text-align: left;">Safe fallback</td>
+</tr>
+<tr>
+<td style="text-align: left;">Missing image and video support</td>
+<td style="text-align: left;">TC-04 remains partial</td>
+<td style="text-align: left;">Registered as open decision and excluded from MVP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Long content breaks the Layout</td>
+<td style="text-align: left;">Low readability</td>
+<td style="text-align: left;"><code>max-w-3xl</code>, <code>overflow-x-auto</code> tables</td>
+</tr>
+<tr>
+<td style="text-align: left;">Growth in scope</td>
+<td style="text-align: left;">Timetable stretches</td>
+<td style="text-align: left;">Keep login, database and AI off MVP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>16. Definition of Zone</h2>
+<p>The Frontend phase is complete when all the following conditions are met.</p>
+<ol>
+<li>Three main level views work <code>localhost</code>- addresses.</li>
+<li>TC-01... TC-07 has been manually tested and marked as passed.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run build</code> go through.</li>
+<li>The theme and user interface language will remain after the page update.</li>
+<li>Change course language <code>?lang=</code>- with a parameter.</li>
+<li>The performance marking is recorded <code>progress.json</code>the file and remains after the update.</li>
+<li>Layout works in the width of 375, 768, 1024 and 1440 pixels.</li>
+<li>Keyboard usage and contrast have been checked in both themes.</li>
+<li>There are no errors or hydration warnings in the console.</li>
+<li><code>README.md</code> includes start-up instructions.</li>
+<li>The changes are related to the app repository.</li>
+<li>Backend 16 <code>pytest</code>The test is still green.</li>
+</ol>
+<hr />
+<h2>17. Open decisions</h2>
+<p>These issues have been identified, but they do not prevent the beginning of the front end.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">O1</td>
+<td style="text-align: left;">Is the course language permanently recorded in the background?</td>
+<td style="text-align: left;"><code>PATCH /api/progress/{course_id}</code> later, not for MVP</td>
+</tr>
+<tr>
+<td style="text-align: left;">O2</td>
+<td style="text-align: left;">When <code>last_accessed_lesson</code> update and reset <code>DELETE</code>In a request?</td>
+<td style="text-align: left;">F3 only updates the field <code>POST</code>- In the request. Solve in the background: whether to update when watching the lesson and reset <code>DELETE</code>- In the request.</td>
+</tr>
+<tr>
+<td style="text-align: left;">O3</td>
+<td style="text-align: left;">When are the photos and videos added to the blocks?</td>
+<td style="text-align: left;">Backend v0.3.0: <code>src</code>, <code>alt</code>, <code>caption</code>, <code>url</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">O4</td>
+<td style="text-align: left;">Whether to update the path of the wire model to match <code>lessons</code>-segment?</td>
+<td style="text-align: left;">Updated at documentation stage</td>
+</tr>
+<tr>
+<td style="text-align: left;">O5</td>
+<td style="text-align: left;">Whether to use <code>prose</code>- Typography or own blocks?</td>
+<td style="text-align: left;">Solved in F4: use your own blocks to keep the blocks under control.</td>
+</tr>
+<tr>
+<td style="text-align: left;">O6</td>
+<td style="text-align: left;">Should progress be linked to the user?</td>
+<td style="text-align: left;">Only on login, not on MVP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. The Next Step</h2>
+<p>The steps F0-F6 have been implemented and tested, and the front end is MVP-ready. Application rotates locally at <code>http://localhost:3000</code> and use backend v0.2.0.</p>
+<p>The following steps are further development, not MVP conditions:</p>
+<ol>
+<li><code>last_accessed_lesson</code>-field lifecycle: whether it is updated while watching the lesson and reset <code>DELETE</code>- In the request.</li>
+<li>Recording course language back to current <code>localStorage</code>-alongside the solution.</li>
+<li>Photo and video blocks in backend v0.3.0.</li>
+<li>Automation of E2E tests with Playwright and CI tube at GitHub Actions.</li>
+<li>Publication in the cloud environment (e.g. Vercel + Render) on free tieri.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">• 3.4 CSS & Tailwind CSS</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

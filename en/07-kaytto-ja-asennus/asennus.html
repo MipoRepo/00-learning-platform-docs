@@ -1,0 +1,308 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html" class="active">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../07-kaytto-ja-asennus/asennus.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../en/07-kaytto-ja-asennus/asennus.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>7. Operation and Installation</h3>
+      <a href="../07-kaytto-ja-asennus/index.html">Overview</a>
+      <a href="../07-kaytto-ja-asennus/asennus.html" class="active">Installation</a>
+      <a href="../07-kaytto-ja-asennus/kaytto.html">Use</a>
+      <a href="../07-kaytto-ja-asennus/azure-asennus.html">Azure Installation</a>
+  </aside>
+  <article class="card">
+<h1>Installation</h1>
+<p>This guide shows how to install a learning platform on your computer. The help is written for Windows 10 / 11 and PowerShell. Macos and Linux commands are specified at the points where they differ.</p>
+<p>The installation is carried out in two parts: <strong>backend</strong> i.e. a backend server and <strong>Front</strong> The interface. Both are needed for the application to work.</p>
+<hr />
+<h2>1. Requirements</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Programme</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">What is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">3.11 or later</td>
+<td style="text-align: left;">Backend and tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;">20.19, 22.13 or 24 LTS</td>
+<td style="text-align: left;">Frontend</td>
+</tr>
+<tr>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">Comes with Node.js.</td>
+<td style="text-align: left;">Frontend Dependencies</td>
+</tr>
+<tr>
+<td style="text-align: left;">Git</td>
+<td style="text-align: left;">Latest version</td>
+<td style="text-align: left;">Retrieving application from GitHub</td>
+</tr>
+<tr>
+<td style="text-align: left;">PowerShell</td>
+<td style="text-align: left;">Windows constant</td>
+<td style="text-align: left;">Driving commands</td>
+</tr>
+</tbody>
+</table>
+<p>Check installed versions by opening PowerShell and driving:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">node</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">npm</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+<p>If no command is found, please install this program before continuing.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Programme</th>
+<th style="text-align: left;">Download Manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;"><a href="https://www.python.org/downloads/">python.org / downloads</a> - select when installing <strong>Add Python to PATH</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;"><a href="https://nodejs.org/">nodejs.org</a> - select <strong>LTS</strong>version</td>
+</tr>
+<tr>
+<td style="text-align: left;">Git</td>
+<td style="text-align: left;"><a href="https://git-scm.com/downloads">git-scm.com / downloads</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Search Application</h2>
+<p>Open PowerShell and go to the folder where you want to save the project. For example:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\&lt;</span><span class="n">oma-kayttajatunnus</span><span class="p">&gt;\</span><span class="n">Documents</span>
+</code></pre></div>
+<p>Get the application from GitHub and go to the latest published version:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">MipoRepo</span><span class="p">/</span><span class="n">learning-platform-app</span><span class="p">.</span><span class="n">git</span>
+<span class="nb">cd </span><span class="n">learning-platform-app</span>
+<span class="n">git</span> <span class="n">checkout</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p><code>git clone</code> Copy the whole project to your own computer. <code>git checkout</code> selects version <code>v1.0.0-rc.1</code>, which is the current release candidate.</p>
+<p>If you want the latest development, leave <code>git checkout</code> - Take it off. Then you'll have access <code>main</code>a branch that may contain incomplete changes.</p>
+<hr />
+<h2>3. Install backend</h2>
+<p>Backend is a Python app that offers courses and records progress.</p>
+<h3>3.1 Create a virtual environment</h3>
+<p>Virtual environment keeps the project Python libraries separate from other computer projects.</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="n">venv</span>
+</code></pre></div>
+<p>After the command, the project directory will create <code>venv</code>The file. You don't have to open it manually.</p>
+<h3>3.2 Install dependencies</h3>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pip</span>
+<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">backend</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>First command updates <code>pip</code>- An installation tool. The second will install the libraries needed by the backend, such as FastAPI, Pydantic and SQLAlchemy.</p>
+<h3>3.3 Start backend</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">backend</span>
+<span class="p">..\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">uvicorn</span> <span class="n">main</span><span class="p">:</span><span class="n">app</span> <span class="p">-</span><span class="n">-reload</span> <span class="p">-</span><span class="n">-host</span> <span class="n">localhost</span> <span class="p">-</span><span class="n">-port</span> <span class="n">8000</span>
+</code></pre></div>
+<p>Backend starts at: <code>http://localhost:8000</code>. Do not close this PowerShell window while using the application.</p>
+<p><code>--reload</code> automatically restart the backend when the code changes. It's handy during the development.</p>
+<h3>3.4 Check backend</h3>
+<p>Open the browser and go to:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8000/api/health
+</code></pre></div>
+<p>The expected response looks like this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FastAPI-taustapalvelin toimii!"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"content_dir_exists"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"storage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sqlite"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If <code>status</code> is <code>ok</code> and <code>content_dir_exists</code> is <code>true</code>The backend works, finds the course file.</p>
+<p>API documentation can be found at: <code>http://localhost:8000/docs</code>.</p>
+<hr />
+<h2>4. Install Frontend</h2>
+<p>Frontend is a Next.js app that the user sees in the browser. Open <strong>second</strong> PowerShell window and go to front folder:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\&lt;</span><span class="n">oma-kayttajatunnus</span><span class="p">&gt;\</span><span class="n">Documents</span><span class="p">\</span><span class="n">learning-platform-app</span><span class="p">\</span><span class="n">frontend</span>
+</code></pre></div>
+<h3>4.1 Install dependencies</h3>
+<div class="highlight"><pre><span></span><code><span class="n">npm</span> <span class="n">install</span>
+</code></pre></div>
+<h3>4.2 Create an environmental file</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
+</code></pre></div>
+<p>File <code>.env.local</code> tells the front where the backend is. The default value is: <code>http://localhost:8000</code>, so no changes are required if you used the previous phase gate.</p>
+<h3>4.3 Start Frontend</h3>
+<div class="highlight"><pre><span></span><code><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+</code></pre></div>
+<p>Frontend starts at: <code>http://localhost:3000</code>. Open it in the browser.</p>
+<hr />
+<h2>5. Stop Application</h2>
+<p>When you stop working, press <code>Ctrl + C</code> both PowerShell windows. Order is not important.</p>
+<p>Next time just start back and front again. Dependencies need not be reinstalled unless: <code>requirements.txt</code> or <code>package.json</code> has changed.</p>
+<hr />
+<h2>6. Update to latest version</h2>
+<p>First get the latest version information:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">fetch</span> <span class="p">-</span><span class="n">-tags</span>
+<span class="n">git</span> <span class="n">tag</span> <span class="p">-</span><span class="n">-list</span>
+</code></pre></div>
+<p>Select the latest version of the list and proceed to it:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">checkout</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p>Update dependencies if they have changed:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">backend</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">cd </span><span class="n">frontend</span>
+<span class="n">npm</span> <span class="n">install</span>
+</code></pre></div>
+<p>When final <code>v1.0.0</code> published, use the same <code>git checkout v1.0.0</code> - Command.</p>
+<hr />
+<h2>7. Docker Option for Backend</h2>
+<p>If Docker Desktop is installed, the backend can be driven in a container. Frontend is still installed with Node.js.</p>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-tag</span> <span class="n">learning-platform-backend</span> <span class="p">.</span>
+<span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-publish</span> <span class="n">8000</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-env</span> <span class="n">LEARNING_PLATFORM_STORAGE</span><span class="p">=</span><span class="n">sqlite</span> <span class="n">learning-platform-backend</span>
+</code></pre></div>
+<p>Container listening to gate <code>8000</code>. This option is useful if you want to test the same package that is used in cloud publishing.</p>
+<hr />
+<h2>8. Debugging</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Problem</th>
+<th style="text-align: left;">Possible cause</th>
+<th style="text-align: left;">Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>python</code> not identified</td>
+<td style="text-align: left;">Python missing or PATH not updated</td>
+<td style="text-align: left;">Reinstall Python and select <strong>Add Python to PATH</strong>; restart PowerShell</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm</code> not identified</td>
+<td style="text-align: left;">Node.js missing</td>
+<td style="text-align: left;">Install Node.js LTS and restart PowerShell</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm.ps1</code> cannot be performed</td>
+<td style="text-align: left;">PowerShell performance policy prevents scripts</td>
+<td style="text-align: left;">Drive <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> or use command <code>npm.cmd install</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Port <code>8000</code> reserved</td>
+<td style="text-align: left;">Some other process uses the gate</td>
+<td style="text-align: left;">Close the previous backend or change the gate and update <code>.env.local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Port <code>3000</code> reserved</td>
+<td style="text-align: left;">Previous front is still running</td>
+<td style="text-align: left;">Close the old PowerShell window or change the gate</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend looks empty</td>
+<td style="text-align: left;">Backend not running</td>
+<td style="text-align: left;">Start backend and check <code>http://localhost:8000/api/health</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>content_dir_exists</code> is <code>false</code></td>
+<td style="text-align: left;">Backend started from the wrong folder</td>
+<td style="text-align: left;">Drive backend <code>backend</code>- from the folder, <code>content-modules/</code> found at the root of the repository</td>
+</tr>
+<tr>
+<td style="text-align: left;">Course doesn't show up on the list.</td>
+<td style="text-align: left;"><code>course.json</code> missing or broken</td>
+<td style="text-align: left;">Check JSON and drive <code>pytest</code>-validation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. License</h2>
+<p>Application Repositor license is <strong>view-only</strong>. This installation manual is intended for use by the project owner and authorised users. Do not copy or share the application without permission.</p>
+    <div class="prevnext">
+      <span><a href="../07-kaytto-ja-asennus/index.html">• Overview</a></span>
+      <span><a class="next" href="../07-kaytto-ja-asennus/kaytto.html">Use →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

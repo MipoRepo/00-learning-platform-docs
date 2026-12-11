@@ -1,0 +1,760 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan - Phase F8 (Ci pipeline extension and release capability) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html" class="active">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Implementation plan - Phase F8 (expansion of the CI pipeline and ready for publication)</h1>
+<h2>1. Objective</h2>
+<p>Extend the E2E workflow started in the F7 phase throughout the project <strong>Ci tube</strong>, which checks for each change in the backend <code>pytest</code>-tests, front lint, typeseck and build, Playwright E2E tests and the Newman run of the Postman collection. The tube must prevent the fusion of broken change <code>main</code>-fork.</p>
+<p>In addition: <strong>ready for publication</strong>: document and prepare the structure of preview, staging and production environments, as well as the environmental variables and interface changes required by cloud publishing. The actual export to the cloud is excluded from this stage because it requires separate accounts, secrets and acceptance.</p>
+<p>The objective is not to build a heavy pipeline, but to build a fast and reliable gate. The light tube provides feedback within minutes and can accommodate the free level of GitHub Actions.</p>
+<h2>2. Scope</h2>
+<h3>Included</h3>
+<ol>
+<li>One integrated workflow <code>.github/workflows/ci.yml</code>with separate Jobs for backend, front, E2E and API tests.</li>
+<li>Backend <code>pytest</code>-driving with the JUnit report and the artifact.</li>
+<li>Frontend <code>lint</code>, <code>typecheck</code> and <code>build</code> the same versions as locally.</li>
+<li>Transfer of Playwright E2E tests into a assembled tube and old <code>e2e.yml</code>- the decommissioning of the workflow.</li>
+<li>Postman collection and two environments: local and CI.</li>
+<li>Newman driving with data directory isolated in CI and JUnit report.</li>
+<li>Koontijob (<code>ci-success</code>), which is used as one of the mandatory revisions of branch protection.</li>
+<li><code>concurrency</code>- regulation, <code>permissions: contents: read</code> And the Job time cuts.</li>
+<li>Branch protection guidelines <code>main</code>- To the fork.</li>
+<li>Release readiness plan: environments, environmental variables, CORS, health check and rollback.</li>
+<li>Document update: test report, test cases, README, skills matrix and TODO.</li>
+</ol>
+<h3>Not involved at this stage</h3>
+<ol>
+<li>Actual cloud publication (Vercel, Render or similar) and accounts.</li>
+<li>Moving to database. Progress will continue to be recorded in the local JSONfile.</li>
+<li>User ID and multi-user support.</li>
+<li>Visual regression testing and multiple browser matrix.</li>
+<li>Mobile app.</li>
+<li>Priced services or run-in AI- dependence.</li>
+</ol>
+<p>Cloud publishing and permanent recording are treated as a separate step F9 or as part of v2.0.</p>
+<h2>3. Current Status and Baseline</h2>
+<p>After F7 there is one workflow in the application repository, <code>.github/workflows/e2e.yml</code>which only drives Playwright tests. Backend <code>pytest</code>-tests and front lint, typececk and build checks are still run manually.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-area</th>
+<th style="text-align: left;">State of play</th>
+<th style="text-align: left;">Deficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">16 <code>pytest</code>-test, run manually</td>
+<td style="text-align: left;">No CI-Job, no report artifact.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code> Active</td>
+<td style="text-align: left;">No CI Job</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;"><code>e2e.yml</code>, 9 / 9 tests</td>
+<td style="text-align: left;">Isolated workflow, not dependent on other jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">No Postman Collection</td>
+<td style="text-align: left;">No automatic running of contract tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">Port</td>
+<td style="text-align: left;">No branch protection rules</td>
+<td style="text-align: left;">Broken change can be combined</td>
+</tr>
+<tr>
+<td style="text-align: left;">Publication</td>
+<td style="text-align: left;">Local <code>localhost</code></td>
+<td style="text-align: left;">No environmental configuration</td>
+</tr>
+</tbody>
+</table>
+<p>We've got to be proven to be intact before any changes occur. Before F8.1 is run <code>pytest</code>, <code>lint</code>, <code>typecheck</code>, <code>build</code> E2E tests and check <code>data/progress.json</code>file SHA-256.</p>
+<h2>4. Architecture: One tube, Four Jobs</h2>
+<p>The pipeline is divided into Jobs which are driven side by side when they are not interdependent. Dependencies are expressed <code>needs</code>- Key word.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["git push / pull request"] --&gt; B["Backend tests"]
+    A --&gt; C["Frontend checks"]
+    B --&gt; D["E2E tests"]
+    C --&gt; D
+    B --&gt; E["API tests (Newman)"]
+    C --&gt; E
+    D --&gt; F["ci-success"]
+    E --&gt; F
+    F --&gt; G["Sallittu yhdistäminen"]
+</code></pre></div>
+<p>Justification for order:</p>
+<ol>
+<li><code>backend</code> and <code>frontend</code> are fast and drive side by side.</li>
+<li><code>e2e</code> and <code>api</code> demand that the basic amendments are passed. You don't run tests this slow if the code doesn't even turn.</li>
+<li><code>api</code> and <code>e2e</code> drive side by side because they use different gates and different data directories.</li>
+<li><code>ci-success</code> is an aggregate job that fails if one previous job fails. Branch protection only requires this one amendment.</li>
+</ol>
+<p>Mr Koontijob is important because the list of mandatory amendments remains short. When the jobes are added later, the brand protection rule need not be changed.</p>
+<h2>5. Structure of workflow</h2>
+<p>The workflow is placed in a file <code>.github/workflows/ci.yml</code>. Old <code>e2e.yml</code> be removed at the same time to avoid double driving of the E2E tests.</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+    backend:
+        name: Backend tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - name: Aja pytest
+              run: python -m pytest backend/tests -q --junitxml=reports/pytest.xml
+            - name: Tallenna pytest-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: pytest-report
+                  path: reports/pytest.xml
+                  retention-days: 7
+
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - run: npm ci
+              working-directory: frontend
+            - run: npm run lint
+              working-directory: frontend
+            - run: npm run typecheck
+              working-directory: frontend
+            - run: npm run build
+              working-directory: frontend
+              env:
+                  NEXT_PUBLIC_API_BASE_URL: http://localhost:8100
+
+    e2e:
+        name: E2E tests
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - run: npm ci
+              working-directory: frontend
+            - run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - run: npm run test:e2e
+              working-directory: frontend
+            - name: Tallenna Playwright-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+
+    api:
+        name: API tests (Newman)
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: postman/package-lock.json
+            - run: npm ci
+              working-directory: postman
+            - name: Käynnistä backend testidataan
+              run: |
+                  cd backend
+                  LEARNING_PLATFORM_DATA_DIR="../.postman-data" \
+                    python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  for i in {1..30}; do
+                    curl -fsS http://localhost:8100/api/health &amp;&amp; break
+                    sleep 1
+                  done
+            - name: Aja Newman
+              run: npm run test:api
+              working-directory: postman
+            - name: Tallenna Newman-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: newman-report
+                  path: postman/reports/newman.xml
+                  retention-days: 7
+
+    ci-success:
+        name: CI success
+        if: always()
+        needs: [backend, frontend, e2e, api]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Tarkista jobien tulokset
+              run: |
+                  echo "backend: ${{ needs.backend.result }}"
+                  echo "frontend: ${{ needs.frontend.result }}"
+                  echo "e2e: ${{ needs.e2e.result }}"
+                  echo "api: ${{ needs.api.result }}"
+                  test "${{ needs.backend.result }}" = "success"
+                  test "${{ needs.frontend.result }}" = "success"
+                  test "${{ needs.e2e.result }}" = "success"
+                  test "${{ needs.api.result }}" = "success"
+</code></pre>
+<p>Comments on the structure:</p>
+<ol>
+<li><code>timeout-minutes</code> prevent the entire monthly quota from being consumed by a stuck Job.</li>
+<li><code>concurrency</code> cancel the old drive when a new committee comes into the same branch.</li>
+<li><code>permissions: contents: read</code> to limit the rights of Token to a minimum.</li>
+<li>JUnit reports saved <code>if: always()</code>-on condition that the data of a failed drive are retained.</li>
+<li><code>ci-success</code> drive <code>if: always()</code>so it will report failure and not wait.</li>
+<li><code>npm run typecheck</code> Drive first <code>next typegen</code>Because of Next.js' <code>PageProps</code>- and <code>LayoutProps</code>- These guys don't come until they're generation. Without this empty <code>.next</code>The index breaks the typecheck in CI.</li>
+</ol>
+<h2>6. Postman Collection and Newman</h2>
+<p>API tests are carried to your own <code>postman/</code>- The directory. The solution is to keep the Postman tools separate from the dependencies of the front.</p>
+<pre><code>postman/
+  package.json
+  package-lock.json
+  learning-platform.postman_collection.json
+  local.postman_environment.json
+  ci.postman_environment.json
+  reports/                  # Newman-raportit (ei versionhallintaan)
+</code></pre>
+<p><code>package.json</code> bind Newman's version and offer one command:</p>
+<pre><code>{
+  "name": "learning-platform-postman",
+  "private": true,
+  "scripts": {
+    "test:api": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml"
+  },
+  "devDependencies": {
+    "newman": "6.2.3"
+  }
+}
+</code></pre>
+<p>The collection shall include at least the following requests:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Order</th>
+<th style="text-align: left;">Request</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;"><code>GET /api/health</code></td>
+<td style="text-align: left;">Server responding</td>
+</tr>
+<tr>
+<td style="text-align: left;">02</td>
+<td style="text-align: left;"><code>GET /api/courses</code></td>
+<td style="text-align: left;">Course list and <code>courseId</code> recovered</td>
+</tr>
+<tr>
+<td style="text-align: left;">03</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}</code></td>
+<td style="text-align: left;">One course</td>
+</tr>
+<tr>
+<td style="text-align: left;">04</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=fi</code></td>
+<td style="text-align: left;">English lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;">05</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=en</code></td>
+<td style="text-align: left;">English lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;">06</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}</code></td>
+<td style="text-align: left;">Default language</td>
+</tr>
+<tr>
+<td style="text-align: left;">07</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Reset Baseline</td>
+</tr>
+<tr>
+<td style="text-align: left;">08</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Baseline</td>
+</tr>
+<tr>
+<td style="text-align: left;">09</td>
+<td style="text-align: left;"><code>POST /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Mark as Executed</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">The state changed.</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Remove entry</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><code>GET /api/courses/olematon</code></td>
+<td style="text-align: left;">40 course</td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;"><code>GET .../lessons/99-99</code></td>
+<td style="text-align: left;">40 lessons</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">40 language version</td>
+</tr>
+</tbody>
+</table>
+<p>Each request shall include: <code>pm.test</code>-blocks for status code, frame structure and key fields. Negative requests also check <code>detail</code>- A message.</p>
+<h3>Isolation of test data</h3>
+<p>Newman driving must not change the development <code>data/progress.json</code>Oh, my God. Backend starts with an environmental variable:</p>
+<pre><code>LEARNING_PLATFORM_DATA_DIR="../.postman-data"
+</code></pre>
+<p>Index added <code>.gitignore</code>a report. Each POST test follows the DELETE test, so driving is also ideal when the data directory remains between the runs.</p>
+<h3>Local and CI environment</h3>
+<p><code>local.postman_environment.json</code> point to the gate <code>http://localhost:8000</code>. <code>ci.postman_environment.json</code> point to the gate <code>http://localhost:8100</code>So that E2E and API don't run into the same gate.</p>
+<p>Both environments have the same keys: <code>baseUrl</code>, <code>courseId</code> and <code>lessonId</code>. There are no secrets, because the interface doesn't require identification. If the identification is added later, the Token will be taken to CI's secrets, not the collection.</p>
+<h2>7. Branch protection and mandatory amendments</h2>
+<p>The mere existence of a pipeline is not enough. The connection must be blocked until the tube is through.</p>
+<p><code>main</code>in GitHub, the following rules are laid down:</p>
+<ol>
+<li>Pull request required before connecting.</li>
+<li>At least one approval is required.</li>
+<li>The mandatory check is: <code>CI success</code>.</li>
+<li>The obsolete approvals will be cancelled when the new committees arrive.</li>
+<li>Direct push <code>main</code>-branch is blocked.</li>
+<li>The fork needs to be up-to-date before we connect.</li>
+</ol>
+<p>A mandatory amendment is chosen to cover all the other jobs. If any part fails, <code>CI success</code> Not going through.</p>
+<p>Branch protection requires that the repository be made public or that GitHub's level of charge be used. In this project, the repositorium is public, so the rule is available free of charge.</p>
+<p>The introduction of the rule is a manual step in GitHub's settings (<code>Settings → Branches → Add branch protection rule</code>) because there is no login in the CI environment <code>gh</code>- Command line. The name of the mandatory revision shall be chosen: <code>CI success</code>. The rule is not yet in place; it is recorded in the checklist of ready to publish.</p>
+<h2>8. Publication readiness</h2>
+<p>The actual cloud publication will be made later, but the F8 prepares that the publication does not require any change in architecture in the middle of everything.</p>
+<h3>Environment</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Environment</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Trigger</th>
+<th style="text-align: left;">Status at F8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Local</td>
+<td style="text-align: left;">Development</td>
+<td style="text-align: left;">Manual</td>
+<td style="text-align: left;">Enabled</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">Test in tube</td>
+<td style="text-align: left;">Push and pull request</td>
+<td style="text-align: left;">Enabled</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preview</td>
+<td style="text-align: left;">Pull request preview</td>
+<td style="text-align: left;">Pull request</td>
+<td style="text-align: left;">Planning</td>
+</tr>
+<tr>
+<td style="text-align: left;">Staging</td>
+<td style="text-align: left;">Testing before production</td>
+<td style="text-align: left;"><code>main</code>-branch push</td>
+<td style="text-align: left;">Planning</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Real users</td>
+<td style="text-align: left;">Manual approval</td>
+<td style="text-align: left;">Planning</td>
+</tr>
+</tbody>
+</table>
+<h3>Environmental variables required</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code></td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Public address of Backend</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Directory of progress file</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Allowed browser original addresses</td>
+</tr>
+</tbody>
+</table>
+<p>The CORS Regulation is read as an environmental variable <code>LEARNING_PLATFORM_CORS_ORIGINS</code>. The default value is: <code>http://localhost:3000,http://localhost:8000</code>, so local development works without additional settings. In the cloud publication, the value is given by the public address of the front. The change took place in the F8.6 phase.</p>
+<h3>Progress of the publication</h3>
+<ol>
+<li>Frontend is taken to Vercel or equivalent free service.</li>
+<li>Backend is taken to Render, Fly.io or similar free service.</li>
+<li>Frontend gets the background address <code>NEXT_PUBLIC_API_BASE_URL</code>- The variable.</li>
+<li>Backend receives authorised original addresses <code>LEARNING_PLATFORM_CORS_ORIGINS</code>- The variable.</li>
+<li>After publication, smoke test is run <code>GET /api/health</code>- against the route.</li>
+<li>If the smoke test fails, return to the previous release.</li>
+</ol>
+<h3>Known restrictions</h3>
+<p>For free services backend extinguishes after inactivity, so the first request may take tens of seconds. In addition, the local JSON storage is not permanent in several installations and may not remain above the rerelease. Therefore, cloud publishing is at this stage <strong>Demo</strong>, not the production service.</p>
+<p>Permanent storage requires either a disk space or a database. It's an architectural decision, and it's part of stage F9.</p>
+<h2>9. Costs and limitations</h2>
+<p>The project aims at an infrastructure of EUR 0. The F8 remains in target when the tube is kept light.</p>
+<ol>
+<li>The GitHub Actions minutes of the Public Repository are free.</li>
+<li>A one-minute quota for a private repository is sufficient to limit the matrix to one version.</li>
+<li><code>concurrency</code> Cancel outdated driving and save minutes.</li>
+<li>Cache (<code>cache: pip</code>, <code>cache: npm</code>) to reduce the installation time.</li>
+<li>The storage of artefacts is limited to seven days.</li>
+<li>E2E tests are run on only one browser (<code>chromium</code>).</li>
+<li>Newman driving is light, doesn't require a browser.</li>
+</ol>
+<p>The cost risk is mainly due to the fact that E2E-Job launches two servers in every run. Therefore: <code>needs</code>-dependence is important: if the lens fails, E2E will not be driven at all.</p>
+<h2>10. Approval Criteria</h2>
+<p>Step F8 is completed when all the following conditions are met.</p>
+<ol>
+<li><code>.github/workflows/ci.yml</code> is in version control and starts from push, pull request and manually.</li>
+<li>Backend Job 16 <code>pytest</code>-test and record the JUnit report.</li>
+<li>Frontend Job Drive <code>lint</code>, <code>typecheck</code> and <code>build</code> -steps.</li>
+<li>E2E-Job runs 9 / 9 tests with a insulated data directory.</li>
+<li>API-Job drives the Postman collection on Newman and stores the report.</li>
+<li><code>CI success</code> If one Job fails, then it fails.</li>
+<li>Old <code>e2e.yml</code> have been removed and the E2E tests are not run twice.</li>
+<li><code>data/progress.json</code>the SHA-256 file does not change during local test run.</li>
+<li>Branch protection prevents connection without passing through <code>CI success</code> -revision. The rule is documented and its introduction is a manual step in GitHub settings.</li>
+<li>The operation of the tube has been tested by deliberately breaking the test and returning it.</li>
+<li>The CORS regulation is read from the environmental variable and the local assumption remains.</li>
+<li>The documentation has been updated: test report, test cases, README, skills matrix and TODO.</li>
+</ol>
+<h2>11. Order of execution</h2>
+<p>The step is divided into six parts so that each change can be checked separately.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1</td>
+<td style="text-align: left;">Postman collection, environments and local Newman driving</td>
+<td style="text-align: left;"><code>npm run test:api:local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2</td>
+<td style="text-align: left;"><code>ci.yml</code>: backend and front Jobs</td>
+<td style="text-align: left;">Pipe green</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3</td>
+<td style="text-align: left;">E2E Job Transfer and <code>e2e.yml</code>Removal</td>
+<td style="text-align: left;">9 / 9, no double frame</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4</td>
+<td style="text-align: left;">Newman, artifacts and data isolation</td>
+<td style="text-align: left;">API report is generated</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5</td>
+<td style="text-align: left;">Coontijob, concurrence and branch protection</td>
+<td style="text-align: left;">Intentional failure prevents integration</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6</td>
+<td style="text-align: left;">CORS environment variable, documentation and release readiness checklist</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>Traceability</td>
+</tr>
+</tbody>
+</table>
+<p>After each stage, local checks are carried out. This is how the fault is located, not the end of the whole pipe.</p>
+<h2>12. Risks and Their Management</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: left;">Management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E2E and Newman use the same gate</td>
+<td style="text-align: left;">The second race fails</td>
+<td style="text-align: left;">E2E 8100, Newman 8100 in different jobs; locally 8000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tests change right <code>progress.json</code>CONTENTS</td>
+<td style="text-align: left;">Developer's condition disappears</td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code> and the SHA-256revision</td>
+</tr>
+<tr>
+<td style="text-align: left;">The pipe is slowing too much.</td>
+<td style="text-align: left;">You can't wait for feedback</td>
+<td style="text-align: left;">Parallel jobs, cache, <code>needs</code>-gates</td>
+</tr>
+<tr>
+<td style="text-align: left;">Free minutes run out</td>
+<td style="text-align: left;">The pipe won't drive anymore.</td>
+<td style="text-align: left;"><code>concurrency</code>, one browser, light matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Branch protection prevents your own push</td>
+<td style="text-align: left;">Progress is slowing down</td>
+<td style="text-align: left;">The rule will only be introduced when the tube is stable.</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS prevents cloud publishing</td>
+<td style="text-align: left;">Frontend does not receive data</td>
+<td style="text-align: left;">CORS origin list of environmental variables</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON storage is not high</td>
+<td style="text-align: left;">Progress to zero</td>
+<td style="text-align: left;">Documenting demo-restriction; permanent recording in F9</td>
+</tr>
+<tr>
+<td style="text-align: left;">The Newman collection is getting old</td>
+<td style="text-align: left;">False alarm or vision</td>
+<td style="text-align: left;">The contract will also be tested <code>pytest</code>With tests</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Documentation Updates</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: new subsection "Results of the CI pipeline (F8)" and table on irobi.</li>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: API test cases (API-01... API-13) and reference to Postman collection.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: checkpoint update and F8 status.</li>
+<li><code>docs/todo.md</code>: F8 sub-stages and status of release.</li>
+<li>Application Repository <code>README.md</code>: Construction of the CI tube, running the Postman collection and brand protection guide.</li>
+<li><code>mkdocs.yml</code>: adding this plan to the navel.</li>
+</ol>
+<h2>14. State of Implementation</h2>
+<p>The plan was drawn up on 2 December 2026. Implementation has not yet begun.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-phase</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1 Postman collection and environments</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">14 requests, 52 tests, two runs 14 / 14</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2 Backend and Frontend Jobs</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Backend 16 / 16, front lens / type / build, CI green</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3 Transfer of E2E-Job</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">E2E 9 / 9 part <code>ci.yml</code>, <code>e2e.yml</code> deleted, CI green</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4 Newman Job and Artifacts</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">Newman 14 / 14 CI, report as artifact</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5 Coontijob and branch protection</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;"><code>CI success</code> green; deliberate failure prevented the connection</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6 CORS, documentation and release capability</td>
+<td style="text-align: left;">- Ready</td>
+<td style="text-align: left;">CORS environmental variable, 19 pytest tests, updated documentation</td>
+</tr>
+</tbody>
+</table>
+<h2>15. Next step</h2>
+<p>All stages F8.1 to F8.6 have been completed. Baseline was confirmed prior to changes: <code>pytest</code> 19/19, <code>lint</code>, <code>typecheck</code>, <code>build</code>, E2E 9 / 9 and <code>data/progress.json</code>file SHA-256 maintained its value <code>C727E61B…</code>. The Postman collection contains 14 requests and 52 tests; two consecutive local runs produced 14 / 14 results. Build <code>ci.yml</code> run back, front, E2E and NewmanAPI tests; and <code>ci-success</code>- Coontijob. GitHub Actions <code>c875166</code> was green on all five Jobs. Coontijob was confirmed by a separate test branch <code>test/ci-gate-failure</code>: intentionally broken health test received <code>CI success</code> -Job failure, despite the fact that the front-end Job was green, and the E2E and API-Jobs missed as expected. The test branch has been removed. Old <code>e2e.yml</code> has been removed, so E2E tests are no longer run twice. The first Ci-driving revealed that <code>next typegen</code> missing typecheck; correction is now <code>package.json</code>- In script.</p>
+<p>In F8.6 the CORS regulation was transferred to an environmental variable <code>LEARNING_PLATFORM_CORS_ORIGINS</code>, and three new tests ensure default values, list tidying and intermediate software header. Test report, test cases, application repository <code>README.md</code>, the skills matrix and <code>TODO</code> updated. The change was confirmed in CI- driving <code>47044624597</code> Committee <code>5e6086b</code>): all five jobs were green and backend ran 19 tests. Branch protection rule is set manually from GitHub settings because <code>gh</code>-command line is not logged in in this environment. F8 is ready, and the next step is F9: release and permanent recording.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">• 4.5. Actions & GitLab CI / CD</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

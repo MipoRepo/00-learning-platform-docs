@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teknologiavalinnat (Tech Stack) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html" class="active">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../en/03-arkkitehtuuri/teknologiavalinnat.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>3. Arkkitehtuuri</h3>
+      <a href="../03-arkkitehtuuri/index.html">Yleiskatsaus</a>
+      <a href="../03-arkkitehtuuri/teknologiavalinnat.html" class="active">Teknologiavalinnat</a>
+      <a href="../03-arkkitehtuuri/tietomalli.html">Tietomalli</a>
+      <a href="../03-arkkitehtuuri/sisallon-luonti.html">Sisällön luonti</a>
+  </aside>
+  <article class="card">
+<h1>Teknologiavalinnat (<em>Tech Stack</em>)</h1>
+<p>Kaikki valitut teknologiat täyttävät kolme tiukkaa valintakriteeriä:
+1. <strong>Työelämärelevanssi:</strong> Kysyttyjä ja moderneja teknologioita ICT-, SaaS- ja tekoälyalan työpaikoissa.
+2. <strong>Kustannustehokkuus (0 €):</strong> Avoimen lähdekoodin (<em>Open Source</em>) työkaluja, joilla ei ole lisenssimaksuja.
+3. <strong>Evolutiivisuus:</strong> Mahdollistavat sujuvan siirtymän paikallisesta prototyypistä pilveen (SaaS) ja mobiilisovellukseen.</p>
+<p><strong>Toteutunut tilanne 11.12.2026:</strong> Frontend on Next.js 16 (App Router) + React 19 + TypeScript 5 + Tailwind CSS 4; backend Python + FastAPI 0.165 + Pydantic 2.14 + SQLAlchemy 2.0 + psycopg 3, tallennus SQLite/JSON ja PostgreSQL-tuella; CI GitHub Actionsissa (backend-testit, frontend-tarkistukset, Playwright E2E, Newman-API-testit, Docker-rakennus). Sisältölohkot ovat nykyisin <code>heading</code>, <code>paragraph</code>, <code>table</code> ja <code>callout</code>; kirjautumista, tiedostolatauksia, puheentunnistusta tai maksuliikennettä ei vielä ole toteutettu – niiden teknologiat on listattu luvussa 4.</p>
+<hr />
+<h2>1. Käyttöliittymä (<em>Frontend</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Teknologia</th>
+<th style="text-align: left;">Rooli järjestelmässä</th>
+<th style="text-align: left;">Perustelu ja työelämähyöty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TypeScript</strong></td>
+<td style="text-align: left;">Pääohjelmointikieli</td>
+<td style="text-align: left;">Tuo JavaScriptiin staattisen tyypityksen, ehkäisee bugeja ja on ehdoton vaatimus nykyaikaisessa tuotantokehityksessä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>React</strong></td>
+<td style="text-align: left;">Käyttöliittymäkirjasto</td>
+<td style="text-align: left;">Maailman suosituin komponenttipohjainen UI-kirjasto. Osaaminen siirtyy suoraan mobiilikoodaukseen (<strong>React Native</strong>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Next.js (App Router)</strong></td>
+<td style="text-align: left;">Web-sovelluskehys</td>
+<td style="text-align: left;">Tuotantostandardi React-sovelluksille. Tarjoaa valmiin reitityksen, suorituskykyoptimoinnin ja selkeän projektirakenteen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tailwind CSS</strong></td>
+<td style="text-align: left;">Tyylikirjasto</td>
+<td style="text-align: left;">Nopeuttaa käyttöliittymän rakentamista hyödyntämällä suoraan CSS-ominaisuuksia vastaavia apuluokkia. Toimii myöhemmin myös mobiilissa (<em>NativeWind</em>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Taustajärjestelmä (<em>Backend</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Teknologia</th>
+<th style="text-align: left;">Rooli järjestelmässä</th>
+<th style="text-align: left;">Perustelu ja työelämähyöty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Python 3.11+</strong></td>
+<td style="text-align: left;">Taustakieli</td>
+<td style="text-align: left;">ICT-, automaatio- ja tekoälyalan ykköskieli. Samat taidot palvelevat suoraan tulevia AI-agentti- ja CI/CD-projekteja.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FastAPI</strong></td>
+<td style="text-align: left;">REST API -kehys</td>
+<td style="text-align: left;">Erittäin nopea, moderni Python-rajapintakirjasto, joka generoi automaattisesti interaktiivisen API-dokumentaation (<code>/docs</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pydantic</strong></td>
+<td style="text-align: left;">Datan validointi</td>
+<td style="text-align: left;">Tarkastaa automaattisesti, että tekoälyagenttien tuottamat kurssi-JSON-tiedostot noudattavat täsmälleen sovittua skeemaa.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Tietovarasto, testaus ja infrastruktuuri (<em>Data, QA &amp; Infra</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa-alue / Vaihe</th>
+<th style="text-align: left;">Valittu teknologia</th>
+<th style="text-align: left;">Perustelu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tietovarasto (Versio 1.0 – MVP / F9)</strong></td>
+<td style="text-align: left;">SQLite paikallisesti, PostgreSQL pilvessä, JSON-varatie</td>
+<td style="text-align: left;">SQLite ei vaadi erillistä palvelinta. PostgreSQL mahdollistaa pysyvän tallennuksen pilvijulkaisussa, ja JSON toimii varatienä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tietokantakerros (F9)</strong></td>
+<td style="text-align: left;">SQLAlchemy 2.0 Core + <code>psycopg</code> 3</td>
+<td style="text-align: left;">Sama skeema ja samat kyselyt SQLitelle ja PostgreSQL:lle. CI ajaa PostgreSQL-integraatiotestit <code>postgres:16</code>-palvelucontainerilla.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kontitus ja julkaisupaketointi (F9.4)</strong></td>
+<td style="text-align: left;">Docker</td>
+<td style="text-align: left;">Backend paketoidaan yhdeksi ajokelpoiseksi kuvaksi, joka ei sisällä salaisuuksia. Sama kuva toimii paikallisesti, Azuressa ja muissa pilvissä, ja CI rakentaa sen sekä ajaa savutestin. Julkaisukohteeksi on valittu Azure VM (ks. <a href="../07-kaytto-ja-asennus/azure-asennus.html">Azure-asennus</a>); aiempi Render-blueprint ei ole enää käytössä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Testaus (MVP → Versio 2.0)</strong></td>
+<td style="text-align: left;"><code>pytest</code> (MVP), jatkossa <code>Postman</code>, <code>Playwright</code> &amp; <code>Robot Framework</code></td>
+<td style="text-align: left;">Kattava ja työelämässä kysytty testausautomaatio-osaaminen sekä rajapinnoille että selainkäyttöliittymälle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Versionhallinta &amp; CI/CD</strong></td>
+<td style="text-align: left;"><strong>Git + GitHub</strong> (heti Vaiheesta 1 alkaen), jatkossa <strong>GitHub Actions &amp; GitLab CI/CD</strong></td>
+<td style="text-align: left;">Teollisuusstandardi koodin hallintaan heti alusta alkaen; Vaiheessa 2 kytketään automaattiset testaus- ja tarkastusputket (CI/CD).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pilvi-SaaS &amp; Mobiili (Versio 3.0)</strong></td>
+<td style="text-align: left;">Azure VM + Docker (nykyinen julkaisupolku), PostgreSQL tuotantokantana; Supabase/Vercel/Cloudflare vain vaihtoehtoja vertailussa</td>
+<td style="text-align: left;">Azure VM on jo hankittu opiskelijatilille, ja herätykseen perustuva kustannusmalli (FR-24) rakentuu Azure Functionin varaan. Palvelu siirretään tarvittaessa hallittuun pilvipalveluun, kun käyttäjämäärä ja maksulliset ominaisuudet sen vaativat.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Suunnitelman vaatima teknologia (Versio 2.0–3.0)</h2>
+<p>MVP-stackin (luvut 1–3) lisäksi kurssien luonnin ja hallinnan kokonaisuus (<a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html#3-kurssien-luonnin-ja-hallinnan-kokonaisuus">vaatimusten luku 3</a>) tarvitsee seuraavat teknologiat. Taulukko luetaan vasemmalta oikealle: ensimmäinen sarake nimeää teknologian, toinen selittää, mihin ominaisuuksiin tai toimintoihin sitä tarvitaan, ja sarake <em>Tila</em> kertoo, onko valinta lukittu vai vielä selvitettävä ennen toteutusvaihetta.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Teknologia</th>
+<th style="text-align: left;">Selite – mihin ominaisuuksiin tai toimintoihin sitä tarvitaan</th>
+<th style="text-align: left;">FR</th>
+<th style="text-align: left;">Tila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Oma lohkoeditori + <code>@dnd-kit</code></strong> (tekstin muotoiluun arvioidaan TipTap-tyyppinen rich-text-editori)</td>
+<td style="text-align: left;">Kurssinhallinnan sisältöeditori: oppitunnin lohkojen lisäys, poisto ja järjestys sekä tekstin muotoilu keskimmäisessä muokkausalueessa</td>
+<td style="text-align: left;">FR-28</td>
+<td style="text-align: left;">Selvitys kesken</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pydantic-skeema</strong> (laajeneva)</td>
+<td style="text-align: left;">Editorin tila- ja validointivastaukset: lähdeviitteiden, kieliversioiden ja lohkotyyppien tarkistus samalla mallilla hubissa ja appissa</td>
+<td style="text-align: left;">FR-28, FR-29, FR-31</td>
+<td style="text-align: left;">Valittu perusta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>JWT-istunnot tai Auth.js</strong></td>
+<td style="text-align: left;">Käyttäjätilit, kirjautuminen ja roolipohjainen käyttöoikeus (oppija / kouluttaja / ylläpitäjä) – vaihtoehdoista päätetään ennen Versio 3.0:n hallintatoimintoja</td>
+<td style="text-align: left;">FR-14, FR-17, FR-18, FR-20</td>
+<td style="text-align: left;">Avoin päätös</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Blob Storage</strong></td>
+<td style="text-align: left;">Kuvien, videoiden ja dokumenttien tallennus ja tarjoilu oppitunneissa; latausten tiedostotyyppien ja koon validointi</td>
+<td style="text-align: left;">FR-25, FR-30</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL-metatiedot</strong> (Blob-tallennuksen rinnalla)</td>
+<td style="text-align: left;">Media- ja linkkikirjasto: aineiston uudelleenkäyttö, alt-tekstit, linkkien tila ja rikkinäisten linkkien tarkistus</td>
+<td style="text-align: left;">FR-30</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Whisper</strong> (faster-whisper itsehostattuna tai ASR-API) <strong>+ VTT/SRT-kirjasto</strong></td>
+<td style="text-align: left;">Videoiden (esim. YouTube-linkkien) äänen litterointi tekstiksi ja tekstityksiksi sekä Teams/Zoom-litterointien käsittely</td>
+<td style="text-align: left;">FR-26, FR-27, FR-32</td>
+<td style="text-align: left;">Selvitys kesken (todo)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Segmenttieditori</strong> (oma frontend-komponentti)</td>
+<td style="text-align: left;">Litteroinnin korjaus segmenteittäin puhujatunnisteineen; valittujen segmenttien vienti oppitunnin lohkoiksi TXT/SRT/VTT-muodoissa</td>
+<td style="text-align: left;">FR-32</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FastAPI BackgroundTasks → jono</strong> (esim. Azure Queue)</td>
+<td style="text-align: left;">Pitkien töiden (litterointi, AI-luonti) suoritus taustalla niin, etteivät käyttäjäpyynnöt esty</td>
+<td style="text-align: left;">FR-16, FR-26</td>
+<td style="text-align: left;">Vaiheittainen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Toimittajaneutraali AI-asiakaspalikka</strong></td>
+<td style="text-align: left;">AI-professorin kurssin luonti ja AI-avusteiset harjoitukset sekä osaamiskokeet; promptit versioidaan hubin <code>promptit/</code>-kansiossa, käyttäjän oma avain opt-in -periaatteella</td>
+<td style="text-align: left;">FR-16, FR-21, FR-13</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL full-text-haku</strong> (tsvector)</td>
+<td style="text-align: left;">Kurssien julkinen haku ja suodatus pääkategorian, tagien, kurssikielen ja tason mukaan; erillinen hakupalvelu (esim. Meilisearch) vasta skaalaustarpeessa</td>
+<td style="text-align: left;">FR-22</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stripe / Stripe Connect</strong></td>
+<td style="text-align: left;">Hinnoittelupaketit ja tilaukset sekä Creator-kurssien myynti alustan kautta (komissio 15 %); webhookit tilausten tilan ylläpitoon</td>
+<td style="text-align: left;">FR-23</td>
+<td style="text-align: left;">Valittu liiketoimintasuunnitelmassa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Communication Services tai SMTP</strong></td>
+<td style="text-align: left;">Sähköpostikutsut ja ilmoitukset opettajan työpöydän osallistujahallinnassa</td>
+<td style="text-align: left;">FR-17</td>
+<td style="text-align: left;">Avoin päätös</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Functions</strong> (managed identity)</td>
+<td style="text-align: left;">Wake-on-Visit: virtuaalikoneen herätys profiilisivun linkistä ja terveystarkistus <code>GET /api/health</code></td>
+<td style="text-align: left;">FR-24</td>
+<td style="text-align: left;">Suunta valittu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Monitor / Application Insights + OpenTelemetry</strong></td>
+<td style="text-align: left;">Lokitus, metriikat ja virheiden havaittavuus tuotannossa; OpenTelemetry-kirjastot ovat jo backendin riippuvuuksissa</td>
+<td style="text-align: left;">NFR</td>
+<td style="text-align: left;">Vaiheittainen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Avoimet teknologia-päätökset ennen toteutusta</h2>
+<p>Seuraavat valinnat tehdään ennen kyseisten ominaisuuksien toteutusvaihetta, käytännön selvityksellä ja pienellä demolla:</p>
+<ol>
+<li><strong>Kirjautumistekniikka</strong> (FR-14): JWT backendissä vs. Auth.js frontendissä – kumpi tukee rooleja ja ryhmärajauksia (FR-17, FR-20) yksinkertaisimmin.</li>
+<li><strong>Puheentunnistuksen toteutus</strong> (FR-26): itsehostattu Whisper vs. API; vaikutus kustannuksiin (0 € -periaate), nopeuteen ja suomen kielen tarkkuuteen. Selvitys on jo TODO-listalla.</li>
+<li><strong>Rich-text-editorin laajuus</strong> (FR-28): riittääkö pelkkä lohkolista ja muotoilupainikkeet, vai tarvitaanko WYSIWYG-editori (TipTap)? Lähtökohtana on kevyt lohkoeditori samaan tapaan kuin nykyinen renderöinti.</li>
+<li><strong>Taustajono</strong> (FR-16, FR-26): BackgroundTasks riittää demovaiheessa; jonon tarve arvioidaan litterointien ja AI-luonnin kuormasta.</li>
+<li><strong>Sähköposti</strong> (FR-17): Azure Communication Services vs. ulkoinen SMTP-palvelu osallistujakutsuihin.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../03-arkkitehtuuri/index.html">← Yleiskatsaus</a></span>
+      <span><a class="next" href="../03-arkkitehtuuri/tietomalli.html">Tietomalli →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

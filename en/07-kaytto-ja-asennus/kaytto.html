@@ -1,0 +1,651 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html" class="active">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../07-kaytto-ja-asennus/kaytto.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../en/07-kaytto-ja-asennus/kaytto.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>7. Operation and Installation</h3>
+      <a href="../07-kaytto-ja-asennus/index.html">Overview</a>
+      <a href="../07-kaytto-ja-asennus/asennus.html">Installation</a>
+      <a href="../07-kaytto-ja-asennus/kaytto.html" class="active">Use</a>
+      <a href="../07-kaytto-ja-asennus/azure-asennus.html">Azure Installation</a>
+  </aside>
+  <article class="card">
+<h1>Use</h1>
+<p>This guide describes how to use the learning platform: how to browse the courses, how to mark the lesson and how to create a new course or lesson.</p>
+<p>Help assumes that the application is installed and running. Installation instructions can be found on the page <a href="asennus.html">Installation</a>.</p>
+<hr />
+<h2>1. Starting the Application</h2>
+<p>The application needs two running parts.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Address</th>
+<th style="text-align: left;">Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;"><code>http://localhost:8000</code></td>
+<td style="text-align: left;">Provides courses and stores progress</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>http://localhost:3000</code></td>
+<td style="text-align: left;">Show user interface in browser</td>
+</tr>
+</tbody>
+</table>
+<p>Start backend in one PowerShell window and front in another. Then open the browser at: <code>http://localhost:3000</code>.</p>
+<hr />
+<h2>2. The Course Library</h2>
+<p>The front page is a course library. It displays all the courses which backend finds <code>content-modules/</code>- From the file.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: left;">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Opening course</td>
+<td style="text-align: left;">Click on course card</td>
+</tr>
+<tr>
+<td style="text-align: left;">Start of course</td>
+<td style="text-align: left;">Click <strong>Start course</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuing studies</td>
+<td style="text-align: left;">Click <strong>Continue studying</strong>when the course is already progressing</td>
+</tr>
+<tr>
+<td style="text-align: left;">Interface Language</td>
+<td style="text-align: left;">Upper bar language selector (<code>FI</code> / <code>EN</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Light or dark theme</td>
+<td style="text-align: left;">Top bar theme switch</td>
+</tr>
+</tbody>
+</table>
+<p>The course card shows the course name, description, languages, estimated duration and progress.</p>
+<hr />
+<h2>3. Course Page</h2>
+<p>The course page shows the course modules and their lessons.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: left;">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Opening module</td>
+<td style="text-align: left;">Click module title</td>
+</tr>
+<tr>
+<td style="text-align: left;">Opening of the lesson</td>
+<td style="text-align: left;">Click on lesson name</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exchange of course language</td>
+<td style="text-align: left;">Language selector next to the course title</td>
+</tr>
+<tr>
+<td style="text-align: left;">Review of progress</td>
+<td style="text-align: left;">Course progress bar and module-specific percentages</td>
+</tr>
+</tbody>
+</table>
+<p>The language of the course is different from the language of the user interface. The user interface language changes the text of the menus. The language of the course changes the content of the lessons.</p>
+<hr />
+<h2>4. Reading the Lesson</h2>
+<p>The lesson consists of blocks: titles, songs, tables and tips boxes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Activity</th>
+<th style="text-align: left;">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Submission</td>
+<td style="text-align: left;">Click <strong>Mark as Executed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Removal of the performance marking</td>
+<td style="text-align: left;">Click <strong>Remove performance marking</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Previous lesson</td>
+<td style="text-align: left;">Click <strong>Prev</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Next lesson</td>
+<td style="text-align: left;">Click <strong>Next</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Module change</td>
+<td style="text-align: left;">Click the module tab at the top of the lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;">Searching lessons</td>
+<td style="text-align: left;">Use left edge side bar</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed arrow buttons at the bottom of the page lead to the previous or next page. They are also visible when the page is rolled.</p>
+<hr />
+<h2>5. Progress</h2>
+<p>Progress is recorded by course. The application decreases the percentage of the ratio of completed lessons to all lessons.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Information</th>
+<th style="text-align: left;">Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Lessons completed</td>
+<td style="text-align: left;"><code>data/progress.db</code> (SQLite)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backup file</td>
+<td style="text-align: left;"><code>data/progress.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Interface language and theme</td>
+<td style="text-align: left;">Browser <code>localStorage</code></td>
+</tr>
+</tbody>
+</table>
+<p>Progress is not linked to the user account. If you share the application with several people, they will see the same progress.</p>
+<h3>5.1 Zero progress</h3>
+<p>Stop the backend first. Backup file and then delete database:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">progress</span><span class="p">.</span><span class="n">db</span> <span class="n">data</span><span class="p">\</span><span class="n">progress-backup</span><span class="p">.</span><span class="n">db</span>
+<span class="nb">Remove-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">progress</span><span class="p">.</span><span class="n">db</span>
+</code></pre></div>
+<p>When you reboot the backend, the database will be created empty. If <code>data/progress.json</code> there is, its contents are automatically imported at the first start. If you want to start from scratch, move too <code>progress.json</code> away.</p>
+<hr />
+<h2>6. Language versions</h2>
+<p>Course <code>course.json</code> tells supported languages <code>available_languages</code>- On the list. Every lesson must: <code>files</code>A map pointing to language-specific files.</p>
+<p>Good rule: if the language is <code>available_languages</code>-on the list, each lesson must also have a file in that language. Otherwise, the choice of language may lead to a 404s error in that lesson.</p>
+<p>In language versions you should keep the same blocks <code>id</code>-tags and the same order. It makes it easier to compare translations and add images later.</p>
+<hr />
+<h2>7. Creating a new course</h2>
+<p>The course is a folder <code>content-modules/</code>- in the directory. At the bottom of the course is <code>course.json</code> and, in addition, language-specific folders.</p>
+<p>More detailed schema description can be found on <a href="../03-arkkitehtuuri/tietomalli.html">Data model</a>. Finished propt base and checklist can be found on the page <a href="../03-arkkitehtuuri/sisallon-luonti.html">Content creation</a>. Ready course creation promotions are in the chapter <a href="#76-valmiit-promptit">7.6 Completed promotions</a>.</p>
+<h3>7.1 Material folder structure</h3>
+<p>Course materials are kept separate from the application source code. Please fit their own folder, for example:</p>
+<div class="highlight"><pre><span></span><code>C:\Users\&lt;oma-kayttajatunnus&gt;\Documents\kurssimateriaalit\
+└── devops-perusteet\
+    ├── 1-johdanto.md
+    ├── 1.1-mita-devops-on.md
+    ├── 1.2-devops-elinkaari.md
+    ├── 2-tyokalut.pdf
+    ├── 2.1-git.md
+    └── 2.2-docker.docx
+</code></pre></div>
+<p>The folder name and file names may be freely selected, but numbering determines the hierarchy. The interpreter is next.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Material</th>
+<th style="text-align: left;">Course structure</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>1</code>, <code>2</code>, <code>3</code></td>
+<td style="text-align: left;">Module</td>
+<td style="text-align: left;"><code>module_id</code>: <code>01-johdanto</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1.1</code>, <code>1.2</code>, <code>2.1</code></td>
+<td style="text-align: left;">Lesson</td>
+<td style="text-align: left;"><code>lesson_id</code>: <code>01-01</code>, <code>01-02</code>, <code>02-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1.1.1</code></td>
+<td style="text-align: left;">Lesson intertitle</td>
+<td style="text-align: left;"><code>heading</code>-block, <code>level</code>: 3</td>
+</tr>
+</tbody>
+</table>
+<p>The supported file formats are Markdown (<code>.md</code>), text (<code>.txt</code>), Word (<code>.doc</code>, <code>.docx</code>) and PDF (<code>.pdf</code>). If the material is on Google Docs, take it first. <code>.docx</code>- or <code>.pdf</code>-form. If the material contains several titles in the same file, divide the contents by headings into modules and lessons. If there are more than header levels, use the filename as the primary source of order.</p>
+<p>The material file is just a source. Generalised JSONfiles are always written in Application <code>content-modules/&lt;course_id&gt;/</code>- The file.</p>
+<h3>7.2 Create folder structure</h3>
+<p>Open PowerShell at the root of the application and create an example course:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">content-modules</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="s2">"demo-course\fi\01-aloitus"</span> <span class="n">-Force</span>
+</code></pre></div>
+<p>The structure is now:</p>
+<div class="highlight"><pre><span></span><code>content-modules/
+└── demo-course/
+    └── fi/
+        └── 01-aloitus/
+</code></pre></div>
+<h3>7.3 Create <code>course.json</code></h3>
+<p>Create File <code>content-modules/demo-course/course.json</code> and save the following content. Use UTF-8 encoding to keep the nodules intact.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"course_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"demo-course"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"available_languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fi"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"default_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Demo-kurssi"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"descriptions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lyhyt esimerkki uudesta kurssista."</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"estimated_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"module_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-aloitus"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1. Aloitus"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"lessons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Tervetuloa"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi/01-aloitus/01-01-tervetuloa.json"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>7.4 Create a lesson file</h3>
+<p>Create File <code>content-modules/demo-course/fi/01-aloitus/01-01-tervetuloa.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Tervetuloa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blocks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"heading"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tervetuloa demo-kurssille"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paragraph"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tämä on pienin toimiva kurssipaketti. Voit muokata sisältöä vapaasti."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b3"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"callout"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jokaisella lohkolla on oltava yksilöllinen id ja sallittu type."</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"variant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tip"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Vinkki"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>7.5 Validate and open course</h3>
+<p>Run validation from application root:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="p">..</span>
+<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">backend</span><span class="p">\</span><span class="n">tests</span><span class="p">\</span><span class="n">test_api</span><span class="p">.</span><span class="n">py</span><span class="p">::</span><span class="n">test_all_content_json_files_validate</span> <span class="n">-q</span>
+</code></pre></div>
+<p>If the test goes through, go back to the browser and update the course library. Backend reads on every request for a manifesto, so no separate reboot is required.</p>
+<h3>7.6 Completed promotions</h3>
+<p>These promotions are intended for a tool that has access to local files. Examples include Claude Code, Cursor, OpenCode and corresponding coding agents. Copy the prop, fill in the items marked on the corner brackets and let the agent read the material folder.</p>
+<p>If the tool cannot read PDF or WordLuxembourg directly, convert the file to text first or tell the user that the file could not be read. Don't let the agent guess what's inside.</p>
+<h4>7.6.1 Items to be completed</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>&lt;KURSSIMATERIAALIN_POLKU&gt;</code></td>
+<td style="text-align: left;">Local folder with source material</td>
+<td style="text-align: left;"><code>C:\Users\&lt;oma-kayttajatunnus&gt;\Documents\kurssimateriaalit\devops-perusteet</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;SOVELLUKSEN_POLKU&gt;</code></td>
+<td style="text-align: left;">Application Repositor root directory</td>
+<td style="text-align: left;"><code>F:\00-Learning-platform-app</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;COURSE_ID&gt;</code></td>
+<td style="text-align: left;">Course ID & Folder <code>content-modules</code>-directory</td>
+<td style="text-align: left;"><code>devops-perusteet</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;KURSSIN_NIMI&gt;</code></td>
+<td style="text-align: left;">Human course name</td>
+<td style="text-align: left;"><code>DevOps-perusteet</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;KOHDEKIELI&gt;</code></td>
+<td style="text-align: left;">Language of course</td>
+<td style="text-align: left;"><code>fi</code> or <code>en</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;LAHDEKIELI&gt;</code></td>
+<td style="text-align: left;">Language to be translated</td>
+<td style="text-align: left;"><code>fi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;KOHDEYLEISO&gt;</code></td>
+<td style="text-align: left;">For whom the course is intended</td>
+<td style="text-align: left;"><code>Aloitteleva ohjelmistokehittäjä</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;TAVOITE&gt;</code></td>
+<td style="text-align: left;">What the learner knows after the course</td>
+<td style="text-align: left;"><code>Ymmärtää DevOpsin perusteet ja osaa käyttää Gitiä</code></td>
+</tr>
+</tbody>
+</table>
+<h4>7.6.2 Prompti 1: Create a course on materials</h4>
+<p>This is the most important promoter. It reads the source folder, forms a hierarchy and writes <code>course.json</code>file and lessons JSONfiles.</p>
+<div class="highlight"><pre><span></span><code>Olet kurssisisällön tuottaja. Tehtäväsi on muuttaa paikallinen kurssimateriaali oppimisalustan JSON-kurssipaketiksi.
+
+Lähdemateriaali:
+- Kansio: &lt;KURSSIMATERIAALIN_POLKU&gt;
+- Esimerkki: C:\Users\&lt;oma-kayttajatunnus&gt;\Documents\kurssimateriaalit\devops-perusteet
+- Tiedostomuodot: .md, .txt, .doc, .docx, .pdf
+- Hierarkia: 1, 1.1, 1.2, 2, 2.1, 2.2, ...
+
+Kohde:
+- Kurssin tunniste: &lt;COURSE_ID&gt;
+- Kurssin nimi: &lt;KURSSIN_NIMI&gt;
+- Opetuskieli: &lt;KOHDEKIELI&gt;
+- Kohdeyleisö: &lt;KOHDEYLEISO&gt;
+- Tavoite: &lt;TAVOITE&gt;
+- Kohdekansio: &lt;SOVELLUKSEN_POLKU&gt;\content-modules\&lt;COURSE_ID&gt;
+
+Skeema:
+- Lue &lt;SOVELLUKSEN_POLKU&gt;\backend\schemas.py.
+- Lue esimerkki &lt;SOVELLUKSEN_POLKU&gt;\content-modules\fast-english-b1-c2\course.json.
+- Noudata malleja CourseManifest, ModuleInfo, LessonReference, LessonDetail ja ContentBlock.
+- Älä lisää kenttiä, joita skeemassa ei ole.
+
+Tehtävät:
+1. Käy läpi kaikki lähdekansion tiedostot rekursiivisesti.
+2. Muodosta sisällysluettelo tiedostonimien numeroiden ja dokumenttien otsikoiden perusteella.
+3. Tulkitse ylimmän tason numero (1, 2, 3) moduuliksi ja toisen tason numero (1.1, 1.2) oppitunniksi.
+4. Luo jokaisesta oppitunnista oma JSON-tiedosto.
+5. Kirjoita course.json ja oppituntitiedostot kohdekansioon.
+6. Säilytä sisällön järjestys ja merkitys. Älä keksi faktoja äläkä lähteitä.
+7. Jos materiaali on puutteellinen, kirjoita näkyvä TODO-teksti ja listaa puutteet loppuyhteenvedossa.
+
+Lohkot:
+- Otsikko -&gt; heading. Käytä level 2 pääotsikolle ja level 3 alaotsikolle.
+- Kappale -&gt; paragraph.
+- Taulukko -&gt; table. Säilytä headers ja rows.
+- Vinkki, huomio tai varoitus -&gt; callout. Käytä variant-arvoa tip, info tai warning.
+- Älä käytä image- tai video-lohkoja.
+- Älä käytä HTML:ää.
+- Koodiesimerkit kirjoitetaan paragraph-lohkoon, koska code-lohkoa ei vielä tueta.
+
+Nimeäminen:
+- Moduulikansio: NN-&lt;slug&gt;, esimerkiksi 01-johdanto.
+- Oppituntitiedosto: NN-MM-&lt;slug&gt;.json, esimerkiksi 01-01-mita-devops-on.json.
+- lesson_id: NN-MM.
+- files-polku course.jsonissa: &lt;kieli&gt;/&lt;moduulikansio&gt;/&lt;tiedosto&gt;.json.
+- Käytä poluissa vinoviivoja myös Windowsissa.
+
+Laatu:
+- Jokaisessa oppitunnissa on vähintään yksi heading- ja yksi paragraph-lohko.
+- Jokaisessa taulukossa on headers ja vähintään yksi rivi.
+- Arvioitu kesto on 10-60 minuuttia oppitunnin pituuden mukaan.
+- Kirjoita opetuskielellä ja pidä englanninkieliset ammattitermit tarvittaessa englanniksi.
+- Kirjoita tiedostot UTF-8-koodauksella.
+- Älä lisää JSONiin kommentteja.
+
+Lopuksi:
+- Aja &lt;SOVELLUKSEN_POLKU&gt;-kansiossa:
+  .\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+- Korjaa virheet, kunnes testi menee läpi.
+- Tulosta yhteenveto: moduulit, oppitunnit, luodut tiedostot ja TODO-kohdat.
+</code></pre></div>
+<h4>7.6.3 Prompti 2: Translate accepted course to another language</h4>
+<p>Always translate from the approved source language version. Then the language versions will tell the same thing and the block structure will remain the same.</p>
+<div class="highlight"><pre><span></span><code>Olet kurssisisällön kääntäjä. Käännä valmis kurssipaketti kielelle &lt;KOHDEKIELI&gt;.
+
+Lähde:
+- Manifesti: &lt;SOVELLUKSEN_POLKU&gt;\content-modules\&lt;COURSE_ID&gt;\course.json
+- Lähdekieli: &lt;LAHDEKIELI&gt;
+- Kohdekieli: &lt;KOHDEKIELI&gt;
+- Kohdekansio: &lt;SOVELLUKSEN_POLKU&gt;\content-modules\&lt;COURSE_ID&gt;\&lt;KOHDEKIELI&gt;
+
+Tehtävät:
+1. Lue manifesti ja kaikki lähdekielen oppituntitiedostot.
+2. Käännä vain ihmiselle näkyvät tekstit: title, text, headers, rows sekä calloutin title.
+3. Säilytä täsmälleen lesson_id, jokaisen lohkon id, type ja lohkojen järjestys.
+4. Älä lisää, poista tai järjestä lohkoja uudelleen.
+5. Älä käännä JSON-avaimia, tiedostonimiä, polkuja, komentoja äläkä koodiesimerkkejä.
+6. Kirjoita käännetyt tiedostot kohdekansioon.
+7. Lisää jokaisen oppitunnin files-karttaan kohdekielen polku.
+8. Päivitä course.jsonin available_languages ja tarvittaessa titles sekä descriptions.
+9. Älä käytä image- tai video-lohkoja.
+
+Lopuksi:
+- Aja &lt;SOVELLUKSEN_POLKU&gt;-kansiossa:
+  .\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+- Vertaa jokaisen oppitunnin lohkojen määrää, id-tunnisteita ja tyyppejä lähdekieleen.
+- Raportoi mahdolliset erot ja korjaa ne.
+</code></pre></div>
+<h4>7.6.4 Prompti 3: Check and correct course package</h4>
+<p>Use this promp before the course is approved. Have the agent list the findings first, and fix them later.</p>
+<div class="highlight"><pre><span></span><code>Tarkista kurssipaketti &lt;SOVELLUKSEN_POLKU&gt;\content-modules\&lt;COURSE_ID&gt;.
+
+Älä muuta sisältöä ennen kuin olet listannut löydökset. Korjaa vain selvät virheet.
+
+Tarkista vähintään:
+1. course.json on syntaktisesti kelvollista JSONia ja vastaa CourseManifest-skeemaa.
+2. Jokainen files-polku osoittaa olemassa olevaan tiedostoon.
+3. Jokaisen oppitunnin lesson_id ja language vastaavat manifestia.
+4. Jokaisella lohkolla on id ja sallittu type.
+5. Käytössä on vain tyypit heading, paragraph, table ja callout.
+6. Tiedostoissa ei ole image- tai video-lohkoja.
+7. Jokaisessa oppitunnissa on vähintään yksi heading- ja yksi paragraph-lohko.
+8. Jokaisessa taulukossa on headers ja vähintään yksi rivi.
+9. Kieliversioissa on sama määrä lohkoja samoilla id-tunnisteilla ja tyypeillä.
+10. Moduulien ja oppituntien järjestys vastaa lähdemateriaalin numerointia.
+11. Valmiiseen sisältöön ei ole jäänyt TODO-merkintöjä ilman selitystä.
+
+Aja lopuksi:
+.\venv\Scripts\python.exe -m pytest backend\tests\test_api.py::test_all_content_json_files_validate -q
+
+Raportoi tulokset taulukkona: tiedosto, ongelma, vakavuus ja korjaus.
+</code></pre></div>
+<h4>7.6.5 Serial use of Promps</h4>
+<ol>
+<li>Copy course materials to your folder and name files according to the hierarchy.</li>
+<li>Fill in Prompt 1 and let the agent create a course.</li>
+<li>Check the TODOs listed by the agent and complete the missing material.</li>
+<li>Drive Prompt 3 and fix the findings.</li>
+<li>Check the contents as a person: language, pedagogy and facts.</li>
+<li>Turn course on Prompt 2 if you need more than one language.</li>
+<li>Run the validation one more time before the commission.</li>
+</ol>
+<hr />
+<h2>8. Adding a new lesson</h2>
+<p>The new lesson will be added to two places: the manifesto and its own JSONP.</p>
+<ol>
+<li>Create a lesson file in the right language folder.</li>
+<li>Add entry <code>course.json</code>file module <code>lessons</code>- The list.</li>
+<li>Give the lesson the next free <code>order</code>-value.</li>
+<li>Make sure that <code>files</code>The path corresponds to the location of the file.</li>
+<li>Drive <code>pytest</code>- validation.</li>
+<li>Update the browser.</li>
+</ol>
+<p>The Manifest label looks like this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-02"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.2 Seuraava aihe"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.2 Next Topic"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi/01-aloitus/01-02-seuraava-aihe.json"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en/01-start/01-02-next-topic.json"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If you add an English version, create a corresponding file <code>en/</code>-folder and add its path <code>files</code>- The map.</p>
+<hr />
+<h2>9. Review of content</h2>
+<p>Always run validation after change:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">backend</span><span class="p">\</span><span class="n">tests</span><span class="p">\</span><span class="n">test_api</span><span class="p">.</span><span class="n">py</span><span class="p">::</span><span class="n">test_all_content_json_files_validate</span> <span class="n">-q</span>
+</code></pre></div>
+<p>Test check that each <code>course.json</code> is valid, every <code>files</code>-path points to an existing file and that each lesson <code>lesson_id</code> and <code>language</code> equivalent to manifesto.</p>
+<p>The whole test series should be run before the committee:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-q</span>
+</code></pre></div>
+<hr />
+<h2>10. General problems</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Problem</th>
+<th style="text-align: left;">Reason</th>
+<th style="text-align: left;">Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The course is not shown in the library</td>
+<td style="text-align: left;"><code>course.json</code> missing or JSON broken</td>
+<td style="text-align: left;">Check file path and run validation</td>
+</tr>
+<tr>
+<td style="text-align: left;">The lesson shows the 404th error</td>
+<td style="text-align: left;"><code>files</code>-path is wrong or file missing</td>
+<td style="text-align: left;">Check path and filename</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language selection not working</td>
+<td style="text-align: left;">No file for selected language</td>
+<td style="text-align: left;">Add language version or delete language <code>available_languages</code>From the list.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Text not shown correctly</td>
+<td style="text-align: left;">File is not UTF-8</td>
+<td style="text-align: left;">Save file with UTF-8 encoding</td>
+</tr>
+<tr>
+<td style="text-align: left;">Performance label not saved</td>
+<td style="text-align: left;">Backend not running</td>
+<td style="text-align: left;">Check backend and <code>http://localhost:8000/api/health</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">No progress is made</td>
+<td style="text-align: left;">Browser looks like cache</td>
+<td style="text-align: left;">Update page or restart front</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Security</h2>
+<p>The application has no identification or user accounts. All users see and change the same progress. Therefore, the application should not be used on a public network without separate protection.</p>
+<p>Do not store personal information, secrets or confidential material in the application. The public demo is for demonstration, not production.</p>
+    <div class="prevnext">
+      <span><a href="../07-kaytto-ja-asennus/asennus.html">• Installation</a></span>
+      <span><a class="next" href="../07-kaytto-ja-asennus/azure-asennus.html">Azure Installation →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

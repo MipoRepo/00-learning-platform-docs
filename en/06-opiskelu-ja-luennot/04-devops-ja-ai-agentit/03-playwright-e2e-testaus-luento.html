@@ -1,0 +1,573 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4.3: E2E Testing & Playwright - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html" class="active">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 4.3: E2E Testing &amp; Playwright</h1>
+<ul>
+<li><strong>Module:</strong> 4. DevOps, Test Automation and AI</li>
+<li><strong>Related to the application part:</strong> Functional testing of the entire interface: course library, course homepage, lesson, performance marking, language selection and theme. The tests are directed at the same paths that were manually examined in the F6 phase (TC-01... TC-07).</li>
+<li><strong>Condition:</strong> Lectures 3.1-3.4 (JavaScript, React, Next.js, CSS), as well as completed front and back. And it's good to feel <code>pytest</code>-principle of testing in Chapter 2.2.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why are unit tests not enough?</h2>
+<p>So far, we have tested the application in two ways. Backend <code>pytest</code>-tests (16 pieces) ensure that JSONfiles are valid, percentage counting works and error paths return the correct HTTP status codes. In addition, in the F6 phase we went through seven functional test cases manually in the browser.</p>
+<p>But there's a hole in both of them. <code>pytest</code> does not know what is going on in the browser: it does not see whether the rendering type table block is correct, whether the theme switch changes appearance or whether the performance marking is maintained after the page update. Manual testing, on the other hand, is slow, humanly incorrect, and does not protect from regression: when the next step we change the component, no one automatically notices that some previously active path broke down.</p>
+<p><strong>E2E testing</strong> (<em>End-to-end testing</em>) closes this gap. It controls the right browser, the right front and the right backend in the same way as a person would use the application. The test will click, write, wait and check the outcome. If a layer fails, the component, API or file test fails.</p>
+<p>In this lecture, we use <strong>Playwright</strong>, which is a Microsoft open source browser automation tool. It is currently one of the most popular options because it supports Chromium, Firefox and WebKit with the same API, can expect elements automatically and includes excellent debug tools.</p>
+<hr />
+<h2>2. Test pyramid: where do different levels of testing come from?</h2>
+<p>Testing is the easiest way to see it as a pyramid. The lower we go, the faster and cheaper the tests are, but the less they know about the whole system.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["E2E-testit (Playwright) – hidas, kallis, koko järjestelmä"] --&gt; B["Integraatiotestit – API + tiedostot"]
+    B --&gt; C["Yksikkötestit (pytest) – nopea, halpa, yksittäinen funktio"]
+</code></pre></div>
+<p>The pyramid peak is small and sharp: There are few E2E tests, but they are valuable because they test exactly the paths the user actually runs. The bottom is wide: there are a lot of unit tests and they provide quick feedback as soon as the code is written.</p>
+<p>The practical rule is that: <strong>Each test level must have its own task</strong>. We do not test with Playwright that the percentage calculation works 0 / 10 = 0%. It's already <code>pytest</code>It's a test. With Playwright, we test the user to see the right% of the page and that the label remains.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Level</th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">What to test</th>
+<th style="text-align: left;">Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Unit</td>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: left;">Functions, schemas, percentage calculation</td>
+<td style="text-align: left;">Seconds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Integration</td>
+<td style="text-align: left;"><code>pytest</code> + <code>TestClient</code></td>
+<td style="text-align: left;">HTTP routes, JSONfiles, error codes</td>
+<td style="text-align: left;">Seconds</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;">Playwright</td>
+<td style="text-align: left;">Browser, UI, API and recording together</td>
+<td style="text-align: left;">Tens of seconds</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. How does Playwright work?</h2>
+<p>Playwright launches the browser in the so-called <strong>headless</strong>-in the space lived without a visible window. It opens the page, performs the functions according to the test code and checks the claims. The test can also drive the browser visibly, which is useful for debugate.</p>
+<p>Playwright is talking to a browser <strong>CDP protocol</strong> (<em>Chrome DevTools Protocol</em>) or via a similar channel. This is the same mechanism we used to control the Edge browser in phase F6. The difference is that now the functions are written in a file and can be repeated at any time again.</p>
+<p>The diagram shows how the test runs through the system:</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant T as "Playwright-testi"
+    participant B as "Selain (Chromium)"
+    participant F as "Next.js frontend"
+    participant A as "FastAPI backend"
+    participant D as "JSON-tiedostot"
+
+    T-&gt;&gt;B: "page.goto('/')"
+    B-&gt;&gt;F: "HTTP-pyyntö"
+    F-&gt;&gt;A: "GET /api/courses"
+    A-&gt;&gt;D: "Lue course.json"
+    D--&gt;&gt;A: "Kurssidata"
+    A--&gt;&gt;F: "200 OK + JSON"
+    F--&gt;&gt;B: "Renderöity sivu"
+    T-&gt;&gt;B: "expect(page.getByRole(...)).toBeVisible()"
+    B--&gt;&gt;T: "Elementti löytyi"
+</code></pre></div>
+<p>Important detail: Playwright does not read the internal state of React and does not call on component functions. It looks at the final browser <strong>DOM structure</strong> (<em>Document Object Model</em>) and the page seen by the user. Therefore, the E2E test is faithful to what the user experiences.</p>
+<hr />
+<h2>4. Installation and project structure</h2>
+<p>Playwright is installed in the front project as a development addiction. From the root of the application repositor the commands are:</p>
+<pre><code>npm init playwright@latest
+</code></pre>
+<p>The installation asks a few questions. We choose TypeScript, the name of the test folder <code>tests</code> and GitHub Actions only if we want it now. After this, browsers will be installed:</p>
+<pre><code>npx playwright install
+</code></pre>
+<p>Only <code>npx playwright install</code> enough for Chromium, but if we want to test all browsers, the command is <code>npx playwright install --with-deps</code>. On Windows <code>--with-deps</code> no need to install system libraries separately.</p>
+<p>Installation creates the following files at the root of the project:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>playwright.config.ts</code></td>
+<td style="text-align: left;">Test run settings: browsers, address, time cuts, reports</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tests/</code></td>
+<td style="text-align: left;">Test files, for example: <code>tests/library.spec.ts</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tests-examples/</code></td>
+<td style="text-align: left;">Playwright comes with examples that can be removed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.github/workflows/playwright.yml</code></td>
+<td style="text-align: left;">Complete CI workflow if selected during installation</td>
+</tr>
+</tbody>
+</table>
+<p>Writing tests <code>.spec.ts</code>- with closed files. The name comes from the word <em>specification</em>: file determines how the system should behave.</p>
+<hr />
+<h2>5. Configuration: one file, all running</h2>
+<p><code>playwright.config.ts</code> is the centre of the test run. It tells you which browser the tests are run on, where the application can be found and what reports are produced. The essential elements of our project are:</p>
+<pre><code>import { defineConfig, devices } from "@playwright/test";
+
+// Testit ajetaan paikallista Next.js-sovellusta vasten.
+// baseURL mahdollistaa lyhyet polut, kuten page.goto("/").
+export default defineConfig({
+    testDir: "./tests",
+    fullyParallel: true,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    reporter: [["html", { open: "never" }], ["list"]],
+    use: {
+        baseURL: "http://localhost:3000",
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+    },
+    projects: [
+        { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    ],
+    webServer: {
+        command: "npm run dev",
+        url: "http://localhost:3000",
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+    },
+});
+</code></pre>
+<p>A few points deserve an explanation.</p>
+<p><strong><code>baseURL</code></strong> makes the tests short and transferable. When writing in the test <code>page.goto("/")</code>, Playwright completes address format <code>http://localhost:3000/</code>. If the application ever moves to another address, the change will be made in one place.</p>
+<p><strong><code>webServer</code></strong> start the front end automatically before the tests and then shut down. This is important because otherwise the tests would require that the developer remembers to launch two servers manually. <code>reuseExistingServer</code> allows us to keep it locally <code>npm run dev</code> - already in progress.</p>
+<p><strong><code>trace: "on-first-retry"</code></strong> save the trace file only if the test fails and it is tried again. This keeps normal driving light, but gives perfect debug recording in case of a problem.</p>
+<p><strong><code>retries</code></strong> is locally zero because we want to see unstable tests immediately. In the CI environment, two reattempts are a reasonable compromise in case of network delays - but if the test needs a retrial often, it is a sign of a defect, not a characteristic.</p>
+<p>Playwright does not automatically start backend. Backend must be running at: <code>http://localhost:8100</code>, or <code>webServer</code>You can add another server to the block. This project keeps the backend separate, as its launch requires a Python virtual environment.</p>
+<hr />
+<h2>6. First test: locator is test eyes</h2>
+<p>The test core is: <strong>locator</strong> The attribute used to find the element on the page. In Playwright, the locator is not the element immediately sought, but the recipe: "Find this element when needed." This solves one of the classic problems of browser automation - the fact that the element does not yet exist at the moment the test asks for it.</p>
+<p>Below is a simple test that opens the course library and checks that the page title and course card appear.</p>
+<pre><code>import { test, expect } from "@playwright/test";
+
+// Jokainen testi alkaa puhtaalta sivulta.
+test("kurssikirjasto avautuu ja näyttää kurssin", async ({ page }) =&gt; {
+    // Lyhyt polku täydentyy baseURL-asetuksesta.
+    await page.goto("/");
+
+    // Otsikko löytyy roolin ja nimen perusteella.
+    await expect(
+        page.getByRole("heading", { name: "Kurssikirjasto" }),
+    ).toBeVisible();
+
+    // Kurssikortti on linkki, jonka nimessä on kurssin otsikko.
+    await expect(
+        page.getByRole("link", { name: /Fast English/i }),
+    ).toBeVisible();
+});
+</code></pre>
+<p>The test has none <code>sleep</code>- Invitation, not manual waiting. <code>expect(...).toBeVisible()</code> is <strong>web-first assessment</strong>: it will wait automatically until the condition is met or the time-cut (by default 5 seconds) expires. This is Playwright's most important design principle.</p>
+<hr />
+<h2>7. Locator Strategies: how to name an element?</h2>
+<p>The choice of Locator determines how durable the test is. A bad locator breaks down as soon as the look changes. A good locator can withstand refactoring because it relies on what the user sees and how the screen reader can understand.</p>
+<p>Playwright recommends the following priorities.</p>
+<p><strong>Role and target name</strong> is the best option. <code>getByRole("button", { name: "Merkitse suoritetuksi" })</code> find the button in the same way as the screen reader. If this locator cannot find the element, it is often a sign of lack of accessibility - for example, the button lacks text or <code>aria-label</code>.</p>
+<p><strong>Label or form field name</strong> Suitable for input fields: <code>getByLabel("Sähköposti")</code>.</p>
+<p><strong>Text</strong> suitable for static content: <code>getByText("Ei kursseja vielä")</code>. The text should be used with caution, as translations and formats change easily.</p>
+<p><strong>Test identifier</strong> <code>getByTestId("course-card")</code> is the last resort. It is stable, but it does not say anything about accessibility or user experience. It is used when the element does not have a natural role or name.</p>
+<p>CSS options and XPath should be omitted. <code>page.locator("div &gt; div:nth-child(3) &gt; button")</code> is a technical address that breaks down as soon as the DOM structure changes.</p>
+<p>The comparison makes it clear:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Locator</th>
+<th style="text-align: left;">Sustainability</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>getByRole("button", { name: "Seuraava" })</code></td>
+<td style="text-align: left;">Excellent</td>
+<td style="text-align: left;">Lean on the user's perceived name and role</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>getByLabel("Kurssin opetuskieli")</code></td>
+<td style="text-align: left;">Excellent</td>
+<td style="text-align: left;">Lean on the name to be reached on the form</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>getByTestId("next-lesson")</code></td>
+<td style="text-align: left;">Good.</td>
+<td style="text-align: left;">Stable, but doesn't tell the user anything.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>locator(".next-btn")</code></td>
+<td style="text-align: left;">Weak</td>
+<td style="text-align: left;">If you change your class name, it breaks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>locator("div:nth-child(3) &gt; a")</code></td>
+<td style="text-align: left;">Very weak</td>
+<td style="text-align: left;">Divide from almost any change</td>
+</tr>
+</tbody>
+</table>
+<p>In our application, user interface texts come <code>lib/i18n.ts</code>That's great. Therefore, you should write the tests in Finnish, because the default language is Finnish. If the test changes the language in English, the name of the locator also changes - it is good to remember it in the TC -06 test.</p>
+<hr />
+<h2>8. Expectations, time cuts and isolation of test data</h2>
+<p>The most difficult part of the E2E test is not a click but a click <strong>waiting</strong>. The online request can take time, React can rerendering and animation can delay visibility. Playwright will handle this with two mechanisms.</p>
+<p>The first is <strong>autowave</strong>: operations such as: <code>click()</code> wait for the element to be visible, stable and receive a click. One is <strong>web-first assessment</strong>: <code>expect</code>The invitations are waiting for the condition to be met. Therefore, the test never requires <code>await page.waitForTimeout(2000)</code> - Invitation. It is bad practice because it slows the test down and makes it uncertain in both directions: sometimes 2 seconds is too little, sometimes unnecessary too much.</p>
+<p>Another important point is: <strong>Isolation of test data</strong>. The performance label is saved in the backend <code>data/progress.json</code>a report. If the test marks the lesson and leaves it there, the next run starts in a different state and the test may be inconsistent. There are three solutions.</p>
+<p>The first is to clean up the condition at the end of the test: click the marking off or call <code>DELETE</code>- Interface. The second is to give the test a backend instance that uses a temporary data directory - the same idea as <code>pytest</code>-tests <code>tmp_path</code>. The third is to use Playwright <code>request</code>-context directly to API invitations to reset the space before testing.</p>
+<p>Below is an example where the space is reset by an API call before the test. This is a fast, reliable way.</p>
+<pre><code>import { test, expect } from "@playwright/test";
+
+// Nollataan edistyminen ennen testiä, jotta lähtötila on aina sama.
+test.beforeEach(async ({ request }) =&gt; {
+    await request.delete(
+        "http://localhost:8100/api/progress/fast-english-b1-c2/01-01",
+    );
+});
+
+test("suoritusmerkintä säilyy sivun päivityksen jälkeen", async ({
+    page,
+}) =&gt; {
+    await page.goto("/courses/fast-english-b1-c2/lessons/01-01");
+
+    // Painike löytyy saavutettavan nimen perusteella.
+    await page
+        .getByRole("button", { name: "Merkitse suoritetuksi" })
+        .click();
+
+    // Odotetaan, että painike vaihtuu merkinnän poistamiseen.
+    await expect(
+        page.getByRole("button", { name: "Poista suoritusmerkintä" }),
+    ).toBeVisible();
+
+    // Päivitetään sivu ja varmistetaan, että tila tuli backendistä.
+    await page.reload();
+
+    await expect(
+        page.getByRole("button", { name: "Poista suoritusmerkintä" }),
+    ).toBeVisible();
+});
+</code></pre>
+<p>The test is a good example of why E2E testing is valuable: it simultaneously checks the component status, optimistic update, backend storage and page reloading. No unit test covers this chain.</p>
+<hr />
+<h2>9. Test cases TC-01... TC-07 Playwright</h2>
+<p>The manual test cases of the F6 phase can now be rewritten into a code. Below is a short example of each nuclear path. The purpose is not to copy everything as such, but to show how the test case turns into automation.</p>
+<p><strong>TC-01 Course Library download.</strong> The test will open the front page and make sure the course card is rendered.</p>
+<pre><code>test("TC-01: kurssikirjasto näyttää kurssin", async ({ page }) =&gt; {
+    await page.goto("/");
+    await expect(
+        page.getByRole("heading", { name: "Kurssikirjasto" }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /Fast English/i }))
+        .toBeVisible();
+});
+</code></pre>
+<p><strong>TC-02 Summary of course front page.</strong> The test will click on the course card and check that the course page and modules open.</p>
+<pre><code>test("TC-02: kurssin etusivu näyttää moduulit", async ({ page }) =&gt; {
+    await page.goto("/");
+    await page.getByRole("link", { name: /Fast English/i }).click();
+    await expect(page).toHaveURL(/\/courses\/fast-english-b1-c2$/);
+    await expect(
+        page.getByRole("heading", { name: "Moduulit" }),
+    ).toBeVisible();
+});
+</code></pre>
+<p><strong>TC-03 Modular and side beam navigation.</strong> The test selects the module and moves through the side bar to the lesson.</p>
+<pre><code>test("TC-03: moduulivälilehti avaa oppitunnin", async ({ page }) =&gt; {
+    await page.goto("/courses/fast-english-b1-c2");
+
+    // Moduulivälilehti on linkki, ei ARIA-välilehti.
+    await page
+        .getByRole("link", { name: /Perusrakenteet/i })
+        .click();
+    await expect(page).toHaveURL(/\/lessons\/01-01/);
+
+    // Sivupalkin oppituntilinkki on näkyvissä samalla sivulla.
+    await expect(
+        page.getByRole("link", { name: /Sanajärjestys/i }).first(),
+    ).toBeVisible();
+});
+</code></pre>
+<p><strong>TC-04 Section-based content presentation.</strong> The test will check that the title, the paragraph, the table and the tip box are rendered in order.</p>
+<pre><code>test("TC-04: oppitunnin lohkot renderöityvät", async ({ page }) =&gt; {
+    // Englanninkielisessä oppitunnissa on taulukko ja vinkkilaatikko.
+    await page.goto(
+        "/courses/fast-english-b1-c2/lessons/01-01?lang=en",
+    );
+
+    // Sisältöalue on div#main-content, ei &lt;main&gt;-elementti.
+    const content = page.locator("#main-content");
+
+    await expect(
+        content.getByRole("heading", { level: 1 }),
+    ).toBeVisible();
+    await expect(content.getByRole("table")).toBeVisible();
+    await expect(content.getByText("Key Rule")).toBeVisible();
+});
+</code></pre>
+<p><strong>TC-05 Performance verification and durability.</strong> This is an example of the previous chapter: click, change of status, page update and status retention.</p>
+<p><strong>TC-06 Language Selection.</strong> The test changes the interface language and checks that the texts change. Note that the name of the locator changes with the language.</p>
+<pre><code>test("TC-06: käyttöliittymän kieli vaihtuu", async ({ page }) =&gt; {
+    await page.goto("/");
+    await page.getByRole("button", { name: "EN", exact: true }).click();
+    await expect(
+        page.getByRole("heading", { name: "Course Library" }),
+    ).toBeVisible();
+});
+</code></pre>
+<p><strong>TC-07 Blond and dark space.</strong> Test click the theme switch and make sure that <code>html</code>-element class or color changes.</p>
+<pre><code>test("TC-07: teema vaihtuu ja säilyy", async ({ page }) =&gt; {
+    await page.goto("/");
+
+    const html = page.locator("html");
+    const toggle = page.getByRole("button", {
+        name: "Vaihda vaalea tai tumma teema",
+    });
+
+    // Lähtötila voi olla tumma, jos käyttöjärjestelmä pyytää sitä.
+    // Siksi tarkistetaan nykytila eikä oleteta vaaleaa teemaa.
+    const wasDark = await html.evaluate((element) =&gt;
+        element.classList.contains("dark"),
+    );
+
+    await toggle.click();
+
+    // Odotetaan, että luokka on vaihtunut vastakkaiseksi.
+    await expect
+        .poll(() =&gt;
+            html.evaluate((element) =&gt;
+                element.classList.contains("dark"),
+            ),
+        )
+        .toBe(!wasDark);
+
+    // Päivityksen jälkeen valinnan pitää säilyä.
+    await page.reload();
+    await expect
+        .poll(() =&gt;
+            html.evaluate((element) =&gt;
+                element.classList.contains("dark"),
+            ),
+        )
+        .toBe(!wasDark);
+});
+</code></pre>
+<p>These seven tests comprise: <strong>smoke test</strong> (<em>smoke test</em>): a quick check that the main paths of the application work. They do not replace manual examination or visual revision, but they prevent the most serious regression each time the code is changed.</p>
+<hr />
+<h2>10. Debugger: track viewer, UI mode and codegen</h2>
+<p>The failure of the E2E test may be due to many factors: wrong locator, slow network connection, missing backend or real bug. Playwright gives three tools that make solving considerably easier than staring at console logs.</p>
+<p><strong>Trace viewer</strong> is the most important. When the test fails, Playwright saves a track file that includes screenshots for each step, DOM status, network requests and console logs. The file can be opened with the command:</p>
+<pre><code>npx playwright show-trace test-results/.../trace.zip
+</code></pre>
+<p>In the view you can rewind the test step-by-step and see what the page looked like just before failure. This is often the fastest way to find the cause.</p>
+<p><strong>UI mode</strong> is an interactive test run environment. It displays tests as a list, drives them and updates the result in real time. It can also be used so that the test stops at each step and shows the locator on the side.</p>
+<pre><code>npx playwright test --ui
+</code></pre>
+<p><strong>Codegen</strong> record user functions and generate test code. It is a good way to learn how to write locators, but the code produced is worth cleaning up manually: recording often produces too accurate options.</p>
+<pre><code>npx playwright codegen http://localhost:3000
+</code></pre>
+<p>In addition, a single test can be run in a visible browser:</p>
+<pre><code>npx playwright test tests/library.spec.ts --headed
+</code></pre>
+<hr />
+<h2>11. CI tube: tests as part of each change</h2>
+<p>The local test run is useful, but the real value of the E2E tests is only created when they are automatically driven for each change. Then regression will be detected before it reaches the user.</p>
+<p>The typical GitHub Actions workflow makes the following steps:</p>
+<ol>
+<li>Check the repository and install Node.</li>
+<li>Install front dependencies with command <code>npm ci</code>.</li>
+<li>Install Playwright's browsers.</li>
+<li>Engage backend and front end.</li>
+<li>Run tests with command <code>npx playwright test</code>.</li>
+<li>Save HTML report and track files as artifact.</li>
+</ol>
+<p>Below is a simplified example. Note that secrets and environmental variables should be kept in GitHub's secrets, not in the file.</p>
+<pre><code>name: Playwright tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - run: npm ci
+              working-directory: frontend
+            - run: npx playwright install --with-deps
+              working-directory: frontend
+            - run: npx playwright test
+              working-directory: frontend
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+</code></pre>
+<p>Paragraph <code>if: always()</code> And charging the artifact is important. Without them, the report of a failed drive will disappear, and the problem cannot be investigated afterwards.</p>
+<p>CI should also consider: <strong>coexistence;</strong>. Playwright will automatically distribute the tests to several employees (<em>worker</em>), but divided back and divided <code>progress.json</code> may cause collision. Therefore, test data should be isolated either on a test-by-test basis or run the E2E tests on a single worker.</p>
+<hr />
+<h2>12. Summary</h2>
+<p>In this lecture, we learned the following lessons:</p>
+<ol>
+<li>E2E testing tests the entire system chain from the browser to the backend.</li>
+<li>In the test pyramid, the unit tests are fast and numerous, the E2E tests are slow but valuable.</li>
+<li>Playwright controls the right browser and checks the DOM structure seen by the user.</li>
+<li><code>playwright.config.ts</code> focus on browsers, address, time cuts and reports.</li>
+<li>Locator should be selected based on the role and the name to be reached, not the CSS path.</li>
+<li>Autowaiting and web-first assessment remove the need for manually written expectations.</li>
+<li>The test data must be isolated so that the tests do not leak to one another or to the right. <code>progress.json</code>a report.</li>
+<li>Trace viewer, UI mode and codegen will speed up debugger significantly.</li>
+<li>The CI tube runs the tests for each change and stores the reports in artefacts.</li>
+</ol>
+<hr />
+<h2>13. Review Questions and Model Answers</h2>
+<h3>Question 1: Why <code>pytest</code>-tests are not enough, even if there are 16 and cover all API routes?</h3>
+<p><strong>Model answer:</strong> Because <code>pytest</code> test the background directly <code>TestClient</code>-using a tool and not using a browser. It does not see whether the rendering type React component is correct, whether the language selection will work, whether the theme will change or whether the performance label will remain after the page update. These are precisely the paths in which the user faces errors. The E2E test combines the front, backend and files into a single set to be tested.</p>
+<h3>Question 2: What is the difference between the unit test, the integration test and the E2E test?</h3>
+<p><strong>Model answer:</strong> The unit test tests a single function or component in isolation and is fast. The integration test tests several parts of the collaboration, such as the HTTP route and the reading of the JSONfile. The E2E test tests the entire system from the user's point of view: browser, front end, API and recording. The higher you go in the pyramid, the slower and more expensive the tests are, but the closer they are to real experience.</p>
+<h3>Question 3: Why should a locator be built on a role and an acquired name?</h3>
+<p><strong>Model answer:</strong> Because then the test relies on what the user sees and how the screen reader interprets the element. Such locator is resistant to changes in appearance, changes in class names and the restructuring of the DOM structure. At the same time, it reveals a lack of accessibility: if the button does not have a name, the locator will not find it, and the same problem will bother the screen reader.</p>
+<h3>Question 4: Why not use the test <code>waitForTimeout</code>- Invitation?</h3>
+<p><strong>Model answer:</strong> Because the fixed expectation is both too short and too long. In a slow environment, it is not enough, and the test fails randomly. In a fast environment, it slows down unnecessarily. Playwright's autowaiting and web-first assessment are waiting for the exact time that is needed, and will stop as soon as the condition is met. This makes the tests both faster and more reliable.</p>
+<h3>Question 5: What <code>webServer</code>-regulation <code>playwright.config.ts</code>- What?</h3>
+<p><strong>Model answer:</strong> It starts the application before the test run and then turns it off. The regulation provides a start-up command and an address where the application can be found. This does not require that the developer remembers to launch the server manually. <code>reuseExistingServer</code> allows for the re-use of a server already running locally, thus accelerating the development.</p>
+<h3>Question 6: Why <code>progress.json</code>You need to isolate your file in the E2E tests?</h3>
+<p><strong>Model answer:</strong> Because tests change the right state. If the TC-05 marks the lesson completed and does not clean, the next run starts in a different mode and the test can fail or give the wrong result. In addition, parallel tests may overwrite each other's changes. The solution is to reset the mode before the test with an API call, use a temporary data directory or run the E2E tests with one employee.</p>
+<h3>Question 7: What trace viewer looks like, and why is it useful?</h3>
+<p><strong>Model answer:</strong> It shows the running of the recording test: screenshots for each phase, DOM status, network requests and console logs. The test can be retracted to see what the page looked like just before failure. This is useful because a simple error message rarely tells the reason: the problem can be a wrong locator, slow download or a real bug. Trace will show you the evidence.</p>
+<h3>Question 8: Why should the CI record a report of a failure?</h3>
+<p><strong>Model answer:</strong> Because the data from the failed drive are exactly what is needed to solve the problem. If the report is only recorded for successful driving, there is nothing to investigate after failure. Regulation <code>if: always()</code> ensure that the artifact is also loaded when tests fail. Without it, the value of CI will be half way.</p>
+<h3>Question 9: Why should E2E tests not be written as many as unit tests?</h3>
+<p><strong>Model answer:</strong> Because they are slow, expensive and more susceptible to random variation in the environment. If all tests were E2E tests, feedback would slow down and unstable tests would start to undermine confidence in testing. Therefore, E2E tests are focused on the main user paths and detailed logic is tested at unit and integration levels.</p>
+<h3>Question 10: What is the difference? <code>page.goto("/")</code>- and <code>page.goto("http://localhost:3000/")</code>- At a party?</h3>
+<p><strong>Model answer:</strong> functionally, they do the same thing if: <code>baseURL</code> is set correctly. The short format is better, however, because the address is defined in one place in the configuration. If the application moves to another address or tests are run in a different environment, the change is made once and not in each test file.</p>
+<h3>Question 11: How would you test language selection so that the test does not break even if the texts change?</h3>
+<p><strong>Model answer:</strong> I would prefer to use the role and stable name, for example: <code>getByRole("button", { name: "EN", exact: true })</code>because the text of the language switch is a language symbol and not a translation phrase. I would check the outcome, for example, in the title of the page or <code>html</code>-element <code>lang</code>- Attribute. If the texts are translated, I would use <code>data-testid</code>- ID, or check the structure, not the single sentence.</p>
+<h3>Question 12: What should be done next about the Playwright tests?</h3>
+<p><strong>Model answer:</strong> Next, take TC-01... TC-07 to Playwright, isolate the test data and run the tests in the CI tube. Then it makes sense to extend the tests to error paths: what happens if the backend does not respond if the course is not found or if the language version is missing. In addition, visual regression testing and mobile view testing at different screen widths should be considered.</p>
+<hr />
+<h2>14. The Next Step</h2>
+<p>The basis for E2E testing is now in place: we know what Playwright does, how locators are selected, how test data are isolated and how the tests are taken into the CI pipeline.</p>
+<p>Next, we move back to project work and draw up a phase F7 implementation plan. It specifies which test cases are first automated, how the tests are run locally and in what form the results are documented. Before that, it is good to have a small checkpoint and ensure that the concepts of this lecture are in hand.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">· 4.2 API testing: Postman</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

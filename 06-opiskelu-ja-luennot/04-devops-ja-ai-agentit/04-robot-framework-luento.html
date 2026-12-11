@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 4.4: Robot Framework & avainsanapohjainen testiautomaatio — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html" class="active">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 4.4: Robot Framework &amp; avainsanapohjainen testiautomaatio</h1>
+<ul>
+<li><strong>Moduuli:</strong> 4. DevOps, testiautomaatio ja AI</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Sama käyttöliittymäketju kuin Playwright-testeissä (TC-01…TC-07), mutta testit kirjoitetaan avainsanoilla ja ajetaan Python-ympäristössä. Esimerkit käyttävät samoja reittejä, locatoreita ja testidataa kuin F7-vaiheen Playwright-testit.</li>
+<li><strong>Edellytys:</strong> Luento 4.3 (E2E-testaus &amp; Playwright), <code>pytest</code>-perusteet luvusta 2.2 sekä toimiva frontend ja backend.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Miksi samaan asiaan tarvitaan toinenkin työkalu?</h2>
+<p>Edellisessä luvussa automatisoimme sovelluksen tärkeimmät käyttäjäpolut Playwrightilla. Testit ovat TypeScriptiä, ne asennetaan Noden kautta ja ne ajetaan <code>npm run test:e2e</code> -komennolla. Ratkaisu on nykyaikainen ja sopii hyvin tähän projektiin, jossa frontend on jo Node-ympäristössä.</p>
+<p>Miksi siis opetella vielä <strong>Robot Framework</strong>? Syitä on kolme.</p>
+<p>Ensimmäinen syy on työelämä. Robot Framework on suomalainen avoimen lähdekoodin testiautomaatiotyökalu, jota käytetään erittäin laajasti suomalaisissa ICT-yrityksissä, erityisesti testaus- ja laatuorganisaatioissa. Monessa työpaikassa sama testisarja on kirjoitettu juuri Robot Frameworkilla, ja osaaminen on suoraan hyödyllistä.</p>
+<p>Toinen syy on <strong>avainsanapohjaisuus</strong> (<em>Keyword-Driven Testing</em>). Robot Frameworkissa testi voidaan kirjoittaa lähes luonnollisella kielellä:</p>
+<pre><code>Avaa kurssikirjasto
+Varmista että kurssi näkyy    Fast English
+</code></pre>
+<p>Testirivi ei ole funktiokutsu vaan avainsana ja sen argumentit. Tämä tekee testeistä luettavia myös niille, jotka eivät kirjoita ohjelmakoodia. Tuoteomistaja, testaaja ja kehittäjä voivat keskustella samasta testistä ilman, että jokaisen täytyy osata TypeScriptiä.</p>
+<p>Kolmas syy on <strong>monipuolisuus</strong>. Sama työkalu voi testata selainta, REST-rajapintaa, tietokantaa ja jopa SSH-yhteyksiä. Playwright on erikoistunut selaimeen, kun taas Robot Framework on kehys, jonka päälle eri kirjastot tuovat kyvykkyyksiä. Tässä luvussa keskitymme selaintestaukseen, mutta samat periaatteet laajenevat muihin testitasoihin.</p>
+<p>Tärkeä huomio: emme korvaa Playwright-testejä Robot Frameworkilla. Opimme toisen tavan tehdä sama asia ja ymmärrämme, milloin mikäkin työkalu kannattaa valita. Oikeassa projektissa valitaan yksi pääasiallinen työkalu, ei molempia samaan tarkoitukseen.</p>
+<hr />
+<h2>2. Mikä Robot Framework on?</h2>
+<p>Robot Framework on Pythonilla toteutettu testiautomaatiokehys. Se ei itsessään osaa klikata selainta eikä lähettää HTTP-pyyntöjä. Se lukee testitiedoston, tulkitsee avainsanat ja kutsuu niitä kirjastoista, jotka on otettu käyttöön.</p>
+<p>Arkkitehtuuri on kerroksittainen:</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["Testitiedosto (.robot) – avainsanat ja data"] --&gt; B["Robot Framework -ajaja"]
+    B --&gt; C["Kirjastot: Browser, Requests, Database"]
+    C --&gt; D["Testattava järjestelmä: selain, API, tietokanta"]
+    B --&gt; E["Raportit: output.xml, log.html, report.html"]
+</code></pre></div>
+<p>Testitiedosto on tekstiä, yleensä <code>.robot</code>-päätteinen. Se koostuu osioista, joilla on kiinteät nimet:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osio</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>*** Settings ***</code></td>
+<td style="text-align: left;">Kirjastot, resurssit, setup- ja teardown-avainsanat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Variables ***</code></td>
+<td style="text-align: left;">Testeissä käytettävät muuttujat</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Test Cases ***</code></td>
+<td style="text-align: left;">Yksittäiset testitapaukset</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Keywords ***</code></td>
+<td style="text-align: left;">Itse määritellyt avainsanat eli uudelleenkäytettävät toiminnot</td>
+</tr>
+</tbody>
+</table>
+<p>Robot Framework ei vaadi ohjelmointikielen syntaksia. Sisennykset ja välilyönnit ovat merkityksellisiä, mutta aaltosulkeita, puolipisteitä tai tyyppimäärittelyjä ei tarvita. Tämä on sekä vahvuus että heikkous: testi on helppo lukea, mutta monimutkainen logiikka kannattaa silti kirjoittaa Python-kirjastoon.</p>
+<hr />
+<h2>3. Avainsanapohjainen ajattelu</h2>
+<p>Avainsana (<em>Keyword</em>) on nimetty toiminto. Sillä voi olla argumentteja, ja se voi palauttaa arvon. Avainsanoja on kolmea tasoa.</p>
+<p><strong>Kirjaston avainsanat</strong> tulevat valmiista kirjastosta. Esimerkiksi Browser-kirjasto tarjoaa avainsanan <code>Click</code>, joka klikkaa elementtiä.</p>
+<p><strong>Resurssitiedoston avainsanat</strong> ovat projektin omia yleiskäyttöisiä toimintoja, kuten <code>Avaa kurssikirjasto</code>. Ne kirjoitetaan <code>*** Keywords ***</code> -osioon ja niitä voi käyttää useassa testitiedostossa.</p>
+<p><strong>Testitapauksen avainsanat</strong> ovat yksittäisen testin askeleita. Ne kertovat lukijalle, mitä testi tekee, eivät miten se tehdään teknisesti.</p>
+<p>Hyvä avainsana nimeää liiketoiminnan toiminnon, ei teknistä yksityiskohtaa. Vertaa kahta vaihtoehtoa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Huono avainsana</th>
+<th style="text-align: left;">Hyvä avainsana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Klikkaa div:n kolmatta linkkiä</code></td>
+<td style="text-align: left;"><code>Avaa kurssi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Odota 2000 ms</code></td>
+<td style="text-align: left;"><code>Odota että kurssi latautuu</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Syötä input-kenttään arvo</code></td>
+<td style="text-align: left;"><code>Kirjaudu sisään</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kun avainsanat on nimetty käyttäjän kielellä, testi toimii dokumentaationa. Uusi kehittäjä voi lukea testin ja ymmärtää, mitä sovelluksen pitää tehdä, vaikka ei tuntisi selainautomaation tekniikkaa.</p>
+<hr />
+<h2>4. Asennus ja projektin rakenne</h2>
+<p>Robot Framework asennetaan Python-ympäristöön. Selaintestaukseen tarvitaan erillinen kirjasto. Tässä luvussa käytämme <strong>Browser</strong>-kirjastoa, koska se perustuu Playwrightiin ja tukee samoja nykyaikaisia locatoreita kuin edellisen luvun testit.</p>
+<p>Asennus virtuaaliympäristöön:</p>
+<pre><code>pip install robotframework robotframework-browser
+rfbrowser init
+</code></pre>
+<p>Ensimmäinen komento asentaa ajajan ja Browser-kirjaston. Toinen komento lataa kirjaston tarvitsemat selainajurit. <code>rfbrowser init</code> tarvitsee Node-ympäristön, koska Browser-kirjasto käyttää Playwrightia taustalla.</p>
+<p>Testikansio kannattaa pitää erillään sovelluksen koodista. Tässä projektissa luonteva paikka on sovellusrepositorion juuressa:</p>
+<pre><code>robot-tests/
+  resources/
+    common.resource        # Yhteiset avainsanat ja muuttujat
+    course.resource        # Kurssiin liittyvät avainsanat
+  tests/
+    library.robot          # TC-01
+    course.robot           # TC-02 ja TC-03
+    lesson.robot           # TC-04 ja TC-05
+    preferences.robot      # TC-06 ja TC-07
+  results/                 # Raportit (ei versionhallintaan)
+</code></pre>
+<p>Nimeäminen noudattaa samaa logiikkaa kuin Playwright-testeissä: tiedosto kertoo aiheen, ei testitapauksen numeroa. Jokaisen testin nimi alkaa tunnisteella, esimerkiksi <code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen</code>.</p>
+<hr />
+<h2>5. Ensimmäinen testi</h2>
+<p>Alla on pienin mahdollinen selaintesti. Se avaa kurssikirjaston ja tarkistaa, että otsikko ja kurssikortti näkyvät.</p>
+<pre><code>*** Settings ***
+Library    Browser
+
+Suite Setup       New Browser    chromium    headless=True
+Test Setup        New Page    ${BASE_URL}
+Test Teardown     Close Page
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>Rivi kerrallaan:</p>
+<ol>
+<li><code>Library Browser</code> ottaa Browser-kirjaston käyttöön.</li>
+<li><code>Suite Setup</code> käynnistää selaimen kerran koko testisarjalle.</li>
+<li><code>Test Setup</code> avaa jokaiselle testille uuden sivun. Tämä eristää testit toisistaan.</li>
+<li><code>Test Teardown</code> sulkee sivun testin jälkeen, vaikka testi epäonnistuisi.</li>
+<li><code>Get By Role</code> hakee elementin roolin ja saavutettavan nimen perusteella, aivan kuten Playwrightissa.</li>
+<li><code>Wait For Elements State</code> odottaa, että elementti on näkyvissä. Erillistä <code>Sleep</code>-kutsua ei tarvita.</li>
+</ol>
+<p>Huomaa, että <code>Get By Role</code> palauttaa locatorin, joka tallennetaan muuttujaan <code>${heading}</code>. Tämän jälkeen sama locator voidaan antaa toiselle avainsanalle. Muuttujan nimi kirjoitetaan aaltosulkeisiin ja <code>$</code>-merkillä.</p>
+<hr />
+<h2>6. Avainsanat käytännössä</h2>
+<p>Robot Frameworkissa on kolme tapaa määritellä avainsanoja. Ymmärrämme ne parhaiten esimerkin kautta.</p>
+<h3>Kirjaston avainsana</h3>
+<p>Valmis avainsana tulee kirjastosta. <code>Go To</code> navigoi osoitteeseen, <code>Click</code> klikkaa ja <code>Get Text</code> lukee tekstin.</p>
+<pre><code>Click    ${button}
+${text}=    Get Text    ${heading}
+</code></pre>
+<h3>Käyttäjän avainsana</h3>
+<p>Käyttäjän avainsana kirjoitetaan <code>*** Keywords ***</code> -osioon. Se voi sisältää useita askeleita ja argumentteja.</p>
+<pre><code>*** Keywords ***
+Avaa kurssi
+    [Arguments]    ${course_id}
+    Go To    ${BASE_URL}/courses/${course_id}
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<p>Avainsanaa kutsutaan testissä yhdellä rivillä:</p>
+<pre><code>Avaa kurssi    fast-english-b1-c2
+</code></pre>
+<p>Tämä on avainsanapohjaisuuden ydin: testi kuvaa toiminnon, ja avainsana toteuttaa yksityiskohdat. Kun kurssin avaamisen tapa muuttuu, muutos tehdään yhteen paikkaan.</p>
+<h3>Setup- ja teardown-avainsanat</h3>
+<p>Setup ajetaan ennen testiä ja teardown sen jälkeen. Niillä varmistetaan, että lähtötila on aina sama ja että testi siivoaa jälkensä.</p>
+<pre><code>*** Settings ***
+Test Setup       Nollaa edistyminen
+Test Teardown    Nollaa edistyminen
+</code></pre>
+<p>Tässä <code>Nollaa edistyminen</code> on oma avainsana, joka kutsuu backendin <code>DELETE</code>-reittiä. Seuraavassa luvussa näemme, miten se toteutetaan.</p>
+<hr />
+<h2>7. Muuttujat ja parametrit</h2>
+<p>Muuttujat tekevät testeistä siirrettäviä. Osoitetta, kurssin tunnistetta ja oppitunnin tunnistetta ei pidä kirjoittaa jokaiseen testiin käsin.</p>
+<pre><code>*** Variables ***
+${BASE_URL}       http://localhost:3000
+${API_URL}        http://localhost:8100
+${COURSE_ID}      fast-english-b1-c2
+${LESSON_ID}      01-01
+</code></pre>
+<p>Muuttujia voi yhdistää merkkijonoihin:</p>
+<pre><code>Go To    ${BASE_URL}/courses/${COURSE_ID}
+</code></pre>
+<p>Komentoriviltä muuttujan voi ylikirjoittaa:</p>
+<pre><code>robot --variable BASE_URL:http://localhost:3001 tests/
+</code></pre>
+<p>Tämä on hyödyllistä CI-ympäristössä, jossa osoite voi poiketa paikallisesta. Sama testi toimii sekä kehittäjän koneella että putkessa ilman koodimuutosta.</p>
+<p>Robot Frameworkissa on myös sisäänrakennettuja muuttujia, kuten <code>${TEST NAME}</code>, <code>${OUTPUT DIR}</code> ja <code>${TEMPDIR}</code>. Ne ovat hyödyllisiä raporttien ja tiedostopolkujen käsittelyssä.</p>
+<hr />
+<h2>8. Resurssitiedostot ja uudelleenkäyttö</h2>
+<p>Kun sama avainsana tarvitaan useassa testitiedostossa, se kannattaa siirtää <strong>resurssitiedostoon</strong> (<em>Resource File</em>). Resurssitiedosto on <code>.resource</code>-päätteinen tiedosto, jossa on <code>*** Settings ***</code>, <code>*** Variables ***</code> ja <code>*** Keywords ***</code> -osiot, mutta ei testitapauksia.</p>
+<p>Yhteiset asetukset ja avainsanat:</p>
+<pre><code>*** Settings ***
+Library    Browser
+Library    RequestsLibrary
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+${API_URL}     http://localhost:8100
+
+*** Keywords ***
+Avaa kurssikirjasto
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+
+Nollaa edistyminen
+    [Arguments]    ${course_id}    ${lesson_id}
+    ${response}=    DELETE On Session
+    ...    api
+    ...    /api/progress/${course_id}/${lesson_id}
+    ...    expected_status=any
+    Should Be True    ${response.status_code} in [200, 404]
+</code></pre>
+<p>Testitiedostossa luodaan istunto kerran ennen testejä:</p>
+<pre><code>*** Settings ***
+Resource    ../resources/common.resource
+Suite Setup    Create Session    api    ${API_URL}
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>Huomaa <code>...</code>-jatkorivi. Pitkä avainsanakutsu voidaan jakaa usealle riville, kun rivit alkavat kolmella pisteellä. Tämä parantaa luettavuutta erityisesti silloin, kun mukana on paljon argumentteja.</p>
+<hr />
+<h2>9. Selainautomaatio Browser-kirjastolla</h2>
+<p>Browser-kirjasto tuo Robot Frameworkiin Playwrightin ominaisuudet. Tärkeimmät avainsanat ovat:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Avainsana</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>New Browser</code></td>
+<td style="text-align: left;">Käynnistää selaimen (chromium, firefox, webkit)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>New Page</code></td>
+<td style="text-align: left;">Avaa uuden sivun ja siirtyy osoitteeseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Go To</code></td>
+<td style="text-align: left;">Navigoi osoitteeseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Role</code></td>
+<td style="text-align: left;">Hakee elementin roolin ja nimen perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Text</code></td>
+<td style="text-align: left;">Hakee elementin tekstin perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Label</code></td>
+<td style="text-align: left;">Hakee lomakekentän labelin perusteella</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Click</code></td>
+<td style="text-align: left;">Klikkaa elementtiä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Fill Text</code></td>
+<td style="text-align: left;">Kirjoittaa tekstiä kenttään</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get Text</code></td>
+<td style="text-align: left;">Lukee elementin tekstin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Wait For Elements State</code></td>
+<td style="text-align: left;">Odottaa elementin tilaa (visible, hidden, enabled)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Reload</code></td>
+<td style="text-align: left;">Päivittää sivun</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Take Screenshot</code></td>
+<td style="text-align: left;">Tallentaa kuvakaappauksen</td>
+</tr>
+</tbody>
+</table>
+<p>Browser-kirjasto tukee myös Playwrightin selektorimerkintää. Esimerkiksi:</p>
+<pre><code>Wait For Elements State    role=heading[name="Kurssikirjasto"]    visible
+</code></pre>
+<p>Molemmat tavat ovat sallittuja. <code>Get By Role</code> on luettavampi, mutta selektorimerkintä on kätevä silloin, kun locator annetaan suoraan avainsanalle ilman välimuuttujaa.</p>
+<p>Tärkeä ero Playwrightiin verrattuna on se, että Robot Frameworkissa testit ovat dataa, eivät koodia. Siksi monimutkainen logiikka — silmukat, ehtolauseet ja laskenta — kannattaa kirjoittaa Python-kirjastoon tai käyttää Robot Frameworkin omia ohjausrakenteita harkiten. Testin pitäisi pysyä luettavana.</p>
+<hr />
+<h2>10. Projektin testitapaukset Robot Frameworkilla</h2>
+<p>Seuraavassa on sama sisältö kuin F7-vaiheen Playwright-testeissä, mutta avainsanamuodossa. Tarkoitus ei ole kopioida kaikkea tuotantoon vaan näyttää, miten testitapaus muuttuu toisella työkalulla.</p>
+<h3>TC-01 Kurssikirjaston lataus</h3>
+<pre><code>*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<h3>TC-02 Kurssin etusivun yhteenveto</h3>
+<pre><code>TC-02 Kurssin etusivu näyttää moduulit
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Click    ${card}
+    ${modules}=    Get By Role    heading    name=Moduulit
+    Wait For Elements State    ${modules}    visible
+    ${module}=    Get By Role    heading    name=1. Lauseen perusrakenteet ja sanajärjestys
+    Wait For Elements State    ${module}    visible
+</code></pre>
+<h3>TC-03 Moduuli- ja sivupalkkinavigaatio</h3>
+<pre><code>TC-03 Moduulivälilehti avaa oppitunnin
+    Go To    ${BASE_URL}/courses/${COURSE_ID}
+    ${lesson}=    Get By Role    link    name=Sanajärjestys
+    Click    ${lesson}
+    ${tab}=    Get Element
+    ...    nav[aria-label="Moduulit"] &gt;&gt; role=link[name="1. Lauseen perusrakenteet ja sanajärjestys"]
+    Wait For Elements State    ${tab}    visible
+    ${current}=    Get Attribute    ${tab}    aria-current
+    Should Be Equal    ${current}    page
+</code></pre>
+<p>Huomaa <code>&gt;&gt;</code>-merkintä. Se ketjuttaa kahta selektoria: ensin etsitään navigaatio nimeltä <code>Moduulit</code>, sitten sen sisältä linkki. Tämä on hyödyllistä silloin, kun sama nimi esiintyy useassa paikassa — täsmälleen sama ongelma, joka korjattiin Playwright-testissä.</p>
+<h3>TC-04 Lohkopohjaisen sisällön esitys</h3>
+<pre><code>TC-04 Oppitunnin lohkot renderöityvät
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}?lang=en
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+    ${table}=    Get By Role    table
+    Wait For Elements State    ${table}    visible
+    ${callout}=    Get By Text    Key Rule
+    Wait For Elements State    ${callout}    visible
+</code></pre>
+<h3>TC-05 Suorituksen kuittaus ja pysyvyys</h3>
+<pre><code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen
+    Nollaa edistyminen    ${COURSE_ID}    ${LESSON_ID}
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}
+    ${mark}=    Get By Role    button    name=Merkitse suoritetuksi
+    Click    ${mark}
+    ${unmark}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark}    visible
+    Reload
+    ${unmark_after}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark_after}    visible
+</code></pre>
+<p>Testin lopuksi edistyminen nollataan uudelleen. Tämä voidaan tehdä <code>Test Teardown</code> -asetuksella, jolloin jokainen testi siivoaa jälkensä riippumatta siitä, onnistuiko se.</p>
+<h3>TC-06 Kielivalinta</h3>
+<pre><code>TC-06 Käyttöliittymän kieli vaihtuu
+    Avaa kurssikirjasto
+    ${english}=    Get By Role    button    name=EN
+    Click    ${english}
+    ${heading}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading}    visible
+    Reload
+    ${heading_after}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading_after}    visible
+</code></pre>
+<h3>TC-07 Vaalea ja tumma tila</h3>
+<pre><code>TC-07 Teema vaihtuu ja säilyy
+    Avaa kurssikirjasto
+    ${before}=    Get Attribute    html    class
+    ${toggle}=    Get By Role    button    name=Vaihda vaalea tai tumma teema
+    Click    ${toggle}
+    ${after}=    Get Attribute    html    class
+    Should Not Be Equal    ${before}    ${after}
+    Reload
+    ${after_reload}=    Get Attribute    html    class
+    Should Be Equal    ${after}    ${after_reload}
+</code></pre>
+<p>Teematesti ei oleta vaaleaa lähtötilaa. Se vertaa luokkaa ennen klikkausta ja sen jälkeen, aivan kuten Playwright-versiossa. Tämä tekee testistä riippumattoman käyttöjärjestelmän teema-asetuksista.</p>
+<h3>Virhepolut</h3>
+<pre><code>E2E-08 Olematon kurssi näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/olematon-kurssi
+    ${heading}=    Get By Role    heading    name=Kurssia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+
+E2E-09 Olematon oppitunti näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/99-99
+    ${heading}=    Get By Role    heading    name=Oppituntia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<hr />
+<h2>11. Raportit ja debuggaaminen</h2>
+<p>Robot Framework tuottaa jokaisesta ajosta kolme tiedostoa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Sisältö</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>output.xml</code></td>
+<td style="text-align: left;">Koneellisesti luettava raakadata jokaisesta avainsanakutsusta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>log.html</code></td>
+<td style="text-align: left;">Yksityiskohtainen loki, jossa näkyy jokainen askel ja sen tulos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>report.html</code></td>
+<td style="text-align: left;">Tiivis yhteenveto: montako testiä meni läpi, montako epäonnistui ja miksi</td>
+</tr>
+</tbody>
+</table>
+<p>Raportit syntyvät <code>--outputdir</code>-asetuksella annettuun kansioon:</p>
+<pre><code>robot --outputdir results tests/
+</code></pre>
+<p>Kun testi epäonnistuu, avaa <code>report.html</code> ja siirry siitä <code>log.html</code>-näkymään. Loki näyttää jokaisen avainsanan, argumentit, keston ja virheilmoituksen. Se on Robot Frameworkin tärkein debug-työkalu.</p>
+<p>Hyödyllisiä komentoja:</p>
+<pre><code>robot --include smoke tests/
+robot --exclude slow tests/
+robot --loglevel DEBUG --outputdir results tests/
+robot --variable BROWSER:firefox tests/
+</code></pre>
+<p>Tags-merkinnöillä voidaan valita ajettavat testit. Esimerkiksi savutestit merkitään <code>[Tags] smoke</code> ja hitaat testit <code>[Tags] slow</code>. CI:ssä ajetaan yleensä ensin savutestit ja vasta niiden jälkeen koko sarja.</p>
+<p>Browser-kirjasto tallentaa epäonnistuneesta testistä kuvakaappauksen ja trace-tiedoston, jos asetukset on määritelty. Ne löytyvät <code>output.xml</code>-tiedoston viittaamista poluista.</p>
+<hr />
+<h2>12. CI-putki</h2>
+<p>Robot Framework sopii CI-putkeen samalla tavalla kuin <code>pytest</code>. Työnkulku asentaa riippuvuudet, käynnistää palvelimet, ajaa testit ja tallentaa raportit.</p>
+<p>Alla on yksinkertaistettu GitHub Actions -esimerkki. Palvelinten käynnistys on tässä esitetty komentorivillä, koska Robot Framework ei käynnistä niitä automaattisesti kuten Playwrightin <code>webServer</code>.</p>
+<pre><code>name: Robot Framework tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    robot:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - run: pip install -r backend/requirements.txt
+            - run: pip install robotframework robotframework-browser
+            - run: rfbrowser init chromium
+            - run: npm ci
+              working-directory: frontend
+            - name: Käynnistä palvelimet
+              run: |
+                  cd backend
+                  python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  cd ../frontend
+                  NEXT_PUBLIC_API_BASE_URL=http://localhost:8100 npm run dev &amp;
+                  sleep 10
+            - run: robot --outputdir results robot-tests/tests
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: robot-results
+                  path: robot-tests/results/
+</code></pre>
+<p>Huomioita:</p>
+<ol>
+<li><code>sleep 10</code> on yksinkertainen tapa odottaa palvelinten käynnistymistä. Tuotantokelpoisempi ratkaisu on odottaa <code>GET /api/health</code> -reitin vastausta silmukassa.</li>
+<li>Taustaprosessit (<code>&amp;</code>) pitää pysäyttää työn lopussa, muuten CI-ajo voi jäädä roikkumaan.</li>
+<li>Raportit tallennetaan aina, myös epäonnistuneesta ajosta.</li>
+<li>Salaisuudet ja ympäristömuuttujat kuuluvat GitHubin salaisuuksiin, ei työnkulkuun.</li>
+</ol>
+<hr />
+<h2>13. Playwright vai Robot Framework?</h2>
+<p>Molemmat työkalut osaavat selainautomaation. Valinta riippuu projektista, tiimistä ja siitä, mitä halutaan optimoida.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Näkökulma</th>
+<th style="text-align: left;">Playwright</th>
+<th style="text-align: left;">Robot Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kieli</td>
+<td style="text-align: left;">TypeScript / JavaScript</td>
+<td style="text-align: left;">Avainsanat + Python</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oppimiskynnys</td>
+<td style="text-align: left;">Kohtalainen, jos JS on tuttu</td>
+<td style="text-align: left;">Matala testaajalle, korkeampi ohjelmoijalle</td>
+</tr>
+<tr>
+<td style="text-align: left;">Selaintuki</td>
+<td style="text-align: left;">Chromium, Firefox, WebKit</td>
+<td style="text-align: left;">Browser-kirjaston kautta samat</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locatorit</td>
+<td style="text-align: left;">Erinomaiset, auto-waiting</td>
+<td style="text-align: left;">Browser-kirjasto tukee samoja</td>
+</tr>
+<tr>
+<td style="text-align: left;">API-testaus</td>
+<td style="text-align: left;"><code>request</code>-konteksti</td>
+<td style="text-align: left;">RequestsLibrary</td>
+</tr>
+<tr>
+<td style="text-align: left;">Raportit</td>
+<td style="text-align: left;">HTML-raportti, trace viewer</td>
+<td style="text-align: left;"><code>log.html</code>, <code>report.html</code>, <code>output.xml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CI-integraatio</td>
+<td style="text-align: left;">Erinomainen</td>
+<td style="text-align: left;">Erinomainen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Työelämän käyttö Suomessa</td>
+<td style="text-align: left;">Kasvava</td>
+<td style="text-align: left;">Erittäin laaja</td>
+</tr>
+<tr>
+<td style="text-align: left;">Parhaimmillaan</td>
+<td style="text-align: left;">Frontend-painotteinen tuotetiimi</td>
+<td style="text-align: left;">Testausorganisaatio, monitasoinen automaatio</td>
+</tr>
+</tbody>
+</table>
+<p>Tähän projektiin Playwright on luonteva valinta, koska frontend on jo TypeScriptiä ja testit asuvat samassa npm-ympäristössä. Robot Framework on erinomainen vaihtoehto silloin, kun testaajat eivät kirjoita ohjelmakoodia tai kun samalla kehyksellä halutaan testata selainta, API:a ja tietokantaa.</p>
+<p>Tärkeintä ei ole työkalun nimi vaan testien laatu: selkeät nimet, vakaa testidata, hyvät locatorit ja nopea palaute. Työkalu on vaihdettavissa, testausajattelu ei.</p>
+<hr />
+<h2>14. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>Robot Framework on Python-pohjainen testiautomaatiokehys, joka perustuu avainsanoihin.</li>
+<li>Avainsana on nimetty toiminto, joka voi tulla kirjastosta tai olla itse määritelty.</li>
+<li>Testitiedosto koostuu <code>Settings</code>-, <code>Variables</code>-, <code>Test Cases</code>- ja <code>Keywords</code>-osioista.</li>
+<li>Browser-kirjasto tuo Playwrightin selainautomaation Robot Frameworkiin.</li>
+<li>Resurssitiedostot mahdollistavat avainsanojen ja muuttujien uudelleenkäytön.</li>
+<li>Muuttujat ja komentorivin <code>--variable</code>-asetukset tekevät testeistä siirrettäviä.</li>
+<li><code>log.html</code> ja <code>report.html</code> ovat tärkeimmät debug- ja raportointityökalut.</li>
+<li>CI-putki voi ajaa Robot Framework -testit samalla tavalla kuin muutkin testit.</li>
+<li>Playwright ja Robot Framework eivät sulje toisiaan pois; valinta tehdään projektin tarpeiden mukaan.</li>
+</ol>
+<hr />
+<h2>15. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Mitä avainsanapohjainen testaus tarkoittaa?</h3>
+<p><strong>Mallivastaus:</strong> Siinä testi kirjoitetaan nimettyinä toimintoina eikä teknisinä funktiokutsuina. Esimerkiksi <code>Avaa kurssi</code> on avainsana, jonka sisällä voi olla useita selainkomentoja. Testi kuvaa, mitä tehdään, ja avainsana toteuttaa, miten se tehdään. Tämä tekee testeistä luettavia myös henkilöille, jotka eivät osaa ohjelmoida.</p>
+<h3>Kysymys 2: Mitä eroa on kirjaston avainsanalla ja käyttäjän avainsanalla?</h3>
+<p><strong>Mallivastaus:</strong> Kirjaston avainsana tulee valmiista kirjastosta, esimerkiksi Browser-kirjaston <code>Click</code>. Käyttäjän avainsana määritellään itse <code>*** Keywords ***</code> -osiossa, ja se voi koota useita kirjaston avainsanoja yhdeksi liiketoimintatason toiminnoksi. Käyttäjän avainsana parantaa luettavuutta ja vähentää toistoa.</p>
+<h3>Kysymys 3: Mitä <code>Suite Setup</code> ja <code>Test Setup</code> tekevät?</h3>
+<p><strong>Mallivastaus:</strong> <code>Suite Setup</code> ajetaan kerran ennen koko testisarjaa, esimerkiksi selaimen käynnistämiseen. <code>Test Setup</code> ajetaan ennen jokaista testiä, esimerkiksi uuden sivun avaamiseen tai lähtötilan nollaamiseen. Vastaavasti <code>Suite Teardown</code> ja <code>Test Teardown</code> ajetaan lopuksi. Näin varmistetaan, että jokainen testi alkaa tunnetusta tilasta.</p>
+<h3>Kysymys 4: Miksi testidata pitää nollata myös Robot Frameworkissa?</h3>
+<p><strong>Mallivastaus:</strong> Koska testit muuttavat sovelluksen tilaa. Jos edistymismerkintä jää edellisestä ajosta, seuraava testi voi alkaa eri tilasta ja antaa väärän tuloksen. Nollaus voidaan tehdä <code>Test Setup</code>- tai <code>Test Teardown</code>-avainsanalla, joka kutsuu backendin <code>DELETE</code>-reittiä. Sama periaate oli käytössä Playwright-testeissä.</p>
+<h3>Kysymys 5: Miten Robot Frameworkissa odotetaan elementin ilmestymistä?</h3>
+<p><strong>Mallivastaus:</strong> Käytetään <code>Wait For Elements State</code> -avainsanaa, joka odottaa annettua tilaa, esimerkiksi <code>visible</code>. Se odottaa automaattisesti, kunnes ehto täyttyy tai aikakatkaisu umpeutuu. Erillistä <code>Sleep</code>-kutsua ei pidä käyttää, koska se hidastaa testiä ja tekee siitä epävarman.</p>
+<h3>Kysymys 6: Mitä <code>log.html</code> ja <code>report.html</code> sisältävät?</h3>
+<p><strong>Mallivastaus:</strong> <code>report.html</code> on tiivis yhteenveto testiajosta: montako testiä meni läpi, montako epäonnistui ja mikä oli kokonaiskesto. <code>log.html</code> on yksityiskohtainen loki, joka näyttää jokaisen avainsanakutsun, argumentit, keston ja virheilmoituksen. Debuggauksessa aloitetaan yleensä reportista ja siirrytään sieltä logiin.</p>
+<h3>Kysymys 7: Miksi resurssitiedosto kannattaa ottaa käyttöön?</h3>
+<p><strong>Mallivastaus:</strong> Koska se poistaa toistoa. Kun yhteinen avainsana, kuten <code>Avaa kurssikirjasto</code>, on yhdessä paikassa, sen muuttaminen ei vaadi jokaisen testitiedoston muokkaamista. Resurssitiedosto toimii myös dokumentaationa projektin testikielestä: siitä näkee, mitä avainsanoja tiimi käyttää.</p>
+<h3>Kysymys 8: Mitä eroa on <code>Get By Role</code>- ja <code>Get By Text</code> -avainsanoilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>Get By Role</code> hakee elementin saavutettavuusroolin ja nimen perusteella, esimerkiksi painikkeen nimeltä <code>Seuraava</code>. Se on vakaa ja kertoo samalla elementin semanttisen merkityksen. <code>Get By Text</code> hakee elementin näkyvän tekstin perusteella, mikä on kätevää staattiselle sisällölle mutta hauraampaa, koska teksti voi muuttua käännöksen tai muotoilun myötä.</p>
+<h3>Kysymys 9: Miksi Robot Framework sopii erityisen hyvin testausorganisaatioon?</h3>
+<p><strong>Mallivastaus:</strong> Koska testit ovat avainsanoja ja dataa, eivät ohjelmakoodia. Testaaja voi kirjoittaa ja ylläpitää testejä ilman syvällistä JavaScript- tai Python-osaamista. Samalla kehys tukee monia testitasoja ja tuottaa valmiit raportit. Suomessa Robot Framework on laajasti käytössä, joten osaamiselle on suoraa kysyntää.</p>
+<h3>Kysymys 10: Miksi tässä projektissa päädyttiin Playwrightiin eikä Robot Frameworkiin?</h3>
+<p><strong>Mallivastaus:</strong> Koska frontend on TypeScriptiä ja testit haluttiin samaan Node-ympäristöön kuin sovellus. Playwrightin <code>webServer</code> käynnistää palvelimet automaattisesti, trace viewer antaa tarkan debug-näkymän ja testit ovat versiohallinnassa samassa repossa frontendin kanssa. Robot Framework on edelleen hyvä vaihtoehto, mutta tässä projektissa Playwright oli yksinkertaisin valinta.</p>
+<h3>Kysymys 11: Mitä riskejä avainsanapohjaiseen testaukseen liittyy?</h3>
+<p><strong>Mallivastaus:</strong> Jos avainsanoja tehdään liikaa ja liian pienistä asioista, testikielestä tulee vaikealukuinen ja ylläpidettävä. Toinen riski on piilottaa monimutkainen logiikka avainsanojen sisään, jolloin vian paikantaminen vaikeutuu. Siksi avainsanojen pitää kuvata liiketoiminnan toimintoja, ei yksittäisiä klikkauksia, ja monimutkainen logiikka kannattaa pitää Python-kirjastossa.</p>
+<h3>Kysymys 12: Mitä seuraavaksi kannattaa opiskella testiautomaatiosta?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa syventää API-testautta (Postman ja RequestsLibrary), CI/CD-putkien rakentamista sekä testidatan hallintaa. Lisäksi kannattaa opiskella visuaalista regressiotestausta ja suorituskykytestausta, koska ne täydentävät toiminnallista E2E-testautta. Tärkeintä on ymmärtää, että testaus on jatkuva prosessi, ei yksittäinen työkalu.</p>
+<hr />
+<h2>16. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi kaksi erilaista tapaa automatisoida selaintestaus: Playwrightin koodipohjaisen mallin ja Robot Frameworkin avainsanapohjaisen mallin. Molemmat perustuvat samoihin periaatteisiin: vakaisiin locatoreihin, eristettyyn testidataan ja automaattiseen odottamiseen.</p>
+<p>Seuraavaksi siirrymme kohti julkaisua ja CI/CD-putken viimeistelyä. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">← 4.3b Toteutussuunnitelma (F7)</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>
