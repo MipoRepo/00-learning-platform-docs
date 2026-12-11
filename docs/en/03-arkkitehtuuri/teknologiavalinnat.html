@@ -1,0 +1,313 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology choices (Tech Stack) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html" class="active">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../03-arkkitehtuuri/teknologiavalinnat.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>3. Architecture</h3>
+      <a href="../03-arkkitehtuuri/index.html">Overview</a>
+      <a href="../03-arkkitehtuuri/teknologiavalinnat.html" class="active">Technology Options</a>
+      <a href="../03-arkkitehtuuri/tietomalli.html">Data model</a>
+      <a href="../03-arkkitehtuuri/sisallon-luonti.html">Content creation</a>
+  </aside>
+  <article class="card">
+<h1>Technology choices (<em>Tech Stack</em>)</h1>
+<p>All selected technologies meet three strict selection criteria:
+1. <strong>Employment relevance:</strong> Asked and modern technologies in ICT, Saas and artificial intelligence jobs.
+2. <strong>Cost efficiency (€0):</strong> Open source code (<em>Open Source</em>) without licence fees.
+3. <strong>Evolution:</strong> Allows a smooth transition from local prototype to cloud (SaaS) and mobile application.</p>
+<p><strong>Actual situation 11.12.2026:</strong> Frontend on Next.js 16 (App Router) + React 19 + TypeScript 5 + Tailwind CSS 4; background Python + FastAPI 0.165 + Pydantic 2.14 + SQLAlchemy 2.0 + psycopg 3, recording with SQLite / JSON and PostgreSQL; CI GitHub Actions (Backend tests, Frontend checks, Playwright E2E, NewmanAPI tests, Docker building). The content sections are currently: <code>heading</code>, <code>paragraph</code>, <code>table</code> and <code>callout</code>; login, file Downloads, voice recognition or payment services have not yet been implemented - their technologies are listed in Chapter 4.</p>
+<hr />
+<h2>1. Interface (<em>Frontend</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Role in the system</th>
+<th style="text-align: left;">Reasons and benefits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TypeScript</strong></td>
+<td style="text-align: left;">Main programming language</td>
+<td style="text-align: left;">Bring JavaScript a static type, prevent bugs and is an absolute requirement for modern production.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>React</strong></td>
+<td style="text-align: left;">User Interface Library</td>
+<td style="text-align: left;">The world's most popular component-based UI library. Knowledge moves directly to mobile coding (<strong>React Native</strong>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Next.js (App Router)</strong></td>
+<td style="text-align: left;">Web Application Frame</td>
+<td style="text-align: left;">Production standard for React applications. Provides complete routing, performance optimisation and a clear project structure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tailwind CSS</strong></td>
+<td style="text-align: left;">Style Library</td>
+<td style="text-align: left;">Accelerate the construction of the user interface by using directly the categories of aids corresponding to CSS features. Works later on in mobile (<em>NativeWind</em>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Background System (<em>Backend</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Role in the system</th>
+<th style="text-align: left;">Reasons and benefits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Python 3.11 +</strong></td>
+<td style="text-align: left;">Background</td>
+<td style="text-align: left;">ICT, automation and artificial intelligence. The same skills directly serve future AI- and CI / CD projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FastAPI</strong></td>
+<td style="text-align: left;">REST API Frame</td>
+<td style="text-align: left;">Very fast, modern Python interface library, which automatically generates interactive API documentation (<code>/docs</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pydantic</strong></td>
+<td style="text-align: left;">Data validation</td>
+<td style="text-align: left;">Automatically check that course files produced by artificial intelligence agents - JSONfiles follow exactly the agreed schema.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Data storage, testing and infrastructure (<em>Data, QA &amp; Infraa</em>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-area / Phase</th>
+<th style="text-align: left;">Selected technology</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Data repository (Version 1.0 - MVP / F9)</strong></td>
+<td style="text-align: left;">SQLite locally, PostgreSQL high, JSON emergency road</td>
+<td style="text-align: left;">SQLite does not require a separate server. PostgreSQL allows for permanent recording in cloud publishing, and JSON acts as a backup.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Database layer (F9)</strong></td>
+<td style="text-align: left;">SQLAlchemy 2.0 Core + <code>psycopg</code> 3</td>
+<td style="text-align: left;">Same schema and same queries for SQLite and PostgreSQL. CI drives PostgreSQL integration tests <code>postgres:16</code>- Service Container.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Container and publication packaging (F9.4)</strong></td>
+<td style="text-align: left;">Docker</td>
+<td style="text-align: left;">Backend is wrapped into a single, drivable image that contains no secrets. The same image works locally, in Azure and other clouds, and CI builds it and drives a smoke test. Azure VM has been selected as the subject-matter of publication (see IP / 10 / 513). <a href="../07-kaytto-ja-asennus/azure-asennus.html">Azure Installation</a>); the former Render Blueprint is no longer in use.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Testing (MVP → Version 2.0)</strong></td>
+<td style="text-align: left;"><code>pytest</code> (MVP), in future <code>Postman</code>, <code>Playwright</code> &amp; <code>Robot Framework</code></td>
+<td style="text-align: left;">Comprehensive and work-based test automation skills for both interfaces and browser interface.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Version management &amp; CI / CD</strong></td>
+<td style="text-align: left;"><strong>Git + GitHub</strong> (from Stage 1) <strong>GitHub Actions &amp; GitLab CI / CD</strong></td>
+<td style="text-align: left;">Industrial standard for code management from the outset; In step 2, automatic test and inspection tubes (CI / CD) are connected.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cloud-Saas &amp; Mobile (Version 3.0)</strong></td>
+<td style="text-align: left;">Azure VM + Docker (current publication path), PostgreSQL as production stock; Supbase / Vercel / Cloudflare only options for comparison</td>
+<td style="text-align: left;">Azure VM has already been acquired into a student account, and the cost model based on the alarm (FR-24) is based on the Azure Function. If necessary, the service will be transferred to a controlled cloud service when required by the number of users and the charging features.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Technology required by the Plan (Version 2.0-3.0)</h2>
+<p>In addition to MVP-stock (chapters 1-3), a set of course creation and management (<a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html#3-kurssien-luonnin-ja-hallinnan-kokonaisuus">Chapter 3 of the requirements</a>) needs the following technologies. The table is read from left to right: the first column renders the technology, the second explains the characteristics or functions it is needed for, and the column <em>Status</em> indicates whether the selection has been locked or yet to be clarified before the implementation phase.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Explanation - what characteristics or functions are needed</th>
+<th style="text-align: left;">FR</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Custom block editor + <code>@dnd-kit</code></strong> (tipTap type rich text editor)</td>
+<td style="text-align: left;">Course management content editor: increase, remove and order the blocks of the lesson and design the text in the middle editing area</td>
+<td style="text-align: left;">FR-28</td>
+<td style="text-align: left;">In progress</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pydantic schema</strong> (expanding)</td>
+<td style="text-align: left;">Editor status and validation responses: checking source references, language versions and block types with the same model in the hub and app</td>
+<td style="text-align: left;">FR-28, FR-29, FR-31</td>
+<td style="text-align: left;">Selected basis</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>JWT sessions or Auth.js</strong></td>
+<td style="text-align: left;">User accounts, login and role-based access (learner / trainer / maintainer) - options are decided before the management functions of Version 3.0</td>
+<td style="text-align: left;">FR-14, FR-17, FR-18, FR-20</td>
+<td style="text-align: left;">Open decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Blob Storage</strong></td>
+<td style="text-align: left;">Recording and serving of images, videos and documents in lessons; validation of file types and size of downloads</td>
+<td style="text-align: left;">FR-25, FR-30</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL metadata</strong> (alongside Blob recording)</td>
+<td style="text-align: left;">Media and link library: re-use of material, access texts, status of links and revision of broken links</td>
+<td style="text-align: left;">FR-30</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Whisper</strong> (faster-whisper self-cooked or ASRAPI) <strong>+ VTT / SRT library</strong></td>
+<td style="text-align: left;">Listening the sound of videos (e.g. YouTube links) to text and subtitles and handling the Teams / Zoom clips</td>
+<td style="text-align: left;">FR-26, FR-27, FR-32</td>
+<td style="text-align: left;">In progress (proof)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Segment Editor</strong> (own front end component)</td>
+<td style="text-align: left;">Repairing by segment with speaker tags; exporting selected segments to lesson blocks in TXT / SRT / VTT formats</td>
+<td style="text-align: left;">FR-32</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FastAPI BackgroundTacks → queue</strong> (e.g. Azure Queue)</td>
+<td style="text-align: left;">Long works (cutting, creating AIs) in the background without blocking user requests</td>
+<td style="text-align: left;">FR-16, FR-26</td>
+<td style="text-align: left;">Phase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Supplier's neutral AI customer block</strong></td>
+<td style="text-align: left;">Ali-Professor's course creation and Ai-assisted exercises and skill tests; the prompts are versioned in the hub <code>promptit/</code>in the folder, user's own key in the opt-in principle</td>
+<td style="text-align: left;">FR-16, FR-21, FR-13</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PostgreSQL fulltext search</strong> (tsvector)</td>
+<td style="text-align: left;">Public search and filtering of courses by main category, tags, course language and level; separate search service (e.g. Meilissearch) only needs scaling</td>
+<td style="text-align: left;">FR-22</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Stripe / Stripe Connect</strong></td>
+<td style="text-align: left;">Pricing packages and orders and sales of Creator courses via platform (Commission 15%); webhookit to maintain order status</td>
+<td style="text-align: left;">FR-23</td>
+<td style="text-align: left;">Selected business plan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Communication Services or SMTP</strong></td>
+<td style="text-align: left;">E-mail invitations and notifications in teacher's desk manager</td>
+<td style="text-align: left;">FR-17</td>
+<td style="text-align: left;">Open decision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Functions</strong> (managed identity)</td>
+<td style="text-align: left;">Wake- on-Visit: Virtual Machine Resurrection Profile Link and Health Check <code>GET /api/health</code></td>
+<td style="text-align: left;">FR-24</td>
+<td style="text-align: left;">Direction selected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Azure Monitor / Application Insights + OpenTelemetry</strong></td>
+<td style="text-align: left;">Logging, metrics and detection of errors in production; OpenTelemetry libraries are already in backend addiction</td>
+<td style="text-align: left;">NFR</td>
+<td style="text-align: left;">Phase</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Open technology decisions before implementation</h2>
+<p>The following choices shall be made before the implementation phase of these characteristics, by practical analysis and by a small demos:</p>
+<ol>
+<li><strong>Login technique</strong> (FR-14): JWT in backend versus Auth.js in front - which supports roles and group delimitation (FR-17, FR-20) the simplest.</li>
+<li><strong>Implementation of speech identification</strong> (FR-26): self-absorbed Whisper versus API; impact on costs (0 €principle), speed and accuracy of Finnish language. The report is already on the TODO list.</li>
+<li><strong>Scope of the Richtext Editor</strong> (FR-28): Is a block list and styling buttons enough, or is the WYSIWYG editor needed (TipTap)? The starting point is a light block editor similar to the current rendering.</li>
+<li><strong>Background</strong> (FR-16, FR-26): BackgroundTasks is sufficient in the demos phase; the need for a queue is assessed from the load of the litterings and AI creation.</li>
+<li><strong>Email</strong> (FR-17): Azure Communication Services versus external SMTP service for participating invitations.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../03-arkkitehtuuri/index.html">• Overview</a></span>
+      <span><a class="next" href="../03-arkkitehtuuri/tietomalli.html">Data template →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

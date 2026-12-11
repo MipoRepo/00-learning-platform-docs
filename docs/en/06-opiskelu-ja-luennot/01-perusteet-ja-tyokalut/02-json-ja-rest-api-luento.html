@@ -1,0 +1,328 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 1.2: JSON & REST API Knowvera.</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html" class="active">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 1.2: JSON &amp; REST API</h1>
+<ul>
+<li><strong>Module:</strong> 1. Reasons and Tools</li>
+<li><strong>Related to the application part:</strong> Information structure of course packages (<code>course.json</code>, <code>lesson.json</code>), storage of user progress (<code>progress.json</code>) and data transfer between the Next.js interface and the Python FastAPI backend.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why do two different programming languages have to learn to speak the same language?</h2>
+<p>When we build our learning platform (<code>00-learning-platform-app</code>), divided into two distinct parts:
+1. <strong>Interface (<em>Frontend</em>):</strong> Spins in the user's browser and is written <strong>TypeScript (React / Nex.js)</strong>. Its job is to draw buttons, texts, tables and progress bars on the screen.
+2. <strong>Background (<em>Backend</em>):</strong> Spins on a server and is written <strong>Python (FastAPI)</strong>. Its task is to read the course files on the disc, check their accuracy and record the user's progress.</p>
+<p>This presents a fundamental challenge: <strong>Python and TypeScript are different programming languages.</strong> Python dictionary (<em>dictionary</em>) and TypeScript (<em>object</em>) do not understand each other directly as such. We need a common, universal envelope, which both languages can read and write without error. This common language is <strong>JSON</strong>and the way these envelopes are sent between the browser and the server is: <strong>REST API</strong>.</p>
+<hr />
+<h2>2. JSON (<em>JavaScript Object Notice</em>) - Common format of information</h2>
+<h3>What exactly is JSON?</h3>
+<p><strong>JSON</strong> (<em>JavaScript Object Notice</em>) is perfectly ordinary text structured according to strict but easy-to-read rules. Though there is a word in its name <em>JavaScript</em>, it is now the most common form of data transmission in the IT industry: Python, TypeScript, C #, Java and databases can all process it directly.</p>
+<p>In our application JSON is the backbone of all data:</p>
+<ul>
+<li>General course information and module list are stored in file <strong><code>course.json</code></strong>.</li>
+<li>Each single lesson (titles, text pieces, tables, pictures and videos) is stored in its own file, for example: <strong><code>01-01-sanajarjestys.json</code></strong>.</li>
+<li>User's own settings (light / dark space) and lessons completed will be stored in the file <strong><code>progress.json</code></strong>.</li>
+</ul>
+<h3>How does JSON build? (Key values pairs)</h3>
+<p>JSON's core idea is: <strong>key-value pair (<em>Key-Value Pair</em>)</strong> - just like the dictionary or the contact card:</p>
+<ul>
+<li>On the left side is <strong>key</strong> (field name, always in quotation characters) <code>"..."</code>).</li>
+<li>The centre is <strong>dual point</strong> (<code>:</code>).</li>
+<li>On the right side is <strong>value</strong> (actual information).</li>
+</ul>
+<p>Example of one key value pair:
+<div class="highlight"><pre><span></span><code><span class="nt">"lesson_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1 Sanajärjestys (SVOMPT)"</span>
+</code></pre></div></p>
+<h3>JSON's five basic data types</h3>
+<p>In order for the computer to handle the data correctly (for example, to bring together study minutes or to go through a list), JSON separates five basic data types:</p>
+<ol>
+<li>
+<p><strong>Marker string (<em>String</em>):</strong> Regular text. Writing <strong>always into double quotation marks</strong>. 
+<strong>Example:</strong> <code>"course_id": "fast-english-b1-c2"</code></p>
+</li>
+<li>
+<p><strong>Number (<em>Number</em>):</strong> An integer or decimal number (the decimal separator is always used as a point, no comma). Writing <strong>without quotes</strong>So the program can count with it. 
+<strong>Example:</strong> <code>"estimated_minutes": 45</code></p>
+</li>
+<li>
+<p><strong>Truth value (<em>Boolean</em>):</strong> Yes / No information that can only receive two values: <code>true</code> (true) or <code>false</code> (untrue). Always write with small letters and no quotes. 
+<strong>Example:</strong> <code>"is_completed": true</code></p>
+</li>
+<li>
+<p><strong>List / Table (<em>Array</em>):</strong> A set of things in a row. Mark <strong>With square brackets <code>[ ... ]</code></strong>and the embryos are separated by a comma. 
+<strong>Example:</strong> <code>"available_languages": ["fi", "en"]</code></p>
+</li>
+<li>
+<p><strong>Object (<em>Object</em>):</strong> An entity that bundles several key values pairs together. Mark <strong>With corrugated brackets <code>{ ... }</code></strong>. You can put objects inside each other as many levels as you need.</p>
+</li>
+</ol>
+<h3>Practical example of our learning platform</h3>
+<p>Let's see what piece of the correct course file (<code>course.json</code>) shows when all five data types are combined:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"course_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fast-english-b1-c2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fast English from B1 to C2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"available_languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"en"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"estimated_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"is_published"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"first_module"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"module_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mod-01"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>Beginner's most common JSON errors (Watch out for these!)</h3>
+<p>JSON is very specific about his syntax. If even one character is wrong, reading the entire file will fall to the error message:</p>
+<ul>
+<li><strong>Additional comma (<em>Trailing Comma</em>):</strong> List or object <strong>last</strong> There must never be a comma after a line. (For example, above the line <code>"order": 1</code> there is no comma behind it, because it is the last row of the block.)</li>
+<li><strong>Simple quotes:</strong> JSON only accepts double quotation marks (<code>"teksti"</code>), no simple throwing marks (<code>'teksti'</code>).</li>
+<li><strong>Comments:</strong> JSONreport cannot write <code>//</code>- or <code>#</code>- comments.</li>
+</ul>
+<hr />
+<h3>2.1 The four most common ways to convert large data into JSON</h3>
+<p>In real life, large amounts of data are never handwritten, but are converted to JSON by automatic program scripts (<em>ETL tubes</em>), database software or artificial intelligence (<em>Structured Outputs</em>). When there are hundreds or millions of rows of data, man only defines the rules of the "conversion machine," and the computer makes the actual conversion in seconds.</p>
+<ol>
+<li>
+<p><strong>Programmable conversion scripts (Python / ETL tubes):</strong> When existing educational material or other data is found in, for example, Excel, CSV tables, Word- or Markdown documents, developers write a small Python script that reads a row of source files and spits out the list. <code>.json</code>files.
+<strong>Example:</strong> If the teacher has 500 English vocabulary lines in Excel, the 20 line Python script (<code>csv</code>- and <code>json</code>-libraries) convert them into a fraction of a second <code>01-02-sanasto.json</code>- for a lesson file without any typographical errors.</p>
+</li>
+<li>
+<p><strong>Database and ORM libraries (Direct database surveys):</strong> For large online services with tens of thousands of users and thousands of lessons, information is permanently in the database (e.g. PostgreSQL or MongoDB). When the browser sends <code>GET</code>-request, Backend (such as FastAPI) will retrieve the information from the database and convert it in flight to JSON (<em>Serialization</em>) just before the answer is sent to the browser.
+<strong>Example:</strong> Modern databases (such as PostgreSQL <code>JSONB</code>-fields) can also save and retrieve millions of JSON objects directly as such.</p>
+</li>
+<li>
+<p><strong>Structural artificial intelligence (<em>LLM Structured Outputs</em>):</strong> When source material is free text (for example, old lecture notes, PDF books or raw text without a finished tabular structure), we now use artificial intelligence models together with the tight JSON (Pydantic) scheme. The artificial intelligence is given the raw text and the exact model and is forced to return the answer as 100% valid JSON data.
+<strong>Example:</strong> You can enter the old free lecture note to the Python script, which asks artificial intelligence to divide the text into header, track and table sections, exactly in accordance with the JSON structure.</p>
+</li>
+<li>
+<p><strong>Distributed data processing machines (<em>Big Data</em> and <em>JSON Lines</em>):</strong> When data is terabytes (for example, billions of log rows or sensor data), your single giant JSONfile would crash your computer's central memory because the whole file should be read in memory at once. The solution is to: <code>JSONL</code>-form (<em>JSON Lines</em>) where each line has its own independent JSON object without surrounding <code>[ ... ]</code>- A list.
+<strong>Example:</strong> Apache Spark, DuckDB and cloud computing networks handle millions <code>JSONL</code>One row at a time.</p>
+</li>
+</ol>
+<hr />
+<h2>3. REST API How are Frontend and Backend talking?</h2>
+<p>When we have data neatly in JSON format on the server disk, how does the user's browser make it visible? This requires <strong>API</strong> (<em>Application Programming Interface</em>, programming interface) and more specifically <strong>REST API</strong> (<em>Representative State Transfer</em>).</p>
+<h3>Restaurant analogy: This is how REST API works in practice</h3>
+<p>Think of the restaurant:</p>
+<ul>
+<li><strong>You (User in browser / Next.js Frontend)</strong> Sit at the table and want a dose (for example, a lesson) <em>1.1 Arrangements</em>). You can't walk right into the kitchen, digging through the pots.</li>
+<li><strong>Kitchen (Python FastAPI Backend)</strong> prepare the dose and remove the raw materials from storage (<code>content-modules/</code>- in the file).</li>
+<li><strong>Waiter (REST API)</strong> goes between table and kitchen: take your order (<em>HTTP Request</em>) and brings the finished dose (<em>HTTP Response</em>, which contains JSON data) on your table.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant FE as "Next.js Frontend (Selain)"
+    participant BE as "Python FastAPI Backend (Palvelin)"
+
+    FE-&gt;&gt;BE: "1. HTTP-pyyntö: GET /api/courses"
+    Note right of BE: "Lukee course.json-tiedostot levyltä"
+    BE--&gt;&gt;FE: "2. HTTP-vastaus: 200 OK + JSON-lista kursseista"
+
+    FE-&gt;&gt;BE: "3. HTTP-pyyntö: POST /api/progress/fast-english/01-01"
+    Note right of BE: "Tallentaa suorituksen progress.json-tiedostoon"
+    BE--&gt;&gt;FE: "4. HTTP-vastaus: 201 Created + päivitetty edistyminen"
+</code></pre></div>
+<h3>HTTP methods What do we want to do with the data?</h3>
+<p>Each API request shall include: <strong>HTTP Method</strong> (verb) to tell the server what type of action is involved:</p>
+<ol>
+<li><strong><code>GET</code> (Search / Read):</strong> Asking the server for information without changing anything. For example, when you open a course page, the browser sends <code>GET</code>- A request.</li>
+<li><strong><code>POST</code> (Create / Submit New):</strong> Send new information to the server for storage. For example, when you click <em>"Mark lesson completed"</em>, browser sends <code>POST</code>- A request.</li>
+<li><strong><code>PUT</code> / <code>PATCH</code> (Update / Edit):</strong> Change existing data. (<code>PUT</code> replaces the entire object, <code>PATCH</code> changes only a single field, such as setting <code>"theme": "dark"</code>.)</li>
+<li><strong><code>DELETE</code> (Delete):</strong> Delete the information. For example, if you press <em>"Cancel performance label"</em>, browser sends <code>DELETE</code>- A request.</li>
+</ol>
+<h3>HTTP status codes (<em>Status Codes</em>) How does the server respond?</h3>
+<p>The server links each answer to a three-digit <strong>status code</strong>, which the browser immediately knows whether the request was successful or if something went wrong:</p>
+<ul>
+<li><strong><code>200 OK</code>:</strong> Everything went perfectly, and the requested JSON data is included in the answer.</li>
+<li><strong><code>201 Created</code>:</strong> The new entry (e.g. lesson performance) was successfully created and recorded.</li>
+<li><strong><code>404 Not Found</code>:</strong> The requested address, course or lesson does not exist on the server.</li>
+<li><strong><code>422 Unprocessable Entity</code>:</strong> The browser sent incorrect or incomplete JSON data to the server, which failed Python's Pydantic check.</li>
+<li><strong><code>500 Internal Server Error</code>:</strong> An unexpected error occurred in the server's own Python code.</li>
+</ul>
+<h3>Address structure (<em>Endpoint</em> and <em>Query Parameter</em>)</h3>
+<p>REST API address: <strong>end point (<em>Endpoint</em>)</strong> build as a logical path. For example:
+<code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi</code></p>
+<p>Unload this address:
+* <code>/api/courses/</code> = It tells me we're dealing with courses.
+* <code>fast-english-b1-c2</code> = Path parameter (<em>Path Parameter</em>), which identifies the exact course.
+* <code>/lessons/01-01</code> = Identifies the course's course <code>01-01</code>.
+* <code>?lang=fi</code> = Questionnaire parameter (<em>Query Parameter</em>, always begins <code>?</code>-label) with which the browser indicates the filter or additional request: <em>"Give me the Finnish version of this lesson."</em></p>
+<h3>The main REST interfaces of our application (<em>Endpoints</em>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">HTTP Method</th>
+<th style="text-align: left;">Address (<em>Endpoint</em>)</th>
+<th style="text-align: left;">Task in application</th>
+<th style="text-align: left;">Response status code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">Retrieving all <code>content-modules/</code>-folder courses to main view</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">Search for one course modules and summary</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}?lang=fi</code></td>
+<td style="text-align: left;">Search the blocks of a single lesson in the selected language</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>404 Not Found</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Mark lesson completed <code>progress.json</code>file</td>
+<td style="text-align: left;"><code>200 OK</code> / <code>201 Created</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Cancel course performance marking</td>
+<td style="text-align: left;"><code>200 OK</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Query Questions (<em>Self-Check</em>)</h2>
+<p>Test your understanding by considering these three issues before moving to practical implementation:</p>
+<ol>
+<li><strong>Syntax:</strong> Why is the next piece of JSON making a mistake?
+   <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01-01"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li>
+<p><strong>HTTP methods:</strong> If the user wants <strong>cancel</strong> course performance marking, which HTTP method is the browser using? And when he did <strong>open</strong> A lesson to read?</p>
+</li>
+<li>
+<p><strong>Parameters:</strong> What's the difference between the address parts? <code>fast-english-b1-c2</code> and <code>?lang=en</code> in the request <code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=en</code>?</p>
+</li>
+</ol>
+<h3>Model answers</h3>
+<ol>
+<li>
+<p><strong>Syntax:</strong> Line <code>"estimated_minutes": 45,</code> the end is: <strong>additional comma (<em>Trailing Comma</em>)</strong>. According to JSON rules, there must be no comma after the last line of object.</p>
+</li>
+<li>
+<p><strong>HTTP methods:</strong> The withdrawal of the performance marking shall be: <strong><code>DELETE</code></strong>-method (because existing performance marking is deleted). To open the lesson, use: <strong><code>GET</code></strong>-method (as only information is sought without changing anything).</p>
+</li>
+<li>
+<p><strong>Parameters:</strong></p>
+</li>
+<li><code>fast-english-b1-c2</code> is <strong>path parameter (<em>Path Parameter</em>)</strong>which is an integral part of the address path and identifies: <strong>what resource</strong> (exact course) applied.</li>
+<li><code>?lang=en</code> is <strong>Question parameter (<em>Query Parameter</em>)</strong>, inserted after the address <code>?</code>-label and acts as a filter or choice: it tells <strong>in which form or language</strong> (in English) this lesson is sought.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">"Git, GitHub" & Terminal</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Project Management - Knowledge</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html" class="active">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../02-projektisuunnitelma/index.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>2. Project Plan</h3>
+      <a href="../02-projektisuunnitelma/index.html" class="active">Overview</a>
+      <a href="../02-projektisuunnitelma/vaiheet-ja-aikataulu.html">Steps and schedule</a>
+      <a href="../02-projektisuunnitelma/riskienhallinta.html">Risk management</a>
+      <a href="../02-projektisuunnitelma/hinnoittelumalli.html">Pricing model</a>
+      <a href="../02-projektisuunnitelma/liiketoimintasuunnitelma.html">Business plan</a>
+  </aside>
+  <article class="card">
+<h1>2. Project Plan (<em>Project Management</em>)</h1>
+<p>This document defines: <strong>how</strong> <code>00-learning-platform</code>The project will be implemented, the learning and development process followed and how the project's scope (<em>scope</em>) and risks are managed.</p>
+<hr />
+<h2>1. Project purpose and learning objective</h2>
+<p>The project has two equally important objectives:</p>
+<ol>
+<li><strong>Implementation of the software product:</strong> Build a universal, modular learning platform application (<code>00-learning-platform-app</code>), which will be connected as the first content package <em>Fast English from B1 to C2</em>.</li>
+<li><strong>Software development learning path:</strong> Repeat and teach the basics of software production and coding from the beginning, at a calm pace, from understanding theory and logic to practical implementation.</li>
+</ol>
+<hr />
+<h2>2. Work cycle and time use</h2>
+<ul>
+<li><strong>Duration of sessions:</strong> The objective is: <strong>approximately 45 minutes</strong> One at a time. The duration may be longer if the subject matter or the lecture group so requires.</li>
+<li><strong>Rate of progress:</strong> The project is fully progressing under the student's own timetable and ability to absorb, without artificial date constraints.</li>
+</ul>
+<hr />
+<h2>3. Mandatory Implementation Process (Two Phase Learning and Coding Model)</h2>
+<p>Each new feature (<em>life</em>) or the technical package will be implemented in strict compliance with the next two-step process. You never move to the next phase without an explicit signature.</p>
+<h3>Step A: Theory, logic and lecture material</h3>
+<ol>
+<li><strong>Education and justification:</strong> The artificial intelligence assistant explains the subject, starting with the root level (<em>Why is this happening?</em>), presents alternative solutions with examples of codes and justifies the choice of a specific solution in the case in question.</li>
+<li><strong>Lecture recording (<code>*-luento.md</code>):</strong> The theory and examples discussed are compiled as a separate lecture document (e.g.: <code>komponentit-luento.md</code>) for a later recap.</li>
+<li><strong>Debate and confirmation:</strong> This topic will be discussed and ensured that the principle is understood.</li>
+<li><strong>Inspection point 1 (Port):</strong> An artificial intelligence asks: <em>"Is learning ready?"</em></li>
+<li><strong><code>jatka</code></strong> → Moving to Step B (coding).</li>
+<li><strong><code>ei</code></strong> → Let's keep explaining the theory and going through the examples.</li>
+</ol>
+<h3>Step B: Practical implementation (coding)</h3>
+<ol>
+<li><strong>Complete blocks of code:</strong> The artificial intelligence produces the required code as directly copied Markdown code blocks (no files overwriting bash commands to maintain stable backend development servers).</li>
+<li><strong>Passing code:</strong> The code structure will be reviewed and discussed.</li>
+<li><strong>Inspection point 2 (Port):</strong> The AI is waiting. <strong><code>valmis</code></strong>-signature before starting the next section.</li>
+<li><strong>Gradual transfer of responsibility:</strong> As knowledge grows, the student takes more and more responsibility for writing the code independently.</li>
+</ol>
+<hr />
+<h2>4. Evolutionary Limitation (<em>Adaptive scope</em>)</h2>
+<ul>
+<li><strong>Large design base:</strong> Project documentation is developed in a broad and clear manner in accordance with the principles of software production.</li>
+<li><strong>Flexible enlargement:</strong> Since not all final needs are defined in the lock at the outset, the property list of the application (<em>Backlog</em>) will be complemented and expanded as the project progresses, as knowledge and ideas grow.</li>
+</ul>
+<hr />
+<h2>5. Synchronization of student material and <code>mkdocs.yml</code>- maintenance (<em>Curriculum Sync</em>)</h2>
+<p>An artificial intelligence assistant has an active responsibility for monitoring and proposing: <strong>6. Study and Lectures</strong> Section (<code>docs/06-opiskelu-ja-luennot/</code>) keeps up to date with the technical progress of the project.</p>
+<h3>1. Prospective revision and proposal before new phase</h3>
+<p>Whenever a project enters a new phase or new technical feature:
+1. <strong>Status check:</strong> Artificial intelligence check <a href="../06-opiskelu-ja-luennot/index.html">About the skills matrix</a>whether the next necessary theoretical lesson (<code>*-luento.md</code>) already produced and studied.
+2. <strong>Active proposal:</strong> If the lecture material has not yet been created (or the subject requires a new deepening lecture), artificial intelligence <strong>propose on its own initiative</strong>, which lecture is added and why it is needed right here.</p>
+<h3>2. Navigation (<code>mkdocs.yml</code>) and matrix update responsibility</h3>
+<p>Whenever new <code>*-luento.md</code>Your file is produced by:
+1. <strong>Navigation update:</strong> An artificial intelligence gives you an update <code>nav:</code>section <strong><code>mkdocs.yml</code></strong>a report so that a new lecture appears immediately in the top and side menu without broken paths.
+2. <strong>Update of the skill matrix:</strong> Artificial intelligence instructs you to update your lecture status (<code>⚪ Odottaa</code> → <code>🟡 Luento käyty</code> → <code>🟢 Hallussa</code>) and <code>docs/06-opiskelu-ja-luennot/index.md</code>- in the table: <code>docs/todo.md</code>- the mission list.</p>
+<hr />
+<h2>6. Monitoring the consistency of documentation at inspection points (<em>Traceability Check</em>)</h2>
+<p>At each checkpoint (both at the end of the brainstorming and at the inspection of completed documents or codes), the artificial intelligence assistant automatically performs: <strong>(<em>Consistency Check</em>)</strong>:</p>
+<ol>
+<li><strong>Impact analysis:</strong> The artificial intelligence will, on its own initiative, assess whether new ideas, delineations or technical decisions will cause changes to previously locked documents (e.g. specifications, data model, test cases or task list).</li>
+<li><strong>Updating proposal:</strong> If upgrade needs are found, the artificial intelligence will identify exactly which files need to be changed and deliver the complete repair blocks in the same context.</li>
+</ol>
+<hr />
+<h2>7. Pricing Model</h2>
+<p>The business model of the platform is described on the page <strong><a href="hinnoittelumalli.html">Pricing model</a></strong>: free use of public courses, pay for Pro, Creator and Team packages and recommended program. Pricing relates to further development requirements FR-15-FR-23 and management features FR-28-FR-31. Market criteria, target groups, step-by-step implementation, measures and risk management are gathered on the page <strong><a href="liiketoimintasuunnitelma.html">Business plan</a></strong>.</p>
+<hr />
+<h2>8. Visual Demo of Course Creation and Management</h2>
+<p>The set of course creation and management (requirements FR-16, FR-25-FR-32) is described as a whole <a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html#3-kurssien-luonnin-ja-hallinnan-kokonaisuus">functional requirements in Chapter 3;</a>. Prior to actual implementation, a generic HTML visual model has been made for the material repo folder <code>kurssinluontimalli/</code> (files <code>etusivu.html</code> and <code>malli.html</code>): on the front page is the introduction text "Create and Edit Course," "Create a New Course" button and your course list; in the management model, the left topic menu, in the middle of Lorem ipsum editor area and on the right tabs Sources and materials / Create a course (AI- Professor) / Editing tools. Demo is intended to be connected to the app-repo MVP web site as a presentation level; it does not include actual functionality (storage, AI creation, flat) yet, and implementation is progressing in stages in Version 2.0 and 3.0.</p>
+    <div class="prevnext">
+      <span><a href="../01-vaatimusmaarittely/kayttajatarinat.html">• User Stories (User Stories)</a></span>
+      <span><a class="next" href="../02-projektisuunnitelma/vaiheet-ja-aikataulu.html">Steps and schedule →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

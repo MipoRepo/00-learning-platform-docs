@@ -1,0 +1,1265 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 3.2: React components & status - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html" class="active">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 3.2: React components &amp; status</h1>
+<ul>
+<li><strong>Module:</strong> 3. Frontend (Next, React &amp; TypeScript)</li>
+<li><strong>Related to the application part:</strong> Course list, course homepage, lesson block rendering (text, table, picture, video), progress bar and "Mark completed" function.</li>
+<li><strong>Condition:</strong> Lecture 3.1 (JavaScript) &amp; TypeScript). In particular: <code>interface</code>- guys, <code>map</code>- method, <code>async</code>/<code>await</code> and <code>fetchJson&lt;T&gt;</code>- an auxiliary function.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why React?</h2>
+<p>In the last lecture, we learned the basics of language. We could basically build the entire interface with JavaScript and DOM, but it would be cumbersome and erroneous. Each change would require that we find the correct HTML element, change its content and ensure that no other part of the page remains unsynchronised.</p>
+<p><strong>React</strong> solves this problem <strong>component-based</strong> and <strong>Declarative</strong> model. Instead of telling the browser step by step how to change the DOM, we will tell the browser <em>what the user interface should look like</em> specific data. When the data changes, React automatically updates the necessary parts.</p>
+<p>Key ideas of React:</p>
+<ol>
+<li><strong>Component</strong> a reusable piece of user interface.</li>
+<li><strong>Props</strong> are data entering the component.</li>
+<li><strong>Status</strong> (<em>state</em>) is the component's own memory that can change.</li>
+<li><strong>JSX</strong> is the syntax used to describe the interface among JavaScript.</li>
+<li><strong>Rendering</strong> is the process in which React calculates what the interface should look like.</li>
+</ol>
+<p>In this lecture we build an understanding of how course and lesson data are converted into React components and how user functions update space.</p>
+<h3>How does React fit in?</h3>
+<div class="highlight"><pre><span></span><code>flowchart TD
+    "Next.js sovellus" --&gt; "Sivu (page)"
+    "Sivu (page)" --&gt; "Kurssilista"
+    "Sivu (page)" --&gt; "Kurssin etusivu"
+    "Kurssin etusivu" --&gt; "Moduulilista"
+    "Kurssin etusivu" --&gt; "Edistymispalkki"
+    "Moduulilista" --&gt; "Oppituntilinkki"
+    "Oppituntilinkki" --&gt; "Oppituntinäkymä"
+    "Oppituntinäkymä" --&gt; "Lohko-renderöijä"
+    "Lohko-renderöijä" --&gt; "Teksti"
+    "Lohko-renderöijä" --&gt; "Taulukko"
+    "Lohko-renderöijä" --&gt; "Kuva"
+    "Lohko-renderöijä" --&gt; "Video"
+</code></pre></div>
+<p>Next.js acts as a frame for routing and page structure. React takes care of components and condition. In this module we focus on React; we return to the Next.js route in Module 3.3.</p>
+<hr />
+<h2>2. Component and JSX</h2>
+<h3>2.1 First component</h3>
+<p>The React component is a function that returns JSX. The component name always starts with a big letter, so React separates it from the normal HTML element.</p>
+<pre><code>function Welcome() {
+    return &lt;h1&gt;Tervetuloa oppimisalustalle!&lt;/h1&gt;;
+}
+</code></pre>
+<p>The component is used as if it were an HTML element.</p>
+<pre><code>function App() {
+    return (
+        &lt;main&gt;
+            &lt;Welcome /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p><code>&lt;Welcome /&gt;</code> is not an HTML element but a React component. This is React. <code>Welcome</code>-function and place the content it returns <code>main</code>-inside the element.</p>
+<h3>2.2 Basic rules for JSX</h3>
+<p><strong>JSX</strong> (<em>JavaScript XML</em>) looks like HTML, but there are some important differences.</p>
+<ol>
+<li>Attributes are written in camelCasey format: <code>className</code> and <code>class</code>, <code>onClick</code> and <code>onclick</code>.</li>
+<li>Self-closing elements shall be closed: <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>.</li>
+<li>JavaScript Expressions are placed on corrugated brackets: <code>{muuttuja}</code>.</li>
+<li>The component must return one root element or fragment.</li>
+<li>
+<p>Comments are written inside the cords: <code>{/* kommentti */}</code>.</p>
+<p>function CourseTitle () {
+Const title = "Fast English from B1 to C2 ';
+Const lessonCount = 12;</p>
+<pre><code>return (
+    &lt;header className="course-header"&gt;
+        &lt;h1&gt;{title}&lt;/h1&gt;
+        &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+    &lt;/header&gt;
+);
+</code></pre>
+<p>}</p>
+</li>
+</ol>
+<p>To restore multiple elements without extra <code>div</code>-element, use <strong>fragment</strong>.</p>
+<pre><code>function CourseMeta() {
+    return (
+        &lt;&gt;
+            &lt;span&gt;B1–C2&lt;/span&gt;
+            &lt;span&gt;36 tuntia&lt;/span&gt;
+        &lt;/&gt;
+    );
+}
+</code></pre>
+<h3>2.3 Conditional rendering</h3>
+<p>In JSX, terms can be written using standard JavaScript phrases. The most common way is <code>&amp;&amp;</code>- an operator or a thermal operator.</p>
+<pre><code>function CompletionBadge({ isCompleted }: { isCompleted: boolean }) {
+    return (
+        &lt;span&gt;
+            {isCompleted ? "Suoritettu" : "Kesken"}
+        &lt;/span&gt;
+    );
+}
+
+function ErrorMessage({ message }: { message: string | null }) {
+    return message ? &lt;p className="error"&gt;{message}&lt;/p&gt; : null;
+}
+
+function LessonList({ lessons }: { lessons: string[] }) {
+    return (
+        &lt;div&gt;
+            {lessons.length &gt; 0 &amp;&amp; &lt;p&gt;Oppitunteja: {lessons.length}&lt;/p&gt;}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Note that <code>0 &amp;&amp; &lt;p&gt;...&lt;/p&gt;</code> rendering the number <code>0</code>, because <code>0</code> in JavaScript is falsy, but React renders it as text. Therefore, use an explicit comparison <code>lessons.length &gt; 0</code>.</p>
+<h3>2.4 Rendering lists and <code>key</code>Attribute</h3>
+<p>Use for rendering the list <code>map</code>- Method. Every item on the list must be given: <strong><code>key</code></strong>-attribute that helps React identify what an embryo is in connection with updates.</p>
+<pre><code>type Lesson = {
+    lesson_id: string;
+    title: string;
+};
+
+function LessonList({ lessons }: { lessons: Lesson[] }) {
+    return (
+        &lt;ul&gt;
+            {lessons.map((lesson) =&gt; (
+                &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p><code>key</code>-values must be stable and individual. Do not use the table index if the list can be rearranged, because then React can connect the wrong status to the wrong embryo. Use a database or API identifier, such as: <code>lesson_id</code>.</p>
+<h3>2.5 Props</h3>
+<p><strong>Props</strong> are values entering the component. They are only number types: they must not be modified by the component.</p>
+<pre><code>type CourseCardProps = {
+    courseId: string;
+    title: string;
+    description: string;
+    lessonCount: number;
+};
+
+function CourseCard({
+    courseId,
+    title,
+    description,
+    lessonCount,
+}: CourseCardProps) {
+    return (
+        &lt;article className="course-card"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+            &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+            &lt;a href={`/courses/${courseId}`}&gt;Avaa kurssi&lt;/a&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p>Quitting the Props is one of TypeScript's main benefits in React. If you forget to give a mandatory protest, the translator will warn you.</p>
+<pre><code>function App() {
+    return (
+        &lt;CourseCard
+            courseId="fast-english-b1-c2"
+            title="Fast English from B1 to C2"
+            description="Englannin kielen syventävä kurssi."
+            lessonCount={12}
+        /&gt;
+    );
+}
+</code></pre>
+<h3>2.6 <code>children</code>-Props</h3>
+<p>The component can also receive children. That's when the guy is. <code>React.ReactNode</code>.</p>
+<pre><code>import type { ReactNode } from "react";
+
+type PanelProps = {
+    title: string;
+    children: ReactNode;
+};
+
+function Panel({ title, children }: PanelProps) {
+    return (
+        &lt;section className="panel"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;div&gt;{children}&lt;/div&gt;
+        &lt;/section&gt;
+    );
+}
+</code></pre>
+<p>Use:</p>
+<pre><code>function CoursePage() {
+    return (
+        &lt;Panel title="Kurssin tiedot"&gt;
+            &lt;p&gt;Kurssi koostuu neljästä moduulista.&lt;/p&gt;
+        &lt;/Panel&gt;
+    );
+}
+</code></pre>
+<p><code>children</code> allows for flexible assembly: same <code>Panel</code>The component can surround any content.</p>
+<h3>2.7 Event handlers</h3>
+<p>Event handlers are given in the form of props whose names begin <code>on</code>- with a prefix. React uses synthetic events that work in the same way in different browsers.</p>
+<pre><code>type CompleteButtonProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function CompleteButton({ isCompleted, onToggle }: CompleteButtonProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>The event handler may accept the event object if needed.</p>
+<pre><code>function SearchField() {
+    function handleChange(event: React.ChangeEvent&lt;HTMLInputElement&gt;) {
+        console.log(event.target.value);
+    }
+
+    return &lt;input type="text" onChange={handleChange} /&gt;;
+}
+</code></pre>
+<p>Always use the right one <code>&lt;button&gt;</code>-element and <code>div</code>-element to which has been added <code>onClick</code>. The button must basically be used on the keyboard and identified to the screen reader.</p>
+<hr />
+<h2>3. State and <code>useState</code></h2>
+<h3>3.1 What is the state?</h3>
+<p><strong>Status</strong> (<em>state</em>) is data which may change during the life of the component and whose change renders the component. Typical facilities in our application:</p>
+<ol>
+<li>Language chosen (<code>fi</code> or <code>en</code>).</li>
+<li>Blond or dark theme.</li>
+<li>Has the lesson been completed?</li>
+<li>Loading indicator and error message.</li>
+<li>Open module on course front page.</li>
+</ol>
+<p>React to create space <code>useState</code>- Hooki. Hook is a function whose name begins <code>use</code>- with a prefix called inside the component.</p>
+<pre><code>import { useState } from "react";
+
+function LanguageToggle() {
+    const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+
+    return (
+        &lt;button
+            type="button"
+            onClick={() =&gt; setLanguage(language === "fi" ? "en" : "fi")}
+        &gt;
+            Kieli: {language}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p><code>useState</code> returns a table with two embryos: the current value and the setter function. Destructure gives them names.</p>
+<pre><code>const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+</code></pre>
+<p>First embryo <code>language</code> is the current value. Second embryo <code>setLanguage</code> is the function by which the value can be changed. When the set is called, React renders the component.</p>
+<h3>3.2 No direct change of status</h3>
+<p>In the React, the status must be understood as being unchanged. Never change the space directly, always use the setter function.</p>
+<pre><code>// Väärin: React ei huomaa muutosta
+lessons.push("01-03");
+
+// Oikein: luodaan uusi taulukko ja asetetaan se tilaksi
+setLessons([...lessons, "01-03"]);
+</code></pre>
+<p>The same applies to objects.</p>
+<pre><code>// Väärin
+progress.completed_lessons.push("01-01");
+
+// Oikein
+setProgress({
+    ...progress,
+    completed_lessons: [...progress.completed_lessons, "01-01"],
+});
+</code></pre>
+<p>It is important that React compares the old and the new state on the basis of references. If you change the same thing, React may not know something changed.</p>
+<h3>3.3 Update format of the Setter function</h3>
+<p>If the new mode depends on the previous mode, use the update format of the setter function.</p>
+<pre><code>// Väärin: voi käyttää vanhentunutta arvoa
+setCount(count + 1);
+
+// Oikein: käyttää aina tuoreinta arvoa
+setCount((previous) =&gt; previous + 1);
+</code></pre>
+<p>This is highlighted when several updates are made quickly in a row. React can bundle the updates, so that the calculation that refers directly to the variable can remain obsolete.</p>
+<pre><code>function Counter() {
+    const [count, setCount] = useState(0);
+
+    function incrementTwice() {
+        setCount((previous) =&gt; previous + 1);
+        setCount((previous) =&gt; previous + 1);
+    }
+
+    return &lt;button onClick={incrementTwice}&gt;{count}&lt;/button&gt;;
+}
+</code></pre>
+<h3>3.4 Lift-up</h3>
+<p>When two components need the same space, the space is raised to their common parent. This is called <strong>lifting state up</strong>.</p>
+<pre><code>type LessonActionsProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function LessonActions({ isCompleted, onToggle }: LessonActionsProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+
+function LessonView() {
+    const [isCompleted, setIsCompleted] = useState(false);
+
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;1.1 Sanajärjestys&lt;/h1&gt;
+            &lt;LessonActions
+                isCompleted={isCompleted}
+                onToggle={() =&gt; setIsCompleted((previous) =&gt; !previous)}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Here. <code>LessonView</code> owns the farm and passes it to the child as a Propse. The child cannot change the space directly, but calls for a parent-given callback. This is React's. <strong>Unidirectional data flow rate</strong>The data goes down through the props, and the events go up through the cellbacks.</p>
+<h3>3.5 Controlled status</h3>
+<p>If any value can be calculated from an existing space, it is not worth saving it in a separate space <code>useState</code>- The variable. That's the value. <strong>derived mode</strong> (<em>derived state</em>).</p>
+<pre><code>// Huono: kaksi totuuden lähdettä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const [lessonCount, setLessonCount] = useState(0);
+
+// Parempi: lasketaan renderöinnin yhteydessä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const lessonCount = lessons.length;
+</code></pre>
+<p>The same applies to the performance rate. Backend returns <code>completion_percentage</code>- The field, so the front can show it directly. If the percentage were also recalculated in the front end, there would be a risk that two figures would disagree.</p>
+<h3>3.6 Controlled component of the form</h3>
+<p><strong>Controlled component</strong> (<em>controlled component</em>) means that the value of the form field comes from React's status and the changes are taken back to the status.</p>
+<pre><code>function SearchBox() {
+    const [query, setQuery] = useState("");
+
+    return (
+        &lt;input
+            type="search"
+            value={query}
+            onChange={(event) =&gt; setQuery(event.target.value)}
+            placeholder="Etsi oppituntia..."
+        /&gt;
+    );
+}
+</code></pre>
+<p>Thus, there is one source of truth between space and interface. For example, you can empty the field by setting <code>setQuery("")</code>.</p>
+<hr />
+<h2>4. Side Effects and <code>useEffect</code></h2>
+<h3>4.1 What is the side effect?</h3>
+<p><strong>Side effect</strong> (<em>side effect</em>) is a function that affects outside the component. Typical side effects include web request, timer, browser <code>localStorage</code> and DOM manipulation. React to treat side effects <code>useEffect</code>- Hooki.</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function Clock() {
+    const [time, setTime] = useState(new Date().toLocaleTimeString());
+
+    useEffect(() =&gt; {
+        const timerId = window.setInterval(() =&gt; {
+            setTime(new Date().toLocaleTimeString());
+        }, 1000);
+
+        return () =&gt; {
+            window.clearInterval(timerId);
+        };
+    }, []);
+
+    return &lt;p&gt;Kello: {time}&lt;/p&gt;;
+}
+</code></pre>
+<p><code>useEffect</code> has two arguments: the effect function; and <strong>Dependency array</strong>. The effect is performed after rendering. If the Dependency Array is empty, the effect is performed only once when the component appears.</p>
+<h3>4.2 Cleaning function</h3>
+<p>Effect can be restored <strong>cleaning function</strong> (<em>cleanup function</em>). React calls it when the component is removed or when the effect is reperformed. Cleaning is particularly important in web requests and timers.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        const response = await fetch("http://localhost:8000/api/courses", {
+            signal: controller.signal,
+        });
+
+        const data = await response.json();
+        setCourses(data);
+    }
+
+    load();
+
+    return () =&gt; {
+        controller.abort();
+    };
+}, []);
+</code></pre>
+<p><code>AbortController</code> suspend an ongoing request if the component is removed before the response is received. Without cleaning, React can try to upgrade the already removed component.</p>
+<h3>4.3 Dependency array</h3>
+<p>Dependency array will tell React what values the effect depends on. If any addiction changes, the effect will be reperformed.</p>
+<pre><code>useEffect(() =&gt; {
+    async function loadLesson() {
+        const lesson = await fetchJson&lt;LessonDetail&gt;(
+            `/api/courses/${courseId}/lessons/${lessonId}?lang=${language}`
+        );
+        setLesson(lesson);
+    }
+
+    loadLesson();
+}, [courseId, lessonId, language]);
+</code></pre>
+<p>If the Dependency array is excluded completely, the effect is performed after each rendering. It easily leads to an endless loop if the effect updates the space.</p>
+<pre><code>// Varo: tämä voi aiheuttaa loputtoman silmukan
+useEffect(() =&gt; {
+    setCount(count + 1);
+});
+</code></pre>
+<h3>4.4 React StrictMode and Double Performance</h3>
+<p>In the development environment React can perform the effect twice <code>StrictMode</code>- for the farm. The intention is to reveal the erroneous side effects. In the production version, the effect is performed only once. If the effect appears to be malfunctioning only in development, the reason is often the missing cleaning function or other contaminated side effect.</p>
+<h3>4.5 When <code>useEffect</code>- You don't need a hook?</h3>
+<p><code>useEffect</code>- Hook is not needed to calculate derived data. If the value can be calculated during rendering, it should be calculated directly.</p>
+<pre><code>// Turha efekti
+const [fullTitle, setFullTitle] = useState("");
+useEffect(() =&gt; {
+    setFullTitle(`${course.title} – ${lesson.title}`);
+}, [course, lesson]);
+
+// Parempi: lasketaan suoraan
+const fullTitle = `${course.title} – ${lesson.title}`;
+</code></pre>
+<p>No need to wrap event handlers either <code>useEffect</code>- Hook. They are direct user functions.</p>
+<hr />
+<h2>5. Data retrieval and status management</h2>
+<h3>5.1 Three modes of download</h3>
+<p>The network request always has at least three possible modes: charging in progress, success and error. A good component will show the user what state he is in.</p>
+<pre><code>type LoadState = "loading" | "success" | "error";
+
+function CourseList() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>This is already a fairly long component. Next, we'll separate the data from the search to its own. <strong>Custom hook</strong>.</p>
+<h3>5.2 Custom hook</h3>
+<p><strong>Custom hook</strong> is the function whose name begins <code>use</code>- with a prefix that uses other hooks. It allows complex logic to be packaged for re-use.</p>
+<pre><code>function useCourses() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    return { courses, state, errorMessage };
+}
+</code></pre>
+<p>The component can now focus on presentation.</p>
+<pre><code>function CourseList() {
+    const { courses, state, errorMessage } = useCourses();
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Custom Hookies are a good way to keep the components small. The same hook can be used in several places, and testing it is easier than testing the whole page.</p>
+<h3>5.3 Race and outdated responses</h3>
+<p>If the user changes language quickly, the previous request may be completed later than the new one. Then the old answer can overwrite the new one. To prevent this, you can use: <code>AbortController</code>- the creature or by comparing the identification of the request.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        try {
+            const response = await fetch(
+                `http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=${language}`,
+                { signal: controller.signal }
+            );
+            const data = (await response.json()) as LessonDetail;
+            setLesson(data);
+        } catch (error) {
+            if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                return;
+            }
+            setErrorMessage("Oppitunnin lataaminen epäonnistui.");
+        }
+    }
+
+    load();
+
+    return () =&gt; controller.abort();
+}, [language]);
+</code></pre>
+<p>When <code>language</code> changes, React performs the cleaning function and interrupts the previous request before starting a new one. An answer so outdated will not be able to update the space.</p>
+<h3>5.4 Updating progress</h3>
+<p>When the user signs the lesson completed, the front sends the POST request and updates the status based on the response.</p>
+<pre><code>function useLessonProgress(courseId: string, lessonId: string) {
+    const [progress, setProgress] = useState&lt;CourseProgress | null&gt;(null);
+    const [isSaving, setIsSaving] = useState(false);
+
+    async function markCompleted() {
+        try {
+            setIsSaving(true);
+            const response = await fetch(
+                `http://localhost:8000/api/progress/${courseId}/${lessonId}`,
+                { method: "POST" }
+            );
+
+            if (!response.ok) {
+                throw new Error(`Merkintä epäonnistui: ${response.status}`);
+            }
+
+            const data = (await response.json()) as CourseProgress;
+            setProgress(data);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return { progress, isSaving, markCompleted };
+}
+</code></pre>
+<p>Here. <code>isSaving</code> prevents the user from pressing the button several times quickly. You can use it on the button <code>disabled</code>- Attribute.</p>
+<pre><code>&lt;button
+    type="button"
+    onClick={markCompleted}
+    disabled={isSaving}
+&gt;
+    {isSaving ? "Tallennetaan..." : "Merkitse suoritetuksi"}
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2>6. Block rendering: how do you present the contents of the lesson?</h2>
+<h3>6.1 Backend block structure</h3>
+<p>Backend returns lesson <code>blocks</code>- as a table. Every block has <code>id</code>, <code>type</code> and the fields depending on the type. The type of lecture 3.1 looks like this:</p>
+<pre><code>interface ContentBlock {
+    id: string;
+    type: string;
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
+}
+</code></pre>
+<p>Current backend supports blocks <code>heading</code>, <code>paragraph</code>, <code>table</code> and <code>callout</code>. Movie and video blocks will be added when media content is imported. Render should be designed so that adding a new block type is easy.</p>
+<h3>6.2 Main Render</h3>
+<p>The main render goes through the blocks and selects a component for each of them.</p>
+<pre><code>function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
+    return (
+        &lt;div className="lesson-blocks"&gt;
+            {blocks.map((block) =&gt; (
+                &lt;BlockRenderer key={block.id} block={block} /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+
+function BlockRenderer({ block }: { block: ContentBlock }) {
+    switch (block.type) {
+        case "heading":
+            return &lt;HeadingBlock block={block} /&gt;;
+        case "paragraph":
+            return &lt;ParagraphBlock block={block} /&gt;;
+        case "table":
+            return &lt;TableBlock block={block} /&gt;;
+        case "callout":
+            return &lt;CalloutBlock block={block} /&gt;;
+        case "image":
+            return &lt;ImageBlock block={block} /&gt;;
+        case "video":
+            return &lt;VideoBlock block={block} /&gt;;
+        default:
+            return null;
+    }
+}
+</code></pre>
+<p><code>switch</code>-structure is clear because each block type is treated in its own branch. Unknown type returns <code>null</code>, in which case, the application will not fail, even if the backend has a new block type that the front end does not yet know.</p>
+<h3>6.3 Headings and chapters</h3>
+<pre><code>function HeadingBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    if (block.level === 3) {
+        return &lt;h3&gt;{block.text}&lt;/h3&gt;;
+    }
+
+    return &lt;h2&gt;{block.text}&lt;/h2&gt;;
+}
+
+function ParagraphBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    return &lt;p&gt;{block.text}&lt;/p&gt;;
+}
+</code></pre>
+<p>The header level should be limited to known values. If you become a backend <code>level: 7</code>, it is not a valid HTML title. Simple at this stage <code>h2</code>/<code>h3</code>- That's enough.</p>
+<h3>6.4 Table section</h3>
+<pre><code>function TableBlock({ block }: { block: ContentBlock }) {
+    if (!block.headers || !block.rows) {
+        return null;
+    }
+
+    return (
+        &lt;div className="table-wrapper"&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        {block.headers.map((header) =&gt; (
+                            &lt;th key={header}&gt;{header}&lt;/th&gt;
+                        ))}
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    {block.rows.map((row, rowIndex) =&gt; (
+                        &lt;tr key={rowIndex}&gt;
+                            {row.map((cell, cellIndex) =&gt; (
+                                &lt;td key={cellIndex}&gt;{cell}&lt;/td&gt;
+                            ))}
+                        &lt;/tr&gt;
+                    ))}
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>The cells in the table do not have unique identifiers, so using the indices <code>key</code>-value is acceptable here because the structure of the table does not change dynamically. If rows or columns are added to the table in real time, it is advisable to switch to stable identifiers.</p>
+<h3>6.5 Tips Box Block</h3>
+<pre><code>function CalloutBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    const variant = block.variant ?? "info";
+
+    return (
+        &lt;aside className={`callout callout-${variant}`}&gt;
+            {block.title &amp;&amp; &lt;strong&gt;{block.title}&lt;/strong&gt;}
+            &lt;p&gt;{block.text}&lt;/p&gt;
+        &lt;/aside&gt;
+    );
+}
+</code></pre>
+<p><code>variant</code>-value should be validated if it comes directly from the backend. Otherwise, CSS can contain unexpected signs. At this point we assume that backend produces only known values such as <code>tip</code>, <code>warning</code> and <code>info</code>.</p>
+<h3>6.6 Photo and video blocks</h3>
+<p>♪ I need a picture ♪ <code>src</code>- and <code>alt</code>-fields. <code>alt</code>-text is mandatory for accessibility: the screen reader reads it if the image does not load or the user does not see it.</p>
+<pre><code>function ImageBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;figure&gt;
+            &lt;img src={src} alt={block.title ?? "Oppitunnin kuva"} /&gt;
+            {block.title &amp;&amp; &lt;figcaption&gt;{block.title}&lt;/figcaption&gt;}
+        &lt;/figure&gt;
+    );
+}
+</code></pre>
+<p>Video block uses the browser's own <code>&lt;video&gt;</code>-element. <code>controls</code>The attribute shows the user the play buttons.</p>
+<pre><code>function VideoBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;video controls preload="metadata"&gt;
+            &lt;source src={src} /&gt;
+            Selaimesi ei tue videon toistamista.
+        &lt;/video&gt;
+    );
+}
+</code></pre>
+<p>Next.js has your own photos <code>next/image</code>A component that optimizes the images and uploads them in the right size. We're going back to that in Module 3.3. Normal at this stage <code>img</code>The element is clearer from a teaching point of view.</p>
+<h3>6.7 Why should you fire a block-render?</h3>
+<p>If all the block types were to be written into one large component, the code would increase rapidly. Separate components make the following things easier:</p>
+<ol>
+<li>Add a new block type.</li>
+<li>Testing a single block.</li>
+<li>Change the appearance of the block without touching other blocks.</li>
+<li>Processing of incorrect data inside a block.</li>
+</ol>
+<p>This is <strong>the principle of single liability;</strong> (<em>Single Response Principle</em>): each component is responsible for one thing.</p>
+<hr />
+<h2>7. Front page of the course and progress</h2>
+<h3>7.1 Course Card</h3>
+<p>The course list can be built <code>CourseCard</code>- Components. Each card gets its own props and only knows what it knows.</p>
+<pre><code>function CourseGrid({ courses }: { courses: CourseManifest[] }) {
+    return (
+        &lt;div className="course-grid"&gt;
+            {courses.map((course) =&gt; (
+                &lt;CourseCard
+                    key={course.course_id}
+                    courseId={course.course_id}
+                    title={course.titles.fi}
+                    description={course.descriptions.fi}
+                    lessonCount={course.modules.reduce(
+                        (total, module) =&gt; total + module.lessons.length,
+                        0
+                    )}
+                /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Here. <code>reduce</code> calculate the total number of lessons from modules. It is a derived value that does not need to be stored in space.</p>
+<h3>7.2 Module and course links</h3>
+<pre><code>function ModuleList({ modules }: { modules: ModuleInfo[] }) {
+    return (
+        &lt;div className="module-list"&gt;
+            {modules.map((module) =&gt; (
+                &lt;section key={module.module_id}&gt;
+                    &lt;h2&gt;{module.titles.fi}&lt;/h2&gt;
+                    &lt;ul&gt;
+                        {module.lessons.map((lesson) =&gt; (
+                            &lt;li key={lesson.lesson_id}&gt;
+                                &lt;a href={`/lessons/${lesson.lesson_id}`}&gt;
+                                    {lesson.titles.fi}
+                                &lt;/a&gt;
+                            &lt;/li&gt;
+                        ))}
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Next.js is worth doing internal navigation <code>Link</code>With a component that allows fast navigation of the customer side. We're going back to that in Module 3.3.</p>
+<h3>7.3 Progress bar</h3>
+<p>The progress bar is a good example of a clean performance component. It doesn't own the space, it gets a percentage of a Propse.</p>
+<pre><code>type ProgressBarProps = {
+    percentage: number;
+};
+
+function ProgressBar({ percentage }: ProgressBarProps) {
+    const safePercentage = Math.min(100, Math.max(0, percentage));
+
+    return (
+        &lt;div
+            className="progress-bar"
+            role="progressbar"
+            aria-valuenow={safePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+        &gt;
+            &lt;div
+                className="progress-bar__fill"
+                style={{ width: `${safePercentage}%` }}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>Math.min</code> and <code>Math.max</code> limit the value between 0 and 100. Although backend promises the right percent, defensive programming prevents visual excesses.</p>
+<h3>7.4 Showing lessons completed</h3>
+<p>Once we know what lessons have been completed, we can put them on the list.</p>
+<pre><code>function LessonRow({
+    lesson,
+    isCompleted,
+}: {
+    lesson: LessonReference;
+    isCompleted: boolean;
+}) {
+    return (
+        &lt;li className={isCompleted ? "lesson-row lesson-row--completed" : "lesson-row"}&gt;
+            &lt;span aria-hidden="true"&gt;{isCompleted ? "✓" : "○"}&lt;/span&gt;
+            &lt;span&gt;{lesson.titles.fi}&lt;/span&gt;
+            &lt;span&gt;{lesson.estimated_minutes} min&lt;/span&gt;
+        &lt;/li&gt;
+    );
+}
+</code></pre>
+<p>No, no, no, no, no, no, no. Therefore, textual information is also included or <code>aria</code>- Attribute. Accessibility should be borne in mind from the start, not until the end.</p>
+<hr />
+<h2>8. Components Design Principles</h2>
+<h3>8.1 One responsibility</h3>
+<p>Each component should answer one logical question. <code>CourseCard</code> present a course card. <code>ProgressBar</code> presents the progress bar. <code>LessonBlocks</code> Renderize the blocks. If the component starts doing too many things, it's worth breaking down.</p>
+<h3>8.2 Presentation and tank components</h3>
+<p><strong>Presentation component</strong> (<em>presentational component</em>) gets the data as a prototype and shows it. <strong>Tank component</strong> (<em>Container component</em>) retrieve the data and transmit it to the performance component.</p>
+<pre><code>// Esityskomponentti
+function CourseTitle({ title }: { title: string }) {
+    return &lt;h1&gt;{title}&lt;/h1&gt;;
+}
+
+// Säiliökomponentti
+function CourseTitleContainer({ courseId }: { courseId: string }) {
+    const [title, setTitle] = useState("");
+
+    useEffect(() =&gt; {
+        async function load() {
+            const course = await fetchJson&lt;CourseManifest&gt;(
+                `/api/courses/${courseId}`
+            );
+            setTitle(course.titles.fi);
+        }
+
+        load();
+    }, [courseId]);
+
+    return &lt;CourseTitle title={title} /&gt;;
+}
+</code></pre>
+<p>This distribution facilitates testing: Props are sufficient for the performance component and no online requests are needed.</p>
+<h3>8.3 Data down, events up</h3>
+<p>React's data stream is one-way. A parent gives data to a child as a Propse. The child will report what happened on the cellback. This will keep the space under control and predictable.</p>
+<pre><code>function Parent() {
+    const [selectedLesson, setSelectedLesson] = useState&lt;string | null&gt;(null);
+
+    return (
+        &lt;LessonPicker
+            selectedLesson={selectedLesson}
+            onSelect={setSelectedLesson}
+        /&gt;
+    );
+}
+
+function LessonPicker({
+    selectedLesson,
+    onSelect,
+}: {
+    selectedLesson: string | null;
+    onSelect: (lessonId: string) =&gt; void;
+}) {
+    return (
+        &lt;button type="button" onClick={() =&gt; onSelect("01-01")}&gt;
+            {selectedLesson ?? "Valitse oppitunti"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3>8.4 Compilation instead of recovery</h3>
+<p>React does not use class recovery to build an interface. Instead, components are assembled: small components are combined to larger ones.</p>
+<pre><code>function LessonPage() {
+    return (
+        &lt;Layout&gt;
+            &lt;LessonHeader /&gt;
+            &lt;LessonBlocks blocks={[]} /&gt;
+            &lt;LessonFooter /&gt;
+        &lt;/Layout&gt;
+    );
+}
+</code></pre>
+<p><code>Layout</code> can surround any content. He doesn't know what children he has. This makes it flexible.</p>
+<h3>8.5 When to optimise?</h3>
+<p>React is fast, and small components need not be optimised in advance. <code>React.memo</code>, <code>useMemo</code> and <code>useCallback</code> are tools used only when a measured performance problem is present. Premature optimisation makes the code more difficult to read without any guarantee of benefit.</p>
+<hr />
+<h2>9. Criteria for accessibility</h2>
+<p>The user interface must also work with the keyboard and the screen reader. The following principles are directly applicable to our components.</p>
+<ol>
+<li>Use real HTML elements: <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>.</li>
+<li>Give every picture meaningful <code>alt</code>- text.</li>
+<li>Use <code>aria-label</code>-attribute, if the button only has an icon.</li>
+<li>Make sure the contrast is sufficient for both a light and dark theme.</li>
+<li>Do not remove the visible target (<em>Focus</em>) without a substitute style.</li>
+<li>Test with keyboard: <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code> and space.</li>
+</ol>
+<p>Example of icon button:</p>
+<pre><code>&lt;button type="button" aria-label="Avaa asetukset"&gt;
+    &lt;SettingsIcon aria-hidden="true" /&gt;
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2>10. Most common errors</h2>
+<h3>10.1 Mutation of the holding</h3>
+<p>Wrong:</p>
+<pre><code>lessons.push(newLesson);
+setLessons(lessons);
+</code></pre>
+<p>Correct.</p>
+<pre><code>setLessons((previous) =&gt; [...previous, newLesson]);
+</code></pre>
+<h3>10.2 Missing <code>key</code></h3>
+<p>Wrong:</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<p>Correct.</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<h3>10.3 Use of the index <code>key</code>-value</h3>
+<p>The index can only be used if the list is completely static. If embryos are added, removed or rearranged, the index may link the wrong status to the wrong embryo.</p>
+<h3>10.4 Endless <code>useEffect</code>-loop</h3>
+<p>If the effect updates the space and the dependency array contains an updated space, the effect can be performed indefinitely. Always check which values the effect really needs.</p>
+<h3>10.5 Observed status on setter</h3>
+<p>If the new condition depends on the previous one, use the update function.</p>
+<pre><code>setCount((previous) =&gt; previous + 1);
+</code></pre>
+<h3>10.6 Recording of derived status</h3>
+<p>Do not save separately a value that can be calculated from an existing data. It increases the risk of synchronization errors.</p>
+<h3>10.7 Forgetting to clean up online request</h3>
+<p>Use <code>AbortController</code>-object and restore cleaning function <code>useEffect</code>- Hook. Otherwise, the component may try to update its condition after it has been removed.</p>
+<hr />
+<h2>11. Summary of Main Concepts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example of project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Component</td>
+<td style="text-align: left;">Reusable interface piece</td>
+<td style="text-align: left;"><code>CourseCard</code>, <code>LessonBlocks</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">Syntax for describing the user interface</td>
+<td style="text-align: left;"><code>&lt;h1&gt;{title}&lt;/h1&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Data entering the component</td>
+<td style="text-align: left;"><code>courseId</code>, <code>isCompleted</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Status</td>
+<td style="text-align: left;">Component's own variable data</td>
+<td style="text-align: left;"><code>language</code>, <code>isSaving</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Creation and updating of space</td>
+<td style="text-align: left;"><code>const [language, setLanguage] = useState("fi")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Performing side effects</td>
+<td style="text-align: left;">Application for courses in the backend</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Reusable Hooko logic</td>
+<td style="text-align: left;"><code>useCourses</code>, <code>useLessonProgress</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Identification of the embryo of the list</td>
+<td style="text-align: left;"><code>key={lesson.lesson_id}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Raising space to a common parent</td>
+<td style="text-align: left;">Language and theme</td>
+</tr>
+<tr>
+<td style="text-align: left;">Derived mode</td>
+<td style="text-align: left;">Status calculated from other data</td>
+<td style="text-align: left;">Number of lessons</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Review Questions and Model Answers</h2>
+<h3>Question 1: What is the React component?</h3>
+<p><strong>Model answer:</strong> The React component is a function that returns JSX, a description of the part of the interface. The component name starts with a big letter and is used as if it were an HTML element. The component can receive Propsy data and maintain its own condition. The components can be assembled into larger packages, making the interface reusable and easily maintained.</p>
+<h3>Question 2: What JSX means and why <code>class</code>the attribute is replaced by: <code>className</code>- Attribute?</h3>
+<p><strong>Model answer:</strong> JSX is an extension of JavaScript that looks like HTML but is translated into JavaScript function invitations. <code>class</code> is JavaScript's reserved word, so React uses instead <code>className</code>Attribute. Similarly, event handlers are written in camelCasey format, such as: <code>onClick</code>. In JSX, JavaScript phrases are placed in corrugated brackets and the component must return one root element or fragment.</p>
+<h3>Question 3: Why the embryos on the list must have <code>key</code>- Attribute?</h3>
+<p><strong>Model answer:</strong> <code>key</code> helps React to identify which of the items on the list is which in connection with updates. Without <code>key</code>-attribute React can connect the wrong status to the wrong embryo when the list changes. <code>key</code>-value must be stable and individual, for example: <code>lesson_id</code>. The index in the table should not be used if the list can be rearranged.</p>
+<h3>Question 4: What are the Props, and can they be changed?</h3>
+<p><strong>Model answer:</strong> Props are values entering the component that are transmitted to the component at its location of use. They are only number types, i.e. they must not be modified by the component. If a component needs to change data, it needs to call on the parent's callback function or update its own status. This one-way data stream makes the state of the application predictable.</p>
+<h3>Question 5: What <code>useState</code> Does?</h3>
+<p><strong>Model answer:</strong> <code>useState</code> creates space for the component and returns a table with the current value and setter function. When the set is called with a new value, React renders the component and updates the interface. <code>useState</code>-Hook is always called at the highest level of the component, not inside the prerequisites or loops.</p>
+<h3>Question 6: Why can't you change the space directly?</h3>
+<p><strong>Model answer:</strong> React compares old and new space based on references. If you change the same table or object directly, the reference remains the same and React may not notice the change. For this reason, a new copy of the space must be created, for example by a spread operator, and placed on a setter. It also makes it easier to monitor and test changes.</p>
+<h3>Question 7: What's the difference? <code>setCount(count + 1)</code>- and <code>setCount((previous) =&gt; previous + 1)</code> - At a party?</h3>
+<p><strong>Model answer:</strong> <code>setCount(count + 1)</code> use the one seen during rendering <code>count</code>-value which may be obsolete if several updates are made in a row. <code>setCount((previous) =&gt; previous + 1)</code> always use the freshest previous value because React gives it to the update function. Therefore, the updater format is safer when the new status depends on the previous state.</p>
+<h3>Question 8: When <code>useEffect</code> performed and what does the Dependency array do?</h3>
+<p><strong>Model answer:</strong> <code>useEffect</code> is performed after rendering. Dependency array will tell you what values the effect depends on. If any addiction changes, the effect will be reperformed. An empty default array means that the effect is performed only once when the component appears. If the Dependency array is omitted, the effect will be performed after each rendering, which can lead to an endless loop.</p>
+<h3>Question 9: Why <code>useEffect</code>- The cleaning function is important in a fetch request?</h3>
+<p><strong>Model answer:</strong> The cleaning function shall be performed when the component is removed or reperformed. In the Fetch request, the cleaning function may suspend an ongoing request <code>AbortController</code>With the help of a creature. Without cleaning, an outdated response may arrive after the component has already been removed or the user has switched to another lesson. Cleaning prevents unnecessary space updates and race runs.</p>
+<h3>Question 10: What does it mean, "lifting state up"?</h3>
+<p><strong>Model answer:</strong> It means that the shared space is transferred to the nearest common parent component. The parent owns the farm and passes it to the children as a Propse. Children report changes with callback functions. This avoids multiple replication and keeps the data stream one-way.</p>
+<h3>Question 11: Why not save the derived space on your own <code>useState</code>- The variable?</h3>
+<p><strong>Model answer:</strong> The derived space can be calculated from the existing data during rendering. If it is stored separately, two sources of truth can be created, which can enter unsynchronized. For example, the number of lessons can be calculated <code>lessons.length</code>-clause and need not be updated separately for each addition and deletion.</p>
+<h3>Question 12: How is it worth building a block renderör to make it easy to add new block types?</h3>
+<p><strong>Model answer:</strong> It is recommended to divide the block rendering into a small main component and block specific components. The main component is going through. <code>blocks</code>-table and select <code>switch</code>-structure the correct component. Each block component is responsible for one block type and handles the lack of its own data safely. The addition of a new block type requires only a new <code>case</code>a branch and a new component, and the whole rendering person does not need to be rewritten.</p>
+<hr />
+<h2>13. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">React</td>
+<td style="text-align: left;">JavaScript library for building user interface components</td>
+</tr>
+<tr>
+<td style="text-align: left;">Component</td>
+<td style="text-align: left;">Reusable interface part</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">The syntax used to describe the interface among JavaScript</td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Data entering the component</td>
+</tr>
+<tr>
+<td style="text-align: left;">State (<em>state</em>)</td>
+<td style="text-align: left;">Component's own variable data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hook</td>
+<td style="text-align: left;">React function with which the component receives additional features</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Hook to create space</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Hook to perform side effects</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Self-written hook that begins <code>use</code>- the prefix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rendering</td>
+<td style="text-align: left;">Process where React calculates the user interface's new status</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Unique attribute of the list embryo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Transfer of the holding to a common parent</td>
+</tr>
+<tr>
+<td style="text-align: left;">Derived mode</td>
+<td style="text-align: left;">Value calculated from other data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Controlled component</td>
+<td style="text-align: left;">Form field whose value comes from React mode</td>
+</tr>
+<tr>
+<td style="text-align: left;">Accessibility (<em>Accessibility</em>)</td>
+<td style="text-align: left;">The functionality of the interface also with aids</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14. The Next Step</h2>
+<p>We have now reviewed React's components, props, space, side effects, and block rendering. In the following module (3.3) we move to Next.js: how to build pages and routes, how to <code>Link</code>The component works and how to implement language selection.</p>
+<p>Before using the next module, it is advisable to ensure that the following are in hand:</p>
+<ol>
+<li>You know how to write a function component and use a prop.</li>
+<li>You understand how <code>useState</code> and <code>useEffect</code> Working.</li>
+<li>You know how to render a list. <code>map</code>-using the method and giving each embryo <code>key</code>- Attribute.</li>
+<li>You can split a block rendering into smaller components.</li>
+<li>You understand why space cannot be changed directly and why the derived space cannot be saved separately.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">• • • & TypeScript</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

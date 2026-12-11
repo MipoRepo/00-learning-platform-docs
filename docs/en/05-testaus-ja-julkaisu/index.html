@@ -1,0 +1,497 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Testing and Publication (Testing, QA & Deployment) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../05-testaus-ja-julkaisu/index.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testing and Publication</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">Overview</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Test cases</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Release help and roll back</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>
+  </aside>
+  <article class="card">
+<h1>5. Testing and publication (<em>Testing, QA &amp; Deployment</em>)</h1>
+<p>This section defines the universal learning platform (<code>00-learning-platform-app</code>) the quality assurance strategy, the learning path of test tools and the way the code is managed and published in stages.</p>
+<hr />
+<h2>1. Testing strategy and tool learning path</h2>
+<p>In software production, testing ensures that the application meets the requirements and that new changes do not break previously functioning features (<em>Regression Testing</em>). Test competence increases with the project in stages:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Test level and tools</th>
+<th style="text-align: left;">Objective and destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Step 1 (MVP)</strong></td>
+<td style="text-align: left;"><strong>Manual testing + Python <code>pytest</code></strong></td>
+<td style="text-align: left;">Check-through of interface function in the browser and automatic unit and scale tests (<code>pytest</code>) to ensure that course-JSONfiles and progress calculations work without error.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 2 (Further developments)</strong></td>
+<td style="text-align: left;"><strong>Postman, Playwright &amp; Robot Framework</strong></td>
+<td style="text-align: left;"><strong>Postman:</strong> Manual and automated testing of REST API interfaces.<br><strong>Playwright:</strong> Modern browser automation (E2E tests, e.g. course opening and performance signing).<br><strong>Robot Framework:</strong> Key word-based (<em>Keyword-Drive</em>) test automation (very widely used in Finnish ICT companies).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Quality assurance of data and AI-generated content (<em>Scheme Validation</em>)</h2>
+<p>As course content is produced by artificial intelligence agents (such as Claude Code) as a block-based JSON structure, the system is built automatically <strong>schema check</strong> (<em>Pydantic + pytest</em>):
+* Check before downloading the course that <code>course.json</code> and all lesson files contain the required fields (<code>lesson_id</code>, <code>blocks</code>, language versions).
+* Ensure that media files that are referred to in all photo and video blocks are found on the right paths and no broken links are created.</p>
+<hr />
+<h2>3. Version management and publication path (<em>Git &amp; Deployment Pipeline</em>)</h2>
+<p>The project follows the modern DevOps development path from the start:</p>
+<ol>
+<li><strong>Step 1 - Local development &amp; GitHub (From the very beginning):</strong></li>
+<li>Both documentation repository (<code>00-learning-platform-docs</code>) that the application repositor (<code>00-learning-platform-app</code>) exported <strong>GitHub</strong> Right at the start of the project.</li>
+<li>The application is run locally at the developer's workstation (<code>localhost</code>).</li>
+<li><strong>Step 2 - Automatic CI test tube (<em>Continuous Integration</em>):</strong></li>
+<li>Build <strong>GitHub Actions</strong> - automation pipe (and study alongside <strong>GitLab CI / CD</strong> - principles), <code>pytest</code>- and <code>Playwright</code>-tests automatically whenever the code is entered into the repository (<code>git push</code>).</li>
+<li><strong>Step 3 - Cloud-SaAS &amp; Mobile Publication <em>(Guideline, to be specified later)</em>:</strong></li>
+<li>Once the application and technical expertise are complete, the application will be exported to a free or very affordable cloud environment (<em>Free Tier</em>e.g. Vercel + Supbase / Render) and extended to mobile application.</li>
+</ol>
+<hr />
+<h2>4. Quality Assurance Results (F6)</h2>
+<p>F6 phase 1.12.2026 was followed by quality assurance of the front. The tests were run with the Edge browser by CDP control against the production version (<code>http://localhost:3000</code>Back <code>http://localhost:8100</code>).</p>
+<h3>4.1 Functional tests</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Revision</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01... TC-07</td>
+<td style="text-align: left;">🟢 7/7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Display widths 375 / 768 / 1024 / 1440 px</td>
+<td style="text-align: left;">• No horizontal separation, correct navigation structure</td>
+</tr>
+<tr>
+<td style="text-align: left;">Selainkonsol</td>
+<td style="text-align: left;">• No errors or warnings</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Lighthouse</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Page</th>
+<th style="text-align: left;">Performance</th>
+<th style="text-align: left;">Accessibility</th>
+<th style="text-align: left;">Good practice</th>
+<th style="text-align: left;">SEO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Course Library (<code>/</code>)</td>
+<td style="text-align: left;">97</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lesson (<code>?lang=en</code>)</td>
+<td style="text-align: left;">98</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Corrected observations</h3>
+<p>Lighthouse raised the issue of the absence of the favicon and the imbalance in the name to be achieved (<em>label- content- name- mismatch</em>). Corrections:</p>
+<ol>
+<li><code>frontend/app/icon.svg</code> added to favicon.</li>
+<li>The name of the language buttons to be reached corresponds to the text now visible (<code>FI</code> / <code>EN</code>); heading of the group <code>Kieli</code> provide a context.</li>
+<li>Course Card Extra <code>aria-label</code> deleted to make the visible text an accessible name.</li>
+<li>Lesson content received <code>lang</code>-Attribute, so the screen reader pronounce the foreign language correctly.</li>
+</ol>
+<p>After the corrections, both pages received 100 points for accessibility and good practice.</p>
+<hr />
+<h2>5. Results of E2E Testing (F7)</h2>
+<p>During the F7 phase on 2 December 2026, the F6 manual test cases were automated with Playwright. The tests were run with a Chromium browser against the development version launched by Playwright (<code>http://localhost:3000</code>Back <code>http://localhost:8100</code>).</p>
+<h3>5.1 Test results</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Revision</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01... TC-07 + E2E-08... E2E-09</td>
+<td style="text-align: left;">🟢 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Two consecutive runs</td>
+<td style="text-align: left;">• 9 / 9 each</td>
+</tr>
+<tr>
+<td style="text-align: left;">Duration of driving</td>
+<td style="text-align: left;">Approximately 10 seconds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend <code>pytest</code>-tests</td>
+<td style="text-align: left;">🟢 16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm run lint</code> / <code>typecheck</code> / <code>build</code></td>
+<td style="text-align: left;">• All through</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Isolation of test data</h3>
+<p>Backend data directory now read <code>LEARNING_PLATFORM_DATA_DIR</code>- environmental variable. Playwright sets it to value <code>.e2e-data/</code>, so the tests do not touch the right <code>data/progress.json</code>a report. File SHA256 was maintained after test runs <code>C727E61B…</code>.</p>
+<h3>5.3 Observations and corrections</h3>
+<ol>
+<li>The links in the module tab and the crumpath had the same name. Test limited <code>navigation</code>-role and name <code>Moduulit</code> below, which removed the stract mode impact.</li>
+<li>The correct title of the module is: <code>1. Lauseen perusrakenteet ja sanajärjestys</code>, not short <code>Perusrakenteet</code>. The tests are now using a regular expression, which is consistent with the title specifications.</li>
+<li>The thesis is not expected to have a light baseline, as the operating system can request a dark theme. The test compares the space before and after the click.</li>
+</ol>
+<h3>5.4 CI tube</h3>
+<p>A GitHub Actions tube was added to the application Repository to install Python and Node dependencies, Playwright browser, and run tests for each <code>main</code>- A fork for the bush and a bottle for the request. The HTML report is also downloaded as an artifact from a failed drive. separate F8 phase <code>e2e.yml</code> merged <code>ci.yml</code>- for the workflow.</p>
+<hr />
+<h2>6. Results of the CI tube (F8)</h2>
+<p>F8 phase 2.12.2026 all amendments were integrated into one workflow <code>.github/workflows/ci.yml</code>. The pipeline is divided into five jobs, four of which do the actual work and the fifth assembles the results.</p>
+<h3>6.1 Structure of the pipeline</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Backend tests</code></td>
+<td style="text-align: left;"><code>pytest</code> 52 tests (44 + 8 PostgreSQL), Docker build and smoke test</td>
+<td style="text-align: left;"><code>pytest-report</code>, <code>pytest-postgres-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Frontend checks</code></td>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>E2E tests</code></td>
+<td style="text-align: left;">Playwright 9 tests, Chromium</td>
+<td style="text-align: left;"><code>playwright-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>API tests (Newman)</code></td>
+<td style="text-align: left;">Postman Collection, 14 requests</td>
+<td style="text-align: left;"><code>newman-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CI success</code></td>
+<td style="text-align: left;">Koontijob, <code>if: always()</code></td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+<p><code>E2E tests</code> and <code>API tests (Newman)</code> will not start until the backend and front-end Jobs are complete. If the basic check fails, the heavy tests will be missed and the CI minutes will be saved. <code>CI success</code> is the only amendment that needs to be made mandatory in the Brand protection regulation.</p>
+<h3>6.2 Results of times</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Committee</th>
+<th style="text-align: left;">Driving</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>71e0869</code></td>
+<td style="text-align: left;"><code>46896317712</code></td>
+<td style="text-align: left;">- Backend + front</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>6345346</code></td>
+<td style="text-align: left;"><code>46903579708</code></td>
+<td style="text-align: left;">• Backend + front + E2E</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bcc6627</code></td>
+<td style="text-align: left;"><code>46906377298</code></td>
+<td style="text-align: left;">• All four Jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c875166</code></td>
+<td style="text-align: left;"><code>46906996943</code></td>
+<td style="text-align: left;">• All five jobs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>5e6086b</code></td>
+<td style="text-align: left;"><code>47044624597</code></td>
+<td style="text-align: left;">• All five Jobs, 19 Pytests</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>f59ea28</code></td>
+<td style="text-align: left;"><code>47047025616</code></td>
+<td style="text-align: left;">• All five jobs, 27 pytests, F9.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bc1efd4</code></td>
+<td style="text-align: left;"><code>47048781911</code></td>
+<td style="text-align: left;">• All five Jobs, 42 pytests, F9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>d0074c2</code></td>
+<td style="text-align: left;"><code>47049917845</code></td>
+<td style="text-align: left;">• All five Jobs, 52 Pytest and PostgreSQL phase, F9.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>22d49a5</code></td>
+<td style="text-align: left;"><code>47242860595</code></td>
+<td style="text-align: left;">• All five jobs, Docker build and smoke test, F9.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>b292f49</code></td>
+<td style="text-align: left;"><code>47244886601</code></td>
+<td style="text-align: left;">• All five jobs, release and roll back instructions, F9.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ef47745</code></td>
+<td style="text-align: left;"><code>46908340667</code></td>
+<td style="text-align: left;">- Intentional failure: <code>CI success</code> inhibition</td>
+</tr>
+</tbody>
+</table>
+<p>In the last race <code>ef47745</code> The backend test was deliberately broken. Frontend was green, E2E and API Jobs missed and <code>CI success</code> failed. This ensured that the gate is not just a name, but actually prevents a broken change. The test branch was removed after driving.</p>
+<h3>6.3 API tests</h3>
+<p>The Postman collection contains 14 requests and 52 tests. The collection covers the health check, the search for courses and lessons, language versions, the recording of progress, idempotence, removal, and C4 error paths. Each <code>POST</code>The test follows: <code>DELETE</code>-with a test, so the drive can be repeated without cleaning.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Driving</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Local driving 1</td>
+<td style="text-align: left;">✅ 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local driving 2</td>
+<td style="text-align: left;">✅ 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI driving</td>
+<td style="text-align: left;">- 14 / 14, JUnit report was born</td>
+</tr>
+</tbody>
+</table>
+<h3>6.4 Isolation of test data</h3>
+<p>Backend reads data directory <code>LEARNING_PLATFORM_DATA_DIR</code>- environmental variable. E2E tests using: <code>.e2e-data/</code>-directory and Newman drive <code>.postman-data/</code>- directory. Right <code>data/progress.json</code>file SHA-256 remained in value throughout the F8 phase <code>C727E61B…</code>.</p>
+<h3>6.5 Publication capability</h3>
+<p>The CORS setting is now read from the environmental variable <code>LEARNING_PLATFORM_CORS_ORIGINS</code>. The default value maintains local development (<code>http://localhost:3000</code> and <code>http://localhost:8000</code>), and in the cloud publication the value is given by the public address of the front. The change does not require code modification at the time of publication.</p>
+<p>Publication checklist:</p>
+<ol>
+<li>Frontend will be published in the free service and set <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Backend will be published in the free service and set <code>LEARNING_PLATFORM_CORS_ORIGINS</code> and, where appropriate: <code>LEARNING_PLATFORM_DATA_DIR</code>.</li>
+<li>After publication, smoke test is run <code>GET /api/health</code>- against the route.</li>
+<li>If the smoke test fails, return to the previous release.</li>
+<li><code>main</code>the branch brand protection rule will be introduced and a mandatory revision will be selected; <code>CI success</code>.</li>
+</ol>
+<p>Branch protection rule could not be set from the command line because <code>gh</code> not logged in. It remains a manual phase in GitHub's settings.</p>
+<p>F9.5 wrote detailed stages of the publication, environmental variables, version policy and roll back instructions to a file <a href="julkaisu.html">Release help and roll back</a>. Click-specific measures are: <a href="pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>.</p>
+<h3>6.6 Known limitations</h3>
+<p>For free services backend extinguishes after inactivity, so the first request may take tens of seconds. The local JSON recording is not permanent in several installations and may not stay over the rerelease. That's why cloud publishing is a demo, not a production service. F9.1 added SQLite and PostgreSQL recording, F9.2 validated JSON migration, F9.3 PostgreSQL integration tests to CI and F9.4 Docker packaging and smoke test. The introduction and actual publication of the cloud database are covered by steps F9.5-F9.6.</p>
+<h3>6.7 Tests for storage layer, migration and PostgreSQL (F9.1-F9.3)</h3>
+<p>F9.1 separated the recording from the interface logic. <code>backend/storage.py</code> contains <code>ProgressRepository</code>-interface and three implementations: SQLite, PostgreSQL and JSON. <code>main.py</code> opens the recording only at the first request, so tests can change the data directory safely.</p>
+<p>Automatic JSON import ensures that the user's previous progress does not disappear when changing storage mode. Imports shall take place only if the database is empty and: <code>storage_meta</code>The table does not contain a label <code>json_import_completed</code>.</p>
+<p>F9.2 added <code>backend/migrate_progress.py</code>- A command tool. It validates JSON data using the Pydantic model before opening a database connection, supports <code>--dry-run</code>-space and is idempotent. Broken JSON returns error code <code>1</code> And doesn't write anything into the database. UTF-8 BOM is accepted because Windows tools can add it to the start of the file.</p>
+<p>The JSON freeway is also tested at API level: <code>LEARNING_PLATFORM_STORAGE=json</code> guide progress; <code>data/progress.json</code>file, does not create an SQLite database and reports a way of recording in the health response <code>json</code>.</p>
+<p>F9.3 added <code>psycopg</code>- a driver and <code>normalize_database_url</code>-an auxiliary function that converts cloud service <code>postgresql://</code>-address format <code>postgresql+psycopg://</code>. <code>backend/tests/test_postgres.py</code> includes eight integration tests which are passed without <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>- A variable. CI backend Job launches <code>postgres:16</code>-service container and run tests against the right PostgreSQL.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Revision</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: left;">- 52 tests: 21 API, 17 recording, 6 migration, 8 PostgreSQL</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local driving without test database</td>
+<td style="text-align: left;">· 44 / 44.8 bypassed</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;">✅ 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman</td>
+<td style="text-align: left;">- - - -</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.json</code> SHA-256</td>
+<td style="text-align: left;">✅ <code>C727E61B…4517A4</code>, no change</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.db</code> version management</td>
+<td style="text-align: left;">• None</td>
+</tr>
+</tbody>
+</table>
+<p>The tests cover SQLite import, import idempotence, marking and removal, default values for unknown course, JSON freeway, incorrect storage method, broken JSON, wrong structure, BOM marking, migration command error codes and similar operations of PostgreSQL.</p>
+<h3>6.8 Docker packaging and smoke test (F9.4)</h3>
+<p>F9.4 packaged the backend as a drivable Docker image and added a post-release smoke test. <code>Dockerfile</code> use <code>python:3.11-slim</code>-background image, install dependencies <code>backend/requirements.txt</code>File & Copy <code>backend/</code>- and <code>content-modules/</code>- directories. Container does not drive as root user, listens to environmental variable <code>PORT</code> indicates the gate and uses in its health check <code>/api/health</code>- The way.</p>
+<p><code>render.yaml</code> contains Render's Blueprint, which uses the same Dockerfile. Database connection and CORS address are asked when creating the service (<code>sync: false</code>), so secrets don't end up in the repository. <code>.env.example</code> document all background environmental variables; and <code>.dockerignore</code> keeps the built context small. The same image works in AWS and Azure.</p>
+<p><code>scripts/smoke_test.py</code> Check the health, course and progress routes at the Python Standard Library alone. It doesn't write data, so you can drive it against the published environment. <code>--wait</code>-the option can wait for free cloud services to start slowly. script returns error code <code>1</code>if any check fails.</p>
+<p>CI's backend Job builds a Docker image, launches a container and drives a smoke test against the correct container. This way packaging and publication configuration will be tested in every push, even if the local workstation does not have Docker.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Revision</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: left;">· 44 / 44.8 bypassed without test database</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;">✅ 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman</td>
+<td style="text-align: left;">- - - -</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoke test against local background</td>
+<td style="text-align: left;">• Health, course list and progress OK</td>
+</tr>
+<tr>
+<td style="text-align: left;">Smoke test error path</td>
+<td style="text-align: left;">- Error code <code>1</code>if the backend does not respond</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>actionlint</code></td>
+<td style="text-align: left;">✅ <code>.github/workflows/ci.yml</code> adopted</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.json</code> SHA-256</td>
+<td style="text-align: left;">✅ <code>C727E61B…4517A4</code>, no change</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docker build and container smoke test</td>
+<td style="text-align: left;">- I'm driving. <code>47242860595</code>, committee <code>22d49a5</code>, 5 / 5 iobia</td>
+</tr>
+</tbody>
+</table>
+<p>The local workstation did not have Docker, so Docker build and container smoke test were validated in CI. At the same time, GitHub Actions had a momentary disturbance, which led to the cancellation of the first runs; the final green driving was made after the disruption was resolved.</p>
+<hr />
+<h2>7. Parts of Documentation</h2>
+<ul>
+<li><strong><a href="testitapaukset.html">Test Cases</a>:</strong> Specified test cases (<code>TC-01</code>…<code>TC-17</code> and <code>E2E-08</code>…<code>E2E-09</code>) to accept each Version 1.0 (MVP) requirement.</li>
+<li><strong><a href="julkaisu.html">Release help and roll back</a>:</strong> The stages of the publication for options A (Vercel + Render + Supbase), B (AWS) and C (Azure), environmental variables, version, smoke test and roll back guide.</li>
+<li><strong><a href="pilvijulkaisun-manuaali.html">Cloud Publication Manual</a>:</strong> Clicking specific instructions for use of Supabase, Render, Vercel, AWS and Azure and for recording the publication.</li>
+</ul>
+    <div class="prevnext">
+      <span><a href="../04-kayttoliittyma-ux/rautalankamallit.html">- ♪ Wireframes ♪ - ♪ Wireframes ♪</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/testitapaukset.html">Test cases →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

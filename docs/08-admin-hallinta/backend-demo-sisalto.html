@@ -53,6 +53,11 @@
   .sev-high{background:#ffedd5;border-color:#fdba74;color:#9a3412}
   .sev-med{background:#fef9c3;border-color:#facc15;color:#854d0e}
   .sev-ok{background:#dcfce7;border-color:#86efac;color:#166534}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -68,6 +73,7 @@
     
       <a href="backend-demo.html" class="active">Admin-paneeli (web)</a>
     </nav>
+    <div class="lang-toggle"><span class="active">FI</span><a href="../en/08-admin-hallinta/backend-demo-sisalto.html">EN</a></div>
     <span class="demo-badge">BACKEND-HALLINNAN ESIMERKKI · DEMO</span>
   </div>
 </header>

@@ -1,0 +1,1336 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 3.4: CSS & Tailwind CSS - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html" class="active">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 3.4: CSS &amp; Tailwind CSS</h1>
+<ul>
+<li><strong>Module:</strong> 3. Frontend (Next, React &amp; TypeScript)</li>
+<li><strong>Related to the application part:</strong> The layout of the interface, the responsiveness of the three-step structure, the typography of the lesson content, and a light and dark theme.</li>
+<li><strong>Condition:</strong> Lectures 3.1-3.3. In particular, React components; <code>useState</code>, <code>useEffect</code>, Next.js' layouts and <code>"use client"</code>Directive.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why is the layout important?</h2>
+<p>An effective application is not enough. If the user does not find the button, does not distinguish the completed lesson from the incomplete or has to squint a text on a poor contrast, the experience will suffer. <strong>CSS</strong> (<em>Cascading Style Sheets</em>) is the language we use to tell the browser what the content looks like.</p>
+<p>Our course interface has three challenges:</p>
+<ol>
+<li><strong>Three-step structure:</strong> a clear visual hierarchy is needed in the course library, the course front page and the lesson view.</li>
+<li><strong>Responsibility:</strong> the same application works on your desktop, tablet and phone.</li>
+<li><strong>Light and dark theme:</strong> long study sessions are better when the user can choose a pleasant theme.</li>
+</ol>
+<p>In this lecture we learned the basics of CSS, Flexbox and Grid, <strong>Tailwind CSS</strong> -framework and the implementation of thematic exchange. The aim is not to memorize hundreds of classes, but to understand the principles by which the appearance is built consistently.</p>
+<h3>How's the layout?</h3>
+<div class="highlight"><pre><span></span><code>flowchart TD
+    "Design tokenit" --&gt;|"värit, spacing, fontit"| "Tailwind-teema"
+    "Tailwind-teema" --&gt;|"luokat"| "React-komponentit"
+    "React-komponentit" --&gt;|"renderöinti"| "HTML ja CSS"
+    "HTML ja CSS" --&gt;|"selain"| "Käyttöliittymä"
+    "Käyttäjä" --&gt;|"teeman vaihto"| "ThemeProvider"
+    "ThemeProvider" --&gt;|"class dark"| "HTML ja CSS"
+</code></pre></div>
+<p>The good appearance does not arise from individual fine effects, but from consistent rules: the same colours, the same intervals and the same component structures are repeated everywhere.</p>
+<hr />
+<h2>2. Basics of CSS</h2>
+<h3>2.1 What is CSS?</h3>
+<p>CSS consists of rules. Each Regulation shall: <strong>selector</strong> (<em>selector</em>) and set <strong>specifications</strong> (<em>declarations</em>).</p>
+<pre><code>/* Valitsin: h1. Määrittelyt: color ja font-size. */
+h1 {
+    color: #0f172a;
+    font-size: 2rem;
+}
+</code></pre>
+<p>The option is to tell you which elements the rule targets. The definition indicates which property is changed and what value.</p>
+<h3>2.2 Options and cascade</h3>
+<p>Most common options:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Select</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Element Selector</td>
+<td style="text-align: left;">Targets a specific HTML element</td>
+<td style="text-align: left;"><code>p { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Class selector</td>
+<td style="text-align: left;">To target elements with a class</td>
+<td style="text-align: left;"><code>.course-card { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ID selector</td>
+<td style="text-align: left;">Focuses on one specified element</td>
+<td style="text-align: left;"><code>#main { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Detail selector</td>
+<td style="text-align: left;">Target the element inside</td>
+<td style="text-align: left;"><code>.lesson p { ... }</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pseudo class</td>
+<td style="text-align: left;">Target mode</td>
+<td style="text-align: left;"><code>button:hover { ... }</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cascade</strong> (<em>cascade</em>) means that more than one rule may be applied to the same element. Then the browser will determine which rule wins. The solution <strong>specificity</strong> (<em>specification</em>), order and <code>!important</code>- definition.</p>
+<p>The order of specificity is roughly:</p>
+<ol>
+<li>Element selector.</li>
+<li>Class selector.</li>
+<li>The ID option.</li>
+<li>Inline style.</li>
+<li><code>!important</code>.</li>
+</ol>
+<p>In practice, you should avoid ID options in styling and <code>!important</code>- definitions. With Tailwind, the specificity problems are reduced because styles are mostly individual categories.</p>
+<h3>2.3 Box model</h3>
+<p>Each HTML element is a box model (<em>box model</em>). The box has four layers:</p>
+<ol>
+<li><strong>Content:</strong> actual content, e.g. text or image.</li>
+<li><strong>Padding:</strong> the space between the contents and the edge.</li>
+<li><strong>Border:</strong> border.</li>
+<li><strong>Margin:</strong> space outside the box.</li>
+</ol>
+<p>Default <code>width</code> and <code>height</code> concern only content. <code>box-sizing: border-box</code> changes the calculation so that width includes padding and edge. In Tailwind, this is the default.</p>
+<pre><code>.card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1rem;
+}
+</code></pre>
+<h3>2.4 Display and basic layout</h3>
+<p><code>display</code>-property indicates how the element participates in layout.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>block</code></td>
+<td style="text-align: left;">Take the whole line width, start with the new line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inline</code></td>
+<td style="text-align: left;">Stream in the text, does not accept width and height</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inline-block</code></td>
+<td style="text-align: left;">Current in the text but accepts dimensions</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex</code></td>
+<td style="text-align: left;">Enable Flexbox Layout</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grid</code></td>
+<td style="text-align: left;">Enable Grid Layout</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>none</code></td>
+<td style="text-align: left;">Hide element</td>
+</tr>
+</tbody>
+</table>
+<h3>2.5 Units</h3>
+<p>CSS has several units. Main items:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>px</code></td>
+<td style="text-align: left;">Image Point</td>
+<td style="text-align: left;">Edge, fine-tuning</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rem</code></td>
+<td style="text-align: left;">Root font size, usually 16 px</td>
+<td style="text-align: left;">Font sizes and intervals</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>em</code></td>
+<td style="text-align: left;">Element's own font size</td>
+<td style="text-align: left;">Internal scale of component</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%</code></td>
+<td style="text-align: left;">Percentage of parent</td>
+<td style="text-align: left;">Widths</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vh</code> / <code>vw</code></td>
+<td style="text-align: left;">The height and width of the view</td>
+<td style="text-align: left;">Whole view height sections</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dvh</code></td>
+<td style="text-align: left;">Dynamic view height</td>
+<td style="text-align: left;">Height reflecting mobile browser beams</td>
+</tr>
+</tbody>
+</table>
+<p>Mobile <code>100vh</code> may be problematic because the browser address bar changes the view height. Therefore, a modern solution is <code>min-h-dvh</code> or <code>100dvh</code>.</p>
+<h3>2.6 Colours and typography</h3>
+<p>Colours can be written in many ways: named (<code>red</code>), in hexadecimals (<code>#ff0000</code>), <code>rgb()</code>-function or <code>hsl()</code>- with a function. Modern projects often use <strong>Design Tokenes</strong> i.e. named variables such as: <code>--color-accent</code>.</p>
+<p>Important features of the typography are:</p>
+<ol>
+<li><code>font-family</code>Family of fonts.</li>
+<li><code>font-size</code>: letter size.</li>
+<li><code>font-weight</code>: letter thickness.</li>
+<li><code>line-height</code>Line spacing.</li>
+<li><code>letter-spacing</code>: spacing of letters.</li>
+<li><code>max-width</code>: maximum width of text due to readability.</li>
+</ol>
+<p>The golden rule for long text readability is about 60-75 characters in a row. Therefore, it is advisable to limit the content of lessons, for example: <code>max-w-3xl</code>- In class.</p>
+<h3>2.7 Responsibility</h3>
+<p>Responsive design means that the layout adapts to the size of the screen. The principle is: <strong>mobile first</strong>: first, design a small display and extend it to larger displays.</p>
+<p>In CSS, we do this. <strong>media surveys;</strong> (<em>media query</em>).</p>
+<pre><code>.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</code></pre>
+<p>In Tailwind, the same thing is expressed in front of each other. <code>md:</code> and <code>lg:</code>.</p>
+<h3>2.8 CSS variables</h3>
+<p><strong>CSS variables</strong> (<em>custom properties</em>) allow for the re-use of values and the exchange of themes.</p>
+<pre><code>:root {
+    --color-background: #ffffff;
+    --color-foreground: #0f172a;
+    --color-accent: #4f46e5;
+}
+
+.dark {
+    --color-background: #020617;
+    --color-foreground: #e2e8f0;
+    --color-accent: #818cf8;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+}
+</code></pre>
+<p>When <code>.dark</code>category is added <code>html</code>-element, all variables change at once. This is the basis for the exchange of themes.</p>
+<hr />
+<h2>3. Flexbox and Grid</h2>
+<h3>3.1 Flexbox</h3>
+<p><strong>Flexbox</strong> is a one-dimensional layout model. It is suitable for setting lines and columns when you want to share space between elements.</p>
+<pre><code>.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+</code></pre>
+<p>Main characteristics:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Characteristics</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flex-direction</code></td>
+<td style="text-align: left;">Line heading: <code>row</code> or <code>column</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>justify-content</code></td>
+<td style="text-align: left;">Split space on main axle</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>align-items</code></td>
+<td style="text-align: left;">Target with transverse axis</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gap</code></td>
+<td style="text-align: left;">Interelement mode</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-wrap</code></td>
+<td style="text-align: left;">Allows to line up</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-grow</code></td>
+<td style="text-align: left;">How much the element grows</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flex-shrink</code></td>
+<td style="text-align: left;">How much of the element shrinks</td>
+</tr>
+</tbody>
+</table>
+<p>In Tailwind:</p>
+<pre><code>&lt;div className="flex items-center justify-between gap-4"&gt;
+    &lt;h1&gt;Kurssi&lt;/h1&gt;
+    &lt;button type="button"&gt;Asetukset&lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Flexbox is especially suitable for top bar, buttons and card layout.</p>
+<h3>3.2 Grid</h3>
+<p><strong>Grid</strong> is a two-dimensional layout model. It fits the grid with rows and columns.</p>
+<pre><code>.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+</code></pre>
+<p><code>auto-fit</code> and <code>minmax</code> make the grid automatically responsive: the columns become as many as the space can fit.</p>
+<p>In Tailwind:</p>
+<pre><code>&lt;div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+    &lt;article&gt;Kurssi 1&lt;/article&gt;
+    &lt;article&gt;Kurssi 2&lt;/article&gt;
+    &lt;article&gt;Kurssi 3&lt;/article&gt;
+&lt;/div&gt;
+</code></pre>
+<h3>3.3 When is Flexbox and Grid?</h3>
+<p>Use Flexbox when setting things in one direction: line or column. Use the Grid when you need both rows and columns or when you want a grid that adapts automatically.</p>
+<p>In practice, both are often used in the same component: Grid divides the main areas of the page, and Flexbox handles the individual card's internal layout.</p>
+<hr />
+<h2>4. Tailwind CSS</h2>
+<h3>4.1 Utility-first thinking</h3>
+<p><strong>Tailwind CSS</strong> is <strong>utility- first</strong>-frame. Instead of writing a CSS class for each component, we combine ready-made classes directly with JSX.</p>
+<pre><code>&lt;article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"&gt;
+    &lt;h2 className="text-xl font-semibold text-slate-900"&gt;Kurssin nimi&lt;/h2&gt;
+    &lt;p className="mt-2 text-slate-600"&gt;Kurssin kuvaus&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>Each class does one thing: <code>rounded-xl</code> round the corners, <code>border</code> add the edge, <code>p-6</code> add paddling and <code>shadow-sm</code> Add shadow.</p>
+<p>Benefits of Utility-First thinking:</p>
+<ol>
+<li>The styles are close to the component, so the whole is easier to see.</li>
+<li>The class names are not invented, so there are fewer naming problems.</li>
+<li>Unused styles are automatically removed from the production version.</li>
+<li>Responsibility and themes are simple variants.</li>
+</ol>
+<p>The challenge is that long class lists can make JSX difficult to read. Therefore, it is advisable to keep the components small and to encapsulate the repeated combinations into their own components.</p>
+<h3>4.2 Installation for Next.js project</h3>
+<p>The modern version (v4) of Tailwind CSS will be installed in the Next.js project as follows:</p>
+<pre><code>npm install tailwindcss @tailwindcss/postcss postcss
+</code></pre>
+<p>Creating <code>postcss.config.mjs</code>.</p>
+<pre><code>const config = {
+    plugins: {
+        "@tailwindcss/postcss": {},
+    },
+};
+
+export default config;
+</code></pre>
+<p>Add <code>app/globals.css</code>import of a report on Tailwind.</p>
+<pre><code>@import "tailwindcss";
+</code></pre>
+<p>Finally, it is ensured that the root ayout brings a styling file.</p>
+<pre><code>import "./globals.css";
+</code></pre>
+<p>Tailwind v4 does not need separate <code>tailwind.config.js</code>Use default settings. Adaptation of the theme to the CSS <code>@theme</code>- In the block. If Tailwind v3 is used, installation and settings are slightly different: then use <code>tailwind.config.ts</code>• <code>content</code>-paths. In this lecture, we focus on the v4 model.</p>
+<h3>4.3 Basic classes</h3>
+<p>The Tailwind categories are divided into themes. Below is the most important of our project.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;"><code>flex</code>, <code>grid</code>, <code>block</code>, <code>hidden</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Installation</td>
+<td style="text-align: left;"><code>items-center</code>, <code>justify-between</code>, <code>gap-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Size</td>
+<td style="text-align: left;"><code>w-full</code>, <code>max-w-3xl</code>, <code>min-h-dvh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Period</td>
+<td style="text-align: left;"><code>p-4</code>, <code>px-6</code>, <code>py-2</code>, <code>mt-4</code>, <code>space-y-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Border</td>
+<td style="text-align: left;"><code>border</code>, <code>border-slate-200</code>, <code>rounded-xl</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Background</td>
+<td style="text-align: left;"><code>bg-white</code>, <code>bg-slate-50</code>, <code>bg-indigo-600</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;"><code>text-sm</code>, <code>text-xl</code>, <code>font-semibold</code>, <code>text-slate-900</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Shadow</td>
+<td style="text-align: left;"><code>shadow-sm</code>, <code>shadow-lg</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Transition</td>
+<td style="text-align: left;"><code>transition-colors</code>, <code>duration-200</code></td>
+</tr>
+</tbody>
+</table>
+<p>The order of classes is not operational, but coherent order facilitates reading. The popular order is layout, size, spacing, edge, background, text and effect.</p>
+<h3>4.4 Responsive variants</h3>
+<p>Tailwind's breakpoints are on the mobile first principle.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prefix</th>
+<th style="text-align: left;">Minimum width</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sm:</code></td>
+<td style="text-align: left;">40rem (640 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>md:</code></td>
+<td style="text-align: left;">48rem (768 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lg:</code></td>
+<td style="text-align: left;">64rem (1024 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xl:</code></td>
+<td style="text-align: left;">80rem (1280 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2xl:</code></td>
+<td style="text-align: left;">96rem (1536 px)</td>
+</tr>
+</tbody>
+</table>
+<p>Example of responsive grid:</p>
+<pre><code>&lt;div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+    {courses.map((course) =&gt; (
+        &lt;CourseCard key={course.course_id} course={course} /&gt;
+    ))}
+&lt;/div&gt;
+</code></pre>
+<p>Category <code>grid-cols-1</code> is the assumption on a small screen. <code>md:grid-cols-2</code> introduce two columns starting from 768 pixels. <code>lg:grid-cols-3</code> introduce three columns starting from 1024 pixels.</p>
+<h3>4.5 Space and thematic variants</h3>
+<p>Tailwind's got variants ready for interaction.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg bg-indigo-600 px-4 py-2 text-white transition-colors hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+&gt;
+    Merkitse suoritetuksi
+&lt;/button&gt;
+</code></pre>
+<p><code>hover:</code> apply to the mouse pointer. <code>focus-visible:</code> target keyboard alignment. <code>active:</code> apply pressure. <code>disabled:</code> apply to the off element.</p>
+<p>Theme Variant <code>dark:</code> focus on a dark theme.</p>
+<pre><code>&lt;article className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"&gt;
+    ...
+&lt;/article&gt;
+</code></pre>
+<h3>4.6 Custom theme <code>@theme</code>-in block</h3>
+<p>In Tailwind v4 own design tokens are defined in CSS.</p>
+<pre><code>@import "tailwindcss";
+
+@theme {
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+</code></pre>
+<p>Then categories <code>bg-brand-600</code> and <code>text-brand-700</code> available.</p>
+<p>The theme can also be built on semantic variables. The components then use names such as: <code>bg-background</code> and <code>text-foreground</code>, not straight shades of colour.</p>
+<pre><code>:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --accent: #4f46e5;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #e2e8f0;
+    --surface: #0f172a;
+    --border: #1e293b;
+    --accent: #818cf8;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface: var(--surface);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+}
+</code></pre>
+<p>Now the component can use categories <code>bg-background</code>, <code>text-foreground</code>, <code>border-border</code> and <code>bg-accent</code>. When a theme changes, colors change automatically without having to write to each component <code>dark:</code>- Variant.</p>
+<h3>4.7 Merging of categories and <code>cn</code>-auxiliary function</h3>
+<p>Sometimes the class depends on the state. A conditional string can then be used.</p>
+<pre><code>&lt;div className={isCompleted ? "bg-green-100" : "bg-slate-100"}&gt;
+    ...
+&lt;/div&gt;
+</code></pre>
+<p>When there are several conditions, it becomes more difficult to combine string lines. It may be used: <code>clsx</code>- library and <code>tailwind-merge</code>- Library.</p>
+<pre><code>import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
+
+function cn(...inputs: Parameters&lt;typeof clsx&gt;) {
+    return twMerge(clsx(inputs));
+}
+
+&lt;div
+    className={cn(
+        "rounded-lg border p-4",
+        isCompleted &amp;&amp; "border-green-300 bg-green-50",
+        isSaving &amp;&amp; "opacity-60"
+    )}
+&gt;
+    ...
+&lt;/div&gt;
+</code></pre>
+<p><code>twMerge</code> solves conflicts Tailwind classes, the last one wins. It is particularly useful when the component is assigned its own classes as a Propse.</p>
+<h3>4.8 When <code>@apply</code>Is the directive worth using?</h3>
+<p><code>@apply</code>The directive duplicates the style of the Tailwind classes into its own CSS category.</p>
+<pre><code>.btn-primary {
+    @apply rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700;
+}
+</code></pre>
+<p>This can be useful, for example, for styling a third-party library or when the same style is repeated in many places and the component cannot be shared. As a rule, however, it is advisable to favour direct classes in JSX and the distribution of components. Excessive <code>@apply</code> return us to a situation where the styles are far from where they are used.</p>
+<hr />
+<h2>5. Light / Dark Mode</h2>
+<h3>5.1 Thematic exchange strategies</h3>
+<p>There are three common ways of exchanging themes.</p>
+<ol>
+<li><strong>System Regulation:</strong> used <code>prefers-color-scheme</code>- Media poll. The user cannot change the theme in the application.</li>
+<li><strong>Category or data attribute:</strong> <code>html</code>-element added <code>.dark</code>class; or <code>data-theme="dark"</code>. The user can change the theme.</li>
+<li><strong>Both:</strong> default system setting, but the user can choose between light or dark and the selection will be remembered.</li>
+</ol>
+<p>Our application uses a third method. The user can choose a light or dark theme, and the selection is saved <code>localStorage</code>- I remember. If there is no selection, the system setting is used.</p>
+<h3>5.2 Tailwind <code>dark</code>-variant</h3>
+<p>Tailwind <code>dark:</code>-variant works by default <code>prefers-color-scheme</code>- under the regulation. If we want a class-based theme, we have to define it separately.</p>
+<p>In Tailwind v4 class based dark variant is defined in CSS.</p>
+<pre><code>@import "tailwindcss";
+
+@custom-variant dark (&amp;:where(.dark, .dark *));
+</code></pre>
+<p>Thereafter <code>dark:</code>-classes are activated when: <code>html</code>the element contains: <code>dark</code>- Class.</p>
+<pre><code>&lt;html lang="fi" class="dark"&gt;
+</code></pre>
+<p>In Tailwind v3 the corresponding setting was <code>darkMode: "class"</code> file <code>tailwind.config.ts</code>.</p>
+<h3>5.3 ThemeProvider</h3>
+<p>The theme status will be distributed to the whole application in the React context. This is a simple execution.</p>
+<pre><code>"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+type Theme = "light" | "dark";
+
+type ThemeContextValue = {
+    theme: Theme;
+    toggleTheme: () =&gt; void;
+};
+
+const ThemeContext = createContext&lt;ThemeContextValue | null&gt;(null);
+
+function getInitialTheme(): Theme {
+    const stored = window.localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") {
+        return stored;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+    const [theme, setTheme] = useState&lt;Theme&gt;("light");
+
+    useEffect(() =&gt; {
+        setTheme(getInitialTheme());
+    }, []);
+
+    useEffect(() =&gt; {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+        window.localStorage.setItem("theme", theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme((previous) =&gt; (previous === "light" ? "dark" : "light"));
+    }
+
+    return (
+        &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;
+            {children}
+        &lt;/ThemeContext.Provider&gt;
+    );
+}
+
+export function useTheme(): ThemeContextValue {
+    const context = useContext(ThemeContext);
+
+    if (!context) {
+        throw new Error("useTheme täytyy kutsua ThemeProviderin sisällä.");
+    }
+
+    return context;
+}
+</code></pre>
+<p>Provider is wrapped inside the root line in the same way as the language context.</p>
+<pre><code>&lt;Providers&gt;
+    &lt;ThemeProvider&gt;{children}&lt;/ThemeProvider&gt;
+&lt;/Providers&gt;
+</code></pre>
+<h3>5.4 Blink of the wrong theme (<em>FOUC</em>)</h3>
+<p>If the theme is read only after the React is loaded, the page may flash first light and then turn dark. This is called <strong>FOUC</strong> (<em>Flash of Unstyled Content</em>) or more precisely to flash the wrong theme.</p>
+<p>The solution is to read the saved theme as early as possible, before the page is rendered. In Next.js this can be done with a small inline script <code>head</code>-in part or using <code>next-themes</code>- A library that will take care of it for us.</p>
+<pre><code>&lt;script
+    dangerouslySetInnerHTML={{
+        __html: `
+            try {
+                const stored = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (stored === "dark" || (!stored &amp;&amp; prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (error) {}
+        `,
+    }}
+/&gt;
+</code></pre>
+<p>Once the script has been completed before visible content, the user will not see the flash. <code>next-themes</code> is the preferred option for production, as it also deals with special cases of hydraulic and SSR.</p>
+<h3>5.5 ThemeToggle component</h3>
+<pre><code>"use client";
+
+import { useTheme } from "./ThemeProvider";
+
+export function ThemeToggle() {
+    const { theme, toggleTheme } = useTheme();
+    const isDark = theme === "dark";
+
+    return (
+        &lt;button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Vaihda vaaleaan teemaan" : "Vaihda tummaan teemaan"}
+            className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        &gt;
+            {isDark ? "☀️" : "🌙"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>The emoji alone is not enough description for the screen reader, so <code>aria-label</code> is important. The visual icon and textual description complement each other.</p>
+<h3>5.6 Semantic colours and contrast</h3>
+<p>The theme colors should be defined as semantic variables, not as straight tones. Then the component will ask <code>background</code>-color, and the theme will decide what tone is at that moment.</p>
+<pre><code>:root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --muted: #475569;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --accent: #4f46e5;
+    --accent-foreground: #ffffff;
+}
+
+.dark {
+    --background: #020617;
+    --foreground: #e2e8f0;
+    --muted: #94a3b8;
+    --surface: #0f172a;
+    --border: #1e293b;
+    --accent: #818cf8;
+    --accent-foreground: #020617;
+}
+</code></pre>
+<p>The contrast should be checked both in light and dark themes. According to WCAG, the contrast relationship between the background of the ordinary text should be at least 4.5: 1 and the large text at least 3: 1. Just dark gray on a light background isn't always enough.</p>
+<h3>5.7 Theme recording</h3>
+<p>Theme can be saved <code>localStorage</code>- as they did above. Alternatively, it can be stored in a cookie, allowing the server to read it and render the right theme the first time. A cookie-based solution requires more work, but completely removes the flash without the inline script.</p>
+<p>MVP version <code>localStorage</code> and the inline script are sufficient. If a theme is to synchronize between devices, it can later be saved in the backend <code>preferences</code>-structure.</p>
+<hr />
+<h2>6. Project design system</h2>
+<h3>6.1 Colours</h3>
+<p>We play three roles: background, surface and accent. Everyone has a white and dark value.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Light</th>
+<th style="text-align: left;">Dark</th>
+<th style="text-align: left;">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Background</td>
+<td style="text-align: left;"><code>#ffffff</code></td>
+<td style="text-align: left;"><code>#020617</code></td>
+<td style="text-align: left;">Full page Background</td>
+</tr>
+<tr>
+<td style="text-align: left;">Foreground</td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;">Primary text</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mated</td>
+<td style="text-align: left;"><code>#475569</code></td>
+<td style="text-align: left;"><code>#94a3b8</code></td>
+<td style="text-align: left;">Secondary text</td>
+</tr>
+<tr>
+<td style="text-align: left;">Surface</td>
+<td style="text-align: left;"><code>#f8fafc</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;">Cards and panels</td>
+</tr>
+<tr>
+<td style="text-align: left;">Border</td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;"><code>#1e293b</code></td>
+<td style="text-align: left;">Border</td>
+</tr>
+<tr>
+<td style="text-align: left;">Accent</td>
+<td style="text-align: left;"><code>#4f46e5</code></td>
+<td style="text-align: left;"><code>#818cf8</code></td>
+<td style="text-align: left;">Buttons and links</td>
+</tr>
+</tbody>
+</table>
+<p>The accent is used sparingly. If everything is highlighted, nothing stands out.</p>
+<h3>6.2 Typography</h3>
+<p>We use one family of fonts, and we use a clear whole scale.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Use</th>
+<th style="text-align: left;">Tailwind Class</th>
+<th style="text-align: left;">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Page title</td>
+<td style="text-align: left;"><code>text-3xl font-bold</code></td>
+<td style="text-align: left;">30 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Item title</td>
+<td style="text-align: left;"><code>text-2xl font-semibold</code></td>
+<td style="text-align: left;">24 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Card title</td>
+<td style="text-align: left;"><code>text-xl font-semibold</code></td>
+<td style="text-align: left;">20 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bread text</td>
+<td style="text-align: left;"><code>text-base leading-relaxed</code></td>
+<td style="text-align: left;">16 px</td>
+</tr>
+<tr>
+<td style="text-align: left;">Small text</td>
+<td style="text-align: left;"><code>text-sm text-muted</code></td>
+<td style="text-align: left;">14 px</td>
+</tr>
+</tbody>
+</table>
+<p>In the lesson content, keep the line spacing loose (<code>leading-relaxed</code>), because long text is more burdensome than short eyes.</p>
+<h3>6.3 Spacing</h3>
+<p>We use 4 pixel base units. Tailwind <code>p-4</code> of 16 pixels, <code>p-6</code> has 24 pixels and <code>gap-8</code> 32 pixels. Consistent spacing makes the appearance peaceful.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Use</th>
+<th style="text-align: left;">Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Small interval</td>
+<td style="text-align: left;"><code>gap-2</code>, <code>p-2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Normal interval</td>
+<td style="text-align: left;"><code>gap-4</code>, <code>p-4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Card interval</td>
+<td style="text-align: left;"><code>p-6</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Partial spacing</td>
+<td style="text-align: left;"><code>space-y-8</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Page edge</td>
+<td style="text-align: left;"><code>px-4 sm:px-6 lg:px-8</code></td>
+</tr>
+</tbody>
+</table>
+<h3>6.4 Appearance of components</h3>
+<p>Repeated components should be designed once and reused.</p>
+<p><strong>Course Card:</strong> white surface, rounded corners, light shadow and clear title.</p>
+<pre><code>&lt;article className="rounded-xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"&gt;
+    &lt;h2 className="text-xl font-semibold text-foreground"&gt;{title}&lt;/h2&gt;
+    &lt;p className="mt-2 text-sm text-muted"&gt;{description}&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p><strong>Primary button:</strong> Highlight colour, white text and clear alignment.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg bg-accent px-4 py-2 font-medium text-accent-foreground transition-colors hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+&gt;
+    Aloita kurssi
+&lt;/button&gt;
+</code></pre>
+<p><strong>Secondary button:</strong> transparent background and edge.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg border border-border bg-transparent px-4 py-2 font-medium text-foreground transition-colors hover:bg-surface"
+&gt;
+    Peruuta
+&lt;/button&gt;
+</code></pre>
+<h3>6.5 Three-step responsive layout</h3>
+<p>On the desktop the course side bar is on the left and the content is on the right. In the mobile, the sidebar turns into an open menu.</p>
+<pre><code>&lt;div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col lg:flex-row"&gt;
+    &lt;aside className="hidden w-72 shrink-0 border-r border-border lg:block"&gt;
+        &lt;CourseSidebar /&gt;
+    &lt;/aside&gt;
+    &lt;main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8"&gt;
+        {children}
+    &lt;/main&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Mobile side bar hidden <code>hidden</code>- in class and show <code>lg:block</code>- in the class, only with bigger screens. The mobile menu can be implemented as a separate component that opens from the button.</p>
+<pre><code>&lt;button
+    type="button"
+    className="rounded-lg p-2 lg:hidden"
+    aria-label="Avaa valikko"
+&gt;
+    ☰
+&lt;/button&gt;
+</code></pre>
+<h3>6.6 Typography of learning content</h3>
+<p>The content of the lesson is long text, tables and tips boxes. It's worth giving it its own typography area.</p>
+<pre><code>&lt;div className="prose prose-slate max-w-3xl dark:prose-invert"&gt;
+    &lt;LessonBlocks blocks={lesson.blocks} /&gt;
+&lt;/div&gt;
+</code></pre>
+<p><code>prose</code>The classes come from the Tailwind typography plugin. They give titles, paragraphs, lists and tables reasonable default styles without having to style each element separately.</p>
+<p>In Tailwind v4 the plugin will be used in CSS.</p>
+<pre><code>@plugin "@tailwindcss/typography";
+</code></pre>
+<p>The tables should be wrapped in a horizontal rectangle so that they do not break the layout with a small screen.</p>
+<pre><code>&lt;div className="overflow-x-auto"&gt;
+    &lt;table className="w-full border-collapse text-left text-sm"&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+<hr />
+<h2>7. Examples of components</h2>
+<h3>7.1 Course Card</h3>
+<pre><code>type CourseCardProps = {
+    title: string;
+    description: string;
+    lessonCount: number;
+    href: string;
+};
+
+export function CourseCard({
+    title,
+    description,
+    lessonCount,
+    href,
+}: CourseCardProps) {
+    return (
+        &lt;article className="flex h-full flex-col rounded-xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"&gt;
+            &lt;h2 className="text-xl font-semibold text-foreground"&gt;{title}&lt;/h2&gt;
+            &lt;p className="mt-2 flex-1 text-sm leading-relaxed text-muted"&gt;
+                {description}
+            &lt;/p&gt;
+            &lt;div className="mt-4 flex items-center justify-between text-sm text-muted"&gt;
+                &lt;span&gt;{lessonCount} oppituntia&lt;/span&gt;
+                &lt;a
+                    href={href}
+                    className="font-medium text-accent hover:underline"
+                &gt;
+                    Avaa kurssi
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p><code>flex h-full flex-col</code> ensure that the cards stretch to the same height in the grid. <code>flex-1</code> Push the bottom link to the bottom of the card.</p>
+<h3>7.2 Progress bar</h3>
+<pre><code>type ProgressBarProps = {
+    percentage: number;
+};
+
+export function ProgressBar({ percentage }: ProgressBarProps) {
+    const safePercentage = Math.min(100, Math.max(0, percentage));
+
+    return (
+        &lt;div
+            className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+            role="progressbar"
+            aria-valuenow={safePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+        &gt;
+            &lt;div
+                className="h-full rounded-full bg-accent transition-[width] duration-300"
+                style={{ width: `${safePercentage}%` }}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>The width is given as inline, because it depends on the dynamic percentage. The static classes of Tailwind cannot express an arbitrary percentage without a broad range of classes.</p>
+<h3>7.3 Tips box</h3>
+<pre><code>type CalloutProps = {
+    variant?: "info" | "tip" | "warning";
+    title?: string;
+    children: React.ReactNode;
+};
+
+const calloutStyles = {
+    info: "border-blue-200 bg-blue-50 text-blue-950 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-100",
+    tip: "border-green-200 bg-green-50 text-green-950 dark:border-green-900 dark:bg-green-950 dark:text-green-100",
+    warning: "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100",
+};
+
+export function Callout({ variant = "info", title, children }: CalloutProps) {
+    return (
+        &lt;aside className={`rounded-lg border p-4 ${calloutStyles[variant]}`}&gt;
+            {title &amp;&amp; &lt;strong className="block font-semibold"&gt;{title}&lt;/strong&gt;}
+            &lt;div className="mt-1 text-sm leading-relaxed"&gt;{children}&lt;/div&gt;
+        &lt;/aside&gt;
+    );
+}
+</code></pre>
+<p>Variant styles are assembled in one object to make it easy to add a new variant. Here again <code>cn</code>- an auxiliary function could be useful.</p>
+<h3>7.4 Button</h3>
+<pre><code>type ButtonProps = {
+    variant?: "primary" | "secondary";
+    children: React.ReactNode;
+    onClick?: () =&gt; void;
+};
+
+export function Button({ variant = "primary", children, onClick }: ButtonProps) {
+    const base =
+        "rounded-lg px-4 py-2 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+    const variants = {
+        primary: "bg-accent text-accent-foreground hover:opacity-90 focus-visible:outline-accent",
+        secondary: "border border-border bg-transparent text-foreground hover:bg-surface focus-visible:outline-accent",
+    };
+
+    return (
+        &lt;button type="button" onClick={onClick} className={`${base} ${variants[variant]}`}&gt;
+            {children}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3>7.5 Side bar</h3>
+<pre><code>export function CourseSidebar({ modules }: { modules: ModuleInfo[] }) {
+    return (
+        &lt;nav className="space-y-6 p-4" aria-label="Kurssin navigaatio"&gt;
+            {modules.map((module) =&gt; (
+                &lt;section key={module.module_id}&gt;
+                    &lt;h2 className="text-sm font-semibold uppercase tracking-wide text-muted"&gt;
+                        {module.titles.fi}
+                    &lt;/h2&gt;
+                    &lt;ul className="mt-2 space-y-1"&gt;
+                        {module.lessons.map((lesson) =&gt; (
+                            &lt;li key={lesson.lesson_id}&gt;
+                                &lt;a
+                                    href={`/lessons/${lesson.lesson_id}`}
+                                    className="block rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface"
+                                &gt;
+                                    {lesson.titles.fi}
+                                &lt;/a&gt;
+                            &lt;/li&gt;
+                        ))}
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            ))}
+        &lt;/nav&gt;
+    );
+}
+</code></pre>
+<p>It is worth highlighting an active lesson in the sidebar, for example: <code>aria-current="page"</code>- Attribute, background color. It's not enough color to tell you where to go.</p>
+<hr />
+<h2>8. Most common errors</h2>
+<h3>8.1 Too many accents</h3>
+<p>If each button, link and title is different color, the user does not know where to look. Use one accent color and its shades.</p>
+<h3>8.2 Non-compliance with contrast</h3>
+<p>The light grey text on the white background looks stylish on the designer's screen, but can be unreadable on the weaker screen. Check contrast on both themes.</p>
+<h3>8.3 Removal of focus</h3>
+<p><code>outline: none</code> without a replacement style makes keyboard use impossible. Use <code>focus-visible</code>- styles that are clearly visible.</p>
+<h3>8.4 Forgetting Mobile</h3>
+<p>First, design a small screen and then expand. Test at least 375 pixel width, 768 pixel tablet and 1280 pixel desktop.</p>
+<h3>8.5 Lack of image dimensions</h3>
+<p>If the image has no width and height, the page can jump when the image is loaded. Use <code>width</code>- and <code>height</code>-attributes or <code>aspect-ratio</code>- Class.</p>
+<h3>8.6 <code>h-screen</code> mobile</h3>
+<p><code>h-screen</code> may cause problems due to the mobile browser address bar. Use <code>min-h-dvh</code>- Class.</p>
+<h3>8.7 Excessive <code>@apply</code></h3>
+<p>If most of the work is done <code>@apply</code>In classes, you've basically written your own CSS frame. favour direct classes and partition of components.</p>
+<h3>8.8 Theme flash</h3>
+<p>If the theme is read only after React is loaded, the page may flash in the wrong color. Use an inline script or <code>next-themes</code>- Library.</p>
+<hr />
+<h2>9. Test of appearance</h2>
+<p>The appearance should be tested systematically.</p>
+<ol>
+<li><strong>Browser Device tool bar:</strong> Test 375 px, 768 px, 1024 px and 1440 px widths.</li>
+<li><strong>Theme Exchange:</strong> go through all three main views in a light and dark theme.</li>
+<li><strong>contrast:</strong> Check text and buttons with contrast tool.</li>
+<li><strong>Keyboard:</strong> navigate the whole page <code>Tab</code>-with the key and make sure the alignment is visible.</li>
+<li><strong>Zoom:</strong> increase the page to 200% and make sure the contents are not cut.</li>
+<li><strong>Lighthouse:</strong> run the accessibility and performance check.</li>
+<li><strong>Print:</strong> If you want to print lessons, check the print view separately.</li>
+</ol>
+<hr />
+<h2>10. Summary of Main Concepts</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example of project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CSS</td>
+<td style="text-align: left;">Language to define layout</td>
+<td style="text-align: left;">Colours, intervals, typography</td>
+</tr>
+<tr>
+<td style="text-align: left;">Box model</td>
+<td style="text-align: left;">Element content, padding, edge and margin</td>
+<td style="text-align: left;">Card interval</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flexbox</td>
+<td style="text-align: left;">One-dimensional layout</td>
+<td style="text-align: left;">Top bar and buttons</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grid</td>
+<td style="text-align: left;">Two-dimensional layout</td>
+<td style="text-align: left;">Course Card Grid</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media query</td>
+<td style="text-align: left;">Display size changing style</td>
+<td style="text-align: left;">Mobile tablet, desktop</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSS variable</td>
+<td style="text-align: left;">Reusable value</td>
+<td style="text-align: left;"><code>--color-accent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind CSS</td>
+<td style="text-align: left;">Utility-first frame</td>
+<td style="text-align: left;"><code>rounded-xl p-6 shadow-sm</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Responsive variant</td>
+<td style="text-align: left;">Breakpoint Prefix</td>
+<td style="text-align: left;"><code>md:grid-cols-2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dark:</code>-variant</td>
+<td style="text-align: left;">The style activated by the dark theme</td>
+<td style="text-align: left;"><code>dark:bg-slate-900</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Design token</td>
+<td style="text-align: left;">Designated design value</td>
+<td style="text-align: left;"><code>--color-background</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">FOUC</td>
+<td style="text-align: left;">Blink of the wrong theme</td>
+<td style="text-align: left;">Prevent with inline script</td>
+</tr>
+<tr>
+<td style="text-align: left;">contrast</td>
+<td style="text-align: left;">Text / Background Difference</td>
+<td style="text-align: left;">WCAG 4.5: 1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Review Questions and Model Answers</h2>
+<h3>Question 1: What is the role of CSS and what is it related to HTML?</h3>
+<p><strong>Model answer:</strong> HTML defines the structure and meaning of content, while CSS defines what content looks like. CSS targets HTML elements and gives them styles such as colors, fonts, spaces and layout. If it wasn't for CSS, the page would just be a tasteless text stream. Without HTML, CSS would have nothing to target.</p>
+<h3>Question 2: What does a box model mean?</h3>
+<p><strong>Model answer:</strong> Box model describes how each HTML element consists of four layers: content, padding, edge and margin. The content is the actual text or image, padding is the space between the content and the edge, the edge is a visible line and the margin is the space outside the element. <code>box-sizing: border-box</code> facilitate calculation, because then width includes padding and edge.</p>
+<h3>Question 3: When's the best time to use the Flexbox and the Grid?</h3>
+<p><strong>Model answer:</strong> Flexbox is suitable for one-dimensional layout, i.e. split within a line or column. It is used, for example, in the top bar, the buttons and the inside layout of the card. Grid fits in a two-dimensional layout with both lines and columns, such as a course card grid. Often both are used in the same view at different levels.</p>
+<h3>Question 4: What does "mobile first" mean?</h3>
+<p><strong>Model answer:</strong> Mobile First means that the layout is first designed for a small screen and then extended to larger screens. This will ensure that the main content already works on a narrow screen and will not be left behind. In Tailwind, this is shown by the fact that the basic classes are for a small screen and <code>md:</code>- and <code>lg:</code>-prefixes add properties to larger displays.</p>
+<h3>Question 5: What's the Tailwind CSS Utility First idea?</h3>
+<p><strong>Model answer:</strong> Utility-first means that styles are built from small, one-thing classes directly to JSX. For example: <code>rounded-xl</code>, <code>p-6</code> and <code>shadow-sm</code> Do one thing each. Combining classes creates the appearance of the component. The advantage is that the styles are close to the place of use and the unused styles are removed from the production version. The challenge is to manage long class lists, facilitated by the sharing of components.</p>
+<h3>Question 6: How do the responsive variants of Tailwind work?</h3>
+<p><strong>Model answer:</strong> Responsive variants are prefixes such as: <code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code> and <code>2xl:</code>. They activate the category when the screen width exceeds that breakpoint. Since Tailwind is mobile first, the base class works on a small screen and the prefix class introduces the feature on a larger screen. For example: <code>grid-cols-1 md:grid-cols-2 lg:grid-cols-3</code> produces one, two or three columns according to the size of the screen.</p>
+<h3>Question 7: How <code>dark:</code>The variant works, and what does it require?</h3>
+<p><strong>Model answer:</strong> <code>dark:</code>A variant activates the class when a dark theme is used. By default, Tailwind can use the system <code>prefers-color-scheme</code>-regulation. If you want a class-based theme chosen by the user, <code>dark:</code>-variant must be defined as class based. At Tailwind v4, it's done. <code>@custom-variant</code>- a directive and the addition of: <code>dark</code>category <code>html</code>- the element. In Tailwind v3 the corresponding setting was <code>darkMode: "class"</code>.</p>
+<h3>Question 8: Why is the theme flashes and how to prevent it?</h3>
+<p><strong>Model answer:</strong> The theme flashes when the page is first rendered with the default theme and only after the React download is read the saved theme. The user sees the wrong color of the page of the moment. To prevent flash, read the theme as early as possible before visible rendering. In practice, it's done with a small inline script. <code>head</code>-in part or using <code>next-themes</code>- a library that handles timing and hydraulic special cases.</p>
+<h3>Question 9: Why are semantic color variables useful?</h3>
+<p><strong>Model answer:</strong> Semantic colour variables describe the purpose of use, not a specific tone. For example: <code>--background</code>, <code>--foreground</code> and <code>--accent</code> tell us what color is used for. When the theme changes, the values of the variables change and all components automatically update. If the components had direct shades such as: <code>bg-white</code>, the support of the dark theme would require the modification of each component separately.</p>
+<h3>Question 10: How do you ensure that the appearance must be achieved?</h3>
+<p><strong>Model answer:</strong> I use the right HTML elements, ensure adequate contrast on both themes, maintain a visible focus in keyboard use and give meaningful images <code>alt</code>- texts. I test the page with keyboard, zoom, screen reader, and time contrast and accessibility checks. It is not enough simply to look at the appearance, because accessibility problems are not always visible.</p>
+<h3>Question 11: When <code>@apply</code>Is the directive worth using?</h3>
+<p><strong>Model answer:</strong> <code>@apply</code> It is advisable to use when the same style is repeated in many places and cannot be encapsulated in the component, or when styling the structure produced by a third party library. As a rule, it is advisable to favour direct Tailwind classes in JSX and to divide recurring structures into their own components. Excessive <code>@apply</code> detaches the styles from the place of use and makes it more difficult to monitor changes.</p>
+<h3>Question 12: How do you respond to a three-step layout?</h3>
+<p><strong>Model answer:</strong> The desktop uses two columns: a fixed side bar and a flexible content area. The sidebar is hidden on small screens and displayed <code>lg:block</code>- In class, not until 1024 pixels. In mobile, a menu must be opened instead of the side bar. Main container uses <code>flex-col</code>-class on a small screen and <code>lg:flex-row</code>-larger than the class, so that the structure adapts without separate side soles.</p>
+<hr />
+<h2>12. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CSS</td>
+<td style="text-align: left;">Language for determining the layout of the website</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cascade</td>
+<td style="text-align: left;">Order and weight of the rules that determine winning style</td>
+</tr>
+<tr>
+<td style="text-align: left;">Speciality</td>
+<td style="text-align: left;">Weight of option in cascade</td>
+</tr>
+<tr>
+<td style="text-align: left;">Box model</td>
+<td style="text-align: left;">Element content, padding, edge and margin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flexbox</td>
+<td style="text-align: left;">One-dimensional layout model</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grid</td>
+<td style="text-align: left;">Two-dimensional layout model</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media query</td>
+<td style="text-align: left;">A style rule that can be activated according to the size of the screen</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSS variable</td>
+<td style="text-align: left;">Reusable value that can be redefined</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind CSS</td>
+<td style="text-align: left;">Utility-first style frame</td>
+</tr>
+<tr>
+<td style="text-align: left;">Utility class</td>
+<td style="text-align: left;">One-thing class</td>
+</tr>
+<tr>
+<td style="text-align: left;">Breakpoint</td>
+<td style="text-align: left;">Display width limit where the layout changes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Design token</td>
+<td style="text-align: left;">Designated design value, such as colour or interval</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme</td>
+<td style="text-align: left;">Whole colors and styles, e.g. light or dark</td>
+</tr>
+<tr>
+<td style="text-align: left;">FOUC</td>
+<td style="text-align: left;">A momentary flash of the wrong theme or style</td>
+</tr>
+<tr>
+<td style="text-align: left;">contrast</td>
+<td style="text-align: left;">Difference between text and background</td>
+</tr>
+<tr>
+<td style="text-align: left;">WCAG</td>
+<td style="text-align: left;">Online content accessibility guidelines</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. The Next Step</h2>
+<p>We have now reviewed the foundations of CSS, Flexbox and Grid, Tailwind CSS and the implementation of the light and dark theme. The four lectures in Module 3 together form the theoretical foundation of the Frontend: JavaScript and TypeScript, React components and status, Next.js routing and layout.</p>
+<p>The next steps will be to: <strong>the implementation plan for the front</strong>, which makes a concrete decision:</p>
+<ol>
+<li>Directory structure and dependencies of the Frontend project.</li>
+<li>The Tailwind version to use and how the theme is implemented.</li>
+<li>Final decision on language selection and possible <code>PATCH /api/progress/{course_id}</code> - Expansion.</li>
+<li>Three-step side structure component division.</li>
+<li>Limiting the first stage of implementation and criteria for approval.</li>
+</ol>
+<p>Only after an approved plan will we proceed to the actual coding.</p>
+<p>Before the next step, it is worth ensuring that the following things are in hand:</p>
+<ol>
+<li>You understand the basic idea of box model and CSS cascade.</li>
+<li>You can choose between Flexbox and Grid, depending on the situation.</li>
+<li>You can write responsive Tailwind classes on a mobile first principle.</li>
+<li>You understand how <code>dark:</code>-variant and <code>ThemeProvider</code> Working together.</li>
+<li>You know why semantic color variables facilitate theme exchange.</li>
+<li>You can check the basics of accessibility.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">• 3.3. & routing</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

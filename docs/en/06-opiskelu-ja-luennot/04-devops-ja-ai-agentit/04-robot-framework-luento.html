@@ -1,0 +1,678 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 4.4: Robot Framework & keyword based test automation - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">FI</a><span class="active">EN</span></div>
+    <div class="lang-toggle"><span class="active">EN</span><a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">EN</a></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html" class="active">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Lecture 4.4: Robot Framework &amp; keyword-based test automation</h1>
+<ul>
+<li><strong>Module:</strong> 4. DevOps, Test Automation and AI</li>
+<li><strong>Related to the application part:</strong> The same interface chain as the Playwright tests (TC-01... TC-07), but the tests are written with keywords and run in the Python environment. Examples use the same routes, locators and test data as the F7-phase Playwright tests.</li>
+<li><strong>Condition:</strong> Lecture 4.3 (E2E testing) &amp; Playwright), <code>pytest</code>- the bases of Chapter 2.2 and the functioning of the front and back.</li>
+</ul>
+<hr />
+<h2>1. Introduction: Why do we need another tool for the same thing?</h2>
+<p>In the previous chapter, we automate the main user paths of the app with Playwright. The tests are TypeScript, installed through Node and driven <code>npm run test:e2e</code> - under command. The solution is modern and fits well with this project, where the front is already in the Node environment.</p>
+<p>So why learn yet? <strong>Robot Framework</strong>? There are three reasons.</p>
+<p>The first reason is work. Robot Framework is a Finnish open source test automation tool that is widely used in Finnish ICT companies, especially in testing and quality quality organisations. In many jobs, the same test series is written with Robot Framework, and competence is directly useful.</p>
+<p>The second reason is: <strong>keyword-based</strong> (<em>Keyword-Drive Testing</em>). In Robot Framework, the test can be written in almost natural language:</p>
+<pre><code>Avaa kurssikirjasto
+Varmista että kurssi näkyy    Fast English
+</code></pre>
+<p>The test line is not a function call, but a keyword and its arguments. This also makes the tests readable for those who do not write the program code. Product owner, tester and developer can discuss the same test without everyone having to know TypeScript.</p>
+<p>The third reason is: <strong>diversity;</strong>. The same tool can test browser, REST interface, database and even SSH connections. Playwright specializes in browser, while Robot Framework is a frame on which different libraries bring talent. In this chapter we focus on browser testing, but the same principles extend to other test levels.</p>
+<p>Important point: we do not replace Playwright tests with Robot Framework. We will learn another way to do the same thing and understand when to choose which tool to use. The right project selects one main tool, not both for the same purpose.</p>
+<hr />
+<h2>2. What is Robot Framework?</h2>
+<p>Robot Framework is a test automation frame built in Python. It itself cannot click on the browser or send HTTP requests. It reads the test file, interprets the keywords and invites them from libraries that have been introduced.</p>
+<p>The architecture is layered:</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["Testitiedosto (.robot) – avainsanat ja data"] --&gt; B["Robot Framework -ajaja"]
+    B --&gt; C["Kirjastot: Browser, Requests, Database"]
+    C --&gt; D["Testattava järjestelmä: selain, API, tietokanta"]
+    B --&gt; E["Raportit: output.xml, log.html, report.html"]
+</code></pre></div>
+<p>The test file is text, usually <code>.robot</code>- The end. It consists of sections with fixed names:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>*** Settings ***</code></td>
+<td style="text-align: left;">Libraries, resources, setup and teardown keywords</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Variables ***</code></td>
+<td style="text-align: left;">Test parameters</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Test Cases ***</code></td>
+<td style="text-align: left;">Individual test cases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*** Keywords ***</code></td>
+<td style="text-align: left;">Self-defined keywords, i.e. reusable functions</td>
+</tr>
+</tbody>
+</table>
+<p>Robot Framework does not demand syntax of the programming language. Indentation and spaces are relevant, but no wave closures, semicolons or type specifications are required. This is both strength and weakness: the test is easy to read, but the complex logic is still worth writing to Python.</p>
+<hr />
+<h2>3. Key Word Based Thinking</h2>
+<p>Key word (<em>Keyword</em>) is a designated function. It may have arguments, and it can restore value. There are three levels of keywords.</p>
+<p><strong>Library keywords</strong> they come from a finished library. For example, Browser library offers a keyword <code>Click</code>, which click on the element.</p>
+<p><strong>Key words for the resource file</strong> are the project's own generic functions, such as: <code>Avaa kurssikirjasto</code>. They're written. <code>*** Keywords ***</code> They can be used in several test files.</p>
+<p><strong>Key words for the test case</strong> are steps of an individual test. They tell the reader what the test does, not how it's done technically.</p>
+<p>A good keyword names a business function, not a technical detail. Compare two options:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Bad keyword</th>
+<th style="text-align: left;">Good keyword</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Klikkaa div:n kolmatta linkkiä</code></td>
+<td style="text-align: left;"><code>Avaa kurssi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Odota 2000 ms</code></td>
+<td style="text-align: left;"><code>Odota että kurssi latautuu</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Syötä input-kenttään arvo</code></td>
+<td style="text-align: left;"><code>Kirjaudu sisään</code></td>
+</tr>
+</tbody>
+</table>
+<p>Once the keywords are named in the user language, the test acts as documentation. The new developer can read the test and understand what the application should do, even if he is not familiar with the browser automation technique.</p>
+<hr />
+<h2>4. Installation and project structure</h2>
+<p>Robot Framework is installed in the Python environment. A separate library is needed for browser testing. In this chapter we use <strong>Browser</strong>-the library because it is based on Playwright and supports the same modern locators as the tests in the previous chapter.</p>
+<p>Installation in virtual environment:</p>
+<pre><code>pip install robotframework robotframework-browser
+rfbrowser init
+</code></pre>
+<p>First command to install driver and Browser library. The second command will download the browser drivers needed by the library. <code>rfbrowser init</code> needs a Node environment because the Browser library uses Playwright in the background.</p>
+<p>Keep the test folder separate from the application code. In this project, the natural place is at the root of the application positor:</p>
+<pre><code>robot-tests/
+  resources/
+    common.resource        # Yhteiset avainsanat ja muuttujat
+    course.resource        # Kurssiin liittyvät avainsanat
+  tests/
+    library.robot          # TC-01
+    course.robot           # TC-02 ja TC-03
+    lesson.robot           # TC-04 ja TC-05
+    preferences.robot      # TC-06 ja TC-07
+  results/                 # Raportit (ei versionhallintaan)
+</code></pre>
+<p>Nomination follows the same logic as in Playwright tests: the file indicates the subject, not the test case number. The name of each test shall start with an identifier, for example: <code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen</code>.</p>
+<hr />
+<h2>5. First test</h2>
+<p>Below is the smallest browser test possible. It opens a course library and checks that the title and course card appear.</p>
+<pre><code>*** Settings ***
+Library    Browser
+
+Suite Setup       New Browser    chromium    headless=True
+Test Setup        New Page    ${BASE_URL}
+Test Teardown     Close Page
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>One line at a time:</p>
+<ol>
+<li><code>Library Browser</code> Enable Browser library.</li>
+<li><code>Suite Setup</code> start the browser once for the entire series of tests.</li>
+<li><code>Test Setup</code> open a new page for each test. This will isolate the tests from each other.</li>
+<li><code>Test Teardown</code> closes the page after the test even if the test fails.</li>
+<li><code>Get By Role</code> seeks the element based on the role and the name to be reached, just like Playwright.</li>
+<li><code>Wait For Elements State</code> wait for the element to be visible. Separate <code>Sleep</code>We don't need an invitation.</li>
+</ol>
+<p>Note that <code>Get By Role</code> returns the locator that is stored in the variable <code>${heading}</code>. The same locator can then be given to another keyword. The variable name is written on corrugated brackets and <code>$</code>- With a sign.</p>
+<hr />
+<h2>6. Key words in practice</h2>
+<p>There are three ways to define keywords in Robot Framework. We understand them best by example.</p>
+<h3>Library keyword</h3>
+<p>The keyword is finished from the library. <code>Go To</code> navigate to the address, <code>Click</code> click and <code>Get Text</code> Read the text.</p>
+<pre><code>Click    ${button}
+${text}=    Get Text    ${heading}
+</code></pre>
+<h3>User keyword</h3>
+<p>User keyword will be written <code>*** Keywords ***</code> -section. It may contain several steps and arguments.</p>
+<pre><code>*** Keywords ***
+Avaa kurssi
+    [Arguments]    ${course_id}
+    Go To    ${BASE_URL}/courses/${course_id}
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<p>The key word is called in the test on one line:</p>
+<pre><code>Avaa kurssi    fast-english-b1-c2
+</code></pre>
+<p>This is the core of the keyword base: the test describes the function, and the keyword implements the details. When the way the course is opened changes, the change is made in one place.</p>
+<h3>Setup and teardown keywords</h3>
+<p>Setup is run before test and teardown after. They ensure that the baseline status is always the same and that the test cleans its tracks.</p>
+<pre><code>*** Settings ***
+Test Setup       Nollaa edistyminen
+Test Teardown    Nollaa edistyminen
+</code></pre>
+<p>Here. <code>Nollaa edistyminen</code> has its own keyword that invites backend <code>DELETE</code>- The way. In the next chapter we see how it is done.</p>
+<hr />
+<h2>7. Variables and Parameters</h2>
+<p>The variables make the tests transferable. The address, course identifier and lesson identifier should not be written on each test by hand.</p>
+<pre><code>*** Variables ***
+${BASE_URL}       http://localhost:3000
+${API_URL}        http://localhost:8100
+${COURSE_ID}      fast-english-b1-c2
+${LESSON_ID}      01-01
+</code></pre>
+<p>Variables can be combined with string:</p>
+<pre><code>Go To    ${BASE_URL}/courses/${COURSE_ID}
+</code></pre>
+<p>From the command line, you can overwrite the variable:</p>
+<pre><code>robot --variable BASE_URL:http://localhost:3001 tests/
+</code></pre>
+<p>This is useful in a CI environment where the address can be different from the local one. The same test works both on the developer's computer and on the pipeline without changing the code.</p>
+<p>Robot Framework also has built-in variables such as: <code>${TEST NAME}</code>, <code>${OUTPUT DIR}</code> and <code>${TEMPDIR}</code>. They are useful for processing reports and file paths.</p>
+<hr />
+<h2>8. Resource Files and Re-Use</h2>
+<p>When the same keyword is needed in several test files, it is worth transferring <strong>resource file</strong> (<em>Resource File</em>). The resource file is: <code>.resource</code>-terminal file containing: <code>*** Settings ***</code>, <code>*** Variables ***</code> and <code>*** Keywords ***</code> - sections, but no test cases.</p>
+<p>Common settings and keywords:</p>
+<pre><code>*** Settings ***
+Library    Browser
+Library    RequestsLibrary
+
+*** Variables ***
+${BASE_URL}    http://localhost:3000
+${API_URL}     http://localhost:8100
+
+*** Keywords ***
+Avaa kurssikirjasto
+    Go To    ${BASE_URL}/
+    ${heading}=    Get By Role    heading    name=Kurssikirjasto
+    Wait For Elements State    ${heading}    visible
+
+Nollaa edistyminen
+    [Arguments]    ${course_id}    ${lesson_id}
+    ${response}=    DELETE On Session
+    ...    api
+    ...    /api/progress/${course_id}/${lesson_id}
+    ...    expected_status=any
+    Should Be True    ${response.status_code} in [200, 404]
+</code></pre>
+<p>The test file creates a session once before the tests:</p>
+<pre><code>*** Settings ***
+Resource    ../resources/common.resource
+Suite Setup    Create Session    api    ${API_URL}
+
+*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<p>Note <code>...</code>- an extension line. A long keyword invitation can be divided into several lines when the lines start at three points. This improves readability, especially when there are many arguments involved.</p>
+<hr />
+<h2>9. Browser Automation</h2>
+<p>The Browser library brings the features of Playwright to Robot Framework. The key words are:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Key word</th>
+<th style="text-align: left;">Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>New Browser</code></td>
+<td style="text-align: left;">Start a browser (Chromium, Firefox, Webkit)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>New Page</code></td>
+<td style="text-align: left;">Open a new page and go to</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Go To</code></td>
+<td style="text-align: left;">Navigate to</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Role</code></td>
+<td style="text-align: left;">Search the element by role and name</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Text</code></td>
+<td style="text-align: left;">Search element based on text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get By Label</code></td>
+<td style="text-align: left;">Search form field based on the lab</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Click</code></td>
+<td style="text-align: left;">Click element</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Fill Text</code></td>
+<td style="text-align: left;">Writes text in field</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Get Text</code></td>
+<td style="text-align: left;">Read element text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Wait For Elements State</code></td>
+<td style="text-align: left;">Waiting for element status (visible, hidden, enamelled)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Reload</code></td>
+<td style="text-align: left;">Updates Page</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Take Screenshot</code></td>
+<td style="text-align: left;">Save screenshot</td>
+</tr>
+</tbody>
+</table>
+<p>Browser also supports Playwright Selector Mark. For example:</p>
+<pre><code>Wait For Elements State    role=heading[name="Kurssikirjasto"]    visible
+</code></pre>
+<p>Both methods are permitted. <code>Get By Role</code> is more readable, but the selector marking is convenient when the locator is given directly to the keyword without the intermediate variable.</p>
+<p>The important difference compared to Playwright is that the Robot Framework tests are data, not code. Therefore, complex logic - loops, premonitions and calculation - is worth writing to the Python library or using Robot Framework's own control structures carefully. The test should remain subject to reading.</p>
+<hr />
+<h2>10. Project test cases with Robot Framework</h2>
+<p>The following is the same content as the F7-phase Playwright tests, but in key words. The purpose is not to copy everything to production, but to show how the test case changes with another tool.</p>
+<h3>TC-01 Course Library Download</h3>
+<pre><code>*** Test Cases ***
+TC-01 Kurssikirjasto näyttää kurssin
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Wait For Elements State    ${card}    visible
+</code></pre>
+<h3>TC-02 Summary of course homepage</h3>
+<pre><code>TC-02 Kurssin etusivu näyttää moduulit
+    Avaa kurssikirjasto
+    ${card}=    Get By Role    link    name=Fast English
+    Click    ${card}
+    ${modules}=    Get By Role    heading    name=Moduulit
+    Wait For Elements State    ${modules}    visible
+    ${module}=    Get By Role    heading    name=1. Lauseen perusrakenteet ja sanajärjestys
+    Wait For Elements State    ${module}    visible
+</code></pre>
+<h3>TC-03 Modular and side beam navigation</h3>
+<pre><code>TC-03 Moduulivälilehti avaa oppitunnin
+    Go To    ${BASE_URL}/courses/${COURSE_ID}
+    ${lesson}=    Get By Role    link    name=Sanajärjestys
+    Click    ${lesson}
+    ${tab}=    Get Element
+    ...    nav[aria-label="Moduulit"] &gt;&gt; role=link[name="1. Lauseen perusrakenteet ja sanajärjestys"]
+    Wait For Elements State    ${tab}    visible
+    ${current}=    Get Attribute    ${tab}    aria-current
+    Should Be Equal    ${current}    page
+</code></pre>
+<p>Note <code>&gt;&gt;</code>-entry. It chains up two selectors, first we find a navigation called <code>Moduulit</code>, then inside the link. This is useful when the same name appears in several places - exactly the same problem that was corrected in the Playwright test.</p>
+<h3>TC-04 Block-based content presentation</h3>
+<pre><code>TC-04 Oppitunnin lohkot renderöityvät
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}?lang=en
+    ${heading}=    Get By Role    heading    level=1
+    Wait For Elements State    ${heading}    visible
+    ${table}=    Get By Role    table
+    Wait For Elements State    ${table}    visible
+    ${callout}=    Get By Text    Key Rule
+    Wait For Elements State    ${callout}    visible
+</code></pre>
+<h3>TC-05 Performance offsetting and durability</h3>
+<pre><code>TC-05 Suoritusmerkintä säilyy päivityksen jälkeen
+    Nollaa edistyminen    ${COURSE_ID}    ${LESSON_ID}
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/${LESSON_ID}
+    ${mark}=    Get By Role    button    name=Merkitse suoritetuksi
+    Click    ${mark}
+    ${unmark}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark}    visible
+    Reload
+    ${unmark_after}=    Get By Role    button    name=Poista suoritusmerkintä
+    Wait For Elements State    ${unmark_after}    visible
+</code></pre>
+<p>At the end of the test, the progress shall be reset. This can be done <code>Test Teardown</code> -by setting, each test will clean up its tracks, regardless of whether it was successful.</p>
+<h3>TC-06 Language Selection</h3>
+<pre><code>TC-06 Käyttöliittymän kieli vaihtuu
+    Avaa kurssikirjasto
+    ${english}=    Get By Role    button    name=EN
+    Click    ${english}
+    ${heading}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading}    visible
+    Reload
+    ${heading_after}=    Get By Role    heading    name=Course Library
+    Wait For Elements State    ${heading_after}    visible
+</code></pre>
+<h3>TC-07 Light and dark state</h3>
+<pre><code>TC-07 Teema vaihtuu ja säilyy
+    Avaa kurssikirjasto
+    ${before}=    Get Attribute    html    class
+    ${toggle}=    Get By Role    button    name=Vaihda vaalea tai tumma teema
+    Click    ${toggle}
+    ${after}=    Get Attribute    html    class
+    Should Not Be Equal    ${before}    ${after}
+    Reload
+    ${after_reload}=    Get Attribute    html    class
+    Should Be Equal    ${after}    ${after_reload}
+</code></pre>
+<p>The thesis does not assume a light starting position. It compares the class before and after clicking, just like in the Playwright version. This makes the test independent of the operating system thematic settings.</p>
+<h3>Error paths</h3>
+<pre><code>E2E-08 Olematon kurssi näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/olematon-kurssi
+    ${heading}=    Get By Role    heading    name=Kurssia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+
+E2E-09 Olematon oppitunti näyttää 404-sivun
+    Go To    ${BASE_URL}/courses/${COURSE_ID}/lessons/99-99
+    ${heading}=    Get By Role    heading    name=Oppituntia ei löytynyt
+    Wait For Elements State    ${heading}    visible
+</code></pre>
+<hr />
+<h2>11. Reports and Debugger</h2>
+<p>Robot Framework produces three files for each drive:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>output.xml</code></td>
+<td style="text-align: left;">Machine readable raw data for each keyword call</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>log.html</code></td>
+<td style="text-align: left;">Detailed log showing each step and its result</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>report.html</code></td>
+<td style="text-align: left;">Close summary: how many tests went through, how many failed and why</td>
+</tr>
+</tbody>
+</table>
+<p>Reports are generated <code>--outputdir</code>to the folder provided by the Regulation:</p>
+<pre><code>robot --outputdir results tests/
+</code></pre>
+<p>When the test fails, open <code>report.html</code> and move from it <code>log.html</code>- The view. Log shows every keyword, arguments, duration and error message. It's the most important debug tool in Robot Framework.</p>
+<p>Useful commands:</p>
+<pre><code>robot --include smoke tests/
+robot --exclude slow tests/
+robot --loglevel DEBUG --outputdir results tests/
+robot --variable BROWSER:firefox tests/
+</code></pre>
+<p>The tags can be used to select the tests to run. For example, smoke tests are marked <code>[Tags] smoke</code> and slow tests <code>[Tags] slow</code>. The CI usually carries out smoke tests first and then the whole series.</p>
+<p>Browser library records screenshot and track file from failed test, if settings are specified. You'll find them. <code>output.xml</code>the paths referred to by the file.</p>
+<hr />
+<h2>12. Ci tube</h2>
+<p>Robot Framework fits the CI- tube in the same way as <code>pytest</code>. The workflow will install dependencies, launch servers, run tests and save reports.</p>
+<p>Below is a simplified GitHub Actions example. Server startup is shown here on the command line because Robot Framework does not automatically start them like Playwright <code>webServer</code>.</p>
+<pre><code>name: Robot Framework tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    robot:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - run: pip install -r backend/requirements.txt
+            - run: pip install robotframework robotframework-browser
+            - run: rfbrowser init chromium
+            - run: npm ci
+              working-directory: frontend
+            - name: Käynnistä palvelimet
+              run: |
+                  cd backend
+                  python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  cd ../frontend
+                  NEXT_PUBLIC_API_BASE_URL=http://localhost:8100 npm run dev &amp;
+                  sleep 10
+            - run: robot --outputdir results robot-tests/tests
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: robot-results
+                  path: robot-tests/results/
+</code></pre>
+<p>Comments:</p>
+<ol>
+<li><code>sleep 10</code> is a simple way to wait for the servers to start. A more productive solution is to wait <code>GET /api/health</code> The answer to the route in the loop.</li>
+<li>Background processes (<code>&amp;</code>) should be stopped at the end of the job, otherwise the CI can hang.</li>
+<li>Reports are always recorded, including a failed drive.</li>
+<li>Secrets and environmental variables belong to GitHub's secrets, not the way he works.</li>
+</ol>
+<hr />
+<h2>13. Playwright or Robot Framework?</h2>
+<p>Both tools are capable of browser automation. The choice depends on the project, the team and what you want to optimise.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Angle of view</th>
+<th style="text-align: left;">Playwright</th>
+<th style="text-align: left;">Robot Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Language</td>
+<td style="text-align: left;">Type</td>
+<td style="text-align: left;">Tags + Python</td>
+</tr>
+<tr>
+<td style="text-align: left;">Learning threshold</td>
+<td style="text-align: left;">Moderate if JS is familiar</td>
+<td style="text-align: left;">Low to tester, higher to programmer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Browser Support</td>
+<td style="text-align: left;">Chromium, Firefox, WebKit</td>
+<td style="text-align: left;">Through Browser Library the same</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locators</td>
+<td style="text-align: left;">Excellent, auto-waiting</td>
+<td style="text-align: left;">Browser library supports the same</td>
+</tr>
+<tr>
+<td style="text-align: left;">API testing</td>
+<td style="text-align: left;"><code>request</code>-context</td>
+<td style="text-align: left;">RequestsLibrary</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reports</td>
+<td style="text-align: left;">HTML report, track viewer</td>
+<td style="text-align: left;"><code>log.html</code>, <code>report.html</code>, <code>output.xml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CI integration</td>
+<td style="text-align: left;">Excellent</td>
+<td style="text-align: left;">Excellent</td>
+</tr>
+<tr>
+<td style="text-align: left;">Use of working life in Finland</td>
+<td style="text-align: left;">Growing</td>
+<td style="text-align: left;">Very broad</td>
+</tr>
+<tr>
+<td style="text-align: left;">At best</td>
+<td style="text-align: left;">Frontend Product Team</td>
+<td style="text-align: left;">Test organisation, multi-level automation</td>
+</tr>
+</tbody>
+</table>
+<p>For this project Playwright is a natural choice, because the front is already TypeScript and the tests live in the same npm environment. Robot Framework is an excellent option when testers do not write program code or when the same frame is designed to test the browser, API and database.</p>
+<p>The most important thing is not the name of the tool, but the quality of the tests: clear names, stable test data, good locators and quick feedback. The tool is interchangeable, the test design is not.</p>
+<hr />
+<h2>14. Summary</h2>
+<p>In this lecture, we learned the following lessons:</p>
+<ol>
+<li>Robot Framework is a Python-based test automation framework based on key words.</li>
+<li>The keyword is a named function that can come from the library or be self-defined.</li>
+<li>The test file consists of: <code>Settings</code>-, <code>Variables</code>-, <code>Test Cases</code>- and <code>Keywords</code>- Parts.</li>
+<li>Browser Library brings Playwright's browser automation to Robot Framework.</li>
+<li>Resource files allow for the reuse of keywords and variables.</li>
+<li>Variables and command line <code>--variable</code>-settings make the tests transferable.</li>
+<li><code>log.html</code> and <code>report.html</code> are the main debug and reporting tools.</li>
+<li>The CI tube can run the Robot Framework tests the same way as the other tests.</li>
+<li>Playwright and Robot Framework do not exclude each other; the selection is made according to the needs of the project.</li>
+</ol>
+<hr />
+<h2>15. Review Questions and Model Answers</h2>
+<h3>Question 1: What does keyword-based testing mean?</h3>
+<p><strong>Model answer:</strong> The test is written in the form of named functions rather than technical function calls. For example: <code>Avaa kurssi</code> is the keyword that can contain multiple browser commands. The test describes what is done, and the key word is how it is done. This also makes the tests readable for people who cannot program.</p>
+<h3>Question 2: What is the difference between the library keyword and the user keyword?</h3>
+<p><strong>Model answer:</strong> The key word for the library comes from the completed library, for example the Browser library <code>Click</code>. The user keyword is defined by: <code>*** Keywords ***</code> -section, and it can compile several keywords for the library as one business level activity. The user keyword improves readability and reduces repetition.</p>
+<h3>Question 3: What <code>Suite Setup</code> and <code>Test Setup</code> Do?</h3>
+<p><strong>Model answer:</strong> <code>Suite Setup</code> run once before the complete series of tests, e.g. to start the browser. <code>Test Setup</code> run before each test, e.g. to open a new page or reset the baseline. Similarly <code>Suite Teardown</code> and <code>Test Teardown</code> Let's finish off. This ensures that each test starts in a known state.</p>
+<h3>Question 4: Why do you have to reset the test data at Robot Framework?</h3>
+<p><strong>Model answer:</strong> Because tests change the state of the application. If the progress marking remains from the previous drive, the next test may start in a different mode and give the wrong result. Zero can be done <code>Test Setup</code>- or <code>Test Teardown</code>-keyword that calls backend <code>DELETE</code>- The way. The same principle was used in the Playwright tests.</p>
+<h3>Question 5: How do you expect the element to appear in Robot Framework?</h3>
+<p><strong>Model answer:</strong> Used <code>Wait For Elements State</code> -key word waiting for the space given, for example <code>visible</code>. It will automatically wait until the condition is met or the time-cut expires. Separate <code>Sleep</code>-the invitation should not be used because it slows down the test and makes it uncertain.</p>
+<h3>Question 6: What <code>log.html</code> and <code>report.html</code> include?</h3>
+<p><strong>Model answer:</strong> <code>report.html</code> is a concise summary of the test run: the number of tests passed, the number of failures and the total duration. <code>log.html</code> is a detailed log that displays every keyword call, arguments, duration and error message. Debugger usually starts with the report and then you go to the log.</p>
+<h3>Question 7: Why is it worth using the resource file?</h3>
+<p><strong>Model answer:</strong> Because it removes repetition. When a common keyword, such as <code>Avaa kurssikirjasto</code>, is in one place, its modification does not require the modification of each test file. The resource file also acts as a documentation of the project's test language: it shows which keywords the team uses.</p>
+<h3>Question 8: What's the difference? <code>Get By Role</code>- and <code>Get By Text</code> - Key words?</h3>
+<p><strong>Model answer:</strong> <code>Get By Role</code> apply the element based on the accessibility role and name, for example a button named <code>Seuraava</code>. It is stable, and at the same time tells the semantic meaning of the element. <code>Get By Text</code> search the element based on visible text, which is convenient for static content but more fragile because the text can change with translation or design.</p>
+<h3>Question 9: Why is Robot Framework particularly suited to the testing organisation?</h3>
+<p><strong>Model answer:</strong> Because tests are key words and data, not program code. The tester can write and maintain the tests without a thorough JavaScript or Python expertise. At the same time, the framework supports many test levels and produces completed reports. In Finland, Robot Framework is widely used, so there is direct demand for knowledge.</p>
+<h3>Question 10: Why did this project end up in Playwright instead of Robot Framework?</h3>
+<p><strong>Model answer:</strong> Because the front is TypeScript and the tests were wanted in the same Node environment as the application. Playwright <code>webServer</code> start servers automatically, the trace viewer gives an accurate debug view and the tests are in version control in the same repot as the front. Robot Framework is still a good option, but in this project Playwright was the simplest choice.</p>
+<h3>Question 11: What are the risks associated with keyword-based testing?</h3>
+<p><strong>Model answer:</strong> If the keywords are made too much and too small, the test language becomes difficult to read and maintain. Another risk is to hide the complex logic inside the keywords, making it harder to locate the bug. Therefore, keywords should describe business operations, not individual clicks, and complex logic should be kept in the Python library.</p>
+<h3>Question 12: What's next worth studying for test automation?</h3>
+<p><strong>Model answer:</strong> The next step is to deepen API testing (Postman and RequestsLibrary), the construction of CI / CD tubes and the management of test data. It is also worth studying visual regression and performance testing, as they complement functional E2E testing. The important thing is to understand that testing is a continuous process, not a single tool.</p>
+<hr />
+<h2>16. Next step</h2>
+<p>We have now gone through two different ways to automate browser testing: the Playwright code-based model and the Robot Framework keyword-based model. Both are based on the same principles: stable locators, isolated test data and automatic waiting.</p>
+<p>Next, we move towards publishing and finalising the CI / CD pipeline. In the meantime, it is good to have a small checkpoint and ensure that the concepts of this lecture are in hand.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">- Implementation plan (F7)</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

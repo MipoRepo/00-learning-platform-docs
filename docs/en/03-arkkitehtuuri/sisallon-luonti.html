@@ -1,0 +1,412 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Authoring - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html" class="active">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../03-arkkitehtuuri/sisallon-luonti.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>3. Architecture</h3>
+      <a href="../03-arkkitehtuuri/index.html">Overview</a>
+      <a href="../03-arkkitehtuuri/teknologiavalinnat.html">Technology Options</a>
+      <a href="../03-arkkitehtuuri/tietomalli.html">Data model</a>
+      <a href="../03-arkkitehtuuri/sisallon-luonti.html" class="active">Content creation</a>
+  </aside>
+  <article class="card">
+<h1>Content creation (<em>Content Authoring</em>)</h1>
+<p>This guide describes how to create a new lesson or course in the current block-based content model. This guide is intended for people who write content themselves or with the help of artificial intelligence.</p>
+<p>The canonical execution of Skeema is in the application repositor file <code>backend/schemas.py</code>. The structure description is in the file <a href="tietomalli.html">Data model</a>.</p>
+<p>If you have a completed course material folder, in the user manual section <a href="../07-kaytto-ja-asennus/kaytto.html#7-uuden-kurssin-luominen">Creating a new course</a> is ready to promote material reading and create a JSON course package.</p>
+<hr />
+<h2>1. Principles</h2>
+<p>The contents are data, not code. Application reading courses <code>content-modules/</code>No hard-coded lessons. The addition of a new course or lesson does not require changes to the backend or front code.</p>
+<p>Artificial intelligence is <strong>content factory tool</strong>, not the application's running dependence. The application does not invite the AI service at the request of the user. AI assists in writing and translation, but a person accepts the outcome.</p>
+<p>The content is never written directly into the production folder without validation. Rules are always: draft, validate, correct, check as a person and save.</p>
+<hr />
+<h2>2. Before Start</h2>
+<p>You need the following things.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Course ID</td>
+<td style="text-align: left;">Existing <code>course_id</code> or a new slug, for example <code>fast-english-b1-c2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Module identifier</td>
+<td style="text-align: left;">Existing <code>module_id</code> or new, e.g. <code>02-aikamuodot</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lesson ID</td>
+<td style="text-align: left;">Format <code>VV-NN</code>, for example <code>02-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Target language</td>
+<td style="text-align: left;"><code>fi</code>, <code>en</code> or other <code>available_languages</code>language on the list</td>
+</tr>
+<tr>
+<td style="text-align: left;">Target audience and level</td>
+<td style="text-align: left;">For example, a B1-level ICT professional</td>
+</tr>
+<tr>
+<td style="text-align: left;">Objective</td>
+<td style="text-align: left;">One sentence about what the learner knows after the lesson</td>
+</tr>
+<tr>
+<td style="text-align: left;">Estimated duration</td>
+<td style="text-align: left;">In minutes, for example 30</td>
+</tr>
+</tbody>
+</table>
+<p>In addition, check that the course <code>course.json</code> there is <code>available_languages</code> contains the language used.</p>
+<hr />
+<h2>3. Working Steps</h2>
+<ol>
+<li><strong>Read the manifesto.</strong> Open <code>content-modules/&lt;course_id&gt;/course.json</code> and check the current structure of modules and lessons.</li>
+<li><strong>Plan a lesson.</strong> Write down the target, target audience, key concepts and one concrete example.</li>
+<li><strong>Select source language.</strong> First write one language version, usually Finnish. Just translate the approved version.</li>
+<li><strong>Generate or write JSON.</strong> Use the propt base of Chapter 4 or the model base of Chapter 5.</li>
+<li><strong>Validate.</strong> Drive the pytest validation and correct errors. Don't skip the error messages.</li>
+<li><strong>Check as a person.</strong> Read the text through and evaluate language, pedagogy, facts and style.</li>
+<li><strong>Save to course folder.</strong> Move the file to the right language folder and add a reference <code>course.json</code>- Manifesto.</li>
+<li><strong>Turn the approved version.</strong> Store <code>lesson_id</code>, blocks <code>id</code>-tags, types and order.</li>
+<li><strong>Re-validate.</strong> Run the same test for both language versions.</li>
+<li><strong>Comm.</strong> Committed both the content and the change in the manifesto in the same change.</li>
+</ol>
+<hr />
+<h2>4. The Prompt Base</h2>
+<p>Copy the bottom and fill in the entries marked on the corner closures. Give the model either a Pydantic schema or one approved example lesson. A purely verbal description is not enough because the model needs a concrete structure.</p>
+<h3>4.1 System message</h3>
+<div class="highlight"><pre><span></span><code>Olet kieltenopetuksen sisältösuunnittelija.
+Tuotat oppimateriaalia JSON-muodossa annetun skeeman mukaisesti.
+Et koskaan lisää kenttiä, joita skeemassa ei ole.
+Et keksi lähteitä, tilastoja etkä kielioppisääntöjä.
+Vastaa vain JSONilla, ilman selittävää tekstiä.
+</code></pre></div>
+<h3>4.2 User message</h3>
+<div class="highlight"><pre><span></span><code>Tehtävä: Tuota yksi oppitunti JSON-muodossa.
+
+Kurssi: &lt;course_id&gt;
+Moduuli: &lt;module_id&gt;
+Oppitunti: &lt;lesson_id&gt;
+Kieli: &lt;fi|en&gt;
+Kohdeyleisö: &lt;esimerkiksi B1-tason ICT-ammattilainen&gt;
+Tavoite: &lt;mitä oppija osaa oppitunnin jälkeen&gt;
+Arvioitu kesto: &lt;minuutteina&gt;
+
+Skeema:
+&lt;liitä tähän LessonDetail-skeema tai hyväksytty esimerkkioppitunti&gt;
+
+Sallitut lohkotyypit: heading, paragraph, table, callout.
+Pakolliset kentät: lesson_id, language, title, estimated_minutes, blocks.
+Jokaisella lohkolla on oltava id ja type.
+heading käyttää kenttiä text ja level.
+paragraph käyttää kenttää text.
+table käyttää kenttiä headers ja rows.
+callout käyttää kenttiä text, variant ja title.
+
+Rajoitteet:
+- Älä käytä image- tai video-lohkoja.
+- Älä lisää module_id-kenttää.
+- Älä käytä HTML:ää.
+- Älä keksi lähteitä, tilastoja tai kielioppisääntöjä.
+- Älä lisää kenttiä, joita skeemassa ei ole.
+- Kirjoita opetuskieli valitulla kielellä, mutta pidä englanninkieliset esimerkit englanniksi.
+
+Laatukriteerit:
+- Oppitunnissa on vähintään yksi heading- ja yksi paragraph-lohko.
+- Jokaisessa taulukossa on otsikot ja vähintään kaksi riviä.
+- Callout sisältää yhden konkreettisen säännön.
+- Teksti on kohdeyleisön tasolle sopivaa eikä sisällä tarpeetonta toistoa.
+</code></pre></div>
+<h3>4.3 Translation commission</h3>
+<p>Always translate the approved source language version, not the original idea. Otherwise, language versions can tell you a different story.</p>
+<div class="highlight"><pre><span></span><code>Käännä oheinen hyväksytty oppitunti kielelle &lt;en&gt;.
+
+Säilytä täsmälleen:
+- lesson_id
+- jokaisen lohkon id
+- jokaisen lohkon type
+- lohkojen järjestys
+
+Käännä vain kenttien title, text, headers, rows ja calloutin title sisältö.
+Älä lisää, poista tai järjestä lohkoja uudelleen.
+Älä käytä image- tai video-lohkoja.
+Vastaa vain JSONilla.
+</code></pre></div>
+<hr />
+<h2>5. JSON Models</h2>
+<h3>5.1 Lesson file</h3>
+<p>This bottom is ready <code>LessonDetail</code>- For the skemas. Save it to Path <code>content-modules/&lt;course_id&gt;/&lt;kieli&gt;/&lt;moduulikansio&gt;/&lt;lesson_id&gt;-&lt;nimi&gt;.json</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;lesson_id&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;fi|en&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;oppitunnin otsikko&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blocks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"heading"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;väliotsikko&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paragraph"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;leipäteksti&gt;"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b3"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;sarake 1&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"&lt;sarake 2&gt;"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"rows"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"&lt;rivi 1, solu 1&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"&lt;rivi 1, solu 2&gt;"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">[</span><span class="s2">"&lt;rivi 2, solu 1&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"&lt;rivi 2, solu 2&gt;"</span><span class="p">]</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b4"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"callout"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;konkreettinen sääntö&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"variant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tip"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;vinkin otsikko&gt;"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3>5.2 A new lesson to the existing module</h3>
+<p>Add This <code>course.json</code>file module <code>lessons</code>- The list. Raise <code>order</code>-value if the lesson does not last.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"lesson_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;lesson_id&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;oppitunnin otsikko&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;lesson title&gt;"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi/&lt;moduulikansio&gt;/&lt;lesson_id&gt;-&lt;nimi&gt;.json"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en/&lt;module-folder&gt;/&lt;lesson_id&gt;-&lt;name&gt;.json"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"estimated_minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>files</code>- the keys to the map must be the course <code>available_languages</code>- On the list. The paths are relative to the course folder, not to the root of the repository.</p>
+<h3>5.3 New course</h3>
+<p>Create a new folder <code>content-modules/&lt;course_id&gt;/</code> and below <code>course.json</code> and language folders. Backend will find the course automatically, because it will read the manifesto at every request. No separate registration is required.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"course_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;course_id&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"available_languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"fi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"en"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"default_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fi"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;kurssin otsikko&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;course title&gt;"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"descriptions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;kurssin kuvaus&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;course description&gt;"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"estimated_hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"module_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;module_id&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"titles"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"fi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;moduulin otsikko&gt;"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"en"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;module title&gt;"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"lessons"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2>6. Validation</h2>
+<p>Run validation after each change. The test is going through everything. <code>course.json</code>files, follow their <code>files</code>-paths and validates each lesson file using the Pydantic model.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">F</span><span class="p">:\</span><span class="n">00-Learning-platform-app</span>
+<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">backend</span><span class="p">\</span><span class="n">tests</span><span class="p">\</span><span class="n">test_api</span><span class="p">.</span><span class="n">py</span><span class="p">::</span><span class="n">test_all_content_json_files_validate</span> <span class="n">-q</span>
+</code></pre></div>
+<p>The whole test series should be run before the committee:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pytest</span> <span class="n">-q</span>
+</code></pre></div>
+<p>If you want to give a sketch to the model, print it out JSON Schemana:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-c</span> <span class="s2">"import json, sys; sys.path.insert(0, 'backend'); from schemas import LessonDetail; print(json.dumps(LessonDetail.model_json_schema(), indent=2, ensure_ascii=False))"</span>
+</code></pre></div>
+<p>After validation, check that the application renders the lesson correctly. Start backend and front and open a lesson in the browser.</p>
+<hr />
+<h2>7. Checklist</h2>
+<p>Copy the list as part of the bottle request description or commit message.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled /> Course <code>course.json</code> exists and JSON is syntactically valid.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>lesson_id</code> has form <code>VV-NN</code> and individual within course.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>order</code>the values are inside the module in an increasing order.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Each <code>files</code>-path points to an existing file.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Each <code>files</code>- The key is there <code>available_languages</code>- The list.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Lesson <code>lesson_id</code> corresponds to the reference of the manifesto.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Lesson <code>language</code> corresponds to the language code of the file.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>estimated_minutes</code> is a positive integer.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Each section has an individual <code>id</code> and allowed <code>type</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>heading</code>-section contains: <code>text</code> and <code>level</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>paragraph</code>-section contains: <code>text</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>table</code>-section contains: <code>headers</code> and at least one line.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>callout</code>-section contains: <code>text</code>, <code>variant</code> and <code>title</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> The images or videos have not been used because they are not yet supported.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> Language versions have the same number of blocks in the same <code>id</code>- with tags.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> The text is suitable for the target audience and is grammatically revised.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> The facts and examples have been verified by man.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> <code>pytest</code>- Validation goes through.</li>
+<li class="task-list-item"><input type="checkbox" disabled /> The change is linked to both content and manifesto.</li>
+</ul>
+<hr />
+<h2>8. General errors</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error</th>
+<th style="text-align: left;">Consequence</th>
+<th style="text-align: left;">Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Used field <code>content</code> field <code>text</code> instead</td>
+<td style="text-align: left;">Text not rendered</td>
+<td style="text-align: left;">Change field name <code>text</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Added <code>module_id</code> to lesson file</td>
+<td style="text-align: left;">We'll pass, 'cause the sketch won't feel it.</td>
+<td style="text-align: left;">Remove Field</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wrong <code>lesson_id</code> Manifest and file</td>
+<td style="text-align: left;">Test failure</td>
+<td style="text-align: left;">Use the same identifier in both</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wrong <code>language</code>-value</td>
+<td style="text-align: left;">Test failure</td>
+<td style="text-align: left;">Answer <code>files</code>-map key</td>
+</tr>
+<tr>
+<td style="text-align: left;">Burning error <code>files</code>-in the path</td>
+<td style="text-align: left;">Test failure</td>
+<td style="text-align: left;">Check path and filename</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unknown block type</td>
+<td style="text-align: left;">Pydantic accepts, but front doesn't rendero</td>
+<td style="text-align: left;">Use only types <code>heading</code>, <code>paragraph</code>, <code>table</code>, <code>callout</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>image</code>- or <code>video</code>-block</td>
+<td style="text-align: left;">Not rendered</td>
+<td style="text-align: left;">Remove block or wait for schema extension</td>
+</tr>
+<tr>
+<td style="text-align: left;">Empty <code>blocks</code>List</td>
+<td style="text-align: left;">The lesson looks empty.</td>
+<td style="text-align: left;">Add at least one block</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language versions of different number of blocks</td>
+<td style="text-align: left;">The automatic test does not detect, but the contents differ</td>
+<td style="text-align: left;">Compare blocks <code>id</code>ID by hand</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTML tags in text</td>
+<td style="text-align: left;">Rendered as raw text</td>
+<td style="text-align: left;">Use pure text</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Security and Copyright</h2>
+<p>Do not enter personal data, secrets or unpublished third party material to artificial intelligence. Do not copy the text directly from a copyright source. Check the factual arguments separately, because the language model can produce credible sound but false information.</p>
+<p>You might want to keep your props under control. Then the reproduction of content is reproducible, and the change in the prop is documented, not a memorable experiment.</p>
+<hr />
+<h2>10. Management interface and AI- professor (future)</h2>
+<p>The file-based workflow on this page (sketch → validates → check → save) is the current mode of generating content. The combination of course creation and management (requirements FR-16 and FR-25-FR-32) brings the same workflow to the application interface: in course management (FR-28), the user adds sources and materials (FR-29, FR-30), describes the course purpose of the course in the ai professor's panel and receives a draft for revision. The same rules apply in the user interface: supported block types are head, paragraph, table and callout, source references are mandatory, human acceptance of content prior to publication and artificial intelligence output does not go directly into production. Video audio flat (FR-26, e.g. YouTube links) and conference flat imports (FR-27) bring the material into the same pipeline; the flat is fixed in the editor (FR-32) before release. The visual demo is in the folder <code>kurssinluontimalli/</code> in the material repo, and the aggregated requirement description is: <a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html#3-kurssien-luonnin-ja-hallinnan-kokonaisuus">functional requirements in Chapter 3;</a>.</p>
+    <div class="prevnext">
+      <span><a href="../03-arkkitehtuuri/tietomalli.html">• Data model</a></span>
+      <span><a class="next" href="../04-kayttoliittyma-ux/index.html">Overview →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

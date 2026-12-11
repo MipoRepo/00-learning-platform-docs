@@ -1,0 +1,165 @@
+
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phases and milestones (Milestones) - Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Home</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../02-projektisuunnitelma/index.html" class="active">2. Project Plan</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Implementation</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../02-projektisuunnitelma/vaiheet-ja-aikataulu.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>2. Project Plan</h3>
+      <a href="../02-projektisuunnitelma/index.html">Overview</a>
+      <a href="../02-projektisuunnitelma/vaiheet-ja-aikataulu.html" class="active">Steps and schedule</a>
+      <a href="../02-projektisuunnitelma/riskienhallinta.html">Risk management</a>
+      <a href="../02-projektisuunnitelma/hinnoittelumalli.html">Pricing model</a>
+      <a href="../02-projektisuunnitelma/liiketoimintasuunnitelma.html">Business plan</a>
+  </aside>
+  <article class="card">
+<h1>Steps and milestones (<em>Milestones</em>)</h1>
+<p>The project goes from planning to implementation. The schedule is set <strong>45-minute learning sessions</strong> and <strong>pass the checkpoints</strong> instead of calendar days.</p>
+<hr />
+<h2>1. Project Roadmap</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Key outputs (<em>Deliverables</em>)</th>
+<th style="text-align: left;">Approval criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Step 0</strong></td>
+<td style="text-align: left;"><strong>Introduction</strong></td>
+<td style="text-align: left;"><code>00-learning-platform-docs</code>, <code>mkdocs.yml</code>, <code>index.md</code>, <code>todo.md</code></td>
+<td style="text-align: left;">The documentation portal works locally (<code>mkdocs serve</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 1</strong></td>
+<td style="text-align: left;"><strong>Definition of requirements</strong></td>
+<td style="text-align: left;">Operational &amp; non-functional requirements, user stories, MVP definition</td>
+<td style="text-align: left;">The requirements have been prioritised and locked.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 2</strong></td>
+<td style="text-align: left;"><strong>Project plan</strong></td>
+<td style="text-align: left;">Working model, stages, risk management</td>
+<td style="text-align: left;">Rules of the game and risk management are documented.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 3</strong></td>
+<td style="text-align: left;"><strong>Architecture</strong></td>
+<td style="text-align: left;">Technology choices (<em>Tech Stack</em>), folder structure, educational modules data model (JSON / MD)</td>
+<td style="text-align: left;">Architecture supports local driving and future cloud expansion.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 4</strong></td>
+<td style="text-align: left;"><strong>Interface (UX)</strong></td>
+<td style="text-align: left;">User paths and wire models (<em>Wireframes</em>)</td>
+<td style="text-align: left;">The structure of the main views is clear before coding.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 5</strong></td>
+<td style="text-align: left;"><strong>Testing and publication</strong></td>
+<td style="text-align: left;">Test cases (<em>Test Cases</em>) and quality assurance advice</td>
+<td style="text-align: left;">A test method has been defined for each MVP.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 6</strong></td>
+<td style="text-align: left;"><strong>Application Development (MVP)</strong></td>
+<td style="text-align: left;"><code>00-learning-platform-app</code> -repositorium, lecture documents (<code>*-luento.md</code>) and Version 1.0</td>
+<td style="text-align: left;">MVP functions pass the test cases locally.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 7 +</strong></td>
+<td style="text-align: left;"><strong>Further developments (v2.0 → v3.0)</strong></td>
+<td style="text-align: left;">Visa, Pomodoro timer, notes, media support (photos / videos / documents, FR-25 / 30), AI- assisted course creation (FR-16), visual demo of the course content management interface first and step by step (FR-28-FR-29), litterings (FR-26 / 27 / 32), subsequently cloud-based &amp; mobile</td>
+<td style="text-align: left;">Attributes are increased as knowledge builds up.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Estimated session volume (45 min / session)</h2>
+<ul>
+<li><strong>Planning stages (Stage 1-5):</strong> about 4-6 sessions (one step per session with a think tank).</li>
+<li><strong>Application Development (Step 6 - MVP):</strong> about 8-12 sessions (each technical topic reviewed) <em>Lecture → Checkpoint → Code blocks → Ready</em> -cycle).</li>
+</ul>
+    <div class="prevnext">
+      <span><a href="../02-projektisuunnitelma/index.html">• Overview</a></span>
+      <span><a class="next" href="../02-projektisuunnitelma/riskienhallinta.html">Risk Management →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>
