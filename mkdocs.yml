@@ -1,4 +1,4 @@
-site_name: "Projektinhallinta"
+site_name: "Knowvera"
 site_description: "Universaalin oppimisalustan ohjelmistotuotantodokumentaatio"
 site_url: https://miporepo.github.io/00-learning-platform-docs/
 copyright: "© 2026 Mikko Pohjola. All rights reserved."
@@ -9,6 +9,8 @@ theme:
   name: material
   custom_dir: overrides
   language: fi
+  logo: assets/images/logo.png
+  favicon: assets/images/logo.png
   icon:
     repo: fontawesome/brands/github
   palette:
