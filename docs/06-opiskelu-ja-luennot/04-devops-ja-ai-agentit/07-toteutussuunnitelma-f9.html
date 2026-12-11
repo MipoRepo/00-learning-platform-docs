@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toteutussuunnitelma – Vaihe F9 (Julkaisu ja pysyvä tallennus) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html" class="active">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Toteutussuunnitelma – Vaihe F9 (Julkaisu ja pysyvä tallennus)</h1>
+<h2>1. Tavoite</h2>
+<p>F9 vie sovelluksen paikallisesta kehitysversiosta julkaistavaksi demoksi ja korvaa väliaikaisen JSON-tiedostoon perustuvan edistymisen tallennuksen oikealla tietokannalla. Tavoitteena on, että edistyminen säilyy palvelimen uudelleenkäynnistyksen ja uuden julkaisun yli.</p>
+<p>Vaiheessa on kaksi yhtä tärkeää osaa:</p>
+<ol>
+<li><strong>Pysyvä tallennus:</strong> edistyminen tallennetaan tietokantaan, joka toimii sekä paikallisesti että pilvessä.</li>
+<li><strong>Julkaisu:</strong> frontend ja backend viedään ilmaiseen tai krediiteillä katettuun pilvipalveluun, ja julkaisu voidaan toistaa dokumentoidun ohjeen mukaan.</li>
+</ol>
+<p>Varsinainen pilveen vienti on viimeinen, manuaalinen osavaihe. Se vaatii käyttäjätilit ja salaisuudet, joita ei voi tallentaa repositorioon. Sitä ennen kaikki muu on toteutettavissa ja testattavissa tässä ympäristössä.</p>
+<p>Tavoite ei ole rakentaa tuotantotason monikäyttäjäpalvelua. F9 tuottaa <strong>julkaistavan demon</strong>, jossa on yksi jaettu käyttäjäprofiili. Monen käyttäjän tunnistautuminen ja käyttäjäkohtainen edistyminen kuuluvat versioon 3.0.</p>
+<h2>2. Laajuus</h2>
+<h3>Mukana</h3>
+<ol>
+<li>Tallennuskerros, joka erottaa rajapintalogiikan tietokantatoteutuksesta.</li>
+<li>SQLite-toteutus paikalliseen kehitykseen ja testeihin.</li>
+<li>PostgreSQL-toteutus pilvijulkaisuun.</li>
+<li>Automaattinen migraatio olemassa olevasta <code>data/progress.json</code>-tiedostosta tietokantaan.</li>
+<li>JSON-toteutus varatienä, jotta vanhaan tallennukseen voi palata ongelmatilanteessa.</li>
+<li>Transaktiot ja yhtäaikaisten kirjoitusten käsittely.</li>
+<li>Docker-kuva backendille ja julkaisukonfiguraatio valittuun pilveen.</li>
+<li>Frontendin julkaisukonfiguraatio valittuun pilveen.</li>
+<li>Savutestiskripti julkaistua ympäristöä vasten.</li>
+<li>Julkaisuohje, rollback-ohje ja versiointi.</li>
+<li>CI-putken laajennus: PostgreSQL-integraatiotesti ja Docker-kuvan rakennus.</li>
+<li>Dokumentaation päivitys: arkkitehtuuri, tietomalli, testitapaukset, README ja TODO.</li>
+</ol>
+<h3>Ei mukana tässä vaiheessa</h3>
+<ol>
+<li>Käyttäjätunnistus, salasanat ja monikäyttäjätuki.</li>
+<li>Käyttäjäkohtainen edistyminen ja profilien hallinta.</li>
+<li>Maksulliset pilvipalvelut, kiinteät kuukausikulut tai ajonaikainen AI-riippuvuus.</li>
+<li>Tietokannan hallintakäyttöliittymä.</li>
+<li>Automaattinen Continuous Deployment ilman ihmisen hyväksyntää.</li>
+<li>Mobiilisovellus.</li>
+<li>Visuaalinen regressiotestaus ja usean selaimen matrix.</li>
+</ol>
+<p>Yksi jaettu profiili on tietoinen rajaus. Julkinen demo näyttää saman edistymisen kaikille vierailijoille, joten demo ei sovellu oikeaan opetuskäyttöön ennen tunnistautumista.</p>
+<h2>3. Nykytila ja lähtökohta</h2>
+<p>F8:n jälkeen sovellus on MVP-valmis ja CI-putki on vihreä. Edistyminen tallennetaan edelleen <code>data/progress.json</code>-tiedostoon, ja julkaisu on tekemättä.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa-alue</th>
+<th style="text-align: left;">Nykytila</th>
+<th style="text-align: left;">Puute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tallennus</td>
+<td style="text-align: left;"><code>data/progress.json</code>, koko tiedosto luetaan ja kirjoitetaan kerralla</td>
+<td style="text-align: left;">Ei transaktioita, ei tietokantaa, ei pysyvyyttä pilvessä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tallennusrajapinta</td>
+<td style="text-align: left;"><code>read_progress_data</code> ja <code>write_progress_data</code> <code>main.py</code>-tiedostossa</td>
+<td style="text-align: left;">Rajapintalogiikka ja tallennus ovat kytketty toisiinsa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Migraatio</td>
+<td style="text-align: left;">Ei migraatiota</td>
+<td style="text-align: left;">Olemassa oleva edistyminen pitää siirtää käsin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin paketointi</td>
+<td style="text-align: left;">Paikallinen <code>uvicorn</code>-komento</td>
+<td style="text-align: left;">Ei Docker-kuvaa eikä julkaisukonfiguraatiota</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontendin julkaisu</td>
+<td style="text-align: left;">Paikallinen <code>next dev</code> ja <code>next build</code></td>
+<td style="text-align: left;">Ei julkaisukonfiguraatiota eikä julkaisuohjetta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tietokanta</td>
+<td style="text-align: left;">Ei tietokantaa</td>
+<td style="text-align: left;">Pilvessä JSON-tiedosto katoaa uudelleenjulkaisussa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutesti</td>
+<td style="text-align: left;">Manuaalinen <code>GET /api/health</code></td>
+<td style="text-align: left;">Ei toistettavaa skriptiä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">5 jobia, SQLite puuttuu</td>
+<td style="text-align: left;">Ei PostgreSQL-integraatiotestiä eikä Docker-buildia</td>
+</tr>
+</tbody>
+</table>
+<p>Lähtötila varmistetaan ennen ensimmäistä koodimuutosta: <code>pytest</code> 19/19, <code>lint</code>, <code>typecheck</code>, <code>build</code>, E2E 9/9 ja Newman 14/14. Lisäksi <code>data/progress.json</code>-tiedostosta otetaan SHA-256-tiiviste ja varmuuskopio.</p>
+<h2>4. Arkkitehtuuri: tallennuskerros ja julkaisu</h2>
+<p>Tallennus jaetaan kolmeen kerrokseen. Rajapintafunktiot eivät enää tiedä, onko tallennus JSON-tiedosto, SQLite vai PostgreSQL.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["FastAPI-reitit"] --&gt; B["ProgressRepository-rajapinta"]
+    B --&gt; C["SqliteProgressRepository"]
+    B --&gt; D["PostgresProgressRepository"]
+    B --&gt; E["JsonProgressRepository (varatie)"]
+    C --&gt; F["data/progress.db"]
+    D --&gt; G["Pilvi: PostgreSQL"]
+    E --&gt; H["data/progress.json"]
+</code></pre></div>
+<p>Julkaisussa komponentit ovat erillisiä palveluita:</p>
+<div class="highlight"><pre><span></span><code>graph LR
+    A["Selain"] --&gt; B["Pilvi: Next.js frontend"]
+    B --&gt; C["Pilvi: FastAPI backend"]
+    C --&gt; D["Pilvi: PostgreSQL"]
+    C --&gt; E["content-modules: kurssien JSON"]
+</code></pre></div>
+<p>Yllä oleva kuva on provider-neutral. Vaihtoehdossa A frontend on Vercelissä, backend Renderissä ja tietokanta Supabasessa. Vaihtoehdoissa B ja C samat roolit toteutetaan AWS:n tai Azuren palveluilla.</p>
+<p>Perustelut:</p>
+<ol>
+<li><strong>Vercel</strong> sopii Next.js-sovellukselle ja tarjoaa ilmaisen Hobby-tason.</li>
+<li><strong>Render</strong> ajaa Docker-kontissa olevan FastAPI-backendin ilmaisella web service -tasolla.</li>
+<li><strong>Supabase</strong> tarjoaa ilmaisen PostgreSQL-tietokannan, joka säilyy palvelimen uudelleenkäynnistysten yli.</li>
+<li><strong>SQLite</strong> pitää paikallisen kehityksen nopeana eikä vaadi erillistä palvelinta.</li>
+<li><strong>JSON-varatie</strong> mahdollistaa paluun vanhaan tallennukseen ilman koodimuutosta.</li>
+<li><strong>AWS ja Azure</strong> ovat vaihtoehtoisia kohdealustoja, jos krediitit tai infra-oppiminen painavat enemmän kuin 0 euron pysyvyys.</li>
+</ol>
+<p>Vaihtoehdossa A Renderin ilmainen web service sammuu käyttämättömyyden jälkeen. Ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Tämä on hyväksytty demo-rajoitus, ei virhe.</p>
+<h2>5. Tietomalli</h2>
+<p>Tietokannassa on kolme taulua. Prosenttiosuutta ei tallenneta, koska se voidaan laskea aina suoritettujen oppituntien ja kurssin kokonaismäärän perusteella.</p>
+<pre><code>preferences
+    id INTEGER PRIMARY KEY
+    ui_language TEXT NOT NULL
+    theme TEXT NOT NULL
+
+courses
+    course_id TEXT PRIMARY KEY
+    preferred_course_language TEXT NOT NULL
+    last_accessed_lesson TEXT NULL
+
+completed_lessons
+    course_id TEXT NOT NULL
+    lesson_id TEXT NOT NULL
+    completed_at TEXT NOT NULL
+    PRIMARY KEY (course_id, lesson_id)
+    FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE CASCADE
+</code></pre>
+<p><code>preferences</code>-taulussa on täsmälleen yksi rivi (<code>id = 1</code>). Se säilyttää nykyisen <code>progress.json</code>-rakenteen yleiset asetukset, vaikka frontend tallentaa kielen ja teeman toistaiseksi selaimeen.</p>
+<p><code>completed_lessons</code>-taulun yhdistetty pääavain estää saman oppitunnin merkitsemisen kahdesti. <code>completed_at</code> tallentaa UTC-ajan ISO 8601 -muodossa ja mahdollistaa myöhemmän aikajanan ilman skeemamuutosta.</p>
+<p>SQLite-tietokanta sijaitsee oletuksena polussa <code>data/progress.db</code>. PostgreSQL-yhteys muodostetaan ympäristömuuttujasta.</p>
+<h2>6. Tallennusrajapinta ja migraatio</h2>
+<p>Uusi tiedosto <code>backend/storage.py</code> sisältää rajapinnan ja toteutukset. Rajapinta määrittelee vähintään seuraavat operaatiot:</p>
+<ol>
+<li><code>get_preferences()</code> palauttaa käyttöliittymän asetukset.</li>
+<li><code>update_preferences(ui_language, theme)</code> tallentaa asetukset.</li>
+<li><code>get_course_progress(course_id, default_language)</code> palauttaa kurssin edistymisen.</li>
+<li><code>mark_completed(course_id, lesson_id)</code> merkitsee oppitunnin suoritetuksi.</li>
+<li><code>unmark_completed(course_id, lesson_id)</code> poistaa suoritusmerkinnän.</li>
+<li><code>import_from_json(path)</code> siirtää vanhan JSON-datan tietokantaan.</li>
+<li><code>health()</code> kertoo tallennuksen tilan ja tietokantayhteyden.</li>
+</ol>
+<p>Reitit käyttävät jatkossa vain rajapintaa. Ne eivät avaa tiedostoa eivätkä kirjoita SQL:ää suoraan. Tämä pitää <code>main.py</code>-tiedoston lyhyenä ja tekee uusien tallennustapojen lisäämisestä hallittua.</p>
+<h3>Ympäristömuuttujat</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Muuttuja</th>
+<th style="text-align: left;">Oletusarvo</th>
+<th style="text-align: left;">Tarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_STORAGE</code></td>
+<td style="text-align: left;"><code>sqlite</code></td>
+<td style="text-align: left;">Tallennustapa: <code>sqlite</code>, <code>postgres</code> tai <code>json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;"><code>data/</code></td>
+<td style="text-align: left;">SQLiten ja JSON-varmuuskopion hakemisto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATABASE_URL</code></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">PostgreSQL-yhteys, esimerkiksi Supabase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;"><code>http://localhost:3000,http://localhost:8000</code></td>
+<td style="text-align: left;">Sallitut selainten origin-osoitteet</td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL-yhteys vaatii SSL-asetuksen (<code>sslmode=require</code>). Salasana ei koskaan ole repositoriossa eikä oletusarvossa.</p>
+<h3>Migraation kulku</h3>
+<ol>
+<li>Sovellus käynnistyy ja lukee tallennustavan.</li>
+<li>SQLite-tietokanta luodaan, jos sitä ei ole.</li>
+<li>Jos tietokanta on tyhjä ja <code>data/progress.json</code> on olemassa, tiedosto validoidaan Pydantic-mallilla.</li>
+<li>Validoidut kurssit, oppitunnit ja asetukset kirjoitetaan yhdessä transaktiossa.</li>
+<li>Alkuperäinen JSON jätetään paikalleen varmuuskopioksi.</li>
+<li>Migraatio kirjaa lokiin siirrettyjen kurssien ja oppituntien määrän.</li>
+<li>Jos migraatio epäonnistuu, transaktio perutaan eikä tietokantaan jää puolikasta dataa.</li>
+</ol>
+<p>Migraatio on idempotentti. Toinen käynnistys ei kopioi samoja rivejä uudelleen, koska taulujen pääavaimet estävät duplikaatit.</p>
+<p>Erillinen komento <code>python backend/migrate_progress.py</code> mahdollistaa migraation ajamisen käsin ennen julkaisua. Komento tulostaa yhteenvedon ja palauttaa virhekoodin, jos validointi epäonnistuu.</p>
+<h3>Varatie</h3>
+<p>Jos tietokannassa havaitaan ongelma julkaisun jälkeen, tallennustapa voidaan vaihtaa takaisin JSON-tiedostoon asettamalla <code>LEARNING_PLATFORM_STORAGE=json</code>. Tämä ei vaadi uutta koodijulkaisua, vain ympäristömuuttujan muutoksen ja palvelun uudelleenkäynnistyksen. Varatienä toimiminen on yksi F9:n hyväksymiskriteereistä.</p>
+<h2>7. PostgreSQL ja CI</h2>
+<p>PostgreSQL-toteutus käyttää SQLAlchemy 2.0:n Core-rajapintaa ja <code>psycopg</code>-ajuria. Uudet riippuvuudet lisätään <code>backend/requirements.txt</code>-tiedostoon.</p>
+<p>SQLite ja PostgreSQL jakavat saman skeeman ja samat kyselyt. SQLAlchemy huolehtii eroista parametrien ja transaktioiden välillä. Erillistä ORM-mallikerrosta ei tarvita, koska tauluja on vain kolme.</p>
+<p>CI-putkeen lisätään PostgreSQL-palvelucontainer:</p>
+<pre><code>services:
+    postgres:
+        image: postgres:16
+        env:
+            POSTGRES_USER: test
+            POSTGRES_PASSWORD: test
+            POSTGRES_DB: learning_platform_test
+        ports:
+            - 5432:5432
+        options: &gt;-
+            --health-cmd pg_isready
+            --health-interval 10s
+            --health-timeout 5s
+            --health-retries 5
+</code></pre>
+<p>Testit ajetaan kahtena ajona:</p>
+<ol>
+<li>Oletusajo SQLite-tietokantaa vasten.</li>
+<li>PostgreSQL-ajo ympäristömuuttujalla <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>.</li>
+</ol>
+<p>PostgreSQL-testit ohitetaan (<code>skip</code>) silloin, kun ympäristömuuttujaa ei ole asetettu. Näin paikallinen kehittäjä voi ajaa nopean testisarjan ilman tietokantapalvelinta.</p>
+<p>Sama backend-job rakentaa Docker-kuvan ja tarkistaa, että se käynnistyy. Docker-imageä ei työnnetä mihinkään rekisteriin tässä vaiheessa, koska julkaisualusta voi rakentaa kuvan suoraan GitHub-repositoriosta.</p>
+<h2>8. Julkaisuarkkitehtuuri ja pilvivaihtoehdot</h2>
+<p>Sovelluksen julkaisukelpoiset osat pidetään pilvipalvelusta riippumattomina: backendistä rakennetaan Docker-kuva, konfiguraatio annetaan ympäristömuuttujilla ja tietokanta on PostgreSQL. Siksi sama toteutus voidaan viedä Verceliin ja Renderiin, AWS:ään tai Azureen ilman koodimuutoksia. Pilvikohtainen konfiguraatio tehdään vasta F9.6:ssa, kun julkaisutavoite on valittu.</p>
+<h3>8.1 Vaihtoehtojen vertailu</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vaihtoehto</th>
+<th style="text-align: left;">Frontend</th>
+<th style="text-align: left;">Backend</th>
+<th style="text-align: left;">Tietokanta</th>
+<th style="text-align: left;">Kustannus</th>
+<th style="text-align: left;">Työmäärä</th>
+<th style="text-align: left;">Sopivuus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A: Vercel + Render + Supabase</td>
+<td style="text-align: left;">Vercel Hobby</td>
+<td style="text-align: left;">Render Free</td>
+<td style="text-align: left;">Supabase Free</td>
+<td style="text-align: left;">0 €</td>
+<td style="text-align: left;">Pieni</td>
+<td style="text-align: left;">Ensisijainen demo</td>
+</tr>
+<tr>
+<td style="text-align: left;">B: AWS</td>
+<td style="text-align: left;">Amplify Hosting tai S3 + CloudFront</td>
+<td style="text-align: left;">App Runner tai ECS Fargate</td>
+<td style="text-align: left;">RDS PostgreSQL</td>
+<td style="text-align: left;">100 $ krediitit, sen jälkeen laskutus</td>
+<td style="text-align: left;">Suuri</td>
+<td style="text-align: left;">Infra-oppiminen</td>
+</tr>
+<tr>
+<td style="text-align: left;">C: Azure</td>
+<td style="text-align: left;">Static Web Apps tai Container Apps</td>
+<td style="text-align: left;">Container Apps</td>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">100 $ krediitit, sen jälkeen laskutus</td>
+<td style="text-align: left;">Suuri</td>
+<td style="text-align: left;">Azure-oppiminen</td>
+</tr>
+</tbody>
+</table>
+<p>AWS:n ja Azuren 100 dollarin krediitit ovat <strong>tilapäinen etu</strong>, eivät pysyvästi ilmainen taso. Krediittien loputtua resursseista voidaan laskuttaa. Siksi ne sopivat opiskeluun ja määräaikaiseen demoon, eivät pitkäaikaiseen 0 euron ylläpitoon ilman kustannusvahtia.</p>
+<h3>8.2 Suositus</h3>
+<p>Ensisijainen julkaisutavoite on <strong>vaihtoehto A</strong>, koska se on halvin, nopein ja vaatii vähiten pilvi-infrastruktuurin osaamista. Se sopii F9:n demo-tavoitteeseen.</p>
+<p>Vaihtoehdot B ja C ovat perusteltuja silloin, kun tavoitteena on oppia AWS- tai Azure-ympäristöä tai kun krediitit halutaan käyttää hyödyksi. Silloin otetaan käyttöön budjettihälytys, resurssit merkitään tunnisteilla ja ne puretaan demon jälkeen. Koodi ja Docker-kuva pysyvät samoina kaikissa vaihtoehdoissa.</p>
+<h3>8.3 Vaihtoehto A: Vercel + Render + Supabase</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Palvelu</th>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Ilmaistaso</th>
+<th style="text-align: left;">Rajoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Vercel</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Hobby</td>
+<td style="text-align: left;">Kaupallinen käyttö rajoitettu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Render</td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Free web service</td>
+<td style="text-align: left;">Sammuu käyttämättömyyden jälkeen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Supabase</td>
+<td style="text-align: left;">PostgreSQL</td>
+<td style="text-align: left;">Free</td>
+<td style="text-align: left;">Tietokanta voi pysähtyä pitkän käyttämättömyyden jälkeen</td>
+</tr>
+<tr>
+<td style="text-align: left;">GitHub Actions</td>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">Public repo</td>
+<td style="text-align: left;">Julkisen repositorion minuutit ilmaisia</td>
+</tr>
+</tbody>
+</table>
+<p>Julkaisun kulku:</p>
+<ol>
+<li>Supabase-projekti luodaan ja tietokannan yhteysosoite kopioidaan.</li>
+<li>Renderiin luodaan web service repositoriosta <code>render.yaml</code>-tiedoston avulla.</li>
+<li>Renderiin asetetaan <code>LEARNING_PLATFORM_STORAGE=postgres</code>, <code>LEARNING_PLATFORM_DATABASE_URL</code> ja <code>LEARNING_PLATFORM_CORS_ORIGINS</code>.</li>
+<li>Backend julkaistaan ja <code>GET /api/health</code> tarkistetaan.</li>
+<li>Verceliin yhdistetään repositorion <code>frontend/</code>-hakemisto.</li>
+<li>Verceliin asetetaan <code>NEXT_PUBLIC_API_BASE_URL</code> osoittamaan Renderin backendin.</li>
+<li>Frontend julkaistaan ja CORS-asetus päivitetään vastaamaan Vercelin osoitetta.</li>
+<li>Ajetaan savutestiskripti julkaistua ympäristöä vasten.</li>
+<li>Kirjataan julkaisun versio, päivämäärä ja savutestin tulos.</li>
+</ol>
+<h3>8.4 Vaihtoehto B: AWS</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Palvelu</th>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS Amplify Hosting</td>
+<td style="text-align: left;">Next.js-frontend</td>
+<td style="text-align: left;">Tukee SSR:ää; S3 + CloudFront vain, jos frontend viedään staattisena</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS App Runner</td>
+<td style="text-align: left;">Docker-backend</td>
+<td style="text-align: left;">Yksinkertaisin tapa ajaa FastAPI-konttia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Amazon RDS for PostgreSQL</td>
+<td style="text-align: left;">Tietokanta</td>
+<td style="text-align: left;">Free tier on määräaikainen; varmista ehdot ennen käyttöönottoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS Budgets</td>
+<td style="text-align: left;">Kustannusvahti</td>
+<td style="text-align: left;">Hälytys esimerkiksi 1, 5 ja 10 dollarin kohdalla</td>
+</tr>
+</tbody>
+</table>
+<p>AWS:n kuluriskit liittyvät erityisesti RDS-instanssiin, NAT Gateway -palveluun, kuormantasaajiin ja jatkuvasti käynnissä oleviin kontteihin. Demo pidetään mahdollisimman pienenä: yksi backend-kontti, yksi pieni tietokanta ja staattinen frontend, jos SSR ei ole välttämätön.</p>
+<h3>8.5 Vaihtoehto C: Azure</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Palvelu</th>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Azure Static Web Apps</td>
+<td style="text-align: left;">Next.js-frontend</td>
+<td style="text-align: left;">Tarkista Next.js-tuen rajoitukset ennen julkaisua</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Container Apps</td>
+<td style="text-align: left;">Docker-backend</td>
+<td style="text-align: left;">Skaalautuu nollaan, mutta voi silti laskuttaa vähimmäismäärän</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Database for PostgreSQL</td>
+<td style="text-align: left;">Tietokanta</td>
+<td style="text-align: left;">Flexible Server; valitse pienin kehitystaso</td>
+</tr>
+<tr>
+<td style="text-align: left;">Azure Cost Management</td>
+<td style="text-align: left;">Kustannusvahti</td>
+<td style="text-align: left;">Budjetti ja hälytys ennen ensimmäistä julkaisua</td>
+</tr>
+</tbody>
+</table>
+<p>Azuren edu on valmiiksi rakennettu ympäristöjen ja salaisuuksien hallinta. Haittana on suurempi määrä konfiguroitavia resursseja ja se, että ilmaisen tilin krediitit ovat määräaikaisia.</p>
+<h3>8.6 Yhteinen toteutus kaikissa vaihtoehdoissa</h3>
+<p>Riippumatta pilvestä käytössä ovat samat rakennuspalikat:</p>
+<ol>
+<li>Backend ajetaan Docker-kuvana ja kuuntelee ympäristömuuttujan <code>PORT</code> osoittamaa porttia.</li>
+<li>Tietokantayhteys annetaan muuttujalla <code>LEARNING_PLATFORM_DATABASE_URL</code>.</li>
+<li>Tallennustapa valitaan muuttujalla <code>LEARNING_PLATFORM_STORAGE=postgres</code>.</li>
+<li>CORS sallii vain julkaistun frontendin osoitteen.</li>
+<li>Terveystarkistus on <code>GET /api/health</code>.</li>
+<li>Savutesti ajetaan <code>scripts/smoke_test.py</code>-skriptillä.</li>
+<li>Salaisuudet annetaan vain pilvipalvelun ympäristömuuttujina.</li>
+</ol>
+<p>Näin F9.1–F9.5 voidaan toteuttaa ilman päätöstä pilvestä. Vasta F9.6:ssa valitaan A, B tai C ja tehdään kyseisen palvelun konfiguraatio.</p>
+<h3>8.7 Savutesti</h3>
+<p>Uusi tiedosto <code>scripts/smoke_test.py</code> käyttää vain Pythonin standardikirjastoa. Se ei vaadi asennettavia riippuvuuksia.</p>
+<p>Skripti tarkistaa:</p>
+<ol>
+<li><code>GET /api/health</code> palauttaa <code>200</code> ja tilan <code>ok</code>.</li>
+<li><code>GET /api/courses</code> palauttaa vähintään yhden kurssin.</li>
+<li><code>GET /api/progress/{course_id}</code> palauttaa validin rakenteen.</li>
+<li>Tallennustapa raportoidaan health-vastauksessa.</li>
+</ol>
+<p>Skripti ei kirjoita dataa, joten se voidaan ajaa tuotantoa vasten turvallisesti. Se palauttaa virhekoodin <code>1</code>, jos jokin tarkistus epäonnistuu.</p>
+<h3>8.8 Rollback</h3>
+<p>Jos julkaisu epäonnistuu:</p>
+<ol>
+<li>Frontendissä palataan edelliseen onnistuneeseen deploymentiin.</li>
+<li>Backendissä palataan edelliseen imageen tai committiin.</li>
+<li>Jos vika on tietokannassa, vaihdetaan <code>LEARNING_PLATFORM_STORAGE=json</code> ja käynnistetään backend uudelleen.</li>
+<li>AWS:ssä ja Azuressa tarkistetaan lisäksi, ettei epäonnistunut julkaisu jättänyt käyntiin laskutettavia resursseja.</li>
+<li>Kirjataan vian syy ja korjaava toimenpide.</li>
+</ol>
+<p>Tietokantaskeema on yhteensopiva taaksepäin: F9 ei poista sarakkeita eikä muuta olemassa olevien sarakkeiden merkitystä. Siksi vanha backend-versio voi lukea samaa tietokantaa.</p>
+<h2>9. Turvallisuus ja käyttöoikeudet</h2>
+<ol>
+<li>Salaisuudet annetaan vain julkaisualustan ympäristömuuttujina.</li>
+<li>Repositorioon ei lisätä <code>.env</code>-tiedostoa eikä tietokannan salasanaa.</li>
+<li>PostgreSQL-yhteys vaatii SSL:n.</li>
+<li>Backend ei paljasta health-vastauksessa salasanoja eikä yhteysosoitetta.</li>
+<li>CORS sallii vain tunnetut frontend-osoitteet.</li>
+<li>Julkinen demo ei sisällä henkilötietoja eikä tunnistautumista.</li>
+<li>Tietokantaan kirjoitetaan vain kurssitunnisteita ja oppituntitunnisteita, ei käyttäjän syöttämää tekstiä.</li>
+</ol>
+<p>Koska tunnistautumista ei ole, kuka tahansa voi muuttaa jaettua edistymistä. Tämä on hyväksytty demo-rajoitus ja kirjataan sekä README-tiedostoon että julkaisuohjeeseen.</p>
+<h2>10. Kustannukset</h2>
+<p>Ensisijainen tavoite on edelleen 0 euron infrastruktuuri. Vaihtoehto A pysyy siinä.</p>
+<ol>
+<li>Vercel Hobby on ilmainen.</li>
+<li>Renderin free web service on ilmainen.</li>
+<li>Supabase Free -taso riittää yhden käyttäjän demoon.</li>
+<li>GitHub Actions on julkisessa repositoriossa ilmainen.</li>
+<li>Docker-kuva rakennetaan CI:ssä, ei erillisellä maksullisella palvelulla.</li>
+<li>Tietokanta sijaitsee Supabasessa, joten Render ei tarvitse maksullista levyä.</li>
+</ol>
+<p>AWS:n ja Azuren 100 dollarin krediitit eivät muuta pysyvää tavoitetta. Ne ovat määräaikainen opiskelu- ja demobudjetti. Kun krediitit loppuvat, resursseista voidaan laskuttaa normaalihinnaston mukaan.</p>
+<p>Kustannusvahdit otetaan käyttöön ennen B- tai C-vaihtoehdon julkaisua:</p>
+<ol>
+<li>Budjettihälytys 1, 5 ja 10 dollarin kohdalla.</li>
+<li>Kaikki resurssit merkitään tunnisteella <code>project=learning-platform</code> ja <code>environment=demo</code>.</li>
+<li>Vältetään NAT Gatewaytä, kuormantasaajia ja muita jatkuvasti laskutettavia taustaresursseja.</li>
+<li>Tietokanta pidetään pienimmässä kehityskoossa ja pysäytetään, kun demoa ei käytetä.</li>
+<li>Resurssit puretaan demon jälkeen tai siirretään takaisin vaihtoehtoon A.</li>
+<li>Ennen julkaisua tarkistetaan palvelun ajantasaiset ilmaistasoehdot, koska ne voivat muuttua.</li>
+</ol>
+<p>Kustannusriski syntyy siitä, että pilvipalvelu muuttaa ilmaistasoaan, krediitit loppuvat kesken demon tai jokin taustaresurssi jää käyntiin. Siksi jokainen B/C-julkaisu kirjataan erikseen ja sille asetetaan purkamispäivä.</p>
+<h2>11. Hyväksymiskriteerit</h2>
+<p>F9 on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li>Tallennusrajapinta on erotettu <code>main.py</code>-tiedostosta ja reitit käyttävät sitä.</li>
+<li>SQLite on paikallinen oletustallennus ja API käyttäytyy kuten ennen.</li>
+<li>PostgreSQL-toteutus toimii ja sen testit ajetaan CI:ssä.</li>
+<li>JSON-migraatio siirtää olemassa olevan edistymisen ja on idempotentti.</li>
+<li>JSON-varatie toimii ympäristömuuttujalla ilman koodimuutosta.</li>
+<li>Yhtäaikaiset kirjoitukset eivät katoa eivätkä riko tietokantaa.</li>
+<li>Kaikki aiemmat testit ja uudet tallennus- ja migraatiotestit menevät läpi.</li>
+<li><code>data/progress.json</code>-tiedoston SHA-256 ei muutu testiajon aikana.</li>
+<li>Docker-kuva rakentuu CI:ssä ja käynnistyy.</li>
+<li>Savutestiskripti toimii paikallista backendia vasten.</li>
+<li>Julkaisuohje, rollback-ohje ja ympäristömuuttujat on dokumentoitu.</li>
+<li>Pilvijulkaisu on tehty valittuun vaihtoehtoon (A, B tai C) ja savutesti on kirjattu tuloksineen.</li>
+<li><code>mkdocs build --strict</code> ja traceability menevät läpi.</li>
+<li>Kaikki muutokset on commitoitu ja CI on vihreä.</li>
+<li>Jos julkaisutavoite on B tai C, budjettihälytys ja resurssien purkusuunnitelma on dokumentoitu.</li>
+</ol>
+<p>Kohta 12 on manuaalinen, koska se vaatii käyttäjän pilvitilit ja salaisuudet. Jos tilit eivät ole käytettävissä, F9 voidaan päättää kohtaan 11 ja merkitä julkaisu erilliseksi avoimeksi tehtäväksi.</p>
+<h2>12. Toteutusjärjestys</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F9.1</td>
+<td style="text-align: left;">Tallennusrajapinta, SQLite-toteus ja skeema</td>
+<td style="text-align: left;"><code>pytest</code>, API-testit</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.2</td>
+<td style="text-align: left;">JSON-migraatio, varatie ja migraatiokomento</td>
+<td style="text-align: left;">Migraatiotestit, SHA-vertailu</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.3</td>
+<td style="text-align: left;">PostgreSQL-toteutus ja CI-palvelucontainer</td>
+<td style="text-align: left;">PostgreSQL-testit CI:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.4</td>
+<td style="text-align: left;">Dockerfile, provider-neutral julkaisukonfiguraatio ja savutesti</td>
+<td style="text-align: left;">Docker-build, savutesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.5</td>
+<td style="text-align: left;">Julkaisuohjeet (A/B/C), rollback, versiointi ja dokumentaatio</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.6</td>
+<td style="text-align: left;">Valitun pilven julkaisu ja savutesti</td>
+<td style="text-align: left;">Julkaistu demo, kirjattu tulos</td>
+</tr>
+</tbody>
+</table>
+<p>Jokainen osavaihe päättyy paikallisiin tarkistuksiin ja erilliseen commitiin. Näin vika paikantuu pieneen muutokseen eikä koko julkaisuketjuun.</p>
+<h2>13. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Migraatio kadottaa dataa</td>
+<td style="text-align: left;">Käyttäjän edistyminen katoaa</td>
+<td style="text-align: left;">Varmuuskopio, validointi, transaktio, idempotentti import</td>
+</tr>
+<tr>
+<td style="text-align: left;">SQLite ja PostgreSQL käyttäytyvät eri tavoin</td>
+<td style="text-align: left;">Testit menevät läpi vain toisella alustalla</td>
+<td style="text-align: left;">Sama skeema ja samat testit molemmille</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ilmaistaso sammuu</td>
+<td style="text-align: left;">Ensimmäinen pyyntö hidastuu</td>
+<td style="text-align: left;">Dokumentoidaan demo-rajoitus, ei käytetä tuotantoon</td>
+</tr>
+<tr>
+<td style="text-align: left;">A: Supabase-projekti pysähtyy</td>
+<td style="text-align: left;">Tietokantayhteys epäonnistuu</td>
+<td style="text-align: left;">Herätys ohjeistetaan; health kertoo tilan</td>
+</tr>
+<tr>
+<td style="text-align: left;">A: Renderin free service nollautuu</td>
+<td style="text-align: left;">Ympäristömuuttujat katoavat</td>
+<td style="text-align: left;">Julkaisuohje ja <code>render.yaml</code> versioidaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Salaisuus päätyy repositorioon</td>
+<td style="text-align: left;">Tietoturvavuoto</td>
+<td style="text-align: left;"><code>.gitignore</code>, ympäristömuuttujat, salaisuuksien tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docker ei ole paikallisesti</td>
+<td style="text-align: left;">Paketointia ei voi testata käsin</td>
+<td style="text-align: left;">CI rakentaa kuvan jokaisesta muutoksesta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pilvitilit puuttuvat</td>
+<td style="text-align: left;">Julkaisua ei voi tehdä</td>
+<td style="text-align: left;">F9.6 merkitään manuaaliseksi; muu valmistelu tehdään loppuun</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS/Azure-krediitit loppuvat</td>
+<td style="text-align: left;">Odottamaton lasku</td>
+<td style="text-align: left;">Budjettihälytys, pienin resurssikoko, purkusuunnitelma</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pilvipalvelun ilmaistaso muuttuu</td>
+<td style="text-align: left;">Kustannus tai julkaisun estyminen</td>
+<td style="text-align: left;">Ehdot tarkistetaan ennen julkaisua; A-vaihtoehto varalla</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS/Azure-konfiguraatio monimutkainen</td>
+<td style="text-align: left;">Julkaisu viivästyy</td>
+<td style="text-align: left;">Docker ja ympäristömuuttujat pidetään provider-neutral; vaiheittainen ohje</td>
+</tr>
+<tr>
+<td style="text-align: left;">Taustaresurssi jää käyntiin</td>
+<td style="text-align: left;">Jatkuva laskutus</td>
+<td style="text-align: left;">Tunnisteet, budjettihälytys ja erillinen purkuvaihe</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON-varatie ja tietokanta eriytyvät</td>
+<td style="text-align: left;">Data näyttää erilaiselta</td>
+<td style="text-align: left;">Yksi lähde kerrallaan, ei rinnakkaista kirjoitusta</td>
+</tr>
+</tbody>
+</table>
+<h2>14. Dokumentaatiopäivitykset</h2>
+<ol>
+<li><code>docs/03-arkkitehtuuri/tietomalli.md</code>: tietokantaskeema ja tallennuskerros.</li>
+<li><code>docs/03-arkkitehtuuri/teknologiavalinnat.md</code>: SQLite, PostgreSQL ja julkaisupalvelut.</li>
+<li><code>docs/05-testaus-ja-julkaisu/index.md</code>: F9:n testi- ja julkaisutulokset.</li>
+<li><code>docs/05-testaus-ja-julkaisu/testitapaukset.md</code>: tallennuksen ja migraation testitapaukset.</li>
+<li><code>docs/05-testaus-ja-julkaisu/julkaisu.md</code>: julkaisu- ja rollback-ohjeet vaihtoehdoille A, B ja C.</li>
+<li><code>docs/06-opiskelu-ja-luennot/index.md</code>: osaamismatriisi ja tarkastuspiste.</li>
+<li><code>docs/todo.md</code>: F9:n osavaiheet ja avoimet kohdat.</li>
+<li>Sovellusrepositorion <code>README.md</code>: tallennustavat, migraatio, Docker ja julkaisu.</li>
+<li><code>mkdocs.yml</code>: F9-suunnitelman ja julkaisuohjeen navigaatio.</li>
+</ol>
+<h2>15. Tila ja seuraava askel</h2>
+<p>Tämä suunnitelma laadittiin 3.12.2026. Sitä päivitettiin samana päivänä lisäämällä AWS- ja Azure-julkaisuvaihtoehdot sekä kustannusvahdit. F9.1–F9.3 toteutettiin 3.12.2026, F9.4 4.12.2026 ja F9.5 4.12.2026.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F9.1 Tallennusrajapinta ja SQLite</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>ProgressRepository</code>, SQLite/PostgreSQL-toteutus ja automaattinen JSON-tuonti; commit <code>f59ea28</code>, CI 5/5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.2 JSON-migraatio ja varatie</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Validoitu <code>migrate_progress.py</code>, varatien API-testi ja BOM-tuki; commit <code>bc1efd4</code>, CI 5/5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.3 PostgreSQL ja CI</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>psycopg</code>-ajuri, URL-normalisointi, 8 integraatiotestiä ja <code>postgres:16</code>-palvelucontainer; commit <code>d0074c2</code>, CI 5/5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.4 Paketointi ja julkaisukonfiguraatio</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>Dockerfile</code>, <code>render.yaml</code>, <code>.env.example</code>, <code>.dockerignore</code> ja savutesti; commit <code>5f463f7</code>, CI 5/5 (ajo <code>47242860595</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.5 Julkaisuohje ja dokumentaatio</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Julkaisuohje A/B/C, ympäristömuuttujat, versiointi <code>v1.0.0-rc.1</code> ja rollback-ohje; <code>julkaisu.md</code>, commit <code>b292f49</code>, CI 5/5</td>
+</tr>
+<tr>
+<td style="text-align: left;">F9.6 Pilvijulkaisu ja savutesti</td>
+<td style="text-align: left;">🟡 Valmisteltu</td>
+<td style="text-align: left;">Klikkauskohtainen <code>pilvijulkaisun-manuaali.md</code> valmis; odottaa käyttäjän tilejä ja julkaisua</td>
+</tr>
+</tbody>
+</table>
+<h3>F9.1 toteutuksen todisteet</h3>
+<p>F9.1 lisäsi <code>backend/storage.py</code>-tiedostoon tallennusrajapinnan ja kolme toteutusta: SQLiten, PostgreSQL:n ja JSON-varatien. <code>main.py</code> käyttää rajapintaa lazy-olion kautta, joten testit voivat vaihtaa datahakemiston ilman globaalia tietokantayhteyttä.</p>
+<p>Ensimmäisellä tietokantakäytöllä vanha <code>data/progress.json</code> tuodaan automaattisesti, jos tietokanta on tyhjä. <code>storage_meta</code>-tauluun kirjataan <code>json_import_completed</code>, joten tuonti tapahtuu vain kerran. Vanha JSON-tiedosto jää paikoilleen varmuuskopioksi.</p>
+<p>Paikalliset tarkistukset:</p>
+<ul>
+<li><code>pytest</code> 27/27, joista 8 uutta tallennus- ja migraatiotestiä.</li>
+<li>E2E 9/9 ja Newman 52/52 assertiota.</li>
+<li><code>lint</code>, <code>typecheck</code> ja <code>build</code> läpi.</li>
+<li><code>data/progress.json</code> SHA256 pysyi samana: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> ei päätynyt versionhallintaan.</li>
+</ul>
+<p>CI-ajo <code>47047025616</code> valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.2 viimeisteli migraatiokomennon, validoinnin ja varatien testit.</p>
+<h3>F9.2 toteutuksen todisteet</h3>
+<p>F9.2 lisäsi <code>backend/migrate_progress.py</code>-komentotyökalun. Se validoi <code>data/progress.json</code>-tiedoston Pydantic-mallilla ennen tietokantayhteyden avaamista, tukee <code>--dry-run</code>-tilaa ja käyttää <code>auto_import=False</code>-asetusta, jotta komento voi itse kertoa migraation tuloksen.</p>
+<p>Migraatio on idempotentti. Jos <code>storage_meta</code>-taulussa on jo merkintä <code>json_import_completed</code>, komento ei muuta tietokantaa. Rikkinäinen JSON palauttaa virhekoodin <code>1</code> eikä kirjoita tietokantaan mitään. UTF-8 BOM hyväksytään, koska Windows-työkalut voivat lisätä sen tiedoston alkuun.</p>
+<p>JSON-varatie testataan API-tasolla: <code>LEARNING_PLATFORM_STORAGE=json</code> ohjaa edistymisen <code>data/progress.json</code>-tiedostoon, ei luo SQLite-tietokantaa ja raportoi health-vastauksessa tallennustavan <code>json</code>.</p>
+<p>Paikalliset tarkistukset:</p>
+<ul>
+<li><code>pytest</code> 42/42, joista 15 uutta migraatio- ja validointitestiä.</li>
+<li>E2E 9/9 ja Newman 52/52 assertiota.</li>
+<li><code>lint</code>, <code>typecheck</code> ja <code>build</code> läpi.</li>
+<li><code>data/progress.json</code> SHA256 pysyi samana: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> ei päätynyt versionhallintaan.</li>
+</ul>
+<p>CI-ajo <code>47048781911</code> valmistui 5/5 jobilla vihreänä. Seuraavaksi F9.3 otti käyttöön PostgreSQL-ajurin ja integraatiotestit CI:ssä.</p>
+<h3>F9.3 toteutuksen todisteet</h3>
+<p>F9.3 otti käyttöön <code>psycopg</code>-ajurin ja PostgreSQL-integraatiotestit. <code>storage.py</code> sai <code>normalize_database_url</code>-apufunktion, joka muuntaa pilvipalvelun <code>postgres://</code>- ja <code>postgresql://</code>-osoitteet muotoon <code>postgresql+psycopg://</code>. Ilman tätä SQLAlchemy yrittäisi käyttää psycopg2-ajuria, jota ei ole asennettu.</p>
+<p><code>backend/tests/test_postgres.py</code> sisältää kahdeksan integraatiotestiä: health-vastaus, ajurin valinta, merkintä ja poisto, tuntemattoman kurssin oletusarvot, JSON-migraatio, migraation idempotenssi, käyttöliittymän asetusten kierrätys ja <code>is_empty</code>-tilan vaihtuminen. Testit ohitetaan, jos <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code> puuttuu, joten paikallinen nopea testisarja toimii ilman tietokantapalvelinta.</p>
+<p>CI:n backend-job sai <code>postgres:16</code>-palvelucontainerin ja erillisen vaiheen, joka ajaa PostgreSQL-testit ja tallentaa <code>pytest-postgres-report</code>-artefaktin. Näin PostgreSQL-validointi tapahtuu oikeaa palvelinta vasten jokaisessa ajossa.</p>
+<p>Paikalliset tarkistukset:</p>
+<ul>
+<li><code>pytest</code> 44/44 ja 8 ohitettua ilman testitietokantaa.</li>
+<li>E2E 9/9 ja Newman 52/52 assertiota.</li>
+<li><code>lint</code>, <code>typecheck</code> ja <code>build</code> läpi.</li>
+<li><code>data/progress.json</code> SHA256 pysyi samana: <code>C727E61B...4517A4</code>.</li>
+<li><code>data/progress.db</code> ei päätynyt versionhallintaan.</li>
+<li>Paikallinen PostgreSQL puuttui (ei Dockeria eikä <code>psql</code>-komentoa), joten varsinainen PostgreSQL-validointi tapahtui CI:ssä.</li>
+</ul>
+<p>CI-ajo <code>47049917845</code> valmistui 5/5 jobilla vihreänä. Backend-jobin vaihe <code>Aja PostgreSQL-integraatiotestit</code> onnistui ja <code>pytest-postgres-report</code>-artefakti syntyi. Koko testisarja on nyt 52 testiä: 21 API-, 17 tallennus-, 6 migraatio- ja 8 PostgreSQL-testiä.</p>
+<h3>F9.4 toteutuksen todisteet</h3>
+<p>F9.4 paketoi backendin Docker-kuvaksi ja lisäsi toimittajariippumattoman julkaisukonfiguraation. <code>Dockerfile</code> käyttää <code>python:3.11-slim</code>-kuvaa, asentaa riippuvuudet <code>backend/requirements.txt</code>-tiedostosta ja kopioi <code>backend/</code>- sekä <code>content-modules/</code>-hakemistot. Kuvaa ei ajeta juurikäyttäjänä, ja se käynnistyy ympäristömuuttujan <code>PORT</code> osoittamaan porttiin. Terveystarkistus käyttää <code>/api/health</code>-reittiä.</p>
+<p><code>render.yaml</code> sisältää Renderin blueprintin, joka käyttää samaa Dockerfileä. Tietokantayhteys ja CORS-osoite kysytään palvelua luotaessa (<code>sync: false</code>), joten salaisuudet eivät päädy repositorioon. <code>.env.example</code> dokumentoi kaikki ympäristömuuttujat, ja <code>.dockerignore</code> pitää build-kontekstin pienenä.</p>
+<p><code>scripts/smoke_test.py</code> tarkistaa health-, kurssilista- ja edistymisreitit pelkällä Pythonin standardikirjastolla. Se ei kirjoita dataa ja palauttaa virhekoodin <code>1</code>, jos jokin tarkistus epäonnistuu. <code>--wait</code>-valitsimella voidaan odottaa ilmaisten pilvipalvelujen hidasta käynnistymistä.</p>
+<p>CI:n backend-job rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin oikeaa konttia vasten.</p>
+<p>Paikalliset tarkistukset:</p>
+<ul>
+<li><code>pytest</code> 44/44 ja 8 ohitettua ilman testitietokantaa.</li>
+<li>E2E 9/9 ja Newman 52/52 assertiota.</li>
+<li><code>lint</code>, <code>typecheck</code> ja <code>build</code> läpi.</li>
+<li>Savutesti paikallista backendia vasten: health, kurssilista ja edistyminen OK; virhepolku palautti virhekoodin <code>1</code>.</li>
+<li><code>actionlint</code> hyväksyi <code>.github/workflows/ci.yml</code>-tiedoston.</li>
+<li><code>data/progress.json</code> SHA256 pysyi samana: <code>C727E61B...4517A4</code>.</li>
+<li>Paikallinen Docker puuttui, joten Docker-build ja kontin savutesti validoitiin CI:ssä.</li>
+</ul>
+<p>CI-ajo <code>47242860595</code> (commit <code>22d49a5</code>) valmistui 5/5 jobilla vihreänä. Backend-jobin Docker-build ja savutesti onnistuivat. GitHub Actions -palvelussa oli samaan aikaan hetkellinen häiriö, minkä vuoksi ensimmäiset ajot peruuntuivat; lopullinen vihreä ajo tehtiin häiriön väistyttyä.</p>
+<h3>F9.5 toteutuksen todisteet</h3>
+<p>F9.5 kirjoitti julkaisun kokonaisohjeen tiedostoon <code>docs/05-testaus-ja-julkaisu/julkaisu.md</code>. Ohje kattaa esivalmistelut, ympäristömuuttujat, vaihtoehdon A (Vercel + Render + Supabase) askel askeleelta, vaihtoehdot B (AWS) ja C (Azure) kustannusvahteineen, julkaisun jälkeisen savutestin, versioinnin, rollbackin sekä tietoturvan ja tunnetut rajoitukset.</p>
+<p>Ympäristömuuttujat dokumentoitiin sekä julkaisuohjeessa että sovellusrepositorion <code>.env.example</code>- ja <code>README.md</code>-tiedostoissa. Salaisuudet annetaan vain julkaisualustan ympäristömuuttujina, ja PostgreSQL-yhteys vaatii <code>sslmode=require</code>-asetuksen.</p>
+<p>Versiointi otettiin käyttöön git-tagilla <code>v1.0.0-rc.1</code>, joka osoittaa committiin <code>22d49a5</code>. Lopullinen <code>v1.0.0</code> luodaan vasta, kun F9.6:n pilvijulkaisu ja savutesti ovat onnistuneet. Julkaisuohjeessa on versioloki, johon jokainen julkaisu ja rollback kirjataan.</p>
+<p>Rollback-ohje etenee järjestyksessä frontend, backend, tietokanta ja kustannusten tarkistus. Tietokantaskeema on taaksepäin yhteensopiva, joten vanha backend-versio voi lukea samaa tietokantaa. Jos tietokanta on alhaalla, väliaikainen <code>LEARNING_PLATFORM_STORAGE=json</code> pitää sovelluksen käynnissä korjauksen ajan.</p>
+<p>Dokumentaation tarkistukset:</p>
+<ul>
+<li><code>mkdocs build --strict</code> läpäisi.</li>
+<li>Traceability: 37 navigaatiopolkua ja 20 luentotiedostoa, ei puuttuvia tiedostoja.</li>
+<li><code>git diff --check</code> läpäisi.</li>
+<li>Julkaisuohje lisättiin <code>mkdocs.yml</code>-navigaatioon ja testausosion dokumenttiluetteloon.</li>
+</ul>
+<p>Sovellusrepositorion <code>README.md</code> täydennettiin julkaisun päävaiheilla ja rollbackin tiivistelmällä. Muutos commitoitiin (<code>b292f49</code>), ja CI-ajo <code>47244886601</code> valmistui 5/5 jobilla vihreänä.</p>
+<h3>F9.6 valmistelu</h3>
+<p>F9.6:n toteutus vaatii käyttäjän pilvitilit ja salaisuudet, joten varsinainen julkaisu on manuaalinen. Valmisteluna kirjoitettiin <code>docs/05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.md</code>, joka antaa klikkauskohtaiset ohjeet ensisijaiseen polkuun Supabase → Render → Vercel sekä varavaihtoehtoihin AWS ja Azure.</p>
+<p>Manuaali kattaa tilien luonnin, Supabasen Session pooler -yhteysosoitteen, Renderin blueprintin ja ympäristömuuttujat, Vercelin juurihakemiston ja build-aikaisen <code>NEXT_PUBLIC_API_BASE_URL</code>-muuttujan, CORS-asetuksen päivityksen, savutestin, AWS-budjetit ja ECR/App Runner -polun, Azuren resurssiryhmän ja Container Apps -polun sekä julkaisun kirjaamisen ja salaisuuksien käsittelyn.</p>
+<p>Manuaali lisättiin <code>mkdocs.yml</code>-navigaatioon ja testausosion dokumenttiluetteloon. Seuraava askel on, että käyttäjä suorittaa valitun vaihtoehdon vaiheet ja toimittaa julkiset URL-osoitteet ilman salaisuuksia. Tämän jälkeen savutesti ajetaan julkaistua backendia vasten ja tulos kirjataan.</p>
+<p>Seuraavaksi F9.6 suorittaa varsinaisen pilvijulkaisun manuaalisesti ja kirjaa savutestin tuloksen. Julkaisu vaatii käyttäjän pilvitilit ja salaisuudet.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">← 4.5b Toteutussuunnitelma (F8)</a></span>
+      <span><a class="next" href="../../07-kaytto-ja-asennus/index.html">Yleiskatsaus →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

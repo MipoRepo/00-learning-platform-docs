@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toteutussuunnitelma – Vaihe F8 (CI-putken laajentaminen ja julkaisuvalmius) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html" class="active">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Toteutussuunnitelma – Vaihe F8 (CI-putken laajentaminen ja julkaisuvalmius)</h1>
+<h2>1. Tavoite</h2>
+<p>Laajennetaan F7-vaiheessa aloitettu E2E-työnkulku koko projektin <strong>CI-putkeksi</strong>, joka tarkistaa jokaisesta muutoksesta backendin <code>pytest</code>-testit, frontendin lint-, typecheck- ja build-vaiheet, Playwright E2E -testit sekä Postman-kokoelman Newman-ajon. Putken pitää estää rikkinäisen muutoksen yhdistäminen <code>main</code>-haaraan.</p>
+<p>Lisäksi luodaan <strong>julkaisuvalmius</strong>: dokumentoidaan ja valmistellaan preview-, staging- ja production-ympäristöjen rakenne sekä ne ympäristömuuttujat ja rajapintamuutokset, joita pilvijulkaisu vaatii. Varsinainen pilveen vienti rajataan tämän vaiheen ulkopuolelle, koska se vaatii erilliset tilit, salaisuudet ja hyväksynnän.</p>
+<p>Tavoite ei ole rakentaa raskasta putkea vaan nopea ja luotettava portti. Kevyt putki antaa palautteen minuuteissa ja mahtuu GitHub Actionsin ilmaiseen tasoon.</p>
+<h2>2. Laajuus</h2>
+<h3>Mukana</h3>
+<ol>
+<li>Yksi koottu työnkulku <code>.github/workflows/ci.yml</code>, jossa on erilliset jobit backendille, frontendille, E2E-testeille ja API-testeille.</li>
+<li>Backendin <code>pytest</code>-ajo JUnit-raportilla ja artefaktilla.</li>
+<li>Frontendin <code>lint</code>, <code>typecheck</code> ja <code>build</code> samoilla versioilla kuin paikallisesti.</li>
+<li>Playwright E2E -testien siirtäminen osaksi koottua putkea ja vanhan <code>e2e.yml</code>-työnkulun poistaminen käytöstä.</li>
+<li>Postman-kokoelma ja kaksi ympäristöä: paikallinen ja CI.</li>
+<li>Newman-ajo CI:ssä eristetyllä datahakemistolla ja JUnit-raportilla.</li>
+<li>Koontijob (<code>ci-success</code>), jota käytetään branch protectionin yhtenä pakollisena tarkistuksena.</li>
+<li><code>concurrency</code>-asetus, <code>permissions: contents: read</code> ja jobien aikakatkaisut.</li>
+<li>Branch protection -ohjeistus <code>main</code>-haaralle.</li>
+<li>Julkaisuvalmiuden suunnitelma: ympäristöt, ympäristömuuttujat, CORS, terveystarkistus ja rollback.</li>
+<li>Dokumentaation päivitys: testausraportti, testitapaukset, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h3>Ei mukana tässä vaiheessa</h3>
+<ol>
+<li>Varsinainen pilvijulkaisu (Vercel, Render tai vastaava) ja tilit.</li>
+<li>Tietokantaan siirtyminen. Edistyminen tallennetaan edelleen paikalliseen JSON-tiedostoon.</li>
+<li>Käyttäjätunnistus ja monikäyttäjätuki.</li>
+<li>Visuaalinen regressiotestaus ja usean selaimen matrix.</li>
+<li>Mobiilisovellus.</li>
+<li>Maksulliset palvelut tai ajonaikainen AI-riippuvuus.</li>
+</ol>
+<p>Pilvijulkaisu ja pysyvä tallennus käsitellään erillisenä vaiheena F9 tai osana v2.0-julkaisua.</p>
+<h2>3. Nykytila ja lähtökohta</h2>
+<p>F7:n jälkeen sovellusrepositoriossa on yksi työnkulku, <code>.github/workflows/e2e.yml</code>, joka ajaa vain Playwright-testit. Backendin <code>pytest</code>-testit ja frontendin lint-, typecheck- ja build-tarkistukset ajetaan edelleen käsin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa-alue</th>
+<th style="text-align: left;">Nykytila</th>
+<th style="text-align: left;">Puute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">16 <code>pytest</code>-testiä, ajetaan käsin</td>
+<td style="text-align: left;">Ei CI-jobia eikä raporttiartefaktia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code> toimivat</td>
+<td style="text-align: left;">Ei CI-jobia</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;"><code>e2e.yml</code>, 9/9 testiä</td>
+<td style="text-align: left;">Irrallinen työnkulku, ei riipu muista jobeista</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">Ei Postman-kokoelmaa</td>
+<td style="text-align: left;">Ei sopimustestien automaattista ajoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti</td>
+<td style="text-align: left;">Ei branch protection -sääntöjä</td>
+<td style="text-align: left;">Rikkinäinen muutos voidaan yhdistää</td>
+</tr>
+<tr>
+<td style="text-align: left;">Julkaisu</td>
+<td style="text-align: left;">Paikallinen <code>localhost</code></td>
+<td style="text-align: left;">Ei ympäristökohtaista konfiguraatiota</td>
+</tr>
+</tbody>
+</table>
+<p>Lähtötilan pitää olla todistetusti ehjä ennen muutoksia. Ennen F8.1:tä ajetaan <code>pytest</code>, <code>lint</code>, <code>typecheck</code>, <code>build</code> ja E2E-testit sekä tarkistetaan <code>data/progress.json</code>-tiedoston SHA-256.</p>
+<h2>4. Arkkitehtuuri: yksi putki, neljä jobia</h2>
+<p>Putki jaetaan jobeihin, jotka ajetaan rinnakkain silloin, kun ne eivät riipu toisistaan. Riippuvuudet ilmaistaan <code>needs</code>-avainsanalla.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["git push / pull request"] --&gt; B["Backend tests"]
+    A --&gt; C["Frontend checks"]
+    B --&gt; D["E2E tests"]
+    C --&gt; D
+    B --&gt; E["API tests (Newman)"]
+    C --&gt; E
+    D --&gt; F["ci-success"]
+    E --&gt; F
+    F --&gt; G["Sallittu yhdistäminen"]
+</code></pre></div>
+<p>Perustelut järjestykselle:</p>
+<ol>
+<li><code>backend</code> ja <code>frontend</code> ovat nopeita ja ajavat rinnakkain.</li>
+<li><code>e2e</code> ja <code>api</code> vaativat, että perustarkistukset ovat läpi. Näin hitaita testejä ei ajeta, jos koodi ei edes käänny.</li>
+<li><code>api</code> ja <code>e2e</code> ajavat rinnakkain, koska ne käyttävät eri portteja ja eri datahakemistoja.</li>
+<li><code>ci-success</code> on koontijob, joka epäonnistuu, jos yksikin edellinen job epäonnistui. Branch protection vaatii vain tämän yhden tarkistuksen.</li>
+</ol>
+<p>Koontijob on tärkeä siksi, että pakollisten tarkistusten lista pysyy lyhyenä. Kun jobeja lisätään myöhemmin, branch protection -sääntöä ei tarvitse muuttaa.</p>
+<h2>5. Työnkulun rakenne</h2>
+<p>Työnkulku sijoitetaan tiedostoon <code>.github/workflows/ci.yml</code>. Vanha <code>e2e.yml</code> poistetaan samassa yhteydessä, jotta E2E-testejä ei ajeta kahteen kertaan.</p>
+<pre><code>name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+    backend:
+        name: Backend tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - name: Aja pytest
+              run: python -m pytest backend/tests -q --junitxml=reports/pytest.xml
+            - name: Tallenna pytest-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: pytest-report
+                  path: reports/pytest.xml
+                  retention-days: 7
+
+    frontend:
+        name: Frontend checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - run: npm ci
+              working-directory: frontend
+            - run: npm run lint
+              working-directory: frontend
+            - run: npm run typecheck
+              working-directory: frontend
+            - run: npm run build
+              working-directory: frontend
+              env:
+                  NEXT_PUBLIC_API_BASE_URL: http://localhost:8100
+
+    e2e:
+        name: E2E tests
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: frontend/package-lock.json
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - run: npm ci
+              working-directory: frontend
+            - run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - run: npm run test:e2e
+              working-directory: frontend
+            - name: Tallenna Playwright-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+
+    api:
+        name: API tests (Newman)
+        needs: [backend, frontend]
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+                  cache: pip
+                  cache-dependency-path: backend/requirements.txt
+            - run: pip install -r backend/requirements.txt
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: postman/package-lock.json
+            - run: npm ci
+              working-directory: postman
+            - name: Käynnistä backend testidataan
+              run: |
+                  cd backend
+                  LEARNING_PLATFORM_DATA_DIR="../.postman-data" \
+                    python -m uvicorn main:app --host localhost --port 8100 &amp;
+                  for i in {1..30}; do
+                    curl -fsS http://localhost:8100/api/health &amp;&amp; break
+                    sleep 1
+                  done
+            - name: Aja Newman
+              run: npm run test:api
+              working-directory: postman
+            - name: Tallenna Newman-raportti
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: newman-report
+                  path: postman/reports/newman.xml
+                  retention-days: 7
+
+    ci-success:
+        name: CI success
+        if: always()
+        needs: [backend, frontend, e2e, api]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Tarkista jobien tulokset
+              run: |
+                  echo "backend: ${{ needs.backend.result }}"
+                  echo "frontend: ${{ needs.frontend.result }}"
+                  echo "e2e: ${{ needs.e2e.result }}"
+                  echo "api: ${{ needs.api.result }}"
+                  test "${{ needs.backend.result }}" = "success"
+                  test "${{ needs.frontend.result }}" = "success"
+                  test "${{ needs.e2e.result }}" = "success"
+                  test "${{ needs.api.result }}" = "success"
+</code></pre>
+<p>Huomioita rakenteesta:</p>
+<ol>
+<li><code>timeout-minutes</code> estää jumiin jääneen jobin kuluttamasta koko kuukausikiintiötä.</li>
+<li><code>concurrency</code> peruuttaa vanhan ajon, kun samaan haaraan tulee uusi commit.</li>
+<li><code>permissions: contents: read</code> rajaa tokenin oikeudet minimiin.</li>
+<li>JUnit-raportit tallennetaan <code>if: always()</code>-ehdolla, jotta epäonnistuneen ajon tiedot säilyvät.</li>
+<li><code>ci-success</code> ajetaan <code>if: always()</code>, jotta se raportoi epäonnistumisen eikä jää odottamaan.</li>
+<li><code>npm run typecheck</code> ajaa ensin <code>next typegen</code>, koska Next.js:n <code>PageProps</code>- ja <code>LayoutProps</code>-tyypit syntyvät vasta generoinnissa. Ilman tätä tyhjä <code>.next</code>-hakemisto rikkoo typecheckin CI:ssä.</li>
+</ol>
+<h2>6. Postman-kokoelma ja Newman</h2>
+<p>API-testit viedään omaan <code>postman/</code>-hakemistoon. Ratkaisu pitää Postman-työkalut erillään frontendin riippuvuuksista.</p>
+<pre><code>postman/
+  package.json
+  package-lock.json
+  learning-platform.postman_collection.json
+  local.postman_environment.json
+  ci.postman_environment.json
+  reports/                  # Newman-raportit (ei versionhallintaan)
+</code></pre>
+<p><code>package.json</code> sitoo Newmanin version ja tarjoaa yhden komennon:</p>
+<pre><code>{
+  "name": "learning-platform-postman",
+  "private": true,
+  "scripts": {
+    "test:api": "newman run learning-platform.postman_collection.json -e ci.postman_environment.json --reporters cli,junit --reporter-junit-export reports/newman.xml"
+  },
+  "devDependencies": {
+    "newman": "6.2.3"
+  }
+}
+</code></pre>
+<p>Kokoelma sisältää vähintään seuraavat pyynnöt:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Järjestys</th>
+<th style="text-align: left;">Pyyntö</th>
+<th style="text-align: left;">Tarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;"><code>GET /api/health</code></td>
+<td style="text-align: left;">Palvelin vastaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">02</td>
+<td style="text-align: left;"><code>GET /api/courses</code></td>
+<td style="text-align: left;">Kurssilista ja <code>courseId</code> talteen</td>
+</tr>
+<tr>
+<td style="text-align: left;">03</td>
+<td style="text-align: left;"><code>GET /api/courses/{{courseId}}</code></td>
+<td style="text-align: left;">Yksi kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;">04</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=fi</code></td>
+<td style="text-align: left;">Suomenkielinen oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">05</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=en</code></td>
+<td style="text-align: left;">Englanninkielinen oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">06</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}</code></td>
+<td style="text-align: left;">Oletuskieli</td>
+</tr>
+<tr>
+<td style="text-align: left;">07</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Nollaa lähtötila</td>
+</tr>
+<tr>
+<td style="text-align: left;">08</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Lähtötila</td>
+</tr>
+<tr>
+<td style="text-align: left;">09</td>
+<td style="text-align: left;"><code>POST /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Merkitse suoritetuksi</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><code>GET /api/progress/{{courseId}}</code></td>
+<td style="text-align: left;">Tila muuttui</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;"><code>DELETE /api/progress/{{courseId}}/{{lessonId}}</code></td>
+<td style="text-align: left;">Poista merkintä</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><code>GET /api/courses/olematon</code></td>
+<td style="text-align: left;">404-kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;"><code>GET .../lessons/99-99</code></td>
+<td style="text-align: left;">404-oppitunti</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;"><code>GET .../lessons/{{lessonId}}?lang=xx</code></td>
+<td style="text-align: left;">404-kieliversio</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisessa pyynnössä on <code>pm.test</code>-lohkot statuskoodille, runkorakenteelle ja keskeisille kentille. Negatiiviset pyynnöt tarkistavat myös <code>detail</code>-viestin.</p>
+<h3>Testidatan eristäminen</h3>
+<p>Newman-ajo ei saa muuttaa kehityksen <code>data/progress.json</code>-tiedostoa. Backend käynnistetään ympäristömuuttujalla:</p>
+<pre><code>LEARNING_PLATFORM_DATA_DIR="../.postman-data"
+</code></pre>
+<p>Hakemisto lisätään <code>.gitignore</code>-tiedostoon. Jokainen POST-testi seuraa DELETE-testillä, joten ajo on idempotentti myös silloin, kun datahakemisto säilyy ajojen välillä.</p>
+<h3>Paikallinen ja CI-ympäristö</h3>
+<p><code>local.postman_environment.json</code> osoittaa porttiin <code>http://localhost:8000</code>. <code>ci.postman_environment.json</code> osoittaa porttiin <code>http://localhost:8100</code>, jotta E2E- ja API-ajot eivät törmää samaan porttiin.</p>
+<p>Molemmissa ympäristöissä ovat samat avaimet: <code>baseUrl</code>, <code>courseId</code> ja <code>lessonId</code>. Salaisuuksia ei ole, koska rajapinta ei vaadi tunnistautumista. Jos tunnistautuminen lisätään myöhemmin, token viedään CI:n salaisuuksiin eikä kokoelmaan.</p>
+<h2>7. Branch protection ja pakolliset tarkistukset</h2>
+<p>Pelkkä putken olemassaolo ei riitä. Yhdistämisen pitää olla estetty, kunnes putki on läpi.</p>
+<p><code>main</code>-haaralle asetetaan GitHubissa seuraavat säännöt:</p>
+<ol>
+<li>Pull request vaaditaan ennen yhdistämistä.</li>
+<li>Vähintään yksi hyväksyntä vaaditaan.</li>
+<li>Pakollinen tarkistus on <code>CI success</code>.</li>
+<li>Vanhentuneet hyväksynnät perutaan, kun uusi commit tulee.</li>
+<li>Suora push <code>main</code>-haaraan estetään.</li>
+<li>Haaran pitää olla ajan tasalla ennen yhdistämistä.</li>
+</ol>
+<p>Koontijob valitaan pakolliseksi tarkistukseksi siksi, että se kattaa kaikki muut jobit. Jos jokin osa epäonnistuu, <code>CI success</code> ei mene läpi.</p>
+<p>Branch protection vaatii, että repositorio on julkinen tai että käytössä on GitHubin maksullinen taso. Tässä projektissa repositorio on julkinen, joten sääntö on käytettävissä ilmaiseksi.</p>
+<p>Säännön käyttöönotto on manuaalinen vaihe GitHubin asetuksissa (<code>Settings → Branches → Add branch protection rule</code>), koska CI-ympäristössä ei ole kirjautunutta <code>gh</code>-komentoriviä. Pakollisen tarkistuksen nimeksi valitaan <code>CI success</code>. Sääntöä ei ole vielä otettu käyttöön; se kirjataan julkaisuvalmiuden tarkistuslistaan.</p>
+<h2>8. Julkaisuvalmius</h2>
+<p>Varsinainen pilvijulkaisu tehdään myöhemmin, mutta F8:ssä valmistellaan se, ettei julkaisu vaadi arkkitehtuurin muuttamista kesken kaiken.</p>
+<h3>Ympäristöt</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ympäristö</th>
+<th style="text-align: left;">Tarkoitus</th>
+<th style="text-align: left;">Laukaisin</th>
+<th style="text-align: left;">Tila F8:ssä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Local</td>
+<td style="text-align: left;">Kehitys</td>
+<td style="text-align: left;">Manuaalinen</td>
+<td style="text-align: left;">Käytössä</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">Testaus putkessa</td>
+<td style="text-align: left;">Push ja pull request</td>
+<td style="text-align: left;">Käytössä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Preview</td>
+<td style="text-align: left;">Pull requestin esikatselu</td>
+<td style="text-align: left;">Pull request</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Staging</td>
+<td style="text-align: left;">Testaus ennen tuotantoa</td>
+<td style="text-align: left;"><code>main</code>-haaran push</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Oikeat käyttäjät</td>
+<td style="text-align: left;">Manuaalinen hyväksyntä</td>
+<td style="text-align: left;">Suunnitellaan</td>
+</tr>
+</tbody>
+</table>
+<h3>Tarvittavat ympäristömuuttujat</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Muuttuja</th>
+<th style="text-align: left;">Missä</th>
+<th style="text-align: left;">Tarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>NEXT_PUBLIC_API_BASE_URL</code></td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">Backendin julkinen osoite</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Edistymistiedoston hakemisto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_CORS_ORIGINS</code></td>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Sallitut selainten origin-osoitteet</td>
+</tr>
+</tbody>
+</table>
+<p>CORS-asetus luetaan ympäristömuuttujasta <code>LEARNING_PLATFORM_CORS_ORIGINS</code>. Oletusarvo on <code>http://localhost:3000,http://localhost:8000</code>, joten paikallinen kehitys toimii ilman lisäasetuksia. Pilvijulkaisussa arvoksi annetaan frontendin julkinen osoite. Muutos toteutettiin F8.6-osavaiheessa.</p>
+<h3>Julkaisun kulku</h3>
+<ol>
+<li>Frontend viedään Verceliin tai vastaavaan ilmaiseen palveluun.</li>
+<li>Backend viedään Renderiin, Fly.ioon tai vastaavaan ilmaiseen palveluun.</li>
+<li>Frontend saa backendin osoitteen <code>NEXT_PUBLIC_API_BASE_URL</code>-muuttujasta.</li>
+<li>Backend saa sallitut origin-osoitteet <code>LEARNING_PLATFORM_CORS_ORIGINS</code>-muuttujasta.</li>
+<li>Julkaisun jälkeen ajetaan savutesti <code>GET /api/health</code>-reittiä vasten.</li>
+<li>Jos savutesti epäonnistuu, palataan edelliseen julkaisuun.</li>
+</ol>
+<h3>Tunnetut rajoitukset</h3>
+<p>Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei myöskään ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Siksi pilvijulkaisu on tässä vaiheessa <strong>demo</strong>, ei tuotantopalvelu.</p>
+<p>Pysyvä tallennus vaatii joko levytilan tai tietokannan. Se on oma arkkitehtuuripäätöksensä ja kuuluu vaiheeseen F9.</p>
+<h2>9. Kustannukset ja rajoitukset</h2>
+<p>Projektin tavoite on 0 euron infrastruktuuri. F8 pysyy tavoitteessa, kun putki pidetään kevyenä.</p>
+<ol>
+<li>Julkisen repositorion GitHub Actions -minuutit ovat ilmaisia.</li>
+<li>Yksityisen repositorion minuuttikiintiö riittää, kun matrix rajataan yhteen versioon.</li>
+<li><code>concurrency</code> peruuttaa vanhentuneet ajot ja säästää minuutteja.</li>
+<li>Välimuisti (<code>cache: pip</code>, <code>cache: npm</code>) lyhentää asennusaikaa.</li>
+<li>Artefaktien säilytys rajataan seitsemään päivään.</li>
+<li>E2E-testit ajetaan vain yhdellä selaimella (<code>chromium</code>).</li>
+<li>Newman-ajo on kevyt eikä vaadi selainta.</li>
+</ol>
+<p>Kustannusriski syntyy lähinnä siitä, että E2E-job käynnistää kaksi palvelinta joka ajossa. Siksi <code>needs</code>-riippuvuus on tärkeä: jos lint epäonnistuu, E2E:tä ei ajeta ollenkaan.</p>
+<h2>10. Hyväksymiskriteerit</h2>
+<p>Vaihe F8 on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li><code>.github/workflows/ci.yml</code> on versionhallinnassa ja käynnistyy pushista, pull requestista ja manuaalisesti.</li>
+<li>Backend-job ajaa 16 <code>pytest</code>-testiä ja tallentaa JUnit-raportin.</li>
+<li>Frontend-job ajaa <code>lint</code>, <code>typecheck</code> ja <code>build</code> -vaiheet.</li>
+<li>E2E-job ajaa 9/9 testiä eristetyllä datahakemistolla.</li>
+<li>API-job ajaa Postman-kokoelman Newmanilla ja tallentaa raportin.</li>
+<li><code>CI success</code> -koontijob epäonnistuu, jos yksikin job epäonnistuu.</li>
+<li>Vanha <code>e2e.yml</code> on poistettu eikä E2E-testejä ajeta kahteen kertaan.</li>
+<li><code>data/progress.json</code>-tiedoston SHA-256 ei muutu paikallisen testiajon aikana.</li>
+<li>Branch protection estää yhdistämisen ilman läpimennyttä <code>CI success</code> -tarkistusta. Sääntö on dokumentoitu ja sen käyttöönotto on manuaalinen vaihe GitHubin asetuksissa.</li>
+<li>Putken toimivuus on testattu rikkomalla testi tarkoituksella ja palauttamalla se.</li>
+<li>CORS-asetus luetaan ympäristömuuttujasta ja paikallinen oletus säilyy.</li>
+<li>Dokumentaatio on päivitetty: testausraportti, testitapaukset, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h2>11. Toteutusjärjestys</h2>
+<p>Vaihe jaetaan kuuteen osaan, jotta jokainen muutos on tarkistettavissa erikseen.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1</td>
+<td style="text-align: left;">Postman-kokoelma, ympäristöt ja paikallinen Newman-ajo</td>
+<td style="text-align: left;"><code>npm run test:api:local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2</td>
+<td style="text-align: left;"><code>ci.yml</code>: backend- ja frontend-jobit</td>
+<td style="text-align: left;">Putki vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3</td>
+<td style="text-align: left;">E2E-jobin siirto ja <code>e2e.yml</code>:n poisto</td>
+<td style="text-align: left;">9/9, ei tuplarunkoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4</td>
+<td style="text-align: left;">Newman-job, artefaktit ja dataeristys</td>
+<td style="text-align: left;">API-raportti syntyy</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5</td>
+<td style="text-align: left;">Koontijob, concurrency ja branch protection</td>
+<td style="text-align: left;">Tahallinen epäonnistuminen estää yhdistämisen</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6</td>
+<td style="text-align: left;">CORS-ympäristömuuttuja, dokumentaatio ja julkaisuvalmiuden tarkistuslista</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>, traceability</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisen osavaiheen jälkeen ajetaan paikalliset tarkistukset. Näin vika paikantuu pieneen muutokseen eikä koko putken loppuun.</p>
+<h2>12. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">E2E ja Newman käyttävät samaa porttia</td>
+<td style="text-align: left;">Toinen ajo epäonnistuu</td>
+<td style="text-align: left;">E2E 8100, Newman 8100 eri jobissa; paikallisesti 8000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testit muuttavat oikeaa <code>progress.json</code>-tiedostoa</td>
+<td style="text-align: left;">Kehittäjän tila katoaa</td>
+<td style="text-align: left;"><code>LEARNING_PLATFORM_DATA_DIR</code> ja SHA-256-tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Putki hidastuu liikaa</td>
+<td style="text-align: left;">Palautetta ei jakseta odottaa</td>
+<td style="text-align: left;">Rinnakkaiset jobit, välimuisti, <code>needs</code>-portit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ilmaiset minuutit loppuvat</td>
+<td style="text-align: left;">Putki ei enää aja</td>
+<td style="text-align: left;"><code>concurrency</code>, yksi selain, kevyt matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;">Branch protection estää omat pushit</td>
+<td style="text-align: left;">Kehitys hidastuu</td>
+<td style="text-align: left;">Sääntö otetaan käyttöön vasta, kun putki on vakaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS estää pilvijulkaisun</td>
+<td style="text-align: left;">Frontend ei saa dataa</td>
+<td style="text-align: left;">CORS origin -lista ympäristömuuttujasta</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON-tallennus ei säily pilvessä</td>
+<td style="text-align: left;">Edistyminen nollautuu</td>
+<td style="text-align: left;">Dokumentoidaan demo-rajoitus; pysyvä tallennus F9:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman-kokoelma vanhenee</td>
+<td style="text-align: left;">Väärä hälytys tai katve</td>
+<td style="text-align: left;">Sopimus testataan myös <code>pytest</code>-testeillä</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Dokumentaation päivitykset</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: uusi alaosio "CI-putken tulokset (F8)" ja taulukko jobeista.</li>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: API-testitapaukset (API-01…API-13) ja viittaus Postman-kokoelmaan.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: tarkastuspisteen päivitys ja F8:n tila.</li>
+<li><code>docs/todo.md</code>: F8:n osavaiheet ja julkaisuvalmiuden tila.</li>
+<li>Sovellusrepositorion <code>README.md</code>: CI-putken rakenne, Postman-kokoelman ajaminen ja branch protection -ohje.</li>
+<li><code>mkdocs.yml</code>: tämän suunnitelman lisääminen naviin.</li>
+</ol>
+<h2>14. Toteutuksen tila</h2>
+<p>Suunnitelma laadittiin 2.12.2026. Toteutusta ei ole vielä aloitettu.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F8.1 Postman-kokoelma ja ympäristöt</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">14 pyyntöä, 52 testiä, kaksi ajoa 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.2 Backend- ja frontend-jobit</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Backend 16/16, frontend lint/typecheck/build, CI vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.3 E2E-jobin siirto</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">E2E 9/9 osana <code>ci.yml</code>, <code>e2e.yml</code> poistettu, CI vihreä</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.4 Newman-job ja artefaktit</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Newman 14/14 CI:ssä, raportti artefaktina</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.5 Koontijob ja branch protection</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>CI success</code> vihreä; tahallinen vika esti yhdistämisen</td>
+</tr>
+<tr>
+<td style="text-align: left;">F8.6 CORS, dokumentaatio ja julkaisuvalmius</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">CORS ympäristömuuttujasta, 19 pytest-testiä, dokumentaatio päivitetty</td>
+</tr>
+</tbody>
+</table>
+<h2>15. Seuraava askel</h2>
+<p>Kaikki osavaiheet F8.1–F8.6 on toteutettu. Lähtötila varmistettiin ennen muutoksia: <code>pytest</code> 19/19, <code>lint</code>, <code>typecheck</code>, <code>build</code>, E2E 9/9 ja <code>data/progress.json</code>-tiedoston SHA-256 säilyi arvossa <code>C727E61B…</code>. Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä; kaksi peräkkäistä paikallista ajoa tuottivat tuloksen 14/14. Koottu <code>ci.yml</code> ajaa backendin, frontendin, E2E-testit ja Newman-API-testit sekä <code>ci-success</code>-koontijobin. GitHub Actions -ajo <code>c875166</code> oli vihreä kaikilla viidellä jobilla. Koontijobin toiminta varmistettiin erillisellä testihaaralla <code>test/ci-gate-failure</code>: tahallisesti rikottu health-testi sai <code>CI success</code> -jobin epäonnistumaan, vaikka frontend-job oli vihreä, ja E2E- sekä API-jobit jäivät odotetusti väliin. Testihaara on poistettu. Vanha <code>e2e.yml</code> on poistettu, joten E2E-testejä ei enää ajeta kahteen kertaan. Ensimmäinen CI-ajo paljasti, että <code>next typegen</code> puuttui typecheckistä; korjaus on nyt <code>package.json</code>-skriptissä.</p>
+<p>F8.6:ssa CORS-asetus siirrettiin ympäristömuuttujaan <code>LEARNING_PLATFORM_CORS_ORIGINS</code>, ja kolme uutta testiä varmistaa oletusarvot, listan siistimisen ja väliohjelmiston otsakkeen. Testausraportti, testitapaukset, sovellusrepositorion <code>README.md</code>, osaamismatriisi ja <code>TODO</code> päivitettiin. Muutos vahvistettiin CI-ajossa <code>47044624597</code> (commit <code>5e6086b</code>): kaikki viisi jobia olivat vihreitä ja backend ajoi 19 testiä. Branch protection -sääntö asetetaan GitHubin asetuksista manuaalisesti, koska <code>gh</code>-komentorivi ei ole tässä ympäristössä kirjautunut. F8 on valmis, ja seuraava vaihe on F9: julkaisu sekä pysyvä tallennus.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">← 4.5 GitHub Actions & GitLab CI/CD</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

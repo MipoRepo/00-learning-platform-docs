@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toteutussuunnitelma – Vaihe F7 (Playwright E2E -testaus) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html" class="active">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Toteutussuunnitelma – Vaihe F7 (Playwright E2E -testaus)</h1>
+<h2>1. Tavoite</h2>
+<p>Automatisoidaan F6-vaiheessa manuaalisesti läpikäydyt käyttöliittymäpolut (TC-01…TC-07) Playwright-testeillä, eristetään testidata oikeasta <code>data/progress.json</code>-tiedostosta ja liitetään testiajo osaksi projektin komentoja ja CI-putkea.</p>
+<p>Tavoitteena ei ole kattaa koko sovellusta E2E-testeillä vaan luoda luotettava <strong>savutesti</strong> (<em>smoke test</em>) seitsemälle kriittiselle käyttäjäpolulle sekä kahdelle virhepolulle. Yksityiskohtainen logiikka testataan edelleen <code>pytest</code>-testeillä.</p>
+<h2>2. Laajuus</h2>
+<h3>Mukana</h3>
+<ol>
+<li>Playwrightin asennus frontend-projektiin ja <code>playwright.config.ts</code>-tiedosto.</li>
+<li>Testidatahakemiston eristäminen ympäristömuuttujalla.</li>
+<li>TC-01…TC-07 -testit omiin <code>*.spec.ts</code>-tiedostoihin jaettuna.</li>
+<li>Kaksi virhepolkutestiä: olematon kurssi ja olematon oppitunti.</li>
+<li>Apufunktio edistymisen nollaamiseen API-kutsulla.</li>
+<li><code>npm run test:e2e</code>-, <code>test:e2e:ui</code>- ja <code>test:e2e:report</code>-komennot.</li>
+<li>GitHub Actions -työnkulku E2E-testeille.</li>
+<li>Dokumentaation päivitys: testitapaukset, testausraportti, README, osaamismatriisi ja TODO.</li>
+</ol>
+<h3>Ei mukana tässä vaiheessa</h3>
+<ol>
+<li>Visuaalinen regressiotestaus (<em>visual regression</em>).</li>
+<li>Firefox- ja WebKit-selainten rinnakkaiset projektit.</li>
+<li>Mobiilinäkymän erilliset testit.</li>
+<li>Suorituskykytestit (Lighthouse ajetaan edelleen erikseen).</li>
+<li>Backendin omien testien siirtäminen Playwrightin alle.</li>
+</ol>
+<p>Nämä voidaan toteuttaa myöhemmin vaiheessa F8 tai osana v2.0-julkaisua.</p>
+<h2>3. Arkkitehtuuri ja tiedostorakenne</h2>
+<p>Testit sijoitetaan frontend-projektin alle, koska Playwright asennetaan sinne ja se käyttää samaa Node-ympäristöä.</p>
+<pre><code>frontend/
+  playwright.config.ts          # Testiajon asetukset
+  tests/
+    library.spec.ts             # TC-01
+    course.spec.ts              # TC-02, TC-03
+    lesson.spec.ts              # TC-04, TC-05
+    preferences.spec.ts         # TC-06, TC-07
+    not-found.spec.ts           # Virhepolut
+    support/
+      progress.ts               # API-apufunktiot testidatan nollaamiseen
+  playwright-report/            # HTML-raportti (ei versionhallintaan)
+  test-results/                 # Trace- ja kuvakaappaustiedostot (ei versionhallintaan)
+</code></pre>
+<p>Testit jaetaan aiheen mukaan, ei testitapauksen numeron mukaan. Näin tiedosto pysyy luettavana myös silloin, kun testejä lisätään. Jokaisen testin otsikkoon kirjoitetaan testitapauksen tunniste, esimerkiksi <code>test("TC-05: suoritusmerkintä säilyy päivityksen jälkeen", ...)</code>.</p>
+<h3>Testidatan eristäminen</h3>
+<p>Nykyinen backend lukee ja kirjoittaa aina tiedostoa <code>data/progress.json</code>. E2E-testit eivät saa muuttaa tätä tiedostoa, koska se on kehittäjän oikea paikallinen tila ja sen muuttuminen tekisi testeistä epäjohdonmukaisia.</p>
+<p>Ratkaisu on pieni backend-muutos: datahakemisto luetaan ympäristömuuttujasta, jonka oletusarvo on nykyinen polku.</p>
+<pre><code># backend/main.py
+import os
+from pathlib import Path
+
+# Datahakemisto voidaan ohittaa ympäristömuuttujalla.
+# Oletusarvo säilyttää nykyisen käyttäytymisen.
+DATA_DIR = Path(
+    os.environ.get(
+        "LEARNING_PLATFORM_DATA_DIR",
+        str(BASE_DIR / "data"),
+    )
+)
+</code></pre>
+<p>Playwrightin <code>webServer</code> käynnistää backendin omalla datahakemistolla:</p>
+<pre><code>env: {
+    LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+}
+</code></pre>
+<p>Hakemisto lisätään <code>.gitignore</code>-tiedostoon. Näin testiajo ei koske oikeaan <code>progress.json</code>-tiedostoon lainkaan.</p>
+<p>Lisäksi jokainen edistymistä käsittelevä testi nollaa lähtötilan eksplisiittisesti. Se tehdään <code>tests/support/progress.ts</code>-tiedoston apufunktiolla, joka kutsuu backendin <code>DELETE</code>-reittiä. Funktio on idempotentti: 404-vastaus ei ole virhe, koska merkintää ei silloin ollut.</p>
+<pre><code>// tests/support/progress.ts
+import { APIRequestContext } from "@playwright/test";
+
+// Backend pyörii E2E-ajossa portissa 8100.
+const API_URL = "http://localhost:8100";
+
+// Poistaa oppitunnin suoritusmerkinnän ennen testiä.
+// 404 on hyväksyttävä: silloin merkintää ei ollut valmiiksi.
+export async function resetLessonProgress(
+    request: APIRequestContext,
+    courseId: string,
+    lessonId: string,
+): Promise&lt;void&gt; {
+    const response = await request.delete(
+        `${API_URL}/api/progress/${courseId}/${lessonId}`,
+    );
+
+    if (response.status() !== 200 &amp;&amp; response.status() !== 404) {
+        throw new Error(
+            `Edistymisen nollaus epäonnistui: ${response.status()}`,
+        );
+    }
+}
+</code></pre>
+<h2>4. Playwright-konfiguraatio</h2>
+<p>Konfiguraatio käynnistää sekä backendin että frontendin. Frontend saa backendin osoitteen ympäristömuuttujasta, jotta testiajo ei ole riippuvainen <code>.env.local</code>-tiedostosta.</p>
+<pre><code>import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+    testDir: "./tests",
+    fullyParallel: false,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : undefined,
+    reporter: [["html", { open: "never" }], ["list"]],
+    use: {
+        baseURL: "http://localhost:3000",
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+        video: "retain-on-failure",
+    },
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+        },
+    ],
+    webServer: [
+        {
+            command:
+                "../venv/Scripts/python.exe -m uvicorn main:app --host localhost --port 8100",
+            cwd: "../backend",
+            url: "http://localhost:8100/api/health",
+            reuseExistingServer: !process.env.CI,
+            timeout: 60_000,
+            env: {
+                LEARNING_PLATFORM_DATA_DIR: "../.e2e-data",
+            },
+        },
+        {
+            command: "npm run dev",
+            url: "http://localhost:3000",
+            reuseExistingServer: !process.env.CI,
+            timeout: 120_000,
+            env: {
+                NEXT_PUBLIC_API_BASE_URL: "http://localhost:8100",
+            },
+        },
+    ],
+});
+</code></pre>
+<p>Perustelut tärkeimmille valinnoille:</p>
+<ol>
+<li><code>workers: 1</code> CI:ssä, koska testit jakavat saman backend-instanssin ja saman datahakemiston. Rinnakkaisuus voidaan ottaa käyttöön myöhemmin, kun jokainen työntekijä saa oman datahakemistonsa.</li>
+<li><code>retries: 2</code> vain CI:ssä. Paikallisesti epävakaa testi pitää nähdä heti, ei peittää uudelleenyrityksellä.</li>
+<li><code>trace: "on-first-retry"</code> antaa täyden debug-nauhoituksen ilman, että jokainen ajo tuottaa suuria tiedostoja.</li>
+<li><code>reuseExistingServer</code> säästää aikaa paikallisessa kehityksessä, mutta CI:ssä käynnistetään aina puhtaat palvelimet.</li>
+</ol>
+<h2>5. Testitapaukset ja niiden automatisointi</h2>
+<p>Alla on jokaisen testin tarkka tarkoitus, lähtötila ja odotettu lopputulos. Locatorit rakennetaan roolin ja saavutettavan nimen varaan, kuten luennot 4.3 ohjeistavat.</p>
+<h3>TC-01 Kurssikirjaston lataus (<code>library.spec.ts</code>)</h3>
+<p>Testi avaa <code>/</code>, odottaa otsikkoa <code>Kurssikirjasto</code> ja varmistaa, että kurssikortti <code>Fast English</code> näkyy linkkinä. Testi ei tarkista kortin ulkoasua vaan sen, että data tuli backendistä ja renderöityi.</p>
+<h3>TC-02 Kurssin etusivun yhteenveto (<code>course.spec.ts</code>)</h3>
+<p>Testi klikkaa kurssikorttia ja varmistaa, että osoite on <code>/courses/fast-english-b1-c2</code>, otsikko <code>Moduulit</code> näkyy ja moduulin otsikko <code>1. Lauseen perusrakenteet ja sanajärjestys</code> on listassa.</p>
+<h3>TC-03 Moduuli- ja sivupalkkinavigaatio (<code>course.spec.ts</code>)</h3>
+<p>Testi avaa kurssin etusivun, klikkaa oppituntilinkkiä ja varmistaa, että osoite vaihtuu oppituntiin <code>/lessons/01-01</code>. Tämän jälkeen varmistetaan, että navigaation <code>Moduulit</code> sisällä oleva moduulivälilehti on merkitty aktiiviseksi (<code>aria-current="page"</code>) ja että sivupalkin oppituntilinkki <code>Sanajärjestys</code> on näkyvissä.</p>
+<h3>TC-04 Lohkopohjaisen sisällön esitys (<code>lesson.spec.ts</code>)</h3>
+<p>Testi avaa englanninkielisen oppitunnin <code>?lang=en</code>, jossa on otsikko-, kappale-, taulukko- ja vinkkilaatikkolohko. Testi varmistaa, että sisältöalueella <code>#main-content</code> on <code>h1</code>-otsikko, taulukko ja teksti <code>Key Rule</code>. Näin varmistetaan, että lohkot renderöityvät oikeassa järjestyksessä ja oikealla kielellä.</p>
+<h3>TC-05 Suorituksen kuittaus ja pysyvyys (<code>lesson.spec.ts</code>)</h3>
+<p>Testi nollaa edistymisen, avaa oppitunnin, klikkaa <code>Merkitse suoritetuksi</code>, odottaa painikkeen vaihtumista tekstiksi <code>Poista suoritusmerkintä</code>, päivittää sivun ja varmistaa, että tila säilyi. Lopuksi tila nollataan uudelleen, jotta testi ei jätä jälkeä.</p>
+<h3>TC-06 Kielivalinta (<code>preferences.spec.ts</code>)</h3>
+<p>Testi vaihtaa käyttöliittymän kielen painikkeella <code>EN</code> ja varmistaa, että otsikko vaihtuu muotoon <code>Course Library</code>. Testi tarkistaa myös, että valinta säilyy sivun päivityksen jälkeen <code>localStorage</code>-muistin ansiosta.</p>
+<h3>TC-07 Vaalea ja tumma tila (<code>preferences.spec.ts</code>)</h3>
+<p>Testi lukee <code>html</code>-elementin nykyisen tilan, klikkaa teemakytkintä ja varmistaa, että tila vaihtui vastakkaiseksi. Tämän jälkeen sivu päivitetään ja tila tarkistetaan uudelleen. Testi ei oleta vaaleaa lähtötilaa, koska käyttöjärjestelmä voi pyytää tummaa teemaa.</p>
+<h3>Virhepolut (<code>not-found.spec.ts</code>)</h3>
+<p>Testi 1: avaa olematon kurssi <code>/courses/olematon-kurssi</code> ja varmistaa, että sivu näyttää tekstin <code>Kurssia ei löytynyt</code> ja linkin takaisin kurssikirjastoon.</p>
+<p>Testi 2: avaa olematon oppitunti <code>/courses/fast-english-b1-c2/lessons/99-99</code> ja varmistaa, että sivu näyttää tekstin <code>Oppituntia ei löytynyt</code>.</p>
+<p>Molemmat testit varmistavat, että Next.js:n <code>not-found.tsx</code>-tiedostot ja backendin 404-vastaukset keskustelevat oikein.</p>
+<h3>Yhteenveto</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Testin ydin</th>
+<th style="text-align: left;">Tila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01</td>
+<td style="text-align: left;"><code>library.spec.ts</code></td>
+<td style="text-align: left;">Kurssikirjasto renderöi kurssin</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Kurssin etusivu ja moduulit</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03</td>
+<td style="text-align: left;"><code>course.spec.ts</code></td>
+<td style="text-align: left;">Moduulivälilehti ja sivupalkki</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Sisältölohkot ja kieliversio</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05</td>
+<td style="text-align: left;"><code>lesson.spec.ts</code></td>
+<td style="text-align: left;">Suoritusmerkintä ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Käyttöliittymän kieli ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07</td>
+<td style="text-align: left;"><code>preferences.spec.ts</code></td>
+<td style="text-align: left;">Teema ja pysyvyys</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-08</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon kurssi</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E-09</td>
+<td style="text-align: left;"><code>not-found.spec.ts</code></td>
+<td style="text-align: left;">Olematon oppitunti</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+</tbody>
+</table>
+<p>Yhteensä yhdeksän testiä.</p>
+<h2>6. Komennot ja raportit</h2>
+<p><code>frontend/package.json</code>-tiedostoon lisätään kolme komentoa:</p>
+<pre><code>"test:e2e": "playwright test",
+"test:e2e:ui": "playwright test --ui",
+"test:e2e:report": "playwright show-report"
+</code></pre>
+<p>Normaali ajo:</p>
+<pre><code>npm run test:e2e
+</code></pre>
+<p>Interaktiivinen debug-ajo:</p>
+<pre><code>npm run test:e2e:ui
+</code></pre>
+<p>HTML-raportin avaaminen:</p>
+<pre><code>npm run test:e2e:report
+</code></pre>
+<p>Raportit ja trace-tiedostot jäävät versionhallinnan ulkopuolelle. <code>.gitignore</code>-tiedostoon lisätään:</p>
+<pre><code>.e2e-data/
+playwright-report/
+test-results/
+</code></pre>
+<h2>7. CI-putki</h2>
+<p>Sovellusrepositorioon lisätään <code>.github/workflows/e2e.yml</code>. Työnkulku ajetaan jokaisesta <code>main</code>-haaran pushista ja jokaisesta pull requestista.</p>
+<pre><code>name: E2E tests
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    e2e:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - name: Asenna Python-riippuvuudet
+              run: pip install -r backend/requirements.txt
+            - name: Asenna frontend-riippuvuudet
+              run: npm ci
+              working-directory: frontend
+            - name: Asenna Playwright-selain
+              run: npx playwright install --with-deps chromium
+              working-directory: frontend
+            - name: Aja E2E-testit
+              run: npm run test:e2e
+              working-directory: frontend
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: playwright-report
+                  path: frontend/playwright-report/
+                  retention-days: 7
+</code></pre>
+<p>Huomioita:</p>
+<ol>
+<li><code>webServer</code>-komento käyttää Windows-polkaa <code>../venv/Scripts/python.exe</code>. CI:ssä käytetään Linuxia, joten konfiguraatioon tarvitaan alusta valinta: Windowsilla <code>venv/Scripts/python.exe</code>, muilla <code>venv/bin/python</code>. Tämä tehdään pienellä apufunktiolla konfiguraatiotiedostossa.</li>
+<li>Backendin riippuvuudet asennetaan järjestelmän Pythoniin, ei virtuaaliympäristöön, jotta CI-komento pysyy yksinkertaisena.</li>
+<li>Raportti ladataan aina, myös epäonnistuneesta ajosta.</li>
+</ol>
+<h2>8. Hyväksymiskriteerit</h2>
+<p>Vaihe F7 on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li><code>npm run test:e2e</code> ajaa yhdeksän testiä ja kaikki menevät läpi.</li>
+<li>Testit menevät läpi myös toisella peräkkäisellä ajolla ilman käsin tehtyjä siivouksia.</li>
+<li>Oikean <code>data/progress.json</code>-tiedoston SHA-256-tiiviste ei muutu testiajon aikana.</li>
+<li>Testiajo ei vaadi, että kehittäjä käynnistää palvelimet käsin.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät edelleen läpi.</li>
+<li>HTML-raportti syntyy ja trace-tiedosto tallentuu epäonnistuneesta testistä.</li>
+<li>CI-työnkulku on versionhallinnassa ja sen rakenne on tarkistettu.</li>
+<li>Dokumentaatio on päivitetty: testitapaukset, testausraportti, README ja osaamismatriisi.</li>
+</ol>
+<h2>9. Toteutusjärjestys</h2>
+<p>Vaihe jaetaan viiteen pienempään osaan, jotta jokainen muutos on tarkistettavissa erikseen.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Tarkistus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1</td>
+<td style="text-align: left;">Playwright-asennus, konfiguraatio ja datahakemiston eristys</td>
+<td style="text-align: left;"><code>npx playwright test --list</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2</td>
+<td style="text-align: left;">TC-01…TC-04</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3</td>
+<td style="text-align: left;">TC-05…TC-07 ja virhepolut</td>
+<td style="text-align: left;"><code>npm run test:e2e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4</td>
+<td style="text-align: left;">Komennot, <code>.gitignore</code>, CI-työnkulku</td>
+<td style="text-align: left;"><code>npm run test:e2e</code> kahdesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5</td>
+<td style="text-align: left;">Dokumentaatio ja loppuraportti</td>
+<td style="text-align: left;"><code>mkdocs build --strict</code>, traceability</td>
+</tr>
+</tbody>
+</table>
+<p>Jokaisen osavaiheen jälkeen ajetaan testit ja tarkistetaan, ettei mikään aiempi testi hajonnut. Näin vika paikantuu pieneen muutokseen eikä koko vaiheen loppuun.</p>
+<h2>10. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Next.js:n ensimmäinen käännös kestää yli aikakatkaisun</td>
+<td style="text-align: left;">Testi epäonnistuu turhaan</td>
+<td style="text-align: left;"><code>webServer.timeout</code> 120 s ja <code>reuseExistingServer</code> paikallisesti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testi muuttaa oikeaa <code>progress.json</code>-tiedostoa</td>
+<td style="text-align: left;">Kehittäjän tila katoaa</td>
+<td style="text-align: left;">Erillinen <code>LEARNING_PLATFORM_DATA_DIR</code> ja tiivisteen tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Locator hajoaa käännöksen mukana</td>
+<td style="text-align: left;">Testi ei löydä elementtiä</td>
+<td style="text-align: left;">Rooli ja vakaa nimi; kielikytkimessä <code>exact: true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti 8100 on varattu</td>
+<td style="text-align: left;">Palvelin ei käynnisty</td>
+<td style="text-align: left;">Ennen ajoa tarkistetaan portti; CI:ssä puhdas ympäristö</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rinnakkaiset testit törmäävät samaan dataan</td>
+<td style="text-align: left;">Satunnaiset epäonnistumiset</td>
+<td style="text-align: left;"><code>workers: 1</code> E2E-ajossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI ja Windows eroavat poluissa</td>
+<td style="text-align: left;">CI ei käynnisty</td>
+<td style="text-align: left;">Alustakohtainen Python-polku konfiguraatiossa</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Dokumentaation päivitykset</h2>
+<ol>
+<li><code>05-testaus-ja-julkaisu/testitapaukset.md</code>: uusi alaosio "Automaattiset E2E-testit (Playwright)" ja taulukko TC-01…TC-07 + E2E-08…E2E-09.</li>
+<li><code>05-testaus-ja-julkaisu/index.md</code>: F7-tulokset, testiajon kesto ja havainnot.</li>
+<li><code>06-opiskelu-ja-luennot/index.md</code>: osaamismatriisin rivi 4.3 → 🟢 ja tarkastuspisteen päivitys.</li>
+<li><code>docs/todo.md</code>: F7 valmiiksi ja seuraava vaihe näkyviin.</li>
+<li>Sovellusrepositorion <code>README.md</code>: E2E-testien ajaminen ja vaadittavat palvelimet.</li>
+<li><code>mkdocs.yml</code>: tämän suunnitelman lisääminen naviin.</li>
+</ol>
+<h2>12. Toteutuksen tila</h2>
+<p>Suunnitelma toteutettiin 2.12.2026. Kaikki hyväksymiskriteerit täyttyvät.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osavaihe</th>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">F7.1 Asennus, konfiguraatio ja datan eristys</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;"><code>@playwright/test</code> asennettu, Chromium asennettu</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.2 TC-01…TC-04</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testit läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.3 TC-05…TC-07 ja virhepolut</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testit läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.4 Komennot, <code>.gitignore</code> ja CI</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">9/9 kahdesti, noin 10 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">F7.5 Dokumentaatio</td>
+<td style="text-align: left;">🟢 Valmis</td>
+<td style="text-align: left;">Testitapaukset, raportti, README, TODO</td>
+</tr>
+</tbody>
+</table>
+<p>Toteutuksen aikana korjattiin kaksi oletusta: murupolun ja moduulivälilehden samanniminen linkki rajattiin navigaation nimen perusteella, ja moduulin otsikko tarkennettiin vastaamaan <code>course.json</code>-tiedostoa. Lisäksi teematesti muutettiin vertaamaan tilaa ennen ja jälkeen klikkauksen, jotta käyttöjärjestelmän tumma teema ei riko testiä.</p>
+<h2>13. Seuraava askel</h2>
+<p>Kun tämä suunnitelma on hyväksytty, aloitetaan osavaiheesta F7.1: Playwrightin asennus, konfiguraatio ja testidatan eristys. Ennen koodausta varmistetaan, että backendin nykyiset 16 <code>pytest</code>-testiä menevät läpi, jotta lähtötila on todistetusti ehjä.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">← 4.3 E2E-testaus: Playwright</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

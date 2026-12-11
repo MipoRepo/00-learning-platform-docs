@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 3.2: React-komponentit & tila — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html" class="active">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 3.2: React-komponentit &amp; tila</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssilista, kurssin etusivu, oppitunnin lohko-renderöijät (teksti, taulukko, kuva, video), edistymispalkki ja "Merkitse suoritetuksi" -toiminto.</li>
+<li><strong>Edellytys:</strong> Luento 3.1 (JavaScript &amp; TypeScript). Erityisesti <code>interface</code>-tyypit, <code>map</code>-metodi, <code>async</code>/<code>await</code> ja <code>fetchJson&lt;T&gt;</code>-apufunktio.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Miksi React?</h2>
+<p>Edellisessä luennossa opimme kielen perusteet. Voisimme periaatteessa rakentaa koko käyttöliittymän pelkällä JavaScriptillä ja DOM-kutsuilla, mutta se olisi työlästä ja virhealtista. Jokainen muutos vaatisi, että etsimme oikean HTML-elementin, muutamme sen sisältöä ja huolehdimme, ettei mikään muu osa sivusta jää epäsynkroniin.</p>
+<p><strong>React</strong> ratkaisee tämän ongelman <strong>komponenttipohjaisella</strong> ja <strong>deklaratiivisella</strong> mallilla. Sen sijaan että kertoisimme selaimelle askel askeleelta, miten DOMia muutetaan, kerromme <em>miltä käyttöliittymän pitäisi näyttää</em> tietyllä datalla. Kun data muuttuu, React päivittää tarvittavat osat automaattisesti.</p>
+<p>Reactin keskeiset ajatukset:</p>
+<ol>
+<li><strong>Komponentti</strong> on uudelleenkäytettävä pala käyttöliittymää.</li>
+<li><strong>Props</strong> ovat komponentin sisään tulevaa dataa.</li>
+<li><strong>Tila</strong> (<em>state</em>) on komponentin oma muisti, joka voi muuttua.</li>
+<li><strong>JSX</strong> on syntaksi, jolla käyttöliittymä kuvataan JavaScriptin seassa.</li>
+<li><strong>Renderöinti</strong> on prosessi, jossa React laskee, miltä käyttöliittymän pitäisi näyttää.</li>
+</ol>
+<p>Tässä luennossa rakennamme ymmärryksen siitä, miten kurssi- ja oppituntidata muutetaan React-komponenteiksi ja miten käyttäjän toiminnot päivittävät tilaa.</p>
+<h3>Miten React sijoittuu kokonaisuuteen?</h3>
+<div class="highlight"><pre><span></span><code>flowchart TD
+    "Next.js sovellus" --&gt; "Sivu (page)"
+    "Sivu (page)" --&gt; "Kurssilista"
+    "Sivu (page)" --&gt; "Kurssin etusivu"
+    "Kurssin etusivu" --&gt; "Moduulilista"
+    "Kurssin etusivu" --&gt; "Edistymispalkki"
+    "Moduulilista" --&gt; "Oppituntilinkki"
+    "Oppituntilinkki" --&gt; "Oppituntinäkymä"
+    "Oppituntinäkymä" --&gt; "Lohko-renderöijä"
+    "Lohko-renderöijä" --&gt; "Teksti"
+    "Lohko-renderöijä" --&gt; "Taulukko"
+    "Lohko-renderöijä" --&gt; "Kuva"
+    "Lohko-renderöijä" --&gt; "Video"
+</code></pre></div>
+<p>Next.js toimii kehyksenä, joka hoitaa reitityksen ja sivujen rakenteen. React puolestaan hoitaa komponentit ja tilan. Tässä moduulissa keskitymme Reactiin; Next.js:n reititykseen palaamme Moduulissa 3.3.</p>
+<hr />
+<h2>2. Komponentti ja JSX</h2>
+<h3>2.1 Ensimmäinen komponentti</h3>
+<p>React-komponentti on funktio, joka palauttaa JSX:ää. Komponentin nimi alkaa aina isolla kirjaimella, jotta React erottaa sen tavallisesta HTML-elementistä.</p>
+<pre><code>function Welcome() {
+    return &lt;h1&gt;Tervetuloa oppimisalustalle!&lt;/h1&gt;;
+}
+</code></pre>
+<p>Komponenttia käytetään ikään kuin se olisi HTML-elementti.</p>
+<pre><code>function App() {
+    return (
+        &lt;main&gt;
+            &lt;Welcome /&gt;
+        &lt;/main&gt;
+    );
+}
+</code></pre>
+<p><code>&lt;Welcome /&gt;</code> ei ole HTML-elementti vaan React-komponentti. React kutsuu <code>Welcome</code>-funktiota ja sijoittaa sen palauttaman sisällön <code>main</code>-elementin sisään.</p>
+<h3>2.2 JSX:n perussäännöt</h3>
+<p><strong>JSX</strong> (<em>JavaScript XML</em>) näyttää HTML:ltä, mutta siinä on muutama tärkeä ero.</p>
+<ol>
+<li>Attribuutit kirjoitetaan camelCase-muodossa: <code>className</code> eikä <code>class</code>, <code>onClick</code> eikä <code>onclick</code>.</li>
+<li>Itse sulkeutuvat elementit on suljettava: <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>.</li>
+<li>JavaScript-lausekkeet sijoitetaan aaltosulkeisiin: <code>{muuttuja}</code>.</li>
+<li>Komponentin täytyy palauttaa yksi juurielementti tai fragmentti.</li>
+<li>
+<p>Kommentit kirjoitetaan aaltosulkeiden sisään: <code>{/* kommentti */}</code>.</p>
+<p>function CourseTitle() {
+    const title = "Fast English from B1 to C2";
+    const lessonCount = 12;</p>
+<pre><code>return (
+    &lt;header className="course-header"&gt;
+        &lt;h1&gt;{title}&lt;/h1&gt;
+        &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+    &lt;/header&gt;
+);
+</code></pre>
+<p>}</p>
+</li>
+</ol>
+<p>Jos haluat palauttaa useita elementtejä ilman ylimääräistä <code>div</code>-elementtiä, käytä <strong>fragmenttia</strong>.</p>
+<pre><code>function CourseMeta() {
+    return (
+        &lt;&gt;
+            &lt;span&gt;B1–C2&lt;/span&gt;
+            &lt;span&gt;36 tuntia&lt;/span&gt;
+        &lt;/&gt;
+    );
+}
+</code></pre>
+<h3>2.3 Ehdollinen renderöinti</h3>
+<p>JSX:ssä ehtoja voi kirjoittaa tavallisilla JavaScript-lausekkeilla. Yleisin tapa on <code>&amp;&amp;</code>-operaattori tai ternäärioperaattori.</p>
+<pre><code>function CompletionBadge({ isCompleted }: { isCompleted: boolean }) {
+    return (
+        &lt;span&gt;
+            {isCompleted ? "Suoritettu" : "Kesken"}
+        &lt;/span&gt;
+    );
+}
+
+function ErrorMessage({ message }: { message: string | null }) {
+    return message ? &lt;p className="error"&gt;{message}&lt;/p&gt; : null;
+}
+
+function LessonList({ lessons }: { lessons: string[] }) {
+    return (
+        &lt;div&gt;
+            {lessons.length &gt; 0 &amp;&amp; &lt;p&gt;Oppitunteja: {lessons.length}&lt;/p&gt;}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Huomaa, että <code>0 &amp;&amp; &lt;p&gt;...&lt;/p&gt;</code> renderöi luvun <code>0</code>, koska <code>0</code> on JavaScriptissä falsy mutta React renderöi sen silti tekstinä. Siksi kannattaa käyttää eksplisiittistä vertailua <code>lessons.length &gt; 0</code>.</p>
+<h3>2.4 Listojen renderöinti ja <code>key</code>-attribuutti</h3>
+<p>Listan renderöintiin käytetään <code>map</code>-metodia. Jokaisella listan alkiolle täytyy antaa <strong><code>key</code></strong>-attribuutti, joka auttaa Reactia tunnistamaan, mikä alkio on mikä päivitysten yhteydessä.</p>
+<pre><code>type Lesson = {
+    lesson_id: string;
+    title: string;
+};
+
+function LessonList({ lessons }: { lessons: Lesson[] }) {
+    return (
+        &lt;ul&gt;
+            {lessons.map((lesson) =&gt; (
+                &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p><code>key</code>-arvon täytyy olla vakaa ja yksilöllinen. Älä käytä taulukon indeksiä, jos lista voi järjestyä uudelleen, koska silloin React voi yhdistää väärän tilan väärään alkioon. Käytä mieluummin tietokannan tai API:n antamaa tunnistetta, kuten <code>lesson_id</code>.</p>
+<h3>2.5 Propsit</h3>
+<p><strong>Props</strong> ovat komponentin sisään tulevia arvoja. Ne ovat vain luku -tyyppisiä: komponentti ei saa muuttaa niitä.</p>
+<pre><code>type CourseCardProps = {
+    courseId: string;
+    title: string;
+    description: string;
+    lessonCount: number;
+};
+
+function CourseCard({
+    courseId,
+    title,
+    description,
+    lessonCount,
+}: CourseCardProps) {
+    return (
+        &lt;article className="course-card"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{description}&lt;/p&gt;
+            &lt;p&gt;{lessonCount} oppituntia&lt;/p&gt;
+            &lt;a href={`/courses/${courseId}`}&gt;Avaa kurssi&lt;/a&gt;
+        &lt;/article&gt;
+    );
+}
+</code></pre>
+<p>Propsien tyypitys on yksi TypeScriptin tärkeimmistä hyödyistä Reactissa. Jos unohdat antaa pakollisen propsin, kääntäjä varoittaa siitä.</p>
+<pre><code>function App() {
+    return (
+        &lt;CourseCard
+            courseId="fast-english-b1-c2"
+            title="Fast English from B1 to C2"
+            description="Englannin kielen syventävä kurssi."
+            lessonCount={12}
+        /&gt;
+    );
+}
+</code></pre>
+<h3>2.6 <code>children</code>-props</h3>
+<p>Komponentti voi vastaanottaa myös lapsia. Silloin tyyppi on <code>React.ReactNode</code>.</p>
+<pre><code>import type { ReactNode } from "react";
+
+type PanelProps = {
+    title: string;
+    children: ReactNode;
+};
+
+function Panel({ title, children }: PanelProps) {
+    return (
+        &lt;section className="panel"&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;div&gt;{children}&lt;/div&gt;
+        &lt;/section&gt;
+    );
+}
+</code></pre>
+<p>Käyttö:</p>
+<pre><code>function CoursePage() {
+    return (
+        &lt;Panel title="Kurssin tiedot"&gt;
+            &lt;p&gt;Kurssi koostuu neljästä moduulista.&lt;/p&gt;
+        &lt;/Panel&gt;
+    );
+}
+</code></pre>
+<p><code>children</code> mahdollistaa joustavan koostamisen: sama <code>Panel</code>-komponentti voi ympäröidä mitä tahansa sisältöä.</p>
+<h3>2.7 Tapahtumankäsittelijät</h3>
+<p>Tapahtumankäsittelijät annetaan propseina, joiden nimet alkavat <code>on</code>-etuliitteellä. React käyttää synteettisiä tapahtumia, jotka toimivat samalla tavalla eri selaimissa.</p>
+<pre><code>type CompleteButtonProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function CompleteButton({ isCompleted, onToggle }: CompleteButtonProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p>Tapahtuman käsittelijä voi ottaa vastaan tapahtumaolion, jos sitä tarvitaan.</p>
+<pre><code>function SearchField() {
+    function handleChange(event: React.ChangeEvent&lt;HTMLInputElement&gt;) {
+        console.log(event.target.value);
+    }
+
+    return &lt;input type="text" onChange={handleChange} /&gt;;
+}
+</code></pre>
+<p>Käytä aina oikeaa <code>&lt;button&gt;</code>-elementtiä äläkä <code>div</code>-elementtiä, johon on lisätty <code>onClick</code>. Painike on lähtökohtaisesti näppäimistöllä käytettävä ja ruudunlukijalle tunnistettava.</p>
+<hr />
+<h2>3. Tila ja <code>useState</code></h2>
+<h3>3.1 Mikä on tila?</h3>
+<p><strong>Tila</strong> (<em>state</em>) on dataa, joka voi muuttua komponentin elinaikana ja jonka muuttuminen saa komponentin renderöitymään uudelleen. Tyypillisiä tiloja meidän sovelluksessamme:</p>
+<ol>
+<li>Valittu kieli (<code>fi</code> tai <code>en</code>).</li>
+<li>Vaalea tai tumma teema.</li>
+<li>Onko oppitunti suoritettu.</li>
+<li>Latausindikaattori ja virheilmoitus.</li>
+<li>Avoinna oleva moduuli kurssin etusivulla.</li>
+</ol>
+<p>Reactissa tila luodaan <code>useState</code>-hookilla. Hook on funktio, jonka nimi alkaa <code>use</code>-etuliitteellä ja jota kutsutaan komponentin sisällä.</p>
+<pre><code>import { useState } from "react";
+
+function LanguageToggle() {
+    const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+
+    return (
+        &lt;button
+            type="button"
+            onClick={() =&gt; setLanguage(language === "fi" ? "en" : "fi")}
+        &gt;
+            Kieli: {language}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<p><code>useState</code> palauttaa taulukon, jossa on kaksi alkiota: nykyinen arvo ja setter-funktio. Destrukturointi antaa niille nimet.</p>
+<pre><code>const [language, setLanguage] = useState&lt;"fi" | "en"&gt;("fi");
+</code></pre>
+<p>Ensimmäinen alkio <code>language</code> on nykyinen arvo. Toinen alkio <code>setLanguage</code> on funktio, jolla arvoa voi muuttaa. Kun setteriä kutsutaan, React renderöi komponentin uudelleen.</p>
+<h3>3.2 Tilaa ei saa muuttaa suoraan</h3>
+<p>Reactissa tila on käsitettävä muuttumattomana. Älä koskaan muuta tilaa suoraan, vaan käytä aina setter-funktiota.</p>
+<pre><code>// Väärin: React ei huomaa muutosta
+lessons.push("01-03");
+
+// Oikein: luodaan uusi taulukko ja asetetaan se tilaksi
+setLessons([...lessons, "01-03"]);
+</code></pre>
+<p>Sama koskee objekteja.</p>
+<pre><code>// Väärin
+progress.completed_lessons.push("01-01");
+
+// Oikein
+setProgress({
+    ...progress,
+    completed_lessons: [...progress.completed_lessons, "01-01"],
+});
+</code></pre>
+<p>Muuttumattomuus on tärkeää siksi, että React vertaa vanhaa ja uutta tilaa viittauksien perusteella. Jos muutat samaa oliota, React ei välttämättä huomaa, että jotain muuttui.</p>
+<h3>3.3 Setter-funktion updater-muoto</h3>
+<p>Jos uusi tila riippuu edellisestä tilasta, käytä setter-funktion updater-muotoa.</p>
+<pre><code>// Väärin: voi käyttää vanhentunutta arvoa
+setCount(count + 1);
+
+// Oikein: käyttää aina tuoreinta arvoa
+setCount((previous) =&gt; previous + 1);
+</code></pre>
+<p>Tämä korostuu silloin, kun useita päivityksiä tehdään nopeasti peräkkäin. React voi niputtaa päivitykset, jolloin suoraan muuttujaan viittaava laskenta voi jäädä vanhentuneeksi.</p>
+<pre><code>function Counter() {
+    const [count, setCount] = useState(0);
+
+    function incrementTwice() {
+        setCount((previous) =&gt; previous + 1);
+        setCount((previous) =&gt; previous + 1);
+    }
+
+    return &lt;button onClick={incrementTwice}&gt;{count}&lt;/button&gt;;
+}
+</code></pre>
+<h3>3.4 Tilan nostaminen ylös</h3>
+<p>Kun kaksi komponenttia tarvitsee samaa tilaa, tila nostetaan niiden yhteiseen vanhempaan. Tätä kutsutaan nimellä <strong>lifting state up</strong>.</p>
+<pre><code>type LessonActionsProps = {
+    isCompleted: boolean;
+    onToggle: () =&gt; void;
+};
+
+function LessonActions({ isCompleted, onToggle }: LessonActionsProps) {
+    return (
+        &lt;button type="button" onClick={onToggle}&gt;
+            {isCompleted ? "Poista suoritus" : "Merkitse suoritetuksi"}
+        &lt;/button&gt;
+    );
+}
+
+function LessonView() {
+    const [isCompleted, setIsCompleted] = useState(false);
+
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;1.1 Sanajärjestys&lt;/h1&gt;
+            &lt;LessonActions
+                isCompleted={isCompleted}
+                onToggle={() =&gt; setIsCompleted((previous) =&gt; !previous)}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>LessonView</code> omistaa tilan ja välittää sen lapselle propsina. Lapsi ei voi muuttaa tilaa suoraan, vaan kutsuu vanhemman antamaa callbackia. Tämä on Reactin <strong>yksisuuntainen datavirta</strong>: data kulkee alas propsien kautta ja tapahtumat ylös callbackien kautta.</p>
+<h3>3.5 Johdettu tila</h3>
+<p>Jos jokin arvo voidaan laskea olemassa olevasta tilasta, sitä ei kannata tallentaa erilliseen <code>useState</code>-muuttujaan. Sellainen arvo on <strong>johdettu tila</strong> (<em>derived state</em>).</p>
+<pre><code>// Huono: kaksi totuuden lähdettä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const [lessonCount, setLessonCount] = useState(0);
+
+// Parempi: lasketaan renderöinnin yhteydessä
+const [lessons, setLessons] = useState&lt;Lesson[]&gt;([]);
+const lessonCount = lessons.length;
+</code></pre>
+<p>Sama koskee suoritusprosenttia. Backend palauttaa <code>completion_percentage</code>-kentän, joten frontend voi näyttää sen suoraan. Jos prosentti laskettaisiin uudelleen myös frontendissä, syntyisi riski, että kaksi lukua ovat eri mieltä.</p>
+<h3>3.6 Lomakkeen kontrolloitu komponentti</h3>
+<p><strong>Kontrolloitu komponentti</strong> (<em>controlled component</em>) tarkoittaa, että lomakekentän arvo tulee Reactin tilasta ja muutokset viedään takaisin tilaan.</p>
+<pre><code>function SearchBox() {
+    const [query, setQuery] = useState("");
+
+    return (
+        &lt;input
+            type="search"
+            value={query}
+            onChange={(event) =&gt; setQuery(event.target.value)}
+            placeholder="Etsi oppituntia..."
+        /&gt;
+    );
+}
+</code></pre>
+<p>Näin tilan ja käyttöliittymän välillä on yksi totuuden lähde. Voit esimerkiksi tyhjentää kentän asettamalla <code>setQuery("")</code>.</p>
+<hr />
+<h2>4. Sivuvaikutukset ja <code>useEffect</code></h2>
+<h3>4.1 Mikä on sivuvaikutus?</h3>
+<p><strong>Sivuvaikutus</strong> (<em>side effect</em>) on toiminto, joka vaikuttaa komponentin ulkopuolelle. Tyypillisiä sivuvaikutuksia ovat verkkopyyntö, ajastin, selaimen <code>localStorage</code> ja DOM-manipulaatio. Reactissa sivuvaikutukset hoidetaan <code>useEffect</code>-hookilla.</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function Clock() {
+    const [time, setTime] = useState(new Date().toLocaleTimeString());
+
+    useEffect(() =&gt; {
+        const timerId = window.setInterval(() =&gt; {
+            setTime(new Date().toLocaleTimeString());
+        }, 1000);
+
+        return () =&gt; {
+            window.clearInterval(timerId);
+        };
+    }, []);
+
+    return &lt;p&gt;Kello: {time}&lt;/p&gt;;
+}
+</code></pre>
+<p><code>useEffect</code> saa kaksi argumenttia: efekti-funktion ja <strong>dependency arrayn</strong>. Efekti suoritetaan renderöinnin jälkeen. Jos dependency array on tyhjä, efekti suoritetaan vain kerran komponentin ilmestyessä.</p>
+<h3>4.2 Siivousfunktio</h3>
+<p>Efekti voi palauttaa <strong>siivousfunktion</strong> (<em>cleanup function</em>). React kutsuu sitä, kun komponentti poistetaan tai kun efekti suoritetaan uudelleen. Siivous on tärkeä erityisesti verkkopyynnöissä ja ajastimissa.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        const response = await fetch("http://localhost:8000/api/courses", {
+            signal: controller.signal,
+        });
+
+        const data = await response.json();
+        setCourses(data);
+    }
+
+    load();
+
+    return () =&gt; {
+        controller.abort();
+    };
+}, []);
+</code></pre>
+<p><code>AbortController</code> keskeyttää käynnissä olevan pyynnön, jos komponentti poistetaan ennen kuin vastaus saapuu. Ilman siivousta React voi yrittää päivittää jo poistetun komponentin tilaa.</p>
+<h3>4.3 Dependency array</h3>
+<p>Dependency array kertoo Reactille, mistä arvoista efekti riippuu. Jos jokin riippuvuus muuttuu, efekti suoritetaan uudelleen.</p>
+<pre><code>useEffect(() =&gt; {
+    async function loadLesson() {
+        const lesson = await fetchJson&lt;LessonDetail&gt;(
+            `/api/courses/${courseId}/lessons/${lessonId}?lang=${language}`
+        );
+        setLesson(lesson);
+    }
+
+    loadLesson();
+}, [courseId, lessonId, language]);
+</code></pre>
+<p>Jos dependency array jätetään pois kokonaan, efekti suoritetaan jokaisen renderöinnin jälkeen. Se johtaa helposti loputtomaan silmukkaan, jos efekti päivittää tilaa.</p>
+<pre><code>// Varo: tämä voi aiheuttaa loputtoman silmukan
+useEffect(() =&gt; {
+    setCount(count + 1);
+});
+</code></pre>
+<h3>4.4 React StrictMode ja kaksinkertainen suoritus</h3>
+<p>Kehitysympäristössä React voi suorittaa efektin kahdesti <code>StrictMode</code>-tilan vuoksi. Tarkoitus on paljastaa virheelliset sivuvaikutukset. Tuotantoversiossa efekti suoritetaan vain kerran. Jos efekti näyttää toimivan väärin vain kehityksessä, syy on usein puuttuva siivousfunktio tai muu epäpuhdas sivuvaikutus.</p>
+<h3>4.5 Milloin <code>useEffect</code>-hookia ei tarvita?</h3>
+<p><code>useEffect</code>-hookia ei tarvita johdetun datan laskemiseen. Jos arvo voidaan laskea renderöinnin aikana, se kannattaa laskea suoraan.</p>
+<pre><code>// Turha efekti
+const [fullTitle, setFullTitle] = useState("");
+useEffect(() =&gt; {
+    setFullTitle(`${course.title} – ${lesson.title}`);
+}, [course, lesson]);
+
+// Parempi: lasketaan suoraan
+const fullTitle = `${course.title} – ${lesson.title}`;
+</code></pre>
+<p>Myöskään tapahtumankäsittelijöitä ei tarvitse kääriä <code>useEffect</code>-hookiin. Ne ovat suoria käyttäjän toimintoja.</p>
+<hr />
+<h2>5. Datan hakeminen ja tilan hallinta</h2>
+<h3>5.1 Latauksen kolme tilaa</h3>
+<p>Verkkopyynnöllä on aina vähintään kolme mahdollista tilaa: lataus kesken, onnistuminen ja virhe. Hyvä komponentti näyttää käyttäjälle, missä tilassa ollaan.</p>
+<pre><code>type LoadState = "loading" | "success" | "error";
+
+function CourseList() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Tämä on jo melko pitkä komponentti. Seuraavaksi erotamme datan haun omaksi <strong>custom hookiksi</strong>.</p>
+<h3>5.2 Custom hook</h3>
+<p><strong>Custom hook</strong> on funktio, jonka nimi alkaa <code>use</code>-etuliitteellä ja joka käyttää muita hookeja. Sen avulla monimutkainen logiikka voidaan paketoida uudelleenkäytettäväksi.</p>
+<pre><code>function useCourses() {
+    const [courses, setCourses] = useState&lt;CourseManifest[]&gt;([]);
+    const [state, setState] = useState&lt;LoadState&gt;("loading");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    useEffect(() =&gt; {
+        const controller = new AbortController();
+
+        async function load() {
+            try {
+                setState("loading");
+                const response = await fetch(
+                    "http://localhost:8000/api/courses",
+                    { signal: controller.signal }
+                );
+
+                if (!response.ok) {
+                    throw new Error(`Palvelin vastasi: ${response.status}`);
+                }
+
+                const data = (await response.json()) as CourseManifest[];
+                setCourses(data);
+                setState("success");
+            } catch (error) {
+                if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                    return;
+                }
+                setErrorMessage("Kurssien lataaminen epäonnistui.");
+                setState("error");
+            }
+        }
+
+        load();
+
+        return () =&gt; controller.abort();
+    }, []);
+
+    return { courses, state, errorMessage };
+}
+</code></pre>
+<p>Komponentti voi nyt keskittyä esittämiseen.</p>
+<pre><code>function CourseList() {
+    const { courses, state, errorMessage } = useCourses();
+
+    if (state === "loading") {
+        return &lt;p&gt;Ladataan kursseja...&lt;/p&gt;;
+    }
+
+    if (state === "error") {
+        return &lt;p className="error"&gt;{errorMessage}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;ul&gt;
+            {courses.map((course) =&gt; (
+                &lt;li key={course.course_id}&gt;{course.titles.fi}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>Custom hookit ovat hyvä tapa pitää komponentit pieninä. Samaa hookia voidaan käyttää useassa paikassa, ja sen testaaminen on helpompaa kuin koko sivun testaaminen.</p>
+<h3>5.3 Kilpajuoksu ja vanhentuneet vastaukset</h3>
+<p>Jos käyttäjä vaihtaa kieltä nopeasti, edellinen pyyntö voi valmistua myöhemmin kuin uusi. Silloin vanha vastaus voi ylikirjoittaa uuden. Tämän estämiseen voidaan käyttää <code>AbortController</code>-oliota tai vertaamalla pyynnön tunnistetta.</p>
+<pre><code>useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function load() {
+        try {
+            const response = await fetch(
+                `http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=${language}`,
+                { signal: controller.signal }
+            );
+            const data = (await response.json()) as LessonDetail;
+            setLesson(data);
+        } catch (error) {
+            if (error instanceof DOMException &amp;&amp; error.name === "AbortError") {
+                return;
+            }
+            setErrorMessage("Oppitunnin lataaminen epäonnistui.");
+        }
+    }
+
+    load();
+
+    return () =&gt; controller.abort();
+}, [language]);
+</code></pre>
+<p>Kun <code>language</code> muuttuu, React suorittaa siivousfunktion ja keskeyttää edellisen pyynnön ennen uuden aloittamista. Näin vanhentunut vastaus ei pääse päivittämään tilaa.</p>
+<h3>5.4 Edistymisen päivittäminen</h3>
+<p>Kun käyttäjä merkitsee oppitunnin suoritetuksi, frontend lähettää POST-pyynnön ja päivittää tilan vastauksen perusteella.</p>
+<pre><code>function useLessonProgress(courseId: string, lessonId: string) {
+    const [progress, setProgress] = useState&lt;CourseProgress | null&gt;(null);
+    const [isSaving, setIsSaving] = useState(false);
+
+    async function markCompleted() {
+        try {
+            setIsSaving(true);
+            const response = await fetch(
+                `http://localhost:8000/api/progress/${courseId}/${lessonId}`,
+                { method: "POST" }
+            );
+
+            if (!response.ok) {
+                throw new Error(`Merkintä epäonnistui: ${response.status}`);
+            }
+
+            const data = (await response.json()) as CourseProgress;
+            setProgress(data);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return { progress, isSaving, markCompleted };
+}
+</code></pre>
+<p>Tässä <code>isSaving</code> estää sen, että käyttäjä painaa painiketta useita kertoja nopeasti. Voit käyttää sitä painikkeen <code>disabled</code>-attribuutissa.</p>
+<pre><code>&lt;button
+    type="button"
+    onClick={markCompleted}
+    disabled={isSaving}
+&gt;
+    {isSaving ? "Tallennetaan..." : "Merkitse suoritetuksi"}
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2>6. Lohko-renderöijä: miten oppitunnin sisältö esitetään?</h2>
+<h3>6.1 Backendin lohkorakenne</h3>
+<p>Backend palauttaa oppitunnin <code>blocks</code>-taulukkona. Jokaisella lohkolla on <code>id</code>, <code>type</code> ja tyypistä riippuvat kentät. Luennon 3.1 tyyppi näyttää tältä:</p>
+<pre><code>interface ContentBlock {
+    id: string;
+    type: string;
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: string;
+    title?: string;
+}
+</code></pre>
+<p>Nykyinen backend tukee lohkoja <code>heading</code>, <code>paragraph</code>, <code>table</code> ja <code>callout</code>. Kuva- ja videolohkot lisätään, kun sisältöön tuodaan mediaa. Renderöijä kannattaa suunnitella niin, että uuden lohkotyypin lisääminen on helppoa.</p>
+<h3>6.2 Päärenderöijä</h3>
+<p>Päärenderöijä käy läpi lohkot ja valitsee jokaiselle oman komponentin.</p>
+<pre><code>function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
+    return (
+        &lt;div className="lesson-blocks"&gt;
+            {blocks.map((block) =&gt; (
+                &lt;BlockRenderer key={block.id} block={block} /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+
+function BlockRenderer({ block }: { block: ContentBlock }) {
+    switch (block.type) {
+        case "heading":
+            return &lt;HeadingBlock block={block} /&gt;;
+        case "paragraph":
+            return &lt;ParagraphBlock block={block} /&gt;;
+        case "table":
+            return &lt;TableBlock block={block} /&gt;;
+        case "callout":
+            return &lt;CalloutBlock block={block} /&gt;;
+        case "image":
+            return &lt;ImageBlock block={block} /&gt;;
+        case "video":
+            return &lt;VideoBlock block={block} /&gt;;
+        default:
+            return null;
+    }
+}
+</code></pre>
+<p><code>switch</code>-rakenne on selkeä, koska jokainen lohkotyyppi käsitellään omassa haarassaan. Tuntematon tyyppi palauttaa <code>null</code>, jolloin sovellus ei kaadu, vaikka backendissä olisi uusi lohkotyyppi, jota frontend ei vielä tunne.</p>
+<h3>6.3 Otsikko- ja kappalelohkot</h3>
+<pre><code>function HeadingBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    if (block.level === 3) {
+        return &lt;h3&gt;{block.text}&lt;/h3&gt;;
+    }
+
+    return &lt;h2&gt;{block.text}&lt;/h2&gt;;
+}
+
+function ParagraphBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    return &lt;p&gt;{block.text}&lt;/p&gt;;
+}
+</code></pre>
+<p>Otsikkotaso kannattaa rajata tunnettuihin arvoihin. Jos backendistä tulee <code>level: 7</code>, se ei ole kelvollinen HTML-otsikko. Tässä vaiheessa yksinkertainen <code>h2</code>/<code>h3</code>-jako riittää.</p>
+<h3>6.4 Taulukkolohko</h3>
+<pre><code>function TableBlock({ block }: { block: ContentBlock }) {
+    if (!block.headers || !block.rows) {
+        return null;
+    }
+
+    return (
+        &lt;div className="table-wrapper"&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;
+                        {block.headers.map((header) =&gt; (
+                            &lt;th key={header}&gt;{header}&lt;/th&gt;
+                        ))}
+                    &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    {block.rows.map((row, rowIndex) =&gt; (
+                        &lt;tr key={rowIndex}&gt;
+                            {row.map((cell, cellIndex) =&gt; (
+                                &lt;td key={cellIndex}&gt;{cell}&lt;/td&gt;
+                            ))}
+                        &lt;/tr&gt;
+                    ))}
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Taulukon soluilla ei ole yksilöllisiä tunnisteita, joten indeksien käyttäminen <code>key</code>-arvona on tässä hyväksyttävää, koska taulukon rakenne ei muutu dynaamisesti. Jos taulukkoon lisätään rivejä tai sarakkeita reaaliajassa, kannattaa siirtyä vakaisiin tunnisteisiin.</p>
+<h3>6.5 Vinkkilaatikkolohko</h3>
+<pre><code>function CalloutBlock({ block }: { block: ContentBlock }) {
+    if (!block.text) {
+        return null;
+    }
+
+    const variant = block.variant ?? "info";
+
+    return (
+        &lt;aside className={`callout callout-${variant}`}&gt;
+            {block.title &amp;&amp; &lt;strong&gt;{block.title}&lt;/strong&gt;}
+            &lt;p&gt;{block.text}&lt;/p&gt;
+        &lt;/aside&gt;
+    );
+}
+</code></pre>
+<p><code>variant</code>-arvo kannattaa validoida, jos se tulee suoraan backendistä. Muuten CSS-luokka voi sisältää odottamattomia merkkejä. Tässä vaiheessa oletamme, että backend tuottaa vain tunnettuja arvoja, kuten <code>tip</code>, <code>warning</code> ja <code>info</code>.</p>
+<h3>6.6 Kuva- ja videolohkot</h3>
+<p>Kuvalohko tarvitsee <code>src</code>- ja <code>alt</code>-kentät. <code>alt</code>-teksti on pakollinen saavutettavuuden vuoksi: ruudunlukija lukee sen, jos kuva ei lataudu tai käyttäjä ei näe sitä.</p>
+<pre><code>function ImageBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;figure&gt;
+            &lt;img src={src} alt={block.title ?? "Oppitunnin kuva"} /&gt;
+            {block.title &amp;&amp; &lt;figcaption&gt;{block.title}&lt;/figcaption&gt;}
+        &lt;/figure&gt;
+    );
+}
+</code></pre>
+<p>Videolohko käyttää selaimen omaa <code>&lt;video&gt;</code>-elementtiä. <code>controls</code>-attribuutti näyttää käyttäjälle toistopainikkeet.</p>
+<pre><code>function VideoBlock({ block }: { block: ContentBlock }) {
+    const src = block.text;
+
+    if (!src) {
+        return null;
+    }
+
+    return (
+        &lt;video controls preload="metadata"&gt;
+            &lt;source src={src} /&gt;
+            Selaimesi ei tue videon toistamista.
+        &lt;/video&gt;
+    );
+}
+</code></pre>
+<p>Next.js:ssä kuville on oma <code>next/image</code>-komponentti, joka optimoi kuvat ja lataa ne oikeassa koossa. Palaamme siihen Moduulissa 3.3. Tässä vaiheessa tavallinen <code>img</code>-elementti on opetuksellisesti selkeämpi.</p>
+<h3>6.7 Miksi lohko-renderöijä kannattaa erottaa?</h3>
+<p>Jos kaikki lohkotyypit kirjoitettaisiin yhteen suureen komponenttiin, koodi paisuisi nopeasti. Erilliset komponentit tekevät seuraavista asioista helpompia:</p>
+<ol>
+<li>Uuden lohkotyypin lisääminen.</li>
+<li>Yksittäisen lohkon testaaminen.</li>
+<li>Lohkon ulkoasun muuttaminen koskematta muihin lohkoihin.</li>
+<li>Virheellisen datan käsitteleminen lohkon sisällä.</li>
+</ol>
+<p>Tämä on <strong>yhden vastuun periaate</strong> (<em>Single Responsibility Principle</em>): jokainen komponentti vastaa yhdestä asiasta.</p>
+<hr />
+<h2>7. Kurssin etusivu ja edistyminen</h2>
+<h3>7.1 Kurssikortti</h3>
+<p>Kurssilista voidaan rakentaa <code>CourseCard</code>-komponenteista. Jokainen kortti saa omat propsinsa ja tietää vain omat tietonsa.</p>
+<pre><code>function CourseGrid({ courses }: { courses: CourseManifest[] }) {
+    return (
+        &lt;div className="course-grid"&gt;
+            {courses.map((course) =&gt; (
+                &lt;CourseCard
+                    key={course.course_id}
+                    courseId={course.course_id}
+                    title={course.titles.fi}
+                    description={course.descriptions.fi}
+                    lessonCount={course.modules.reduce(
+                        (total, module) =&gt; total + module.lessons.length,
+                        0
+                    )}
+                /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Tässä <code>reduce</code> laskee kurssin oppituntien kokonaismäärän moduuleista. Se on johdettu arvo, jota ei tarvitse tallentaa tilaan.</p>
+<h3>7.2 Moduulilista ja oppituntilinkit</h3>
+<pre><code>function ModuleList({ modules }: { modules: ModuleInfo[] }) {
+    return (
+        &lt;div className="module-list"&gt;
+            {modules.map((module) =&gt; (
+                &lt;section key={module.module_id}&gt;
+                    &lt;h2&gt;{module.titles.fi}&lt;/h2&gt;
+                    &lt;ul&gt;
+                        {module.lessons.map((lesson) =&gt; (
+                            &lt;li key={lesson.lesson_id}&gt;
+                                &lt;a href={`/lessons/${lesson.lesson_id}`}&gt;
+                                    {lesson.titles.fi}
+                                &lt;/a&gt;
+                            &lt;/li&gt;
+                        ))}
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p>Next.js:ssä sisäinen navigaatio kannattaa tehdä <code>Link</code>-komponentilla, joka mahdollistaa nopean asiakaspuolen navigaation. Palaamme siihen Moduulissa 3.3.</p>
+<h3>7.3 Edistymispalkki</h3>
+<p>Edistymispalkki on hyvä esimerkki puhtaasta esityskomponentista. Se ei omista tilaa, vaan saa prosentin propsina.</p>
+<pre><code>type ProgressBarProps = {
+    percentage: number;
+};
+
+function ProgressBar({ percentage }: ProgressBarProps) {
+    const safePercentage = Math.min(100, Math.max(0, percentage));
+
+    return (
+        &lt;div
+            className="progress-bar"
+            role="progressbar"
+            aria-valuenow={safePercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+        &gt;
+            &lt;div
+                className="progress-bar__fill"
+                style={{ width: `${safePercentage}%` }}
+            /&gt;
+        &lt;/div&gt;
+    );
+}
+</code></pre>
+<p><code>Math.min</code> ja <code>Math.max</code> rajaavat arvon välille 0–100. Vaikka backend lupaa oikean prosentin, puolustava ohjelmointi estää visuaaliset ylilyönnit.</p>
+<h3>7.4 Suoritettujen oppituntien näyttäminen</h3>
+<p>Kun tiedämme suoritetut oppitunnit, voimme merkitä ne listassa.</p>
+<pre><code>function LessonRow({
+    lesson,
+    isCompleted,
+}: {
+    lesson: LessonReference;
+    isCompleted: boolean;
+}) {
+    return (
+        &lt;li className={isCompleted ? "lesson-row lesson-row--completed" : "lesson-row"}&gt;
+            &lt;span aria-hidden="true"&gt;{isCompleted ? "✓" : "○"}&lt;/span&gt;
+            &lt;span&gt;{lesson.titles.fi}&lt;/span&gt;
+            &lt;span&gt;{lesson.estimated_minutes} min&lt;/span&gt;
+        &lt;/li&gt;
+    );
+}
+</code></pre>
+<p>Pelkkä väri tai symboli ei riitä kertomaan tilaa. Siksi mukana on myös tekstuaalinen tieto tai <code>aria</code>-attribuutti. Saavutettavuus kannattaa pitää mielessä alusta asti, ei vasta lopuksi.</p>
+<hr />
+<h2>8. Komponenttien suunnitteluperiaatteet</h2>
+<h3>8.1 Yksi vastuu</h3>
+<p>Jokaisen komponentin tulisi vastata yhdestä loogisesta asiasta. <code>CourseCard</code> esittää kurssikortin. <code>ProgressBar</code> esittää edistymispalkin. <code>LessonBlocks</code> renderöi lohkot. Jos komponentti alkaa tehdä liian montaa asiaa, se kannattaa pilkkoa.</p>
+<h3>8.2 Esitys- ja säiliökomponentit</h3>
+<p><strong>Esityskomponentti</strong> (<em>presentational component</em>) saa datan propsina ja näyttää sen. <strong>Säiliökomponentti</strong> (<em>container component</em>) hakee datan ja välittää sen esityskomponentille.</p>
+<pre><code>// Esityskomponentti
+function CourseTitle({ title }: { title: string }) {
+    return &lt;h1&gt;{title}&lt;/h1&gt;;
+}
+
+// Säiliökomponentti
+function CourseTitleContainer({ courseId }: { courseId: string }) {
+    const [title, setTitle] = useState("");
+
+    useEffect(() =&gt; {
+        async function load() {
+            const course = await fetchJson&lt;CourseManifest&gt;(
+                `/api/courses/${courseId}`
+            );
+            setTitle(course.titles.fi);
+        }
+
+        load();
+    }, [courseId]);
+
+    return &lt;CourseTitle title={title} /&gt;;
+}
+</code></pre>
+<p>Tämä jako helpottaa testaamista: esityskomponentille riittää antaa propsit, eikä verkkopyyntöjä tarvita.</p>
+<h3>8.3 Data alas, tapahtumat ylös</h3>
+<p>Reactin datavirta on yksisuuntainen. Vanhempi välittää dataa lapselle propsina. Lapsi ilmoittaa tapahtumista callbackilla. Näin tila pysyy hallittuna ja ennustettavana.</p>
+<pre><code>function Parent() {
+    const [selectedLesson, setSelectedLesson] = useState&lt;string | null&gt;(null);
+
+    return (
+        &lt;LessonPicker
+            selectedLesson={selectedLesson}
+            onSelect={setSelectedLesson}
+        /&gt;
+    );
+}
+
+function LessonPicker({
+    selectedLesson,
+    onSelect,
+}: {
+    selectedLesson: string | null;
+    onSelect: (lessonId: string) =&gt; void;
+}) {
+    return (
+        &lt;button type="button" onClick={() =&gt; onSelect("01-01")}&gt;
+            {selectedLesson ?? "Valitse oppitunti"}
+        &lt;/button&gt;
+    );
+}
+</code></pre>
+<h3>8.4 Koostaminen perinnän sijaan</h3>
+<p>Reactissa ei käytetä luokkien perintää käyttöliittymän rakentamiseen. Sen sijaan komponentteja koostetaan: pieniä komponentteja yhdistetään suuremmiksi.</p>
+<pre><code>function LessonPage() {
+    return (
+        &lt;Layout&gt;
+            &lt;LessonHeader /&gt;
+            &lt;LessonBlocks blocks={[]} /&gt;
+            &lt;LessonFooter /&gt;
+        &lt;/Layout&gt;
+    );
+}
+</code></pre>
+<p><code>Layout</code> voi ympäröidä minkä tahansa sisällön. Se ei tiedä, mitä lapsia sillä on. Tämä tekee siitä joustavan.</p>
+<h3>8.5 Milloin optimoida?</h3>
+<p>React on nopea, eikä pieniä komponentteja tarvitse optimoida etukäteen. <code>React.memo</code>, <code>useMemo</code> ja <code>useCallback</code> ovat työkaluja, joita käytetään vasta kun on mitattu suorituskykyongelma. Ennenaikainen optimointi tekee koodista vaikealukuisempaa ilman takeita hyödystä.</p>
+<hr />
+<h2>9. Saavutettavuuden perusteet</h2>
+<p>Käyttöliittymän täytyy toimia myös näppäimistöllä ja ruudunlukijalla. Seuraavat periaatteet ovat suoraan sovellettavissa meidän komponentteihimme.</p>
+<ol>
+<li>Käytä oikeita HTML-elementtejä: <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>.</li>
+<li>Anna jokaiselle kuvalle mielekäs <code>alt</code>-teksti.</li>
+<li>Käytä <code>aria-label</code>-attribuuttia, jos painikkeessa on vain kuvake.</li>
+<li>Varmista, että kontrasti riittää sekä vaaleassa että tummassa teemassa.</li>
+<li>Älä poista näkyvää kohdistusta (<em>focus outline</em>) ilman korvaavaa tyyliä.</li>
+<li>Testaa näppäimistöllä: <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code> ja välilyönti.</li>
+</ol>
+<p>Esimerkki kuvakepainikkeesta:</p>
+<pre><code>&lt;button type="button" aria-label="Avaa asetukset"&gt;
+    &lt;SettingsIcon aria-hidden="true" /&gt;
+&lt;/button&gt;
+</code></pre>
+<hr />
+<h2>10. Yleisimmät virheet</h2>
+<h3>10.1 Tilan mutatointi</h3>
+<p>Väärin:</p>
+<pre><code>lessons.push(newLesson);
+setLessons(lessons);
+</code></pre>
+<p>Oikein:</p>
+<pre><code>setLessons((previous) =&gt; [...previous, newLesson]);
+</code></pre>
+<h3>10.2 Puuttuva <code>key</code></h3>
+<p>Väärin:</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<p>Oikein:</p>
+<pre><code>{lessons.map((lesson) =&gt; &lt;li key={lesson.lesson_id}&gt;{lesson.title}&lt;/li&gt;)}
+</code></pre>
+<h3>10.3 Indeksin käyttäminen <code>key</code>-arvona</h3>
+<p>Indeksiä voi käyttää vain, jos lista on täysin staattinen. Jos alkioita lisätään, poistetaan tai järjestetään uudelleen, indeksi voi yhdistää väärän tilan väärään alkioon.</p>
+<h3>10.4 Loputon <code>useEffect</code>-silmukka</h3>
+<p>Jos efekti päivittää tilaa ja dependency array sisältää päivitettävän tilan, efekti voi suorittua loputtomasti. Tarkista aina, mitkä arvot efekti todella tarvitsee.</p>
+<h3>10.5 Vanhentunut tila setterissä</h3>
+<p>Jos uusi tila riippuu edellisestä, käytä updater-funktiota.</p>
+<pre><code>setCount((previous) =&gt; previous + 1);
+</code></pre>
+<h3>10.6 Johdetun tilan tallentaminen</h3>
+<p>Älä tallenna erikseen sellaista arvoa, joka voidaan laskea olemassa olevasta datasta. Se lisää synkronointivirheiden riskiä.</p>
+<h3>10.7 Verkkopyynnön siivouksen unohtaminen</h3>
+<p>Käytä <code>AbortController</code>-oliota ja palauta siivousfunktio <code>useEffect</code>-hookista. Muuten komponentti voi yrittää päivittää tilaansa sen jälkeen, kun se on jo poistettu.</p>
+<hr />
+<h2>11. Yhteenveto tärkeimmistä käsitteistä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Käsite</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Komponentti</td>
+<td style="text-align: left;">Uudelleenkäytettävä käyttöliittymän pala</td>
+<td style="text-align: left;"><code>CourseCard</code>, <code>LessonBlocks</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">Syntaksi käyttöliittymän kuvaamiseen</td>
+<td style="text-align: left;"><code>&lt;h1&gt;{title}&lt;/h1&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Komponentin sisään tuleva data</td>
+<td style="text-align: left;"><code>courseId</code>, <code>isCompleted</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tila</td>
+<td style="text-align: left;">Komponentin oma muuttuva data</td>
+<td style="text-align: left;"><code>language</code>, <code>isSaving</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Tilan luominen ja päivittäminen</td>
+<td style="text-align: left;"><code>const [language, setLanguage] = useState("fi")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Sivuvaikutusten suorittaminen</td>
+<td style="text-align: left;">Kurssien hakeminen backendista</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Uudelleenkäytettävä hook-logiikka</td>
+<td style="text-align: left;"><code>useCourses</code>, <code>useLessonProgress</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Listan alkion yksilöiminen</td>
+<td style="text-align: left;"><code>key={lesson.lesson_id}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Tilan nostaminen yhteiseen vanhempaan</td>
+<td style="text-align: left;">Kieli ja teema</td>
+</tr>
+<tr>
+<td style="text-align: left;">Johdettu tila</td>
+<td style="text-align: left;">Tila, joka lasketaan muusta datasta</td>
+<td style="text-align: left;">Oppituntien määrä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Mikä on React-komponentti?</h3>
+<p><strong>Mallivastaus:</strong> React-komponentti on funktio, joka palauttaa JSX:ää eli kuvauksen käyttöliittymän osasta. Komponentin nimi alkaa isolla kirjaimella, ja sitä käytetään ikään kuin se olisi HTML-elementti. Komponentti voi vastaanottaa propsina dataa ja ylläpitää omaa tilaansa. Komponentit voidaan koostaa suuremmiksi kokonaisuuksiksi, mikä tekee käyttöliittymästä uudelleenkäytettävän ja helposti ylläpidettävän.</p>
+<h3>Kysymys 2: Mitä JSX tarkoittaa ja miksi <code>class</code>-attribuutin tilalla käytetään <code>className</code>-attribuuttia?</h3>
+<p><strong>Mallivastaus:</strong> JSX on JavaScriptin laajennus, joka näyttää HTML:ltä mutta käännetään JavaScript-funktiokutsuiksi. <code>class</code> on JavaScriptin varattu sana, joten React käyttää sen sijaan <code>className</code>-attribuuttia. Vastaavasti tapahtumankäsittelijät kirjoitetaan camelCase-muodossa, kuten <code>onClick</code>. JSX:ssä JavaScript-lausekkeet sijoitetaan aaltosulkeisiin, ja komponentin täytyy palauttaa yksi juurielementti tai fragmentti.</p>
+<h3>Kysymys 3: Miksi listan alkioilla täytyy olla <code>key</code>-attribuutti?</h3>
+<p><strong>Mallivastaus:</strong> <code>key</code> auttaa Reactia tunnistamaan, mikä listan alkio on mikä päivitysten yhteydessä. Ilman <code>key</code>-attribuuttia React voi yhdistää väärän tilan väärään alkioon, kun lista muuttuu. <code>key</code>-arvon täytyy olla vakaa ja yksilöllinen, esimerkiksi <code>lesson_id</code>. Taulukon indeksiä ei kannata käyttää, jos lista voi järjestyä uudelleen.</p>
+<h3>Kysymys 4: Mitä propsit ovat ja voiko niitä muuttaa?</h3>
+<p><strong>Mallivastaus:</strong> Propsit ovat komponentin sisään tulevia arvoja, jotka välitetään komponentille sen käyttöpaikassa. Ne ovat vain luku -tyyppisiä, eli komponentti ei saa muuttaa niitä. Jos komponentin täytyy muuttaa dataa, sen täytyy kutsua vanhemman antamaa callback-funktiota tai päivittää omaa tilaansa. Tämä yksisuuntainen datavirta tekee sovelluksen tilasta ennustettavaa.</p>
+<h3>Kysymys 5: Mitä <code>useState</code> tekee?</h3>
+<p><strong>Mallivastaus:</strong> <code>useState</code> luo komponentille tilan ja palauttaa taulukon, jossa on nykyinen arvo ja setter-funktio. Kun setteriä kutsutaan uudella arvolla, React renderöi komponentin uudelleen ja päivittää käyttöliittymän. <code>useState</code>-hookia kutsutaan aina komponentin ylimmällä tasolla, ei ehtolauseiden tai silmukoiden sisällä.</p>
+<h3>Kysymys 6: Miksi tilaa ei saa muuttaa suoraan?</h3>
+<p><strong>Mallivastaus:</strong> React vertaa vanhaa ja uutta tilaa viittauksien perusteella. Jos muutat samaa taulukkoa tai oliota suoraan, viittaus pysyy samana eikä React välttämättä huomaa muutosta. Siksi tilasta pitää luoda uusi kopio esimerkiksi spread-operaattorilla ja asettaa se setterillä. Muuttumattomuus tekee myös muutosten seuraamisesta ja testaamisesta helpompaa.</p>
+<h3>Kysymys 7: Mitä eroa on <code>setCount(count + 1)</code>- ja <code>setCount((previous) =&gt; previous + 1)</code> -kutsuilla?</h3>
+<p><strong>Mallivastaus:</strong> <code>setCount(count + 1)</code> käyttää renderöinnin aikana nähtyä <code>count</code>-arvoa, joka voi olla vanhentunut, jos päivityksiä tehdään useita peräkkäin. <code>setCount((previous) =&gt; previous + 1)</code> käyttää aina tuoreinta edellistä arvoa, koska React antaa sen updater-funktiolle. Siksi updater-muoto on turvallisempi silloin, kun uusi tila riippuu edellisestä tilasta.</p>
+<h3>Kysymys 8: Milloin <code>useEffect</code> suoritetaan ja mitä dependency array tekee?</h3>
+<p><strong>Mallivastaus:</strong> <code>useEffect</code> suoritetaan renderöinnin jälkeen. Dependency array kertoo, mistä arvoista efekti riippuu. Jos jokin riippuvuus muuttuu, efekti suoritetaan uudelleen. Tyhjä dependency array tarkoittaa, että efekti suoritetaan vain kerran komponentin ilmestyessä. Jos dependency array jätetään pois, efekti suoritetaan jokaisen renderöinnin jälkeen, mikä voi johtaa loputtomaan silmukkaan.</p>
+<h3>Kysymys 9: Miksi <code>useEffect</code>-siivousfunktio on tärkeä fetch-pyynnössä?</h3>
+<p><strong>Mallivastaus:</strong> Siivousfunktio suoritetaan, kun komponentti poistetaan tai efekti suoritetaan uudelleen. Fetch-pyynnössä siivousfunktio voi keskeyttää käynnissä olevan pyynnön <code>AbortController</code>-olion avulla. Ilman siivousta vanhentunut vastaus voi saapua sen jälkeen, kun komponentti on jo poistettu tai käyttäjä on vaihtanut toiseen oppituntiin. Siivous estää turhat tilapäivitykset ja kilpajuoksutilanteet.</p>
+<h3>Kysymys 10: Mitä tarkoittaa "lifting state up"?</h3>
+<p><strong>Mallivastaus:</strong> Se tarkoittaa, että jaettu tila siirretään lähimpään yhteiseen vanhempaan komponenttiin. Vanhempi omistaa tilan ja välittää sen lapsille propsina. Lapset ilmoittavat muutoksista callback-funktioilla. Näin vältetään tilan monistaminen useaan paikkaan ja pidetään datavirta yksisuuntaisena.</p>
+<h3>Kysymys 11: Miksi johdettua tilaa ei kannata tallentaa omaan <code>useState</code>-muuttujaan?</h3>
+<p><strong>Mallivastaus:</strong> Johdettu tila voidaan laskea olemassa olevasta datasta renderöinnin aikana. Jos se tallennetaan erikseen, syntyy kaksi totuuden lähdettä, jotka voivat mennä epäsynkroniin. Esimerkiksi oppituntien määrä voidaan laskea <code>lessons.length</code>-lausekkeella, eikä sitä tarvitse päivittää erikseen jokaisen lisäyksen ja poiston yhteydessä.</p>
+<h3>Kysymys 12: Miten lohko-renderöijä kannattaa rakentaa, jotta uusia lohkotyyppejä on helppo lisätä?</h3>
+<p><strong>Mallivastaus:</strong> Lohko-renderöijä kannattaa jakaa pieneen pääkomponenttiin ja lohkokohtaisiin komponentteihin. Pääkomponentti käy läpi <code>blocks</code>-taulukon ja valitsee <code>switch</code>-rakenteella oikean komponentin. Jokainen lohkokomponentti vastaa yhdestä lohkotyypistä ja käsittelee oman datansa puuttumisen turvallisesti. Uuden lohkotyypin lisääminen vaatii silloin vain uuden <code>case</code>-haaran ja uuden komponentin, eikä koko renderöijää tarvitse kirjoittaa uudelleen.</p>
+<hr />
+<h2>13. Sanasto</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Termi</th>
+<th style="text-align: left;">Selitys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">React</td>
+<td style="text-align: left;">JavaScript-kirjasto käyttöliittymien rakentamiseen komponenteista</td>
+</tr>
+<tr>
+<td style="text-align: left;">Komponentti</td>
+<td style="text-align: left;">Uudelleenkäytettävä käyttöliittymän osa</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSX</td>
+<td style="text-align: left;">Syntaksi, jolla käyttöliittymä kuvataan JavaScriptin seassa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Props</td>
+<td style="text-align: left;">Komponentin sisään tuleva data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tila (<em>state</em>)</td>
+<td style="text-align: left;">Komponentin oma muuttuva data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hook</td>
+<td style="text-align: left;">Reactin funktio, jolla komponentti saa lisäominaisuuksia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useState</code></td>
+<td style="text-align: left;">Hook tilan luomiseen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>useEffect</code></td>
+<td style="text-align: left;">Hook sivuvaikutusten suorittamiseen</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom hook</td>
+<td style="text-align: left;">Itse kirjoitettu hook, joka alkaa <code>use</code>-etuliitteellä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Renderöinti</td>
+<td style="text-align: left;">Prosessi, jossa React laskee käyttöliittymän uuden tilan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>key</code></td>
+<td style="text-align: left;">Listan alkion yksilöivä attribuutti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lifting state up</td>
+<td style="text-align: left;">Tilan siirtäminen yhteiseen vanhempaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Johdettu tila</td>
+<td style="text-align: left;">Muusta datasta laskettava arvo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kontrolloitu komponentti</td>
+<td style="text-align: left;">Lomakekenttä, jonka arvo tulee Reactin tilasta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Saavutettavuus (<em>accessibility</em>)</td>
+<td style="text-align: left;">Käyttöliittymän toimivuus myös apuvälineillä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14. Seuraava askel</h2>
+<p>Olemme nyt käyneet läpi Reactin komponentit, propsit, tilan, sivuvaikutukset ja lohko-renderöijän. Seuraavassa moduulissa (3.3) siirrymme Next.js:ään: miten sivut ja reitit rakennetaan, miten <code>Link</code>-komponentti toimii ja miten kielivalinta kannattaa toteuttaa.</p>
+<p>Ennen seuraavaa moduulia kannattaa varmistaa, että seuraavat asiat ovat hallussa:</p>
+<ol>
+<li>Osaat kirjoittaa funktiokomponentin ja käyttää propsia.</li>
+<li>Ymmärrät, miten <code>useState</code> ja <code>useEffect</code> toimivat.</li>
+<li>Osaat renderöidä listan <code>map</code>-metodilla ja antaa jokaiselle alkiolle <code>key</code>-attribuutin.</li>
+<li>Osaat jakaa lohko-renderöijän pienempiin komponentteihin.</li>
+<li>Ymmärrät, miksi tilaa ei saa muuttaa suoraan ja miksi johdettua tilaa ei tallenneta erikseen.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">← 3.1 JavaScript & TypeScript</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

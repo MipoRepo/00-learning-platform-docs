@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asennus — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html" class="active">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>7. Käyttö ja asennus</h3>
+      <a href="../07-kaytto-ja-asennus/index.html">Yleiskatsaus</a>
+      <a href="../07-kaytto-ja-asennus/asennus.html" class="active">Asennus</a>
+      <a href="../07-kaytto-ja-asennus/kaytto.html">Käyttö</a>
+      <a href="../07-kaytto-ja-asennus/azure-asennus.html">Azure-asennus</a>
+  </aside>
+  <article class="card">
+<h1>Asennus</h1>
+<p>Tämä ohje näyttää, miten oppimisalusta asennetaan omalle tietokoneelle. Ohje on kirjoitettu Windows 10/11 -käyttöjärjestelmälle ja PowerShellille. macOS- ja Linux-komennot ovat erikseen niissä kohdissa, joissa ne poikkeavat.</p>
+<p>Asennus tehdään kahteen osaan: <strong>backend</strong> eli taustapalvelin ja <strong>frontend</strong> eli käyttöliittymä. Molemmat tarvitaan, jotta sovellus toimii.</p>
+<hr />
+<h2>1. Vaatimukset</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ohjelma</th>
+<th style="text-align: left;">Versio</th>
+<th style="text-align: left;">Mihin tarvitaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">3.11 tai uudempi</td>
+<td style="text-align: left;">Backend ja testit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;">20.19, 22.13 tai 24 LTS</td>
+<td style="text-align: left;">Frontend</td>
+</tr>
+<tr>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">Tulee Node.js:n mukana</td>
+<td style="text-align: left;">Frontendin riippuvuudet</td>
+</tr>
+<tr>
+<td style="text-align: left;">Git</td>
+<td style="text-align: left;">Uusin versio</td>
+<td style="text-align: left;">Sovelluksen hakeminen GitHubista</td>
+</tr>
+<tr>
+<td style="text-align: left;">PowerShell</td>
+<td style="text-align: left;">Windowsin vakio</td>
+<td style="text-align: left;">Komentojen ajaminen</td>
+</tr>
+</tbody>
+</table>
+<p>Tarkista asennetut versiot avaamalla PowerShell ja ajamalla:</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">node</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">npm</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+<p>Jos jokin komento ei löydy, asenna kyseinen ohjelma ennen jatkamista.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ohjelma</th>
+<th style="text-align: left;">Latausohje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;"><a href="https://www.python.org/downloads/">python.org/downloads</a> – valitse asennuksessa <strong>Add Python to PATH</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;"><a href="https://nodejs.org/">nodejs.org</a> – valitse <strong>LTS</strong>-versio</td>
+</tr>
+<tr>
+<td style="text-align: left;">Git</td>
+<td style="text-align: left;"><a href="https://git-scm.com/downloads">git-scm.com/downloads</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Hae sovellus</h2>
+<p>Avaa PowerShell ja siirry kansioon, johon haluat tallentaa projektin. Esimerkiksi:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\&lt;</span><span class="n">oma-kayttajatunnus</span><span class="p">&gt;\</span><span class="n">Documents</span>
+</code></pre></div>
+<p>Hae sovellus GitHubista ja siirry viimeisimpään julkaistuun versioon:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">MipoRepo</span><span class="p">/</span><span class="n">learning-platform-app</span><span class="p">.</span><span class="n">git</span>
+<span class="nb">cd </span><span class="n">learning-platform-app</span>
+<span class="n">git</span> <span class="n">checkout</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p><code>git clone</code> kopioi koko projektin omalle koneelle. <code>git checkout</code> valitsee version <code>v1.0.0-rc.1</code>, joka on tämänhetkinen release candidate.</p>
+<p>Jos haluat uusimman kehitysversion, jätä <code>git checkout</code> -komento pois. Silloin käytössäsi on <code>main</code>-haara, joka voi sisältää keskeneräisiä muutoksia.</p>
+<hr />
+<h2>3. Asenna backend</h2>
+<p>Backend on Python-sovellus, joka tarjoaa kurssit ja tallentaa edistymisen.</p>
+<h3>3.1 Luo virtuaaliympäristö</h3>
+<p>Virtuaaliympäristö pitää projektin Python-kirjastot erillään tietokoneen muista projekteista.</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="n">venv</span>
+</code></pre></div>
+<p>Komennon jälkeen projektikansioon syntyy <code>venv</code>-kansio. Sitä ei tarvitse avata käsin.</p>
+<h3>3.2 Asenna riippuvuudet</h3>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pip</span>
+<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">backend</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+<p>Ensimmäinen komento päivittää <code>pip</code>-asennustyökalun. Toinen asentaa backendin tarvitsemat kirjastot, kuten FastAPI:n, Pydanticin ja SQLAlchemyn.</p>
+<h3>3.3 Käynnistä backend</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">backend</span>
+<span class="p">..\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">uvicorn</span> <span class="n">main</span><span class="p">:</span><span class="n">app</span> <span class="p">-</span><span class="n">-reload</span> <span class="p">-</span><span class="n">-host</span> <span class="n">localhost</span> <span class="p">-</span><span class="n">-port</span> <span class="n">8000</span>
+</code></pre></div>
+<p>Backend käynnistyy osoitteeseen <code>http://localhost:8000</code>. Älä sulje tätä PowerShell-ikkunaa, kun käytät sovellusta.</p>
+<p><code>--reload</code> käynnistää backendin automaattisesti uudelleen, kun koodi muuttuu. Se on kätevä kehityksen aikana.</p>
+<h3>3.4 Tarkista backend</h3>
+<p>Avaa selain ja mene osoitteeseen:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8000/api/health
+</code></pre></div>
+<p>Odotettu vastaus näyttää tältä:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FastAPI-taustapalvelin toimii!"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"content_dir_exists"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"storage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sqlite"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Jos <code>status</code> on <code>ok</code> ja <code>content_dir_exists</code> on <code>true</code>, backend toimii ja löytää kurssikansion.</p>
+<p>API-dokumentaatio on osoitteessa <code>http://localhost:8000/docs</code>.</p>
+<hr />
+<h2>4. Asenna frontend</h2>
+<p>Frontend on Next.js-sovellus, jonka käyttäjä näkee selaimessa. Avaa <strong>toinen</strong> PowerShell-ikkuna ja siirry frontend-kansioon:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\&lt;</span><span class="n">oma-kayttajatunnus</span><span class="p">&gt;\</span><span class="n">Documents</span><span class="p">\</span><span class="n">learning-platform-app</span><span class="p">\</span><span class="n">frontend</span>
+</code></pre></div>
+<h3>4.1 Asenna riippuvuudet</h3>
+<div class="highlight"><pre><span></span><code><span class="n">npm</span> <span class="n">install</span>
+</code></pre></div>
+<h3>4.2 Luo ympäristötiedosto</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">local</span>
+</code></pre></div>
+<p>Tiedosto <code>.env.local</code> kertoo frontendille, mistä backend löytyy. Oletusarvo on <code>http://localhost:8000</code>, joten muutoksia ei tarvita, jos käytit edellisen vaiheen porttia.</p>
+<h3>4.3 Käynnistä frontend</h3>
+<div class="highlight"><pre><span></span><code><span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+</code></pre></div>
+<p>Frontend käynnistyy osoitteeseen <code>http://localhost:3000</code>. Avaa se selaimessa.</p>
+<hr />
+<h2>5. Pysäytä sovellus</h2>
+<p>Kun lopetat työskentelyn, paina <code>Ctrl + C</code> molemmissa PowerShell-ikkunoissa. Järjestys ei ole tärkeä.</p>
+<p>Käynnistä seuraavalla kerralla vain backend ja frontend uudelleen. Riippuvuuksia ei tarvitse asentaa uudelleen, ellei <code>requirements.txt</code> tai <code>package.json</code> ole muuttunut.</p>
+<hr />
+<h2>6. Päivitä uusimpaan versioon</h2>
+<p>Hae ensin uusimmat versiotiedot:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">fetch</span> <span class="p">-</span><span class="n">-tags</span>
+<span class="n">git</span> <span class="n">tag</span> <span class="p">-</span><span class="n">-list</span>
+</code></pre></div>
+<p>Valitse listasta uusin versio ja siirry siihen:</p>
+<div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">checkout</span> <span class="n">v1</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0-rc</span><span class="p">.</span><span class="n">1</span>
+</code></pre></div>
+<p>Päivitä riippuvuudet, jos ne ovat muuttuneet:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">backend</span><span class="p">\</span><span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="nb">cd </span><span class="n">frontend</span>
+<span class="n">npm</span> <span class="n">install</span>
+</code></pre></div>
+<p>Kun lopullinen <code>v1.0.0</code> julkaistaan, käytä samaa <code>git checkout v1.0.0</code> -komentoa.</p>
+<hr />
+<h2>7. Docker-vaihtoehto backendille</h2>
+<p>Jos Docker Desktop on asennettu, backendin voi ajaa kontissa. Frontend asennetaan silti Node.js:llä.</p>
+<div class="highlight"><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-tag</span> <span class="n">learning-platform-backend</span> <span class="p">.</span>
+<span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="p">-</span><span class="n">-publish</span> <span class="n">8000</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-env</span> <span class="n">LEARNING_PLATFORM_STORAGE</span><span class="p">=</span><span class="n">sqlite</span> <span class="n">learning-platform-backend</span>
+</code></pre></div>
+<p>Kontti kuuntelee porttia <code>8000</code>. Tämä vaihtoehto on hyödyllinen, jos haluat testata samaa pakettia, jota käytetään pilvijulkaisussa.</p>
+<hr />
+<h2>8. Vianetsintä</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ongelma</th>
+<th style="text-align: left;">Mahdollinen syy</th>
+<th style="text-align: left;">Ratkaisu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>python</code> ei ole tunnistettu</td>
+<td style="text-align: left;">Python puuttuu tai PATH ei ole päivittynyt</td>
+<td style="text-align: left;">Asenna Python uudelleen ja valitse <strong>Add Python to PATH</strong>; käynnistä PowerShell uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm</code> ei ole tunnistettu</td>
+<td style="text-align: left;">Node.js puuttuu</td>
+<td style="text-align: left;">Asenna Node.js LTS ja käynnistä PowerShell uudelleen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm.ps1</code> ei voi suorittaa</td>
+<td style="text-align: left;">PowerShellin suorituskäytäntö estää skriptit</td>
+<td style="text-align: left;">Aja <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> tai käytä komentoa <code>npm.cmd install</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti <code>8000</code> on varattu</td>
+<td style="text-align: left;">Jokin toinen prosessi käyttää porttia</td>
+<td style="text-align: left;">Sulje aiempi backend tai vaihda porttia ja päivitä <code>.env.local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Portti <code>3000</code> on varattu</td>
+<td style="text-align: left;">Aiempi frontend on yhä käynnissä</td>
+<td style="text-align: left;">Sulje vanha PowerShell-ikkuna tai vaihda porttia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend näyttää tyhjää</td>
+<td style="text-align: left;">Backend ei ole käynnissä</td>
+<td style="text-align: left;">Käynnistä backend ja tarkista <code>http://localhost:8000/api/health</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>content_dir_exists</code> on <code>false</code></td>
+<td style="text-align: left;">Backend käynnistettiin väärästä kansiosta</td>
+<td style="text-align: left;">Aja backend <code>backend</code>-kansiosta, jolloin <code>content-modules/</code> löytyy repositorion juuresta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssi ei ilmesty listaan</td>
+<td style="text-align: left;"><code>course.json</code> puuttuu tai on rikki</td>
+<td style="text-align: left;">Tarkista JSON ja aja <code>pytest</code>-validointi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Lisenssi</h2>
+<p>Sovellusrepositorion lisenssi on <strong>view-only</strong>. Tämä asennusohje on tarkoitettu projektin omistajan ja valtuutettujen käyttäjien käyttöön. Älä kopioi tai jaa sovellusta ilman lupaa.</p>
+    <div class="prevnext">
+      <span><a href="../07-kaytto-ja-asennus/index.html">← Yleiskatsaus</a></span>
+      <span><a class="next" href="../07-kaytto-ja-asennus/kaytto.html">Käyttö →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

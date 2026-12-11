@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toteutussuunnitelma – Frontend (Next.js, React, TypeScript & Tailwind CSS) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html" class="active">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Toteutussuunnitelma – Frontend (Next.js, React, TypeScript &amp; Tailwind CSS)</h1>
+<ul>
+<li><strong>Moduuli:</strong> 3. Frontend (Next.js, React &amp; TypeScript)</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kolmiportainen käyttöliittymä, kurssisisällön renderöinti, edistymisen seuranta, kielivalinta ja vaalea/tumma teema.</li>
+<li><strong>Edellytys:</strong> Luennot 3.1–3.4 sekä backend v0.2.0 (16 läpäistyä <code>pytest</code>-testiä).</li>
+<li><strong>Tila:</strong> Suunnitelma hyväksytty. Vaiheet F0–F6 on toteutettu ja testattu; frontend on MVP-valmis.</li>
+</ul>
+<hr />
+<h2>1. Tavoite</h2>
+<p>Rakennetaan <code>00-learning-platform-app</code>-repositorion <code>frontend/</code>-hakemistoon Next.js-sovellus, joka toteuttaa MVP-vaatimusten mukaisen kolmiportaisen käyttöliittymän:</p>
+<ol>
+<li><strong>Kurssikirjasto</strong> osoitteessa <code>/</code>.</li>
+<li><strong>Kurssin etusivu</strong> osoitteessa <code>/courses/[courseId]</code>.</li>
+<li><strong>Oppituntinäkymä</strong> osoitteessa <code>/courses/[courseId]/lessons/[lessonId]</code>.</li>
+</ol>
+<p>Sovellus hakee sisällön olemassa olevasta FastAPI-backendistä, näyttää lohkopohjaisen oppituntisisällön, tallentaa suoritusmerkinnät <code>progress.json</code>-tiedostoon sekä tukee käyttöliittymän kieltä, kurssin opetuskieltä ja vaalea/tumma-teemaa.</p>
+<p>Tämä dokumentti on <strong>suunnitelma</strong>, ei toteutus. Koodaus alkaa vasta, kun suunnitelma on hyväksytty.</p>
+<hr />
+<h2>2. Rajaus ja lähtötilanne</h2>
+<h3>2.1 Nykytila</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Asia</th>
+<th style="text-align: left;">Tila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">v0.2.0, 7 reittiä, 16 <code>pytest</code>-testiä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssipaketti</td>
+<td style="text-align: left;"><code>content-modules/fast-english-b1-c2/</code>, 1 moduuli ja 1 oppitunti kielillä <code>fi</code> ja <code>en</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Frontend-kansio</td>
+<td style="text-align: left;"><code>frontend/</code> sisältää Next.js-rungon sekä vaiheet F0–F3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;">v23.9.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">10.9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">3.11.9</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Backendin nykyiset reitit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metodi</th>
+<th style="text-align: left;">Reitti</th>
+<th style="text-align: left;">Käyttötarkoitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/health</code></td>
+<td style="text-align: left;">Palvelimen tilan tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses</code></td>
+<td style="text-align: left;">Kaikkien kurssien listaus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}</code></td>
+<td style="text-align: left;">Yhden kurssin metatiedot ja moduulit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/courses/{course_id}/lessons/{lesson_id}?lang=fi\|en</code></td>
+<td style="text-align: left;">Oppitunnin sisältö kieliversiona</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}</code></td>
+<td style="text-align: left;">Kurssin edistyminen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Oppitunnin merkitseminen suoritetuksi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;"><code>/api/progress/{course_id}/{lesson_id}</code></td>
+<td style="text-align: left;">Suoritusmerkinnän poisto</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Mikä kuuluu tähän vaiheeseen</h3>
+<ol>
+<li>Next.js-projektin runko, TypeScript, Tailwind CSS ja kehitystyökalut.</li>
+<li>Kolme päätason näkymää ja niiden välinen navigaatio.</li>
+<li>Lohkojen renderöinti tyypeille <code>heading</code>, <code>paragraph</code>, <code>table</code> ja <code>callout</code>.</li>
+<li>Edistymisen haku, merkintä ja poisto.</li>
+<li>Käyttöliittymän kieli (<code>fi</code> / <code>en</code>) ja kurssin opetuskieli (<code>?lang=fi|en</code>).</li>
+<li>Vaalea ja tumma teema muistinvaraisesti.</li>
+<li>Responsiivinen layout, saavutettavuuden perusteet ja virhetilat.</li>
+<li>Manuaalinen hyväksyntätestaus testitapauksilla TC-01…TC-07.</li>
+</ol>
+<h3>2.4 Mikä ei kuulu tähän vaiheeseen</h3>
+<ol>
+<li>Kirjautuminen ja käyttäjätilit.</li>
+<li>Tietokanta; MVP käyttää edelleen paikallisia JSON-tiedostoja.</li>
+<li>Tekoälyavusteinen sisällöntuotanto.</li>
+<li>Kuvien ja videoiden lohkot; ne vaativat backendin skeemalaajennuksen.</li>
+<li><code>PATCH /api/progress/{course_id}</code> -reitti kielivalinnan pysyvään tallennukseen.</li>
+<li>Playwright-automaatio, CI-putki ja tuotantojulkaisu.</li>
+<li>Monikäyttöinen edistyminen tai pilvisynkronointi.</li>
+</ol>
+<hr />
+<h2>3. Teknologia- ja työkalupäätökset</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Päätös</th>
+<th style="text-align: left;">Valinta</th>
+<th style="text-align: left;">Perustelu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kehys</td>
+<td style="text-align: left;">Next.js 16+ App Router</td>
+<td style="text-align: left;">Luennon 3.3 mukainen reititys ja layoutit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kieli</td>
+<td style="text-align: left;">TypeScript <code>strict</code>-tilassa</td>
+<td style="text-align: left;">Backendin skeemoja vastaavat tyypit</td>
+</tr>
+<tr>
+<td style="text-align: left;">UI-kirjasto</td>
+<td style="text-align: left;">React 19</td>
+<td style="text-align: left;">Next.js 16:n oletus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tyylit</td>
+<td style="text-align: left;">Tailwind CSS v4</td>
+<td style="text-align: left;">Luennon 3.4 mukainen <code>@theme</code>-malli</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tailwind-integraatio</td>
+<td style="text-align: left;"><code>@tailwindcss/turbopack</code></td>
+<td style="text-align: left;">Next.js 16:n Turbopack-pohjainen oletus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paketinhallinta</td>
+<td style="text-align: left;">npm</td>
+<td style="text-align: left;">Valmiiksi asennettu, ei lisäriippuvuuksia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tilanhallinta</td>
+<td style="text-align: left;">React Context + <code>useState</code></td>
+<td style="text-align: left;">Ei ulkoista tilakirjastoa MVP:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lomakkeet</td>
+<td style="text-align: left;">Ei lomakekirjastoa</td>
+<td style="text-align: left;">Käyttöliittymässä vain painikkeita ja valintoja</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ikonit</td>
+<td style="text-align: left;">Tekstiemojit tai pienet SVG:t</td>
+<td style="text-align: left;">Vältetään raskas ikonikirjasto</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testaus</td>
+<td style="text-align: left;"><code>tsc</code>, ESLint, <code>next build</code>, manuaaliset TC:t</td>
+<td style="text-align: left;">Playwright myöhemmin</td>
+</tr>
+</tbody>
+</table>
+<h3>3.1 Lisäriippuvuudet</h3>
+<p>Tuotantoriippuvuuksia pyritään välttämään. Harkitaan vain kahta pientä apukirjastoa:</p>
+<ol>
+<li><code>clsx</code> ehdollisten luokkien yhdistämiseen.</li>
+<li><code>tailwind-merge</code> ristiriitaisten Tailwind-luokkien ratkaisemiseen.</li>
+</ol>
+<p>Molemmat ovat pieniä, ilmaisia ja toimivat ilman verkkopalvelua. Jos <code>cn</code>-apufunktiota ei tarvita, myös nämä voidaan jättää pois.</p>
+<h3>3.2 Ympäristömuuttujat</h3>
+<pre><code># frontend/.env.local
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+</code></pre>
+<p>Selain käyttää vain <code>NEXT_PUBLIC_</code>-etuliitteistä osoitetta. Salaisuuksia ei laiteta tähän tiedostoon. Mukaan lisätään <code>frontend/.env.local.example</code>, jossa on sama esimerkki ilman oikeita arvoja.</p>
+<hr />
+<h2>4. Arkkitehtuuri ja vastuunjako</h2>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    "Selain" --&gt;|"HTTP"| "Next.js (localhost:3000)"
+    "Next.js (localhost:3000)" --&gt;|"Palvelinkomponentit: GET"| "FastAPI (localhost:8000)"
+    "Next.js (localhost:3000)" --&gt;|"Asiakaskomponentit: GET/POST/DELETE"| "FastAPI (localhost:8000)"
+    "FastAPI (localhost:8000)" --&gt;|"Luku ja kirjoitus"| "content-modules/ ja data/progress.json"
+</code></pre></div>
+<h3>4.1 Palvelin- ja asiakaskomponenttien työnjako</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vastuu</th>
+<th style="text-align: left;">Suorituspaikka</th>
+<th style="text-align: left;">Perustelu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kurssilista ja kurssin metatiedot</td>
+<td style="text-align: left;">Palvelinkomponentti</td>
+<td style="text-align: left;">Sama kaikille, hyvä ensilataus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oppitunnin sisältö kieliversiona</td>
+<td style="text-align: left;">Palvelinkomponentti</td>
+<td style="text-align: left;">Sama kaikille, <code>?lang=</code> luetaan <code>searchParams</code>-propsista</td>
+</tr>
+<tr>
+<td style="text-align: left;">Edistymisen haku</td>
+<td style="text-align: left;">Asiakaskomponentti</td>
+<td style="text-align: left;">Käyttäjäkohtainen tila ja päivitys</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suoritusmerkinnän <code>POST</code> / <code>DELETE</code></td>
+<td style="text-align: left;">Asiakaskomponentti</td>
+<td style="text-align: left;">Käyttäjän toiminto ja optimistinen päivitys</td>
+</tr>
+<tr>
+<td style="text-align: left;">Käyttöliittymän kieli</td>
+<td style="text-align: left;">Asiakaskonteksti</td>
+<td style="text-align: left;">Tallennetaan <code>localStorage</code>-muistiin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Teema</td>
+<td style="text-align: left;">Asiakaskonteksti</td>
+<td style="text-align: left;">Tallennetaan <code>localStorage</code>-muistiin</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssin opetuskieli</td>
+<td style="text-align: left;">URL-parametri <code>?lang=</code></td>
+<td style="text-align: left;">Jaettava linkki ja backend-yhteensopivuus</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Datan hakemisen periaate</h3>
+<ol>
+<li>Palvelinkomponentit hakevat sisällön <code>fetch</code>-kutsulla ja <code>cache: "no-store"</code> -asetuksella.</li>
+<li>Asiakaskomponentit hakevat edistymisen <code>useEffect</code>-hookissa ja päivittävät sen jälkeen paikallista tilaa.</li>
+<li>Virheellinen HTTP-vastaus käsitellään näkyvänä virhetilana, ei tyhjänä sivuna.</li>
+<li>Backendin ollessa sammutettu käyttäjä saa selkeän ohjeen käynnistää <code>uvicorn</code>.</li>
+<li>Next.js 16:n Cache Components -tilassa dynaaminen haku kääritään <code>Suspense</code>-rajaan, jotta sivun staattinen runko voidaan prerenderöidä ja kurssit striimata perässä.</li>
+</ol>
+<hr />
+<h2>5. Hakemistorakenne</h2>
+<pre><code>frontend/
+  app/
+    layout.tsx
+    page.tsx
+    loading.tsx
+    globals.css
+    providers.tsx
+    not-found.tsx
+    error.tsx
+    courses/
+      [courseId]/
+        layout.tsx
+        page.tsx
+        loading.tsx
+        error.tsx
+        not-found.tsx
+        lessons/
+          [lessonId]/
+            page.tsx
+            loading.tsx
+            error.tsx
+            not-found.tsx
+  components/
+    layout/
+      AppHeader.tsx
+      MobileMenu.tsx
+      LanguageToggle.tsx
+      ThemeToggle.tsx
+      SkipLink.tsx
+    courses/
+      CourseCard.tsx
+      CourseGrid.tsx
+      CourseGridSkeleton.tsx
+      CourseLibraryIntro.tsx
+      CourseLibrarySkeleton.tsx
+      CourseHeader.tsx
+      CourseLanguageSelector.tsx
+      CourseLanguageSync.tsx
+      CoursePageSkeleton.tsx
+      CourseProgressBadge.tsx
+      CourseProgressPanel.tsx
+      ContinueButton.tsx
+      ModuleList.tsx
+    lessons/
+      ModuleTabs.tsx
+      LessonSidebar.tsx
+      LessonHeader.tsx
+      LessonPageSkeleton.tsx
+      LessonBlocks.tsx
+      LessonActions.tsx
+    ui/
+      Breadcrumbs.tsx
+      Button.tsx
+      ProgressBar.tsx
+      Callout.tsx
+      EmptyState.tsx
+      ErrorState.tsx
+      NotFoundState.tsx
+      TranslatedText.tsx
+  contexts/
+    LanguageProvider.tsx
+    ThemeProvider.tsx
+  lib/
+    api.ts
+    types.ts
+    i18n.ts
+    cn.ts
+    progress.ts
+    preferences.ts
+    theme.ts
+    courseLanguage.ts
+  public/
+  .env.local.example
+  next.config.ts
+  package.json
+  tsconfig.json
+</code></pre>
+<h3>5.1 Tiedostojen vastuut</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/layout.tsx</code></td>
+<td style="text-align: left;">Juurilayout, fontit, teeman alustusskripti ja providerit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/providers.tsx</code></td>
+<td style="text-align: left;">Käärii <code>LanguageProvider</code>- ja <code>ThemeProvider</code>-kontekstit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/globals.css</code></td>
+<td style="text-align: left;">Tailwindin tuonti, design tokenit ja <code>dark</code>-variantti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/page.tsx</code></td>
+<td style="text-align: left;">Kurssikirjasto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/page.tsx</code></td>
+<td style="text-align: left;">Kurssin etusivu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/page.tsx</code></td>
+<td style="text-align: left;">Oppituntinäkymä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/api.ts</code></td>
+<td style="text-align: left;">Kaikki <code>fetch</code>-kutsut ja virheiden normalisointi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/types.ts</code></td>
+<td style="text-align: left;">Backendin skeemoja vastaavat TypeScript-tyypit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/i18n.ts</code></td>
+<td style="text-align: left;">Käyttöliittymän käännökset ja <code>t</code>-apufunktio</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/progress.ts</code></td>
+<td style="text-align: left;">Edistymisen apufunktiot ja seuraavan oppitunnin valinta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lib/cn.ts</code></td>
+<td style="text-align: left;">Ehdollisten Tailwind-luokkien yhdistäminen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Reititys ja URL-rakenne</h2>
+<h3>6.1 Päätason reitit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Reitti</th>
+<th style="text-align: left;">Sivu</th>
+<th style="text-align: left;">Tärkein sisältö</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/</code></td>
+<td style="text-align: left;">Kurssikirjasto</td>
+<td style="text-align: left;">Kurssikortit ja kokonaisedistyminen</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/courses/[courseId]</code></td>
+<td style="text-align: left;">Kurssin etusivu</td>
+<td style="text-align: left;">Kuvaus, moduulit, edistyminen ja jatkamispainike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/courses/[courseId]/lessons/[lessonId]?lang=fi</code></td>
+<td style="text-align: left;">Oppituntinäkymä</td>
+<td style="text-align: left;">Moduulivälilehdet, sivupalkki, lohkot ja suorituspainike</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Päätös: <code>lessons</code>-segmentti</h3>
+<p>Rautalankamallissa opintojakson lukutilan poluksi on merkitty <code>/courses/[courseId]/[moduleId]/[lessonId]</code>. Tässä suunnitelmassa päädytään muotoon <code>/courses/[courseId]/lessons/[lessonId]</code>.</p>
+<p>Perustelut:</p>
+<ol>
+<li>Reitti vastaa backendin rakennetta <code>/api/courses/{course_id}/lessons/{lesson_id}</code>.</li>
+<li>Moduuli saadaan selville kurssin metatiedoista, joten sitä ei tarvita polussa.</li>
+<li>Lyhyempi polku on helpompi jakaa ja testata.</li>
+<li>Luento 3.3 käyttää samaa rakennetta.</li>
+</ol>
+<p>Rautalankamallia kannattaa päivittää vastaamaan tätä päätöstä myöhemmin.</p>
+<h3>6.3 Kieliparametri</h3>
+<p>Kurssin opetuskieli kulkee kyselyparametrina <code>?lang=fi</code> tai <code>?lang=en</code>.</p>
+<ol>
+<li>Jos parametria ei ole, käytetään kurssin <code>default_language</code>-arvoa.</li>
+<li>Jos parametri on tuntematon, pudotaan turvallisesti oletuskieleen.</li>
+<li>Käyttöliittymän kieli ei kulje URL:ssa, vaan React-kontekstissa.</li>
+</ol>
+<h3>6.4 Erityistiedostot</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tiedosto</th>
+<th style="text-align: left;">Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app/not-found.tsx</code></td>
+<td style="text-align: left;">Yleinen 404-sivu</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/error.tsx</code></td>
+<td style="text-align: left;">Juuritason virhetila</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/loading.tsx</code></td>
+<td style="text-align: left;">Kurssin lataustila</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/error.tsx</code></td>
+<td style="text-align: left;">Kurssin virhetila</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/not-found.tsx</code></td>
+<td style="text-align: left;">Tuntematon kurssi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app/courses/[courseId]/lessons/[lessonId]/loading.tsx</code></td>
+<td style="text-align: left;">Oppitunnin lataustila</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. API-sopimus ja tyypit</h2>
+<h3>7.1 Tyypit</h3>
+<p>Tyypit kirjoitetaan käsin <code>lib/types.ts</code>-tiedostoon ja ne vastaavat <code>backend/schemas.py</code>-tiedoston malleja. Automaattista koodigenerointia ei oteta MVP:hen.</p>
+<pre><code>export type Language = "fi" | "en";
+
+export type ContentBlock = {
+    id: string;
+    type: "heading" | "paragraph" | "table" | "callout";
+    text?: string;
+    level?: number;
+    headers?: string[];
+    rows?: string[][];
+    variant?: "info" | "tip" | "warning";
+    title?: string;
+};
+
+export type LessonReference = {
+    lesson_id: string;
+    order: number;
+    titles: Record&lt;Language, string&gt;;
+    files: Record&lt;Language, string&gt;;
+    estimated_minutes: number;
+};
+
+export type ModuleInfo = {
+    module_id: string;
+    order: number;
+    titles: Record&lt;Language, string&gt;;
+    lessons: LessonReference[];
+};
+
+export type CourseManifest = {
+    course_id: string;
+    available_languages: Language[];
+    default_language: Language;
+    titles: Record&lt;Language, string&gt;;
+    descriptions: Record&lt;Language, string&gt;;
+    estimated_hours: number;
+    modules: ModuleInfo[];
+};
+
+export type LessonDetail = {
+    lesson_id: string;
+    language: Language;
+    title: string;
+    estimated_minutes: number;
+    blocks: ContentBlock[];
+};
+
+export type CourseProgress = {
+    preferred_course_language: Language;
+    completed_lessons: string[];
+    last_accessed_lesson: string | null;
+    completion_percentage: number;
+};
+</code></pre>
+<h3>7.2 Tuntemattomien lohkojen käsittely</h3>
+<p>Backendin <code>ContentBlock.type</code> on merkkijono, joten tulevaisuudessa voi tulla uusia lohkotyypejä. Frontend ei saa kaatua tuntemattomaan tyyppiin.</p>
+<ol>
+<li>Tuntematon lohko ohitetaan tuotantoversiossa.</li>
+<li>Kehitysympäristössä siitä voidaan näyttää pieni huomautus.</li>
+<li>Uusi lohkotyyppi lisätään sekä backendiin että <code>types.ts</code>-tiedostoon.</li>
+</ol>
+<h3>7.3 Virheiden normalisointi</h3>
+<p><code>lib/api.ts</code> muuntaa kaikki virheet yhdeksi <code>ApiError</code>-tyypiksi, jossa on <code>status</code> ja <code>message</code>. Näin komponentit eivät käsittele <code>fetch</code>-virheitä eri tavalla eri puolilla sovellusta.</p>
+<pre><code>export class ApiError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.status = status;
+    }
+}
+</code></pre>
+<h3>7.4 Edistymisen päivitys</h3>
+<p>Suoritusmerkintä tehdään optimistisesti:</p>
+<ol>
+<li>Käyttäjä painaa "Merkitse suoritetuksi".</li>
+<li>Käyttöliittymä päivittää tilan heti.</li>
+<li><code>POST</code>-pyyntö lähetetään backendiin.</li>
+<li>Jos pyyntö epäonnistuu, tila palautetaan ja näytetään virheilmoitus.</li>
+<li><code>DELETE</code> toimii samalla periaatteella.</li>
+</ol>
+<hr />
+<h2>8. Komponenttijako</h2>
+<h3>8.1 Layout-komponentit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponentti</th>
+<th style="text-align: left;">Tyyppi</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>AppHeader</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Yläpalkki, logo, navigaatio ja kielivalitsin. Käyttää kielikontekstia, joten komponentti on asiakaskomponentti.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LanguageToggle</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Käyttöliittymän kielen vaihto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ThemeToggle</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Vaalea/tumma-teeman vaihto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MobileMenu</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Mobiilin hampurilaisvalikko</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Kurssikirjaston komponentit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponentti</th>
+<th style="text-align: left;">Tyyppi</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CourseGrid</code></td>
+<td style="text-align: left;">Palvelin</td>
+<td style="text-align: left;">Responsiivinen ruudukko</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseCard</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Kurssin otsikko, kuvaus, kielet ja linkki. Käyttää kielikontekstia, joten komponentti on asiakaskomponentti.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseProgressBadge</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Kurssikortin edistymisprosentti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLibraryIntro</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Kurssikirjaston otsikko ja kuvaus kielikontekstista</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Kurssin etusivun komponentit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponentti</th>
+<th style="text-align: left;">Tyyppi</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>CourseHeader</code></td>
+<td style="text-align: left;">Palvelin</td>
+<td style="text-align: left;">Otsikko, kuvaus ja kielimerkinnät</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ModuleList</code></td>
+<td style="text-align: left;">Palvelin</td>
+<td style="text-align: left;">Moduulit ja niiden oppitunnit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseProgressPanel</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Edistymispalkki ja jatkamispainike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ContinueButton</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Siirtyy viimeksi katsottuun tai seuraavaan keskeneräiseen oppituntiin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLanguageSelector</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Kurssin opetuskielen vaihto <code>?lang=</code>-parametrilla ja valinnan tallennus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CourseLanguageSync</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Palauttaa tallennetun kurssikielen hydraation jälkeen</td>
+</tr>
+</tbody>
+</table>
+<h3>8.4 Oppituntinäkymän komponentit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponentti</th>
+<th style="text-align: left;">Tyyppi</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ModuleTabs</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Moduulien välilehdet ja aktiivisen moduulin valinta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonSidebar</code></td>
+<td style="text-align: left;">Palvelin</td>
+<td style="text-align: left;">Aktiivisen moduulin oppitunnit ja suoritusmerkit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonBlocks</code></td>
+<td style="text-align: left;">Palvelin</td>
+<td style="text-align: left;">Lohkojen järjestyksen renderöinti</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LessonActions</code></td>
+<td style="text-align: left;">Asiakas</td>
+<td style="text-align: left;">Suoritusmerkintä ja edellinen/seuraava-navigaatio</td>
+</tr>
+</tbody>
+</table>
+<h3>8.5 Yhteiset UI-komponentit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Komponentti</th>
+<th style="text-align: left;">Vastuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Button</code></td>
+<td style="text-align: left;">Ensisijainen ja toissijainen painike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ProgressBar</code></td>
+<td style="text-align: left;">Edistymispalkki <code>role="progressbar"</code>-attribuutilla</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Callout</code></td>
+<td style="text-align: left;">Info-, vinkki- ja varoituslaatikko</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EmptyState</code></td>
+<td style="text-align: left;">Tyhjän listan tai puuttuvan sisällön tila</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ErrorState</code></td>
+<td style="text-align: left;">Virheilmoitus ja uudelleenyrityspainike</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>NotFoundState</code></td>
+<td style="text-align: left;">Kurssin ja oppitunnin 404-näkymä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Breadcrumbs</code></td>
+<td style="text-align: left;">Murupolku ja nykyisen sivun <code>aria-current</code>-merkintä</td>
+</tr>
+</tbody>
+</table>
+<h3>8.6 Lohkorenderöijä</h3>
+<p><code>LessonBlocks</code> käyttää <code>switch</code>-rakennetta ja renderöi jokaisen lohkon omalla alikomponentillaan.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Lohkotyyppi</th>
+<th style="text-align: left;">Renderöinti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>heading</code></td>
+<td style="text-align: left;"><code>h2</code> tai <code>h3</code> lohkon <code>level</code>-arvon mukaan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paragraph</code></td>
+<td style="text-align: left;">Kappale, jossa säilytetään rivinvaihdot</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>table</code></td>
+<td style="text-align: left;">Semanttinen <code>table</code>, joka kääritään vaakavieritettävään säiliöön</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>callout</code></td>
+<td style="text-align: left;"><code>Callout</code>-komponentti variantin mukaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">tuntematon</td>
+<td style="text-align: left;">Ohitetaan tai näytetään kehitysvihje</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Tila, data ja virheenkäsittely</h2>
+<h3>9.1 Tilan jaottelu</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tila</th>
+<th style="text-align: left;">Sijainti</th>
+<th style="text-align: left;">Säilyvyys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Käyttöliittymän kieli</td>
+<td style="text-align: left;"><code>LanguageProvider</code></td>
+<td style="text-align: left;"><code>localStorage</code>: <code>ui-language</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Teema</td>
+<td style="text-align: left;"><code>ThemeProvider</code></td>
+<td style="text-align: left;"><code>localStorage</code>: <code>theme</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssin opetuskieli</td>
+<td style="text-align: left;">URL <code>?lang=</code></td>
+<td style="text-align: left;">Jaettu linkki ja <code>localStorage</code>: <code>course-language:&lt;courseId&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssin edistyminen</td>
+<td style="text-align: left;">Sivun asiakaskomponentti</td>
+<td style="text-align: left;">Backend <code>progress.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Aktiivinen moduuli</td>
+<td style="text-align: left;"><code>ModuleTabs</code></td>
+<td style="text-align: left;">Komponentin tila</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mobiilivalikon tila</td>
+<td style="text-align: left;"><code>MobileMenu</code></td>
+<td style="text-align: left;">Komponentin tila</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 Edistymisen laskenta</h3>
+<p>Edistymisprosentti tulee aina backendistä. Frontend ei laske sitä itse uudelleen, jotta logiikka pysyy yhdessä paikassa.</p>
+<ol>
+<li><code>GET /api/progress/{course_id}</code> palauttaa <code>completed_lessons</code>-listan ja prosentin.</li>
+<li><code>POST</code> ja <code>DELETE</code> palauttavat päivitetyn <code>CourseProgress</code>-olion.</li>
+<li>Käyttöliittymä korvaa paikallisen tilan backendin vastauksella.</li>
+</ol>
+<h3>9.3 Seuraavan oppitunnin valinta</h3>
+<p>"Jatka opiskelua" -painike valitsee kohteen seuraavassa järjestyksessä:</p>
+<ol>
+<li><code>last_accessed_lesson</code>, jos se on olemassa ja löytyy kurssista.</li>
+<li>Ensimmäinen oppitunti, jota ei ole merkitty suoritetuksi.</li>
+<li>Kurssin ensimmäinen oppitunti.</li>
+</ol>
+<p>Logiikka sijoitetaan <code>lib/progress.ts</code>-tiedostoon ja testataan käsin, koska se on helppo tehdä väärin.</p>
+<h3>9.4 Virhetilanteet</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tilanne</th>
+<th style="text-align: left;">Käyttäytyminen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend ei vastaa</td>
+<td style="text-align: left;"><code>ErrorState</code>, jossa ohje käynnistää <code>uvicorn</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssia ei löydy</td>
+<td style="text-align: left;"><code>notFound()</code> ja 404-sivu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oppituntia ei löydy</td>
+<td style="text-align: left;"><code>notFound()</code> ja 404-sivu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kieliversiota ei löydy</td>
+<td style="text-align: left;">Pudotus oletuskieleen ja huomautus</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code> / <code>DELETE</code> epäonnistuu</td>
+<td style="text-align: left;">Optimistisen päivityksen peruutus ja virheilmoitus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tyhjä kurssilista</td>
+<td style="text-align: left;"><code>EmptyState</code> ja ohje lisätä kurssipaketti</td>
+</tr>
+</tbody>
+</table>
+<p>Next.js 16:n <code>app/error.tsx</code> käyttää <code>retry</code>-propia <code>reset</code>:n sijaan. <code>retry</code> yrittää renderöidä virheellisen alipuun uudelleen ja hakee samalla palvelinkomponenttien datan uudestaan. Kurssikirjaston oma <code>catch</code>-haara näyttää <code>ErrorState</code>-komponentin, jolloin yläpalkki ja sivun rakenne säilyvät.</p>
+<hr />
+<h2>10. Kansainvälistyminen (i18n)</h2>
+<h3>10.1 Kaksi kielivalintaa</h3>
+<ol>
+<li><strong>Käyttöliittymän kieli</strong> kääntää painikkeet, otsikot, virheilmoitukset ja navigaation.</li>
+<li><strong>Kurssin opetuskieli</strong> valitsee, kumman kieliversion backend palauttaa.</li>
+</ol>
+<p>Valinnat pidetään erillään, koska käyttäjä voi haluta suomenkielisen käyttöliittymän ja englanninkielisen kurssin.</p>
+<h3>10.2 Käyttöliittymän käännökset</h3>
+<p>Käännökset säilytetään yhdessä <code>lib/i18n.ts</code>-tiedostossa.</p>
+<pre><code>export const translations = {
+    fi: {
+        appName: "Oppimisalusta",
+        courseLibrary: "Kurssikirjasto",
+        openCourse: "Avaa kurssi",
+        markCompleted: "Merkitse suoritetuksi",
+        markIncomplete: "Poista suoritusmerkintä",
+        continueLearning: "Jatka opiskelua",
+        loading: "Ladataan...",
+    },
+    en: {
+        appName: "Learning Platform",
+        courseLibrary: "Course Library",
+        openCourse: "Open course",
+        markCompleted: "Mark as completed",
+        markIncomplete: "Remove completion",
+        continueLearning: "Continue learning",
+        loading: "Loading...",
+    },
+} as const;
+</code></pre>
+<p>Käännökset ovat pieniä ja staattisia, joten raskasta i18n-kirjastoa ei tarvita.</p>
+<h3>10.3 Kurssin opetuskielen tallennus</h3>
+<p>MVP:ssä kurssikieli tallennetaan selaimen <code>localStorage</code>-muistiin avaimella <code>course-language:&lt;courseId&gt;</code>. Backendin <code>preferred_course_language</code>-kenttä luetaan, mutta sitä ei vielä päivitetä.</p>
+<p>Pysyvä tallennus toteutetaan myöhemmin <code>PATCH /api/progress/{course_id}</code> -reitillä. Siihen asti URL-parametri on ensisijainen totuuden lähde.</p>
+<h3>10.4 Hydraation esto</h3>
+<p><code>localStorage</code>-arvoa ei lueta palvelinrenderöinnissä. Selaimen arvo luetaan <code>useSyncExternalStore</code>-hookilla, jolle annetaan erillinen <code>serverSnapshot</code>. Palvelimella ja hydraation aikana käytetään turvallista oletusta (<code>fi</code> ja <code>light</code>), minkä jälkeen React siirtyy selaimen todelliseen arvoon ilman hydraatiovirhettä.</p>
+<p>Ratkaisu valittiin, koska React 19:n lint-sääntö <code>react-hooks/set-state-in-effect</code> kieltää <code>setState</code>-kutsut suoraan efektin rungossa. <code>useSyncExternalStore</code> on Reactin suosittelema tapa lukea selaimen ulkoista tilaa.</p>
+<hr />
+<h2>11. Teema ja design system</h2>
+<h3>11.1 Design tokenit</h3>
+<p>Värit määritellään semanttisina CSS-muuttujina <code>app/globals.css</code>-tiedostossa.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rooli</th>
+<th style="text-align: left;">Vaalea</th>
+<th style="text-align: left;">Tumma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--background</code></td>
+<td style="text-align: left;"><code>#ffffff</code></td>
+<td style="text-align: left;"><code>#020617</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--foreground</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--muted</code></td>
+<td style="text-align: left;"><code>#475569</code></td>
+<td style="text-align: left;"><code>#94a3b8</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--surface</code></td>
+<td style="text-align: left;"><code>#f8fafc</code></td>
+<td style="text-align: left;"><code>#0f172a</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--border</code></td>
+<td style="text-align: left;"><code>#e2e8f0</code></td>
+<td style="text-align: left;"><code>#1e293b</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--accent</code></td>
+<td style="text-align: left;"><code>#4f46e5</code></td>
+<td style="text-align: left;"><code>#818cf8</code></td>
+</tr>
+</tbody>
+</table>
+<h3>11.2 Tailwind v4 -asetukset</h3>
+<ol>
+<li><code>@import "tailwindcss";</code></li>
+<li><code>@custom-variant dark (&amp;:where(.dark, .dark *));</code></li>
+<li><code>@theme inline</code> semanttisille väreille.</li>
+<li>Typography-plugin vain, jos <code>prose</code>-luokkia päätetään käyttää.</li>
+</ol>
+<h3>11.3 Teeman vaihto</h3>
+<ol>
+<li><code>ThemeProvider</code> lukee tallennetun teeman tai järjestelmän asetuksen <code>useSyncExternalStore</code>-hookilla.</li>
+<li><code>html</code>-elementtiin lisätään tai poistetaan <code>dark</code>-luokka.</li>
+<li>Valinta tallennetaan <code>localStorage</code>-muistiin ja muutos lähetetään omalla selaintapahtumalla.</li>
+<li>Pieni inline-skripti <code>head</code>-osassa estää väärän teeman välähdyksen.</li>
+<li>Teemakuvakkeet vaihtuvat CSS:n <code>dark:</code>-variantilla, jotta ensimmäinen renderöinti ei riipu Reactin teematilasta.</li>
+</ol>
+<h3>11.4 Responsiivisuus</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Leveys</th>
+<th style="text-align: left;">Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alle 768 px</td>
+<td style="text-align: left;">Yksi palsta, hampurilaisvalikko, sivupalkki piilossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">768–1023 px</td>
+<td style="text-align: left;">Kaksi palstaa kurssikorteissa, sivupalkki edelleen piilossa</td>
+</tr>
+<tr>
+<td style="text-align: left;">1024 px ja yli</td>
+<td style="text-align: left;">Kiinteä sivupalkki ja kolme palstaa kurssikirjastossa</td>
+</tr>
+</tbody>
+</table>
+<p>Testausleveydet: 375 px, 768 px, 1024 px ja 1440 px.</p>
+<hr />
+<h2>12. Saavutettavuus ja suorituskyky</h2>
+<h3>12.1 Saavutettavuus</h3>
+<ol>
+<li>Jokaisella sivulla on täsmälleen yksi <code>h1</code>-otsikko.</li>
+<li>Navigaatio käyttää <code>nav</code>-elementtiä ja <code>aria-label</code>-attribuuttia.</li>
+<li>Aktiivinen linkki merkitään <code>aria-current="page"</code>-attribuutilla.</li>
+<li>Painikkeilla on näkyvä <code>focus-visible</code>-kohdistus.</li>
+<li>Teemanvaihto ja kielivalinta eivät nojaa pelkkään väriin.</li>
+<li>Kuvilla on <code>alt</code>-teksti, kun kuvatuki joskus lisätään.</li>
+<li>Kontrastisuhde on vähintään 4.5:1 tavalliselle tekstille.</li>
+<li>Sivu toimii 200 prosentin zoomauksella ilman vaakavieritystä.</li>
+</ol>
+<h3>12.2 Suorituskyky</h3>
+<ol>
+<li>Palvelinkomponentit pitävät selaimen JavaScript-määrän pienenä.</li>
+<li>Asiakaskomponentit rajataan yksittäisiin toiminnallisiin osiin.</li>
+<li>Sisältö haetaan <code>cache: "no-store"</code> -asetuksella MVP:ssä, jotta muutokset näkyvät heti.</li>
+<li>Välimuistia voidaan myöhemmin lisätä kurssien metatiedoille.</li>
+<li>Fontit ladataan <code>next/font</code>-toiminnolla, jos mukautettu fontti otetaan käyttöön.</li>
+<li>Kuville varataan mitat, jotta layout ei hyppää latauksen aikana.</li>
+</ol>
+<hr />
+<h2>13. Toteutusvaiheet ja hyväksymiskriteerit</h2>
+<p>Jokainen vaihe viedään loppuun ja testataan ennen seuraavaa. Vaiheita ei yhdistetä ilman erillistä päätöstä.</p>
+<h3>F0 – Projektin runko ja työkalut</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Luo Next.js-projekti <code>frontend/</code>-hakemistoon TypeScriptillä ja App Routerilla.</li>
+<li>Asenna Tailwind CSS v4 Next.js 16:n Turbopack-integraatiolla (<code>@tailwindcss/turbopack</code>).</li>
+<li>Määritä <code>strict</code>-tila, ESLint ja npm-skriptit <code>dev</code>, <code>build</code>, <code>lint</code> ja <code>typecheck</code>.</li>
+<li>Lisää <code>.env.local.example</code> ja <code>lib/types.ts</code> alustava runko.</li>
+<li>Varmista, että backendin <code>GET /api/health</code> vastaa.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li><code>npm run dev</code> käynnistää sovelluksen osoitteessa <code>http://localhost:3000</code>.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi.</li>
+<li>Etusivu renderöityy ilman konsolivirheitä.</li>
+</ol>
+<h3>F1 – Design system, layout, teema ja i18n-runko</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Toteuta värimuuttujat, <code>dark</code>-variantti ja typografia.</li>
+<li>Toteuta <code>ThemeProvider</code>, <code>ThemeToggle</code> ja FOUC:n esto.</li>
+<li>Toteuta <code>LanguageProvider</code>, <code>LanguageToggle</code> ja käännösten perusrakenne.</li>
+<li>Toteuta <code>AppHeader</code>, <code>MobileMenu</code>, <code>Button</code>, <code>ProgressBar</code> ja <code>Callout</code>.</li>
+<li>Toteuta juurilayout ja providerien kääriminen.</li>
+<li>Toteuta <code>SkipLink</code> ja <code>main-content</code>-ankkuri näppäimistökäyttäjille.</li>
+<li>Lue selaimen asetukset <code>lib/preferences.ts</code>-tiedoston <code>useSyncExternalStore</code>-hookeilla.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>Teema vaihtuu ja säilyy sivun päivityksen jälkeen.</li>
+<li>Sivulla ei näy väärän teeman välähdystä.</li>
+<li>Käyttöliittymän kieli vaihtuu ilman sivun uudelleenlatausta.</li>
+<li>Näppäimistökohdistus näkyy kaikissa painikkeissa.</li>
+<li>Yläpalkki toimii 375 pikselin leveydellä.</li>
+</ol>
+<h3>F2 – Kurssikirjasto</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Hae kurssit palvelinkomponentissa <code>GET /api/courses</code>-reitistä.</li>
+<li>Toteuta <code>CourseGrid</code> ja <code>CourseCard</code>.</li>
+<li>Toteuta <code>CourseProgressBadge</code> asiakaskomponenttina.</li>
+<li>Toteuta tyhjä tila ja virhetila.</li>
+<li>Toteuta linkit kurssin etusivulle.</li>
+<li>Kääri dynaaminen haku <code>Suspense</code>-rajaan ja näytä latauksen aikana kevyt skeleton.</li>
+<li>Toteuta juuren <code>error.tsx</code> Next.js 16:n <code>retry</code>-propilla.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>TC-01: kurssit näkyvät kortteina ilman koodimuutoksia.</li>
+<li>Kortti näyttää otsikon, kuvauksen, kielet ja edistymisen.</li>
+<li>Ruudukko on 1-, 2- tai 3-sarakkeinen näytön leveyden mukaan.</li>
+<li>Backendin ollessa sammutettu käyttäjä näkee selkeän virheilmoituksen.</li>
+</ol>
+<h3>F3 – Kurssin etusivu ja edistyminen</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Hae kurssi palvelinkomponentissa <code>GET /api/courses/{course_id}</code>-reitistä.</li>
+<li>Toteuta <code>CourseHeader</code> ja <code>ModuleList</code>.</li>
+<li>Toteuta <code>CourseProgressPanel</code> ja <code>ProgressBar</code>.</li>
+<li>Toteuta <code>ContinueButton</code> ja seuraavan oppitunnin valinta.</li>
+<li>Toteuta 404-tila tuntemattomalle kurssille.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>TC-02: kurssin etusivu näyttää yhteenvedon ja kaikki moduulit.</li>
+<li>Edistymisprosentti ja suoritetut oppitunnit näkyvät oikein.</li>
+<li>"Jatka opiskelua" valitsee oikean oppitunnin.</li>
+<li>Tuntematon kurssi johtaa 404-sivulle.</li>
+</ol>
+<p>F3:n toteutusratkaisut:</p>
+<ul>
+<li>Kurssin metatiedot haetaan palvelinkomponentissa ja dynaaminen haku on <code>Suspense</code>-rajan sisällä, jotta sivun runko voidaan prerenderöidä.</li>
+<li>Kurssin opetuskieli ratkaistaan <code>?lang=</code>-parametrista. Tuntematon tai puuttuva kieli pudottaa <code>course.default_language</code>-kieleen.</li>
+<li><code>CourseHeader</code> ja <code>ModuleList</code> pysyvät palvelinkomponentteina. Käyttöliittymän pienet tekstit renderöidään <code>TranslatedText</code>-asiakaskomponentilla, jotta kielikonteksti toimii ilman koko komponentin muuttamista asiakaskomponentiksi.</li>
+<li><code>CourseProgressPanel</code> ja <code>ContinueButton</code> ovat asiakaskomponentteja, koska edistyminen on käyttäjäkohtaista ja päivittyy ilman sivun uudelleenlatausta.</li>
+<li>Seuraavan oppitunnin järjestys on <code>last_accessed_lesson</code>, ensimmäinen kesken oleva oppitunti ja lopuksi kurssin ensimmäinen oppitunti.</li>
+<li><code>notFound()</code> kutsutaan vasta datan haun jälkeen ja <code>try/catch</code>-lohkon ulkopuolella. Striimauksen alettua Next.js pitää HTTP-tilana <code>200</code>, renderöi 404-näkymän vastaukseen ja lisää <code>noindex</code>-metatagin. Ennen striimausta vastaava tilanne palauttaisi HTTP <code>404</code>-koodin.</li>
+<li>Tuntematon kurssi varmistettiin selaimen DOMista: <code>Kurssia ei löytynyt</code> ja paluulinkki renderöityvät. Pelkkä HTML-lähde ei sisällä 404-tekstiä, koska React toimittaa rajan sisällön RSC-virrassa.</li>
+<li><code>last_accessed_lesson</code> päivittyy toistaiseksi vain <code>POST</code>-pyynnössä, ei oppituntia katsottaessa. Tämä on kirjattu avoimeksi päätökseksi O2.</li>
+</ul>
+<h3>F4 – Oppituntinäkymä ja lohkot</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Hae oppitunti palvelinkomponentissa <code>?lang=</code>-parametrilla.</li>
+<li>Toteuta <code>ModuleTabs</code>, <code>LessonSidebar</code> ja <code>LessonBlocks</code>.</li>
+<li>Toteuta lohkot: <code>heading</code>, <code>paragraph</code>, <code>table</code> ja <code>callout</code>.</li>
+<li>Toteuta <code>LessonActions</code> suoritusmerkinnällä ja edellinen/seuraava-navigaatiolla.</li>
+<li>Toteuta lataus- ja virhetilat.</li>
+<li>Toteuta tuntemattoman lohkon turvallinen käsittely.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>TC-03: moduulivälilehdet ja sivupalkki toimivat.</li>
+<li>TC-04: kaikki nykyiset lohkotyypit renderöityvät oikeassa järjestyksessä.</li>
+<li>TC-05: suoritusmerkintä päivittyy ja säilyy sivun päivityksen jälkeen.</li>
+<li>Edellinen/seuraava-painikkeet toimivat kurssin rajoilla oikein.</li>
+<li>Mobiilissa sivupalkki avautuu valikkona.</li>
+</ol>
+<p>F4:n toteutusratkaisut:</p>
+<ul>
+<li>Oppitunti haetaan palvelinkomponentissa <code>GET /api/courses/{course_id}/lessons/{lesson_id}?lang=fi|en</code> -reitistä ja dynaaminen haku on <code>Suspense</code>-rajan sisällä.</li>
+<li>Jos valitulla kielellä ei ole oppituntitiedostoa, haku yrittää automaattisesti kurssin <code>default_language</code>-kieltä ja näyttää asiasta <code>Callout</code>-varoituksen. Myös sivupalkin ja navigaation linkit vaihtuvat silloin oletuskieleen.</li>
+<li><code>ContentBlock.type</code> on laajennettu merkkijonoksi, koska backendin skeema käyttää <code>str</code>-tyyppiä. Tuntemattomat lohkot ohitetaan tuotannossa ja näytetään kehityksessä pienenä huomautuksena.</li>
+<li><code>ModuleTabs</code> renderöi moduulit välilehtinä. Aktiivinen välilehti osoittaa nykyiseen oppituntiin ja muut välilehdet moduulin ensimmäiseen oppituntiin. Aktiivisuus merkitään <code>aria-current="page"</code>-attribuutilla.</li>
+<li><code>LessonSidebar</code> on palvelinkomponentti. Edistyminen haetaan palvelimella, joten suoritusmerkit ovat oikein jo ensimmäisessä renderöinnissä. Mobiilissa sama sivupalkki avautuu <code>&lt;details&gt;</code>-elementistä.</li>
+<li><code>LessonActions</code> on asiakaskomponentti. Suoritusmerkintä päivitetään optimistisesti, virheessä tila palautetaan ja onnistumisen jälkeen kutsutaan <code>router.refresh()</code>, jotta sivupalkki päivittyy.</li>
+<li>Edellinen/seuraava-navigaatio lasketaan kurssin kokonaisjärjestyksessä, joten se ylittää moduulirajat. Kurssin rajoilla puuttuva suunta näytetään ei-aktiivisena painikkeena.</li>
+<li>Edistymisen hakuvirhe ei estä oppitunnin lukemista: silloin käytetään tyhjää edistymistä ja sivupalkki näyttää nollatilaa.</li>
+<li>Tuntematon oppitunti ja tuntematon kurssi oppitunti-URLissa renderöivät lähimmän <code>not-found</code>-rajan (<code>Oppituntia ei löytynyt</code>) ja <code>noindex</code>-metatagin. Striimauksen alettua HTTP-tila on <code>200</code>, kuten F3:ssa.</li>
+<li><code>O5</code> ratkaistiin omilla lohkotyyleillä: <code>prose</code>-luokkia ei otettu käyttöön, jotta jokainen lohkotyyppi pysyy itsenäisesti hallittavana.</li>
+<li>F4:n testit: <code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi; backendin 16 <code>pytest</code>-testiä pysyvät vihreinä; FI/EN-sisältö, taulukko, callout, 404-DOM, backendin sammumisen virhetila, kieliversion puuttumisen varoitus ja suoritusmerkinnän <code>POST</code>/<code>DELETE</code> testattiin. <code>progress.json</code> palautettiin alkuperäiseen tilaan ja sen SHA-256 säilyi.</li>
+</ul>
+<h3>F5 – Kielivalinta, teema ja viimeistely</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Toteuta <code>CourseLanguageSelector</code> ja <code>?lang=</code>-parametrin päivitys.</li>
+<li>Tallenna kurssikieli <code>localStorage</code>-muistiin.</li>
+<li>Viimeistele käännökset kaikille näkymille.</li>
+<li>Toteuta murupolku ja paluulinkit.</li>
+<li>Toteuta <code>not-found</code>, <code>error</code> ja <code>loading</code> -tiedostot kaikille reiteille.</li>
+<li>Tarkista kontrasti ja näppäimistökäyttö molemmissa teemoissa.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>TC-06: käyttöliittymän kieli ja kurssin opetuskieli vaihtuvat.</li>
+<li>TC-07: teema vaihtuu ja säilyy.</li>
+<li>Tuntematon <code>?lang=</code> pudottaa oletuskieleen.</li>
+<li>Kaikilla näkymillä on selkeä otsikko ja paluupolku.</li>
+<li>Konsolissa ei ole hydraatiovaroituksia.</li>
+</ol>
+<p>Toteutuksen ratkaisut:</p>
+<ul>
+<li><code>CourseLanguageSelector</code> sijoitettiin <code>components/courses/</code>-hakemistoon, koska sama valitsin näytetään sekä kurssin etusivulla että oppituntinäkymässä. Suunnitelman tiedostopuu päivitettiin vastaamaan toteutusta.</li>
+<li>URL-parametri <code>?lang=</code> on ensisijainen totuuden lähde. Valitsin päivittää URL:n <code>router.replace</code>-kutsulla ilman sivun vierityksen nollausta ja tallentaa valinnan avaimella <code>course-language:&lt;courseId&gt;</code>.</li>
+<li><code>CourseLanguageSync</code> palauttaa tallennetun kielen vasta hydraation jälkeen ja vain silloin, kun URL:ssa ei ole <code>?lang=</code>-parametria. Kelvollinen <code>?lang=</code> tallennetaan muistiin, mutta tuntematon tai kurssilta puuttuva kieli jätetään oletuskieleen eikä ylikirjoita aiempaa valintaa.</li>
+<li>Oletuskielisen sisällön hetkellinen välähdys hyväksytään, koska palvelin ei voi lukea <code>localStorage</code>-muistia. Jos käyttäjä ehtii klikata toista kieltä ennen siirtymää, uusi valinta voittaa tallennetun.</li>
+<li>Kielivalitsin piilotetaan, jos kurssilla on vain yksi kieliversio.</li>
+<li>Murupolku on asiakaskomponentti, koska sen otsikko ja kotilinkki tarvitsevat käyttöliittymän kielikontekstin. Viimeinen taso merkitään <code>aria-current="page"</code>-attribuutilla ja kotilinkki osoittaa kurssikirjastoon.</li>
+<li>Moduuliosiot saivat ankkurit <code>id="module-&lt;moduleId&gt;"</code> ja <code>scroll-mt-24</code>-luokan, jotta murupolun moduulilinkki ei jää kiinteän yläpalkin alle.</li>
+<li>Juureen lisättiin <code>app/loading.tsx</code> sekä uudelleenkäytettävät <code>CourseGridSkeleton</code>- ja <code>CourseLibrarySkeleton</code>-komponentit. Kurssin ja oppitunnin <code>loading</code>-, <code>error</code>- ja <code>not-found</code>-tiedostot viimeisteltiin.</li>
+<li>F5:n testit: <code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi. Edge/CDP-ajossa 12 tarkistusta meni läpi: kielivalinta ja URL, <code>localStorage</code>, tallennetun kielen palautus, käyttöliittymän ja kurssin kielen erillisyys, tuntematon <code>?lang=</code>, murupolku ja ankkurit, teeman pysyvyys, kontrastit, näppäimistöfokus, 404-näkymät sekä konsolin puhtaus. Backendin sammuttua kurssisivu näytti virhetilan ja uudelleenyrityspainikkeen. <code>progress.json</code> säilyi muuttumattomana.</li>
+</ul>
+<h3>F6 – Laadunvarmistus ja dokumentointi</h3>
+<p>Tehtävät:</p>
+<ol>
+<li>Aja <code>lint</code>, <code>typecheck</code> ja <code>build</code>.</li>
+<li>Käy läpi TC-01…TC-07 manuaalisesti.</li>
+<li>Aja Lighthouse saavutettavuuden ja suorituskyvyn tarkistukseen.</li>
+<li>Testaa 375, 768, 1024 ja 1440 pikselin leveydet.</li>
+<li>Päivitä <code>README.md</code> käynnistysohjeilla.</li>
+<li>Commitoi muutokset app-repositorioon.</li>
+</ol>
+<p>Hyväksymiskriteerit:</p>
+<ol>
+<li>Kaikki komennot menevät läpi.</li>
+<li>Kaikki seitsemän manuaalista testitapausta ovat 🟢.</li>
+<li>Konsolissa ei ole virheitä eikä varoituksia.</li>
+<li>README:ssä on toimivat käynnistysohjeet.</li>
+<li>Työpuu on siisti ja committi on tehty.</li>
+</ol>
+<p>Tulokset (1.12.2026):</p>
+<ol>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi.</li>
+<li>Edge/CDP-ajossa 9/9 tarkistusta meni läpi: TC-01…TC-07, näyttöleveydet 375 / 768 / 1024 / 1440 pikseliä sekä konsolin puhtaus.</li>
+<li>Lighthouse: kurssikirjasto 97 / 100 / 100 / 100 ja oppituntisivu 98 / 100 / 100 / 100 (suorituskyky / saavutettavuus / hyvät käytännöt / SEO).</li>
+<li>Lighthouse-havainnot korjattiin: <code>app/icon.svg</code>-favicon, kielipainikkeiden saavutettava nimi vastaa näkyvää tekstiä, kurssikortin ylimääräinen <code>aria-label</code> poistettiin ja oppituntisisältö sai <code>lang</code>-attribuutin.</li>
+<li><code>README.md</code> ja <code>frontend/README.md</code> sisältävät käynnistys-, testaus- ja vianetsintäohjeet.</li>
+<li><code>data/progress.json</code> palautettiin testiajon jälkeen ja sen SHA-256 säilyi arvossa <code>C727E61B…</code>.</li>
+<li>Muutokset commitoitiin ja pushattiin <code>main</code>-haaraan (commit <code>a3c44e6</code>).</li>
+</ol>
+<hr />
+<h2>14. Testaussuunnitelma</h2>
+<h3>14.1 Testitapausten kartoitus</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Testitapaus</th>
+<th style="text-align: left;">Vaihe</th>
+<th style="text-align: left;">Testaustapa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01 Kurssikirjaston lataus</td>
+<td style="text-align: left;">F2</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-02 Kurssin etusivun yhteenveto</td>
+<td style="text-align: left;">F3</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-03 Moduuli- ja sivupalkkinavigaatio</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-04 Lohkopohjaisen sisällön esitys</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-05 Suorituksen kuittaus ja pysyvyys</td>
+<td style="text-align: left;">F4</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-06 Kielivalinta</td>
+<td style="text-align: left;">F5</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC-07 Vaalea ja tumma tila</td>
+<td style="text-align: left;">F5</td>
+<td style="text-align: left;">Manuaalinen</td>
+</tr>
+</tbody>
+</table>
+<p>F4:n aikana TC-03…TC-05 testattiin manuaalisesti: moduulivälilehdet ja sivupalkki navigoivat oikein, kaikki neljä lohkotyyppiä renderöityivät sekä suoritusmerkintä tallentui ja säilyi sivun päivityksen jälkeen.</p>
+<p>F5:n aikana TC-06 ja TC-07 testattiin manuaalisesti Edge/CDP-ajolla: kurssikieli vaihtui URL-parametrilla ja säilyi <code>localStorage</code>-muistissa, käyttöliittymän kieli vaihtui erikseen, tuntematon <code>?lang=</code> pudotti oletuskieleen, murupolku ja ankkurit toimivat sekä teema vaihtui ja säilyi latauksen yli.</p>
+<h3>14.2 Tekniset tarkastukset</h3>
+<ol>
+<li><code>npm run lint</code> ei anna virheitä.</li>
+<li><code>npm run typecheck</code> ei anna virheitä.</li>
+<li><code>npm run build</code> tuottaa tuotantoversion.</li>
+<li>Selain ei näytä hydraatio- tai verkkovirheitä.</li>
+<li><code>progress.json</code> säilyy ehjänä ja päivittyy oikein.</li>
+<li>Backendin 16 <code>pytest</code>-testiä pysyvät vihreinä.</li>
+</ol>
+<h3>14.3 Myöhempi automaatio</h3>
+<p>Playwright-testit lisätään myöhemmässä vaiheessa. Ne kattavat vähintään:</p>
+<ol>
+<li>Kurssikirjaston latautumisen.</li>
+<li>Kurssin avaamisen.</li>
+<li>Oppitunnin avaamisen ja suoritusmerkinnän.</li>
+<li>Kielivalinnan vaihtamisen.</li>
+<li>Teeman vaihtamisen ja säilymisen.</li>
+</ol>
+<hr />
+<h2>15. Riskit ja niiden hallinta</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: left;">Vaikutus</th>
+<th style="text-align: left;">Hallinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Backend ei ole käynnissä</td>
+<td style="text-align: left;">Sivut näyttävät virhetilan</td>
+<td style="text-align: left;">Selkeä ohje ja <code>health</code>-tarkistus</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS-esto</td>
+<td style="text-align: left;">Selain ei saa dataa</td>
+<td style="text-align: left;">Backend sallii <code>localhost:3000</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydraatiovirhe</td>
+<td style="text-align: left;">Konsoliin tulee varoituksia</td>
+<td style="text-align: left;"><code>localStorage</code> luetaan vasta <code>useEffect</code>-hookissa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skeema ja tyypit eroavat</td>
+<td style="text-align: left;">Väärät kenttänimet</td>
+<td style="text-align: left;">Yksi <code>types.ts</code>, joka peilaa <code>schemas.py</code>-tiedostoa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vain yksi oppitunti</td>
+<td style="text-align: left;">Navigaatio voi rikkoutua</td>
+<td style="text-align: left;">Älä kovakoodaa määriä; testaa yhden oppitunnin tapaus</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tuntematon lohkotyyppi</td>
+<td style="text-align: left;">Renderöinti kaatuu</td>
+<td style="text-align: left;">Turvallinen fallback</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kuvien ja videoiden puuttuva tuki</td>
+<td style="text-align: left;">TC-04 jää osittaiseksi</td>
+<td style="text-align: left;">Kirjataan avoimeksi päätökseksi ja rajataan MVP:n ulkopuolelle</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pitkä sisältö rikkoo layoutin</td>
+<td style="text-align: left;">Huono luettavuus</td>
+<td style="text-align: left;"><code>max-w-3xl</code>, <code>overflow-x-auto</code> taulukoille</td>
+</tr>
+<tr>
+<td style="text-align: left;">Laajuuden kasvu</td>
+<td style="text-align: left;">Aikataulu venyy</td>
+<td style="text-align: left;">Pidetään kirjautuminen, tietokanta ja AI poissa MVP:stä</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>16. Definition of Done</h2>
+<p>Frontend-vaihe on valmis, kun kaikki seuraavat ehdot täyttyvät.</p>
+<ol>
+<li>Kolme päätason näkymää toimivat <code>localhost</code>-osoitteissa.</li>
+<li>TC-01…TC-07 on testattu manuaalisesti ja merkitty läpäistyiksi.</li>
+<li><code>npm run lint</code>, <code>npm run typecheck</code> ja <code>npm run build</code> menevät läpi.</li>
+<li>Teema ja käyttöliittymän kieli säilyvät sivun päivityksen jälkeen.</li>
+<li>Kurssin opetuskieli vaihtuu <code>?lang=</code>-parametrilla.</li>
+<li>Suoritusmerkintä tallentuu <code>progress.json</code>-tiedostoon ja säilyy päivityksen jälkeen.</li>
+<li>Layout toimii 375, 768, 1024 ja 1440 pikselin leveyksillä.</li>
+<li>Näppäimistökäyttö ja kontrasti on tarkistettu molemmissa teemoissa.</li>
+<li>Konsolissa ei ole virheitä eikä hydraatiovaroituksia.</li>
+<li><code>README.md</code> sisältää käynnistysohjeet.</li>
+<li>Muutokset on commitoitu app-repositorioon.</li>
+<li>Backendin 16 <code>pytest</code>-testiä ovat edelleen vihreinä.</li>
+</ol>
+<hr />
+<h2>17. Avoimet päätökset</h2>
+<p>Nämä asiat on tunnistettu, mutta ne eivät estä frontendin aloittamista.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunnus</th>
+<th style="text-align: left;">Kysymys</th>
+<th style="text-align: left;">Ehdotus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">O1</td>
+<td style="text-align: left;">Tallennetaanko kurssikieli pysyvästi backendiin?</td>
+<td style="text-align: left;"><code>PATCH /api/progress/{course_id}</code> myöhemmin, ei MVP:hen</td>
+</tr>
+<tr>
+<td style="text-align: left;">O2</td>
+<td style="text-align: left;">Milloin <code>last_accessed_lesson</code> päivittyy ja nollataanko se <code>DELETE</code>-pyynnössä?</td>
+<td style="text-align: left;">F3:ssa kenttä päivittyy vain <code>POST</code>-pyynnössä. Ratkaistaan backendin yhteydessä: päivitetäänkö myös oppituntia katsottaessa ja nollataanko <code>DELETE</code>-pyynnössä.</td>
+</tr>
+<tr>
+<td style="text-align: left;">O3</td>
+<td style="text-align: left;">Milloin kuvat ja videot lisätään lohkoihin?</td>
+<td style="text-align: left;">Backend v0.3.0: <code>src</code>, <code>alt</code>, <code>caption</code>, <code>url</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">O4</td>
+<td style="text-align: left;">Päivitetäänkö rautalankamallin polku vastaamaan <code>lessons</code>-segmenttiä?</td>
+<td style="text-align: left;">Päivitetään dokumentaatiovaiheessa</td>
+</tr>
+<tr>
+<td style="text-align: left;">O5</td>
+<td style="text-align: left;">Käytetäänkö <code>prose</code>-typografiaa vai omia lohkotyylejä?</td>
+<td style="text-align: left;">Ratkaistu F4:ssä: käytetään omia lohkotyylejä, jotta lohkot pysyvät itsenäisesti hallittavina.</td>
+</tr>
+<tr>
+<td style="text-align: left;">O6</td>
+<td style="text-align: left;">Pitäisikö edistyminen sitoa käyttäjään?</td>
+<td style="text-align: left;">Vasta kirjautumisen yhteydessä, ei MVP:hen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. Seuraava askel</h2>
+<p>Vaiheet F0–F6 on toteutettu ja testattu, ja frontend on MVP-valmis. Sovellus pyörii paikallisesti osoitteessa <code>http://localhost:3000</code> ja käyttää backendin v0.2.0:aa.</p>
+<p>Seuraavat askeleet ovat jatkokehitystä, eivät MVP:n ehtoja:</p>
+<ol>
+<li><code>last_accessed_lesson</code>-kentän elinkaari: päivitetäänkö se oppituntia katsottaessa ja nollataanko se <code>DELETE</code>-pyynnössä.</li>
+<li>Kurssikielen tallentaminen backendiin nykyisen <code>localStorage</code>-ratkaisun rinnalle.</li>
+<li>Kuva- ja videolohkot backend v0.3.0:ssa.</li>
+<li>E2E-testien automatisointi Playwrightilla ja CI-putki GitHub Actionsissa.</li>
+<li>Julkaisu pilviympäristöön (esim. Vercel + Render) free tierillä.</li>
+</ol>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">← 3.4 CSS & Tailwind CSS</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

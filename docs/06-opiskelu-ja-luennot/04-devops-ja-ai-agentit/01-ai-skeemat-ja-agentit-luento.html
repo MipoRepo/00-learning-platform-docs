@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 4.1: AI-skeemat & agentit kurssisisällön tuotannossa — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html" class="active">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 4.1: AI-skeemat &amp; agentit kurssisisällön tuotannossa</h1>
+<ul>
+<li><strong>Moduuli:</strong> 4. DevOps, testiautomaatio ja AI</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Kurssipakettien <code>content-modules/</code> tuottaminen ja kääntäminen: <code>course.json</code>, kielikohtaiset oppituntitiedostot, lohkorakenne ja Pydantic-validointi. AI ei ole sovelluksen ajonaikainen riippuvuus, vaan sisältötehtaan työkalu.</li>
+<li><strong>Edellytys:</strong> Luennot 1.2 (JSON &amp; REST API), 2.1 (FastAPI &amp; Pydantic) ja 2.2 (skeemojen validointi). Lisäksi on hyvä tuntea Git-työnkulku luvusta 1.1.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Mihin AI-agenttia tarvitaan?</h2>
+<p>Oppimisalustan arkkitehtuuri erottaa kaksi asiaa: <strong>sovellusmoottorin</strong> ja <strong>sisällön</strong>. Moottori osaa renderöidä otsikoita, kappaleita, taulukoita ja vinkkilaatikoita, laskea edistymistä ja tallentaa tilan. Sisältö puolestaan tulee <code>content-modules/</code>-kansiosta JSON-tiedostoina.</p>
+<p>Sisällön tuottaminen on hidasta käsityötä. Yksi kurssi voi sisältää kymmeniä oppitunteja kahdella kielellä. Jokainen oppitunti pitää kirjoittaa, jäsentää lohkoiksi, kääntää ja tarkistaa. Tässä työssä <strong>suuri kielimalli</strong> (<em>Large Language Model, LLM</em>) voi auttaa merkittävästi: se osaa tuottaa tekstiä, ehdottaa taulukoita, tiivistää ja kääntää.</p>
+<p>Pelkkä chat-ikkunassa kirjoitettu pyyntö ei kuitenkaan riitä. Jos malli tuottaa vapaamuotoista tekstiä, jokainen tiedosto pitää siivota käsin. Jos malli keksii kenttiä, joita skeema ei tunne, sovellus ei osaa lukea tiedostoa. Siksi tarvitaan <strong>skeema</strong>, <strong>validointi</strong> ja <strong>agentti</strong>, joka osaa toimia näiden rajojen sisällä.</p>
+<p>Tässä luennossa rakennamme ajatusmallin siitä, miten AI-agentti tuottaa kurssisisältöä turvallisesti: ihminen määrittelee rakenteen ja hyväksyy lopputuloksen, kone hoitaa toistotyön ja tarkistaa muodon. Tavoite ei ole korvata opettajaa vaan poistaa tylsä osa työstä.</p>
+<hr />
+<h2>2. Mitä kielimalli osaa ja mitä se ei osaa?</h2>
+<p>Kielimalli ennustaa seuraavaa tokenia eli tekstinpätkää. Se on erittäin hyvä tuottamaan sujuvaa tekstiä, muotoilemaan taulukoita ja kääntämään. Se ei kuitenkaan ole tietokanta, laskin eikä totuuden lähde.</p>
+<p>Tämä johtaa kolmeen tärkeään seuraukseen.</p>
+<p><strong>Malli voi hallusinoida</strong> (<em>hallucinate</em>). Se voi keksiä lähteen, tilaston tai kielioppisäännön, joka kuulostaa uskottavalta mutta on väärä. Siksi sisältö pitää tarkistaa, erityisesti faktaväitteet.</p>
+<p><strong>Malli ei ole deterministinen.</strong> Sama pyyntö voi tuottaa eri vastauksen eri kerroilla. Tämä on hyvä luovassa työssä mutta huono testauksessa. Siksi rakennetta ei saa jättää mallin vastuulle, vaan se pakotetaan skeemalla.</p>
+<p><strong>Malli ei tunne projektin sääntöjä.</strong> Se ei tiedä, että <code>lesson_id</code> on muotoa <code>01-01</code>, että <code>files</code>-kenttä osoittaa kieliversioihin tai että lohkon <code>type</code> saa olla vain tiettyjä arvoja. Nämä säännöt pitää kertoa promptissa ja tarkistaa koodilla.</p>
+<p>Hyvä työnjako on seuraava: malli hoitaa kielen ja ideoinnin, koodi hoitaa rakenteen ja validoinnin, ihminen hoitaa hyväksymisen.</p>
+<hr />
+<h2>3. Kurssisisällön skeema</h2>
+<p>Ennen kuin pyydämme mallilta mitään, meidän pitää tietää, miltä valmis tiedosto näyttää. Kurssipaketti koostuu kahdesta tasosta.</p>
+<p><strong>Kurssin manifesti</strong> <code>course.json</code> kertoo kurssin metatiedot, moduulit ja oppituntien viitteet:</p>
+<pre><code>{
+  "course_id": "fast-english-b1-c2",
+  "available_languages": ["fi", "en"],
+  "default_language": "fi",
+  "titles": {
+    "fi": "Fast English (B1 → C2)",
+    "en": "Fast English (B1 → C2)"
+  },
+  "descriptions": {
+    "fi": "Kattava englannin teho-ohjelma.",
+    "en": "A comprehensive English program."
+  },
+  "estimated_hours": 36,
+  "modules": [
+    {
+      "module_id": "01-perusrakenteet",
+      "order": 1,
+      "titles": {
+        "fi": "1. Lauseen perusrakenteet ja sanajärjestys",
+        "en": "1. Core Sentence Structures &amp; Word Order"
+      },
+      "lessons": [
+        {
+          "lesson_id": "01-01",
+          "order": 1,
+          "titles": {
+            "fi": "1.1 Sanajärjestys (SVOMPT)",
+            "en": "1.1 Word Order (SVOMPT)"
+          },
+          "files": {
+            "fi": "fi/01-perusrakenteet/01-01-sanajarjestys.json",
+            "en": "en/01-basic-structures/01-01-word-order.json"
+          },
+          "estimated_minutes": 30
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p><strong>Oppituntitiedosto</strong> sisältää varsinaisen sisällön lohkoina:</p>
+<pre><code>{
+  "lesson_id": "01-01",
+  "language": "fi",
+  "title": "1.1 Sanajärjestys (SVOMPT)",
+  "estimated_minutes": 30,
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "Englannin perussanajärjestys",
+      "level": 2
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Englannissa peruslauseen sanajärjestys on yleensä subjekti + verbi + objekti."
+    }
+  ]
+}
+</code></pre>
+<p>Skeema määrittelee sallitut kentät ja tyypit. Projektissa se on kirjoitettu Pydantic-malleina tiedostoon <code>backend/schemas.py</code>. Pydantic ei ole pelkkä dokumentaatio: se validoi JSONin ja hylkää virheellisen rakenteen.</p>
+<p>Skeeman voi johtaa myös JSON Schemaksi:</p>
+<pre><code>from schemas import LessonDetail
+
+schema = LessonDetail.model_json_schema()
+</code></pre>
+<p>Tätä skeemaa voidaan näyttää mallille tai työkalulle, joka tukee rakenteellista ulostuloa (<em>Structured Outputs</em>). Tällöin malli ei saa vapaasti keksiä kenttiä, vaan sen vastaus pakotetaan skeeman muotoon.</p>
+<hr />
+<h2>4. Promptin rakenne</h2>
+<p>Hyvä promptti ei ole taikaloitsu vaan jäsennelty tehtäväkuvaus. Se kannattaa jakaa viiteen osaan.</p>
+<p><strong>Rooli ja tavoite.</strong> Kerro, mikä malli on ja mitä siltä halutaan. Esimerkiksi: "Olet kieltenopetuksen sisältösuunnittelija. Tuota yksi oppitunti JSON-muodossa."</p>
+<p><strong>Konteksti.</strong> Kerro kohdeyleisö, taso, kieli ja kurssin tyyli. "Oppijat ovat B1-tasolla, kurssi on suomeksi ja esimerkkilauseet ovat englanniksi."</p>
+<p><strong>Rakenne.</strong> Anna skeema tai esimerkki valmiista tiedostosta. Malli jäljittelee mielellään annettua muotoa.</p>
+<p><strong>Rajoitteet.</strong> Kerro, mitä ei saa tehdä. "Älä lisää kenttiä, joita skeemassa ei ole. Älä käytä HTML:ää. Älä keksi lähteitä."</p>
+<p><strong>Laatukriteerit.</strong> Kerro, milloin vastaus on hyvä. "Jokaisessa taulukossa on otsikot ja vähintään kaksi riviä. Vinkkilaatikko sisältää yhden konkreettisen säännön."</p>
+<p>Esimerkki järjestelmäviestistä:</p>
+<pre><code>Olet kieltenopetuksen sisältösuunnittelija.
+Tuotat oppimateriaalia JSON-muodossa annetun skeeman mukaisesti.
+Et koskaan lisää kenttiä, joita skeemassa ei ole.
+Et keksi lähteitä etkä tilastoja.
+Vastaa vain JSONilla, ilman selittävää tekstiä.
+</code></pre>
+<p>Käytännössä promptti kannattaa pitää versiohallinnassa. Kun sisältöä tuotetaan uudelleen, sama promptti tuottaa samankaltaisen tuloksen. Promptin muutos on silloin dokumentoitu muutos, ei muistinvarainen kokeilu.</p>
+<hr />
+<h2>5. Rakenteellinen ulostulo ja JSON-tila</h2>
+<p>Kielimallit voivat tuottaa JSONia kahdella tavalla. Ensimmäinen on <strong>vapaa muoto</strong>: pyydät JSONia ja toivot parasta. Toinen on <strong>rakenteellinen ulostulo</strong>: annat skeeman, ja malli tai sen rajapinta pakottaa vastauksen skeeman mukaiseksi.</p>
+<p>Rakenteellinen ulostulo on selvästi luotettavampi. Se ei kuitenkaan poista validointia. Rajapinta voi taata, että JSON on syntaktisesti kelvollista ja kentät ovat oikeaa tyyppiä, mutta se ei takaa, että sisältö on hyvää tai että liiketoimintasäännöt täyttyvät.</p>
+<p>Siksi tarvitaan kaksi porttia:</p>
+<ol>
+<li><strong>Syntaktinen portti:</strong> onko vastaus kelvollista JSONia?</li>
+<li><strong>Semanttinen portti:</strong> läpäiseekö se Pydantic-validoinnin ja projektin omat säännöt?</li>
+</ol>
+<p>Esimerkki semanttisesta säännöstä: <code>lesson_id</code>-kentän pitää vastata manifestin viitettä ja <code>language</code>-kentän pitää olla yksi kurssin kielistä. Pydantic tarkistaa tyypit, mutta nämä ristiriidat vaativat omaa koodia.</p>
+<hr />
+<h2>6. Validointisilmukka</h2>
+<p>Pelkkä "generoi ja tallenna" on huono malli. Parempi on <strong>validointisilmukka</strong> (<em>Validation Loop</em>): generoi, tarkista, korjaa ja tarkista uudelleen. Vasta hyväksytty tulos kirjoitetaan levylle.</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["Prompt + skeema"] --&gt; B["Malli generoi JSONin"]
+    B --&gt; C{"Onko JSON kelvollinen?"}
+    C --&gt;|"Ei"| D["Palauta virhe mallille"]
+    D --&gt; B
+    C --&gt;|"Kyllä"| E{"Läpäiseekö Pydantic-validoinnin?"}
+    E --&gt;|"Ei"| D
+    E --&gt;|"Kyllä"| F{"Läpäiseekö projektin säännöt?"}
+    F --&gt;|"Ei"| D
+    F --&gt;|"Kyllä"| G["Tallenna luonnos"]
+    G --&gt; H["Ihmisen tarkistus"]
+</code></pre></div>
+<p>Silmukalla on kolme tärkeää ominaisuutta.</p>
+<p><strong>Rajallinen määrä yrityksiä.</strong> Älä anna silmukan pyöriä ikuisesti. Esimerkiksi kolme yritystä riittää; sen jälkeen tehtävä merkitään epäonnistuneeksi ja ihminen katsoo sen.</p>
+<p><strong>Virheilmoitus mukana.</strong> Kun palautat virheen mallille, kerro täsmällisesti, mikä kenttä ja mikä sääntö rikkoutui. "Kenttä <code>blocks[2].level</code> puuttuu" on paljon hyödyllisempi kuin "JSON oli väärin".</p>
+<p><strong>Ei suoraa kirjoitusta tuotantoon.</strong> Malli kirjoittaa luonnoksen (<code>drafts/</code>), ei lopullista kurssihakemistoa. Ihminen hyväksyy ja siirtää tiedoston <code>content-modules/</code>-kansioon.</p>
+<hr />
+<h2>7. Mikä tekee työkalusta agentin?</h2>
+<p>Termi <strong>agentti</strong> on muodikas, mutta sillä on melko tarkka merkitys. Agentti on järjestelmä, joka voi havainnoida ympäristöä, tehdä päätöksiä ja käyttää työkaluja tavoitteen saavuttamiseksi. Pelkkä kielimalli ei ole agentti, koska se ei voi toimia itsenäisesti.</p>
+<p>Agentilla on tyypillisesti neljä osaa:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osa</th>
+<th style="text-align: left;">Tehtävä</th>
+<th style="text-align: left;">Esimerkki tässä projektissa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tavoite</td>
+<td style="text-align: left;">Mitä pitää saada aikaan</td>
+<td style="text-align: left;">"Tuota oppitunti 01-02 molemmilla kielillä"</td>
+</tr>
+<tr>
+<td style="text-align: left;">Työkalut</td>
+<td style="text-align: left;">Mitä agentti voi tehdä</td>
+<td style="text-align: left;">Lue skeema, validoi JSON, kirjoita luonnos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Muisti</td>
+<td style="text-align: left;">Mitä se muistaa</td>
+<td style="text-align: left;">Aiemmat virheet, hyväksytyt esimerkit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Päätöksenteko</td>
+<td style="text-align: left;">Miten se valitsee seuraavan askeleen</td>
+<td style="text-align: left;">"Validoi ensin, korjaa sitten"</td>
+</tr>
+</tbody>
+</table>
+<p>Tässä projektissa agentti ei tarvitse olla monimutkainen. Yksinkertaisin hyödyllinen agentti on <strong>putki</strong>, jossa on kiinteät vaiheet: lue manifesti, generoi oppitunti, validoi, korjaa, tallenna luonnos. Tämä on itse asiassa luotettavampi kuin avoin agentti, joka päättää itse, mitä tekee seuraavaksi.</p>
+<p>Avoin agentti sopii tutkimiseen ja epäselviin tehtäviin. Kiinteä putki sopii tuotantoon, koska se on ennustettava, testattava ja halpa ajaa.</p>
+<hr />
+<h2>8. Generaattoriputki tälle projektille</h2>
+<p>Alla on ehdotettu putki, joka tuottaa yhden oppitunnin molemmilla kielillä. Se ei ole vielä osa sovelluksen ajonaikaista koodia, vaan erillinen sisältötyökalu.</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant H as "Ihminen"
+    participant O as "Orkestraattori"
+    participant M as "Kielimalli"
+    participant V as "Validaattori"
+    participant F as "Tiedostot"
+
+    H-&gt;&gt;O: "Tuota oppitunti 01-02"
+    O-&gt;&gt;F: "Lue course.json ja skeema"
+    F--&gt;&gt;O: "Manifesti + Pydantic-skeema"
+    O-&gt;&gt;M: "Prompt + skeema + esimerkki"
+    M--&gt;&gt;O: "JSON-luonnos (fi)"
+    O-&gt;&gt;V: "Validoi luonnos"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;M: "Käännä hyväksytty sisältö englanniksi"
+    M--&gt;&gt;O: "JSON-luonnos (en)"
+    O-&gt;&gt;V: "Validoi käännös ja kieliversioiden vastaavuus"
+    V--&gt;&gt;O: "OK tai virhelista"
+    O-&gt;&gt;F: "Kirjoita drafts/-kansioon"
+    F--&gt;&gt;H: "Luonnokset tarkistettavaksi"
+</code></pre></div>
+<p>Putkessa on tärkeää, että käännös tehdään <strong>hyväksytystä lähteestä</strong>, ei suoraan alkuperäisestä ideasta. Muuten suomen- ja englanninkieliset versiot voivat kertoa eri asian. Käännösvaiheessa tarkistetaan myös, että lohkojen määrä ja tyypit vastaavat toisiaan.</p>
+<hr />
+<h2>9. Esimerkki: validointi Pythonilla</h2>
+<p>Seuraava esimerkki näyttää, miten generoitu luonnos validoidaan ennen tallennusta. Koodi on tarkoituksella yksinkertainen ja havainnollistava.</p>
+<pre><code>import json
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from schemas import LessonDetail
+
+# Luetaan mallin tuottama JSON tekstitiedostosta.
+def load_draft(path: Path) -&gt; dict:
+    with open(path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+# Validoidaan rakenne ja tarkistetaan projektin omat säännöt.
+def validate_draft(draft: dict, expected_lesson_id: str,
+                   expected_language: str) -&gt; list[str]:
+    errors: list[str] = []
+
+    try:
+        lesson = LessonDetail(**draft)
+    except ValidationError as error:
+        # Pydantic kertoo tarkasti, mikä kenttä ja sääntö rikkoutui.
+        return [str(item) for item in error.errors()]
+
+    if lesson.lesson_id != expected_lesson_id:
+        errors.append(
+            f"lesson_id: odotettiin {expected_lesson_id}, "
+            f"saatiin {lesson.lesson_id}"
+        )
+
+    if lesson.language != expected_language:
+        errors.append(
+            f"language: odotettiin {expected_language}, "
+            f"saatiin {lesson.language}"
+        )
+
+    # Jokaisella lohkolla pitää olla yksilöllinen id.
+    block_ids = [block.id for block in lesson.blocks]
+    if len(block_ids) != len(set(block_ids)):
+        errors.append("blocks: lohkojen id-arvot eivät ole yksilöllisiä")
+
+    return errors
+
+# Vasta kun virhelista on tyhjä, luonnos hyväksytään.
+draft = load_draft(Path("drafts/01-02.fi.json"))
+problems = validate_draft(draft, "01-02", "fi")
+
+if problems:
+    print("Luonnos hylättiin:")
+    for problem in problems:
+        print("-", problem)
+else:
+    print("Luonnos hyväksyttiin tarkistettavaksi.")
+</code></pre>
+<p>Tässä on kolme opetusta. Ensimmäinen: Pydantic hoitaa tyyppien ja pakollisten kenttien tarkistuksen. Toinen: projektin omat säännöt (tunnisteet, kieliversiot, yksilölliset lohkot) kirjoitetaan erikseen, koska ne eivät ole pelkkiä tyyppejä. Kolmas: virheet kerätään listaan ja palautetaan sellaisessa muodossa, että ne voidaan antaa takaisin mallille korjattavaksi.</p>
+<hr />
+<h2>10. Käännösten generointi</h2>
+<p>Kurssi on kaksikielinen. Käännös ei ole pelkkä tekstin vaihto, vaan koko sisältörakenne pitää säilyttää. Jos suomenkielisessä versiossa on taulukko ja vinkkilaatikko, englanninkielisessä pitää olla samat lohkot samassa järjestyksessä.</p>
+<p>Hyvä käännöspromptti sisältää seuraavat ohjeet:</p>
+<ol>
+<li>Käännä jokainen tekstikenttä, myös taulukon solut ja vinkin otsikko.</li>
+<li>Älä lisää, poista tai järjestä lohkoja uudelleen.</li>
+<li>Säilytä <code>id</code>-arvot ja <code>type</code>-kentät ennallaan.</li>
+<li>Käännä <code>title</code> ja <code>estimated_minutes</code>-kenttä säilyttäen sen arvo.</li>
+<li>Palauta vain JSONia.</li>
+</ol>
+<p>Käännöksen jälkeen tehdään <strong>rakennevertailu</strong>: lohkojen määrä, tyypit ja id-arvot pitää olla samat kuin lähteessä. Tämä on halpa ja tehokas tarkistus, joka estää yleisimmän virheen: mallin tekemän ylimääräisen lohkon tai puuttuvan taulukon.</p>
+<hr />
+<h2>11. Laadunvarmistus: kone ja ihminen</h2>
+<p>AI-generoidun sisällön laadunvarmistus ei ole yksi tarkistus vaan kerros portteja.</p>
+<p><strong>Automaattiset portit</strong> ovat nopeita ja toistettavia:</p>
+<ol>
+<li>JSON on syntaktisesti kelvollista.</li>
+<li>Pydantic hyväksyy rakenteen.</li>
+<li><code>lesson_id</code> ja <code>language</code> vastaavat manifestia.</li>
+<li>Lohkojen <code>id</code>-arvot ovat yksilöllisiä.</li>
+<li>Kieliversioiden lohkorakenne vastaa toisiaan.</li>
+<li>Tiedostopolut ovat olemassa ja niihin viitataan oikein.</li>
+</ol>
+<p><strong>Ihmisen portit</strong> ovat hitaita mutta välttämättömiä:</p>
+<ol>
+<li>Kielellinen sujuvuus ja oikeakielisyys.</li>
+<li>Faktaväitteiden oikeellisuus.</li>
+<li>Pedagoginen järkevyys: eteneekö oppitunti loogisesti.</li>
+<li>Kohdeyleisön taso: sopiiko sisältö B1-oppijalle.</li>
+<li>Tyylin yhtenäisyys muiden oppituntien kanssa.</li>
+</ol>
+<p>Automaatio ei korvaa ihmistä, mutta se vapauttaa ihmisen keskittymään juuri näihin asioihin. Kone tarkistaa muodon, ihminen tarkistaa merkityksen.</p>
+<hr />
+<h2>12. Tietoturva, tekijänoikeudet ja kustannukset</h2>
+<p>AI-työkaluun liittyy riskejä, jotka pitää tiedostaa ennen kuin sitä käytetään tuotannossa.</p>
+<p><strong>Tekijänoikeudet.</strong> Mallin tuottama teksti voi muistuttaa olemassa olevaa materiaalia. Siksi sisältö tarkistetaan ja tarvittaessa muokataan. Lähteitä ei kopioida sellaisenaan.</p>
+<p><strong>Tietosuoja.</strong> Älä syötä malleihin henkilötietoja, salaisuuksia tai julkaisematonta liiketoimintadataa, ellet tiedä, miten palvelu käsittelee dataa. Tässä projektissa syötteet ovat julkista kurssimateriaalia ja skeemoja.</p>
+<p><strong>Prompt injection.</strong> Jos mallille annetaan ulkopuolista tekstiä, esimerkiksi web-sivun sisältöä, siinä voi olla piilotettuja ohjeita. Siksi agentin työkalut pitää rajata: sillä ei saa olla pääsyä tiedostoihin tai komentoihin, joita tehtävä ei vaadi.</p>
+<p><strong>Kustannukset.</strong> Projektin tavoite on 0 euron infrastruktuuri. Sisällön generointi on offline-työtä, joten se ei lisää sovelluksen ajonaikaisia kustannuksia. Generointiin voidaan käyttää ilmaisia tai paikallisia malleja, ja valmis sisältö commitoidaan repositorioon. Sovellus ei siis tarvitse AI-palvelua toimiakseen.</p>
+<p><strong>Toistettavuus.</strong> Tallenna promptti, mallin nimi, parametrit ja luonnoksen versio. Kun sisältöä joskus päivitetään, tiedetään, miten se on tuotettu.</p>
+<hr />
+<h2>13. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>Kielimalli on hyvä tuottamaan kieltä mutta huono takaamaan rakennetta ja totuutta.</li>
+<li>Skeema määrittelee sallitut kentät, tyypit ja rakenteen.</li>
+<li>Promptti kannattaa jakaa rooliin, kontekstiin, rakenteeseen, rajoitteisiin ja laatukriteereihin.</li>
+<li>Rakenteellinen ulostulo vähentää virheitä mutta ei korvaa validointia.</li>
+<li>Validointisilmukka generoi, tarkistaa, korjaa ja tallentaa vasta hyväksytyn tuloksen.</li>
+<li>Agentti eroaa mallista siten, että sillä on tavoite, työkalut, muisti ja päätöksenteko.</li>
+<li>Kiinteä putki on tuotannossa luotettavampi kuin avoin agentti.</li>
+<li>Käännös tehdään hyväksytystä lähteestä ja sen rakenne vertaillaan.</li>
+<li>Automaattiset portit tarkistavat muodon, ihminen tarkistaa merkityksen.</li>
+<li>AI on sisältötehtaan työkalu, ei sovelluksen ajonaikainen riippuvuus.</li>
+</ol>
+<hr />
+<h2>14. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Miksi pelkkä kielimalli ei riitä kurssisisällön tuotantoon?</h3>
+<p><strong>Mallivastaus:</strong> Koska kielimalli tuottaa vapaamuotoista tekstiä eikä tunne projektin skeemaa. Se voi keksiä kenttiä, unohtaa pakollisia tietoja, hallusinoida faktoja ja tuottaa eri rakenteen joka kerralla. Tarvitaan skeema, validointi ja ihmisen tarkistus, jotta lopputulos on yhdenmukainen ja turvallinen.</p>
+<h3>Kysymys 2: Mitä eroa on syntaktisella ja semanttisella validoinnilla?</h3>
+<p><strong>Mallivastaus:</strong> Syntaktinen validointi tarkistaa, että teksti on kelvollista JSONia ja että kentät ovat oikeaa tyyppiä. Semanttinen validointi tarkistaa merkityksen ja liiketoimintasäännöt, esimerkiksi että <code>lesson_id</code> vastaa manifestia, kieliversiot ovat olemassa ja lohkojen id-arvot ovat yksilöllisiä. Molemmat tarvitaan.</p>
+<h3>Kysymys 3: Miksi promptti kannattaa pitää versiohallinnassa?</h3>
+<p><strong>Mallivastaus:</strong> Koska promptti on osa tuotantoprosessia. Kun sama promptti ja sama malli tuottavat sisältöä, tulokset ovat vertailukelpoisia. Jos prompttia muutetaan, muutos on nähtävissä ja dokumentoitavissa. Ilman versiohallintaa kukaan ei tiedä, millä ohjeella jokin tiedosto on tuotettu.</p>
+<h3>Kysymys 4: Mitä rakenteellinen ulostulo tarkoittaa ja mitä se ei takaa?</h3>
+<p><strong>Mallivastaus:</strong> Rakenteellisessa ulostulossa mallille annetaan skeema, ja rajapinta pakottaa vastauksen sen muotoon. Se takaa yleensä sen, että JSON on syntaktisesti kelvollista ja kentät ovat oikeaa tyyppiä. Se ei takaa sisällön oikeellisuutta, kielen laatua eikä sitä, että projektin omat säännöt täyttyvät.</p>
+<h3>Kysymys 5: Miksi validointisilmukassa pitää olla rajallinen määrä yrityksiä?</h3>
+<p><strong>Mallivastaus:</strong> Koska muuten järjestelmä voi jäädä ikuiseen korjausyritykseen, jos malli ei osaa korjata virhettä. Rajallinen määrä yrityksiä takaa, että tehtävä joko onnistuu tai siirtyy ihmiselle. Samalla estetään turha laskenta ja kustannusten kasvu.</p>
+<h3>Kysymys 6: Mikä ero on agentilla ja kiinteällä putkella?</h3>
+<p><strong>Mallivastaus:</strong> Agentti voi itse päättää, mitä työkalua ja askelta se käyttää seuraavaksi. Kiinteä putki taas etenee ennalta määritellyssä järjestyksessä. Tuotannossa kiinteä putki on usein luotettavampi, koska se on ennustettava ja testattava. Agentti sopii paremmin tutkimiseen ja epäselviin tehtäviin.</p>
+<h3>Kysymys 7: Miksi käännös pitää tehdä hyväksytystä lähteestä?</h3>
+<p><strong>Mallivastaus:</strong> Koska muuten suomen- ja englanninkieliset versiot voivat kertoa eri asian. Jos molemmat versiot generoidaan erikseen samasta ideasta, toinen voi sisältää taulukon ja toinen ei, tai esimerkit voivat poiketa toisistaan. Hyväksytystä lähteestä kääntäminen ja rakennevertailu pitävät kieliversiot yhdenmukaisina.</p>
+<h3>Kysymys 8: Mitä automaattiset portit tarkistavat ja mitä ihmiselle jää?</h3>
+<p><strong>Mallivastaus:</strong> Automaattiset portit tarkistavat JSONin syntaksin, Pydantic-rakenteen, tunnisteet, kieliversioiden vastaavuuden ja tiedostopolut. Ihmiselle jää kielellinen sujuvuus, faktaväitteiden oikeellisuus, pedagoginen järkevyys, kohdeyleisön taso ja tyylin yhtenäisyys. Automaatio ei korvaa merkityksen arviointia.</p>
+<h3>Kysymys 9: Miten prompt injection voidaan estää agenttityökalussa?</h3>
+<p><strong>Mallivastaus:</strong> Rajataan agentin työkalut ja oikeudet minimiin. Agentille annetaan vain ne tiedostot ja komennot, joita tehtävä vaatii. Ulkopuolista tekstiä kohdellaan datana, ei ohjeina. Lisäksi tarkistetaan, mitä agentti yrittää tehdä, ja estetään kirjoitukset tuotantokansioihin ilman ihmisen hyväksyntää.</p>
+<h3>Kysymys 10: Miksi AI ei ole tämän sovelluksen ajonaikainen riippuvuus?</h3>
+<p><strong>Mallivastaus:</strong> Koska sovellus lukee valmista JSON-sisältöä <code>content-modules/</code>-kansiosta eikä kutsu AI-palvelua käyttäjän pyynnöstä. AI on offline-työkalu, jolla sisältöä tuotetaan ja käännetään. Tämä tekee sovelluksesta halvan, nopean ja toimivan myös ilman verkkoyhteyttä tai AI-palvelun tilausta.</p>
+<h3>Kysymys 11: Mitä riskejä AI-generoituun sisältöön liittyy?</h3>
+<p><strong>Mallivastaus:</strong> Hallusinointi eli keksityt faktat, tekijänoikeusongelmat, tietosuojariskit, tyylin epäjohdonmukaisuus ja mallin taipumus tuottaa eri rakenne joka kerralla. Näitä hallitaan validoinnilla, lähteiden tarkistuksella, ihmisen hyväksynnällä ja vakioidulla promptilla.</p>
+<h3>Kysymys 12: Mitä seuraavaksi kannattaa tehdä AI-sisältöputkelle?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa määritellä tarkka skeema ja esimerkkioppitunti, kirjoittaa validointiskripti ja kokeilla generaatiota yhteen oppituntiin. Kun putki toimii yhdellä oppitunnilla, sitä voidaan laajentaa koko moduuliin. Tämän jälkeen kannattaa automatisoida validointi osaksi CI-putkea ja dokumentoida promptien versiot.</p>
+<hr />
+<h2>15. Seuraava askel</h2>
+<p>AI-skeemojen ja agenttien perusta on nyt hallussa: tiedämme, miten malli rajataan skeemalla, miten luonnos validoidaan ja miten ihminen pidetään mukana hyväksynnässä.</p>
+<p>Seuraavaksi siirrymme moduuliin 4.2 eli API-testaukseen Postmanilla. Siinä opimme testaamaan FastAPI-rajapinnan reittejä systemaattisesti ja viemään samat pyynnöt osaksi CI-putkea. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+<p>Käytännön prompti- ja JSON-pohjat sekä tarkistuslista ovat ohjeessa <a href="../../03-arkkitehtuuri/sisallon-luonti.html">Sisällön luonti</a>.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">← 3.5 Toteutussuunnitelma (Frontend)</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

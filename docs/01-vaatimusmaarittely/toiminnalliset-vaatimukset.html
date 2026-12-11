@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toiminnalliset vaatimukset (Functional Requirements) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html" class="active">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>1. Vaatimusmäärittely</h3>
+      <a href="../01-vaatimusmaarittely/index.html">Yleiskatsaus</a>
+      <a href="../01-vaatimusmaarittely/toiminnalliset-vaatimukset.html" class="active">Toiminnalliset vaatimukset</a>
+      <a href="../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.html">Ei-toiminnalliset vaatimukset</a>
+      <a href="../01-vaatimusmaarittely/kayttajatarinat.html">Käyttäjätarinat (User Stories)</a>
+  </aside>
+  <article class="card">
+<h1>Toiminnalliset vaatimukset (<em>Functional Requirements</em>)</h1>
+<p>Toiminnalliset vaatimukset kuvaavat konkreettiset ominaisuudet ja toiminnot, joita käyttäjä voi järjestelmässä tehdä. Vaatimukset on priorisoitu <strong>MoSCoW-menetelmällä</strong> (<em>Must have</em> = pakollinen MVP:ssä, <em>Should have</em> = tärkeä, <em>Could have</em> = Versio 2.0/3.0).</p>
+<hr />
+<h2>1. Versio 1.0 (MVP) – Ydintoiminnot</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Vaatimus</th>
+<th style="text-align: left;">Kuvaus</th>
+<th style="text-align: left;">Prioriteetti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-01</strong></td>
+<td style="text-align: left;"><strong>Kolmiportainen sisältöhierarkia</strong></td>
+<td style="text-align: left;">Järjestelmä tukee rakennetta: <strong>Kurssi</strong> (päänäkymä) → <strong>Opinto-osamoduuli</strong> (ylävalikon pääaiheet) → <strong>Oppitunti</strong> (vasemman sivupalkin alasivut).</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-02</strong></td>
+<td style="text-align: left;"><strong>Kurssin yleisnäkymä ja tilan yhteenveto</strong></td>
+<td style="text-align: left;">Kurssin etusivu näyttää yhteenvedon sisällöstä, kaikki moduulit sekä selkeän tilan suoritetuista ja suorittamattomista osioista.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-03</strong></td>
+<td style="text-align: left;"><strong>Lohkopohjainen sisällön renderöinti</strong></td>
+<td style="text-align: left;">Sovellus muuntaa rakenteiset JSON-oppitunnit HTML-näkymäksi, tukien otsikoita, tekstiä, koodia, taulukoita, kuvia ja videoita tarkasti oikeissa kohdissa.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-04</strong></td>
+<td style="text-align: left;"><strong>Oppitunnin kuittaaminen tehdyksi</strong></td>
+<td style="text-align: left;">Käyttäjä voi merkitä yksittäisen oppitunnin suoritetuksi (<em>Completed</em>) tai perua suorituksen (<em>Undo</em>) yhdellä klikkauksella.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-05</strong></td>
+<td style="text-align: left;"><strong>Edistymismittarit (Progress Tracking)</strong></td>
+<td style="text-align: left;">Käyttöliittymä näyttää visuaaliset edistymispalkit ja prosenttiluvut sekä <strong>yksittäisen moduulin</strong> että <strong>koko kurssikokonaisuuden</strong> osalta.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-06</strong></td>
+<td style="text-align: left;"><strong>Automaattinen kurssien tunnistus (Plugin-malli)</strong></td>
+<td style="text-align: left;">Kun sisältöhakemistoon lisätään uusi standardoidun rakenteen mukainen kurssikansio, sovellus tunnistaa ja lataa sen ilman sovelluskoodin muokkaamista.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-07</strong></td>
+<td style="text-align: left;"><strong>Tekoälyavusteinen sisällön alustus (<em>AI-Ready</em>)</strong></td>
+<td style="text-align: left;">Kurssipakettien rakenne on määritelty yksiselitteisellä skeemalla, jotta tekoälyagentit (kuten Claude Code) voivat generoida uusia opetusmoduuleja ja käännöksiä suoraan alustan hakemistoon.</td>
+<td style="text-align: left;">Should have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-08</strong></td>
+<td style="text-align: left;"><strong>Kielivalinta ja sisällön lokalisointi</strong></td>
+<td style="text-align: left;">Käyttäjä voi vaihtaa käyttöliittymän kieltä (FI/EN) sekä valita kurssin opetuskielen kurssipaketissa tarjolla olevien kieliversioiden välillä. Kurssisisällön tuettuja kieliä ovat muun muassa suomi, englanti, ruotsi, saksa, ranska, espanja, italia, japani, kiina ja korea sekä muut luonnolliset kielet.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-09</strong></td>
+<td style="text-align: left;"><strong>Vaalea ja tumma tila (<em>Light / Dark Mode</em>)</strong></td>
+<td style="text-align: left;">Oletuksena on vaalea tila, ja yläpalkin kytkimellä voi vaihtaa tummaan tilaan.</td>
+<td style="text-align: left;">Must have</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Versio 2.0 ja 3.0 – Jatkokehitysvaatimukset</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tunniste</th>
+<th style="text-align: left;">Vaatimus</th>
+<th style="text-align: left;">Kuvaus</th>
+<th style="text-align: left;">Versio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-10</strong></td>
+<td style="text-align: left;"><strong>Interaktiiviset harjoitukset ja visailut</strong></td>
+<td style="text-align: left;">Oppitunteihin voidaan liittää automaattisesti tarkastettavia aukkotäydennys- ja monivalintatehtäviä sekä sanastokorttien kääntöharjoituksia.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-11</strong></td>
+<td style="text-align: left;"><strong>Opiskeluajastin (Pomodoro / 90 min rytmi)</strong></td>
+<td style="text-align: left;">Sisäänrakennettu ajastin, joka tukee 45–120 minuutin opiskelusessioita ja muistuttaa tauosta puolivälissä.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-12</strong></td>
+<td style="text-align: left;"><strong>Oppituntikohtaiset muistiinpanot</strong></td>
+<td style="text-align: left;">Käyttäjä voi kirjoittaa ja tallentaa omia muistiinpanoja jokaisen oppitunnin yhteyteen.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-13</strong></td>
+<td style="text-align: left;"><strong>Valinnainen tekoälyavustaja (Opt-in)</strong></td>
+<td style="text-align: left;">Mahdollisuus kytkeä oma API-avain niin, että peruskäyttö toimii täysin ilman API-kustannuksia.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-14</strong></td>
+<td style="text-align: left;"><strong>Käyttäjätilit ja pilvisynkronointi</strong></td>
+<td style="text-align: left;">Rekisteröityminen, kirjautuminen ja opiskeludatan synkronointi pilvitietokantaan useiden laitteiden välillä.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-15</strong></td>
+<td style="text-align: left;"><strong>Backend ja integraatio omiin järjestelmiin</strong></td>
+<td style="text-align: left;">Järjestelmä tarjoaa valmiin backendin ja integraatiorajapinnan: alustalle luotu kurssi voidaan upottaa sellaisenaan asiakkaan omiin järjestelmiin (esim. upotusnäkymä ja API) tai viimeistellä kurssin laatijan oman brändin mukaiseksi (logo, värit ja domain).</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-16</strong></td>
+<td style="text-align: left;"><strong>Tekoälyavusteinen kurssin luonti</strong></td>
+<td style="text-align: left;">Käyttäjä tuo materiaalia eri muodoissa tai linkkeinä tekoälyavustajalle ja määrittelee, mitä haluaa opiskella. AI-professori rakentaa kurssin tarpeisiin sopivaksi: tieto muuttuu uudeksi oppimispoluksi ja selkeiksi muistiinpanoiksi.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-17</strong></td>
+<td style="text-align: left;"><strong>Kurssinhallinta ja osallistujat</strong></td>
+<td style="text-align: left;">Opettajan työpöytä kurssin osallistujien hallintaan: opiskelijoiden lisääminen ja kutsuminen, osallistujien etenemisen seuranta sekä avoimien kurssien osallistujien hallinta yhdestä näkymästä.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-18</strong></td>
+<td style="text-align: left;"><strong>Oma hallintapaneeli</strong></td>
+<td style="text-align: left;">Käyttäjäkohtainen näkymä omiin kursseihin, edistymiseen ja asetuksiin.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-19</strong></td>
+<td style="text-align: left;"><strong>Kurssitodistukset</strong></td>
+<td style="text-align: left;">Suoritetusta kurssista ladattava todistus, kun kaikki moduulit on käyty läpi.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-20</strong></td>
+<td style="text-align: left;"><strong>Kurssien näkyvyys: julkinen, yksityinen tai ryhmän sisäinen</strong></td>
+<td style="text-align: left;">Kurssi voidaan määrittää avoimeksi kaikille, kutsuperusteisesti yksityiseksi tai rajatuksi tietyn ryhmän sisäiseksi. Näkyvyys määrittää, ketkä kurssin näkevät ja voivat osallistua siihen.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-21</strong></td>
+<td style="text-align: left;"><strong>Tekoälyavusteiset harjoitukset ja osaamiskokeet</strong></td>
+<td style="text-align: left;">AI-professori laatii kurssin sisällöstä harjoitteita ja kokeita, joilla opiskelija rakentaa ja testaa osaamistaan kurssin edetessä.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-22</strong></td>
+<td style="text-align: left;"><strong>Kurssikategoriat ja luokittelu</strong></td>
+<td style="text-align: left;">Kurssit luokitellaan julkisiin kategorioihin alakategorioineen: kielet ja viestintä; teknologia ja IT; liiketoiminta ja työelämä; talous ja yhteiskunta; luovat alat ja media; terveys ja hyvinvointi; koti ja arki; harrastukset ja vapaa-aika; luonto, eläimet ja ympäristö; opiskelu ja henkilökohtainen kehitys; matkailu ja kulttuuri; muut aiheet. Etusivulla kategoriat esitetään kahdessa lohkossa: ammatilliset kategoriat (kielet ja viestintä, teknologia ja IT, liiketoiminta ja työelämä, talous ja yhteiskunta, opiskelu ja henkilökohtainen kehitys) sekä yksityishenkilöiden vapaa-aika ja arki (loput kategoriat). Jokaisella kurssilla on yksi pääkategoria sekä vapaat tagit (enintään 3–5), jotta julkinen haku ja suodatus pysyvät siisteinä; tarkemmat osumat (esim. taso, teknologia tai käyttötarkoitus) löytyvät hauilla ja tageilla. Kieli ja osaamistaso ovat erillisiä suodattimia aihe- ja käyttötarkoituskategorioiden rinnalla. Työelämään ja perehdytykseen liittyvät aiheet sijoittuvat ensisijaisesti Liiketoiminta ja työelämä -kategoriaan; organisaatiokohtainen tuote- tai prosessikoulutus julkaisijan harkinnan mukaan samaan tai aiheensa mukaiseen kategoriaan (esimerkiksi Teknologia ja IT).</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-23</strong></td>
+<td style="text-align: left;"><strong>Hinnoittelupaketit ja tilaukset</strong></td>
+<td style="text-align: left;">Alustalla on porrastetut paketit (Free, Pro, Creator, Team/Yritys): julkisten kurssien opiskelu on maksutonta kaikilla tasoilla, maksulliset paketit lisäävät yksityiset kurssit, syvemmän AI-haun, kurssien myyntityökalut, hallintaominaisuudet ja brändäyksen. Creator-tilaaja voi myydä kurssejaan alustan kautta (komissio 15 %); ominaisuuksien käyttöönotto, kokeilujaksot ja suositteluohjelma on kuvattu hinnoittelumallissa.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-24</strong></td>
+<td style="text-align: left;"><strong>Herätys profiilisivun linkistä (Wake-on-Visit)</strong></td>
+<td style="text-align: left;">Profiilisivun (GitHub Pages) linkki tai painike herättää taustalla olevan Azure Functionin kautta virtuaalikoneen, ja vierailija ohjataan sovellukseen, kun terveystarkistus vastaa. Palvelin on sammutettuna (dealloikoitu) silloin, kun sitä ei käytetä; yöaikainen auto-shutdown toimii varmistuksena kustannusten hallinnassa.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-25</strong></td>
+<td style="text-align: left;"><strong>Kuvien, videoiden ja dokumenttien tuki</strong></td>
+<td style="text-align: left;">Oppitunneissa voidaan käyttää kuvia, upotettuja videoita sekä dokumenttiviittauksia ja -liitteitä; skeema, muunnin ja renderöinti tukevat näitä lohkoja ja assettien tallennus sekä tarjoilu on järjestetty. Tämä toteuttaa FR-03:n lupauksen käytännössä.</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-26</strong></td>
+<td style="text-align: left;"><strong>Äänen ja puheen tunnistus</strong></td>
+<td style="text-align: left;">Puheentunnistus oppitunneilla (esim. ääntämisharjoitusten palaute) sekä videoiden ääniraidan litterointi tekstiksi (esim. YouTube-linkit) kurssimateriaalin pohjaksi.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-27</strong></td>
+<td style="text-align: left;"><strong>Teams- ja Zoom-litterointien tuonti</strong></td>
+<td style="text-align: left;">Opetustallenteiden litteroinnit (esim. VTT, SRT, DOCX, TXT) voidaan tuoda järjestelmään ja muuntaa kurssimateriaaliksi ja muistiinpanoiksi.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-28</strong></td>
+<td style="text-align: left;"><strong>Kurssisisällön hallintakäyttöliittymä</strong></td>
+<td style="text-align: left;">Visuaalinen hallintakäyttöliittymä kurssisisällön rakentamiseen app-sivuille: rakennepuu (kurssi → moduulit → oppitunnit), lohkoeditori (nykyiset tuetut lohkot; media-, linkki- ja litterointilohkot vaiheensa mukaisesti), esikatselu oppijan näkymässä (vaalea/tumma tila), tallennustila ja validointitulokset näkymässä. Sisällön tilatyönkulku: luonnos → tarkistettu → hyväksytty → viety → julkaistu; julkaisu edellyttää ihmisen hyväksynnän. Visuaalinen demo on suunniteltu dokumentissa "Visuaalinen demo -suunnitelma: Kurssisisällön hallintajärjestelmä v2".</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-29</strong></td>
+<td style="text-align: left;"><strong>Lähde- ja lisenssirekisterin hallinta</strong></td>
+<td style="text-align: left;">Hallintanäkymä lähdeluettelon ylläpitoon: lähde tunnisteineen (esim. SRC-XXX), lähdetyyppi, lisenssitieto, julkisen viittauksen tila ja lähteen tarkistustila. Oppitunnin lähdeviitteet valitaan rekisteristä, ja näkymä varoittaa lähteistä, joista lisenssi- tai julkisuustieto puuttuu.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-30</strong></td>
+<td style="text-align: left;"><strong>Media- ja linkkikirjasto</strong></td>
+<td style="text-align: left;">Yhteinen kirjasto kuville, videoille, dokumenteille ja linkeille kurssien välillä: tiedostojen ja linkkien uudelleenkäyttö, esikatselu, vaihtoehtoisen tekstin (alt text) vaatimus kuville sekä rikkoutuneiden linkkien tarkistus. Tukee kuvien, videoiden ja dokumenttien tukea (FR-25).</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-31</strong></td>
+<td style="text-align: left;"><strong>Kieliversioiden hallinta ja käännöstila</strong></td>
+<td style="text-align: left;">Käännöstilamatriisi oppitunneittain ja kielittäin: kunkin oppitunnin kieliversioiden tila (valmis, käännettävänä, puuttuu), puuttuvien kieliversioiden lista sekä niiden seuranta. Rakentaa käytännön pohjan monikielisille kurssipaikoille (FR-08).</td>
+<td style="text-align: left;">Versio 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-32</strong></td>
+<td style="text-align: left;"><strong>Litteroinnin muokkauseditori</strong></td>
+<td style="text-align: left;">Aikakoodattu litterointieditori puhujatunnisteineen: automaattisen puheentunnistuksen (FR-26) ja tuotujen litterointien (FR-27) korjaus segmentti kerrallaan, segmenttien valinta oppitunnin lohkoiksi sekä vienti teksti- ja tekstitysmuodoissa ennen materiaalin julkaisua.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-33</strong></td>
+<td style="text-align: left;"><strong>Värinvalinta</strong></td>
+<td style="text-align: left;">Tekstinkäsittelyn värinvalinta kurssinhallinnan muokkaustyökaluissa: pyöreä väriympyrä avaa GIMP-tyylisen valintaikkunan, jossa värin voi valita väripaletista tai asettaa numeerisina arvoina (RGB, HEX); valittu väri kohdistuu valittuun lohkoon (tekstin väri ja korostus). Ikkuna on ensin visuaalinen demo ennen varsinaista toteutusta.</td>
+<td style="text-align: left;">Versio 3.0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Kurssien luonnin ja hallinnan kokonaisuus</h2>
+<p>Tässä luvussa kuvataan yhdessä, miten kurssi syntyy ja pysyy hallinnassa sen jälkeen, kun MVP:n lukupohjainen käyttö (FR-01–FR-09) on valmis. Kokonaisuudessa on neljän vaiheen työnkulku: <strong>luo kurssi → lisää materiaalit ja lähteet → muokkaa ja tarkista → hyväksy ja julkaise</strong>. Tekoäly (AI-professori, FR-16) laatii luonnoksen ja auttaa harjoituksissa (FR-21), mutta ihminen muokkaa, tarkistaa ja hyväksyy sisällön aina itse; julkaisu ei tapahdu automaattisesti. Kokonaisuus toteutetaan vaiheittain: visuaalinen demo tehdään ensin ilman toiminnallisuutta, varsinainen hallintakäyttöliittymä seuraa Versiossa 3.0:ssa (FR-28).</p>
+<h3>3.1 Kurssin luonnin etusivu</h3>
+<p>Käyttäjä aloittaa kurssin luomisen alustan etusivulta, jonka esittelyteksti kertoo aiheesta <strong>"Luo ja muokkaa kurssia"</strong>: mitä kurssin rakentaminen sisältää ja miten kolmessa vaiheessa edetään — 1) kuvaile kurssi, 2) lisää materiaalit, 3) muokkaa ja julkaise. Etusivulta löytyvät myös seuraavat toiminnot:</p>
+<ul>
+<li><strong>Luo uusi kurssi</strong> -painike avaa kurssinhallinnan ja AI-professorin paneelin.</li>
+<li><strong>Kurssiluettelosi</strong> kokoaa kaikki käyttäjän luomat kurssit yhteen luetteloon tilamerkkeineen (luonnos, kesken, tarkistuksessa, hyväksytty). Luettelosta siirrytään suoraan kurssin muokkaukseen.</li>
+</ul>
+<h3>3.2 Kurssinhallinnan näkymä</h3>
+<p>Kurssinhallinta (FR-28) on kolmipaneelinen työtila, joka näkyy sovelluksen MVP-web-sivuilla. Vasen valikko kuvastaa <strong>kurssin aihevalikkoa</strong> (kurssi → aiheet/opinto-moduulit → osiot/oppitunnit; moduuli aukeaa klikattaessa, kuten oppijan näkymässäkin). Keskimmäinen osa on <strong>muokattava sisältöalue</strong>, jossa oppitunti rakentuu lohkoista: nykyisin otsikot, kappaleet, taulukot ja huomiolaatikot; myöhemmin myös kuva-, video-, dokumentti-, linkki- ja litterointilohkot vaiheensa mukaisesti (FR-25). Oikea paneeli kokoaa <strong>kurssin muokkaustyökalut</strong> välilehdittäin (3.3). Jokaisen oppitunnin tila etenee polulla luonnos → tarkistettu → hyväksytty → viety → julkaistu, ja julkaisupainike aktivoituu vasta hyväksytylle sisällölle.</p>
+<h3>3.3 Oikean paneelin välilehdet</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Välilehti</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">FR-viitteet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Lähteet ja materiaalit</strong></td>
+<td style="text-align: left;">Lähdeluettelo tunnisteineen, lisenssi- ja julkisuustietoineen sekä tarkistustila (FR-29). Lisätyt materiaalit kurssin pohjaksi: tekstitiedostot, PDF:t, taulukot, kuvat, videot ja suorat verkko-osoitteet web-sivuihin ja web-asiakirjoihin. YouTube-video lisätään materiaalina viimeiseksi; sen ääni litteroidaan tekstiksi ja tekstityksinä kurssimateriaalin pohjaksi (FR-26).</td>
+<td style="text-align: left;">FR-29, FR-25, FR-26, FR-30</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Luo kurssi (AI-professori)</strong></td>
+<td style="text-align: left;">Kurssin luonnin hallintapaneeli: kurssin nimi; <strong>kuvaus ja tarkoitus promptille</strong> (mitä kurssilla halutaan oppia ja miksi); kohderyhmä ja lähtötaso; tavoitetaso; kurssin kieli; opinto-moduulien määrä; käytettävien materiaalien valinnat (välilehden 1 materiaalit, verkkosivut/linkit, videot ja litterointi); tyyli ja materiaalipohja; harjoitusten ja mallivastausten sekä automaattisten lähdeviitteiden valinnat; lisäohjeet promptille. Paneeli päättyy <strong>"Luo kurssi"</strong> -painikkeeseen, joka laatii luonnoksen aihevalikkoon ihmisen muokattavaksi ja hyväksyttäväksi.</td>
+<td style="text-align: left;">FR-16, FR-21, FR-28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Muokkaustyökalut</strong></td>
+<td style="text-align: left;">Keskimmäisen alueen muokkaustyökalut: tekstin muotoilu (lihavointi, kursivointi, linkki, luettelo, lähdeviite), tilapolu ja tallennustila, metatiedot (tunniste, aihe, kieli, näkyvyys), kieliversiot ja käännöstila (FR-31), pääkategoria ja tagit (FR-22), värinvalinta pyöreästä väriympyrästä avautuvalla paletti- ja numeroarvoikkunalla (FR-33) sekä validointitulokset (esim. puuttuva lisenssi tai kieliversio).</td>
+<td style="text-align: left;">FR-28, FR-31, FR-22, FR-20, FR-33</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Lähteet, materiaalit ja media</h3>
+<p>Lähteet ja materiaalit muodostavat kurssin todisteaineiston ja raaka-aineen. Jokainen oppitunnin väite kytketään lähteeseen tunnisteella (esim. <code>(Lähde: SRC-XXX)</code>), ja lähderekisteri (FR-29) ratkaisee, onko lähteellä lisenssi ja voidaanko se viitata julkisesti. Materiaaleihin kuuluvat erimuotoinen teksti, PDF-tiedostot, taulukot eri muodoissa, suorat verkko-osoitteet ja web-asiakirjat, esitykset ja dokumentit linkkeinä sekä kuvat ja videot. Media- ja linkkikirjasto (FR-30) pitää aineiston uudelleenkäytettävänä ja linkit toimivina; kuville vaaditaan vaihtoehtoinen teksti. Videoiden äänen tunnistus ja litterointi (FR-26, esim. YouTube-linkit) sekä Teams- ja Zoom-litterointien tuonti (FR-27) tuottavat tekstiaineistoa, jota korjataan litterointieditorissa (FR-32) ennen kuin se julkaistaan oppitunnin lohkoina.</p>
+<h3>3.5 Toteutusvaihe ja demotilanne</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kokonaisuus</th>
+<th style="text-align: left;">FR</th>
+<th style="text-align: left;">Vaihe</th>
+<th style="text-align: left;">Tilanne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kurssin luonnin etusivu ja Kurssiluettelosi</td>
+<td style="text-align: left;">FR-18, FR-28</td>
+<td style="text-align: left;">MVP-demo → 3.0</td>
+<td style="text-align: left;">Visuaalinen malli tehty</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kurssinhallinta (aihevalikko, editori, työkalut)</td>
+<td style="text-align: left;">FR-28</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Visuaalinen malli tehty</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI-professorin luontipaneeli (Luo kurssi)</td>
+<td style="text-align: left;">FR-16, FR-21</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lähde- ja lisenssihallinta</td>
+<td style="text-align: left;">FR-29</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media- ja linkkikirjasto, kuvat/videot/dokumentit</td>
+<td style="text-align: left;">FR-30, FR-25</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kieliversioiden hallinta</td>
+<td style="text-align: left;">FR-31</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Videoiden litterointi ja muokkaus</td>
+<td style="text-align: left;">FR-26, FR-32</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+<tr>
+<td style="text-align: left;">Teams/Zoom-litterointien tuonti</td>
+<td style="text-align: left;">FR-27</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">Suunniteltu</td>
+</tr>
+</tbody>
+</table>
+<p>Visuaalinen malli (staattinen HTML-demo, ei tallennusta) on toteutettu materiaali-repossa kansiossa <code>kurssinluontimalli/</code> tiedostoina <code>etusivu.html</code> (luonnin etusivu ja Kurssiluettelosi) ja <code>malli.html</code> (kokololinen hallintanäkymä oikean paneelin välilehtineen). Tarkempi rautalanka- ja näkymäsuunnitelma on osiossa <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja käyttäjäkokemus</a>. Tämä luku on koottu yhteenveto; yksittäisten vaatimusten normatiivinen teksti on yllä olevissa FR-riveissä.</p>
+    <div class="prevnext">
+      <span><a href="../01-vaatimusmaarittely/index.html">← Yleiskatsaus</a></span>
+      <span><a class="next" href="../01-vaatimusmaarittely/ei-toiminnalliset-vaatimukset.html">Ei-toiminnalliset vaatimukset →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

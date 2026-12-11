@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luento 2.2: REST-päätepisteet, tiedostonkäsittely & pytest — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Etusivu</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testaus ja julkaisu</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Toteutus</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Toteutus</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Yleiskatsaus</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminaali</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python-ympäristö, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Toteutussuunnitelma (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html" class="active">2.2 REST-päätepisteet, tiedostonkäsittely & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React-komponentit & tila</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next.js & reititys</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Toteutussuunnitelma (Frontend)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 AI-skeemat & agentit</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API-testaus: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E-testaus: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Toteutussuunnitelma (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & avainsanapohjainen testaus</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI/CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Toteutussuunnitelma (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Toteutussuunnitelma (F9)</a>
+  </aside>
+  <article class="card">
+<h1>Luento 2.2: REST-päätepisteet, tiedostonkäsittely &amp; <code>pytest</code></h1>
+<ul>
+<li><strong>Moduuli:</strong> 2. Backend ja REST API</li>
+<li><strong>Liittyy sovelluksen osaan:</strong> Yksittäisen kurssin ja oppitunnin haku, kielivalinta (<code>?lang=fi/en</code>), edistymisen tallennus tiedostoon <code>data/progress.json</code> sekä automaattinen testaus tiedostossa <code>backend/tests/test_api.py</code>.</li>
+<li><strong>Edellytys:</strong> Luento 2.1 (Python-ympäristö, FastAPI &amp; Pydantic) ja sen jälkeen tehty backendin perusrunko.</li>
+</ul>
+<hr />
+<h2>1. Johdanto: Mitä backendiltä vielä puuttuu?</h2>
+<p>Luentojen 1.2 ja 2.1 jälkeen meillä on jo tärkeä perusta: kurssipaketit osataan lukea <code>content-modules/</code>-kansiosta, Pydantic tarkistaa niiden rakenteen ja FastAPI tarjoaa kaksi ensimmäistä reittiä:</p>
+<ol>
+<li><code>GET /api/health</code> kertoo, että palvelin on käynnissä.</li>
+<li><code>GET /api/courses</code> listaa kaikki löydetyt kurssit.</li>
+</ol>
+<p>Tämä ei kuitenkaan vielä riitä oppimisalustaksi. Kun opiskelija avaa selaimessa tietyn kurssin ja siirtyy tiettyyn oppituntiin, backendin täytyy vastata kolmeen hyvin konkreettiseen kysymykseen:</p>
+<ol>
+<li><strong>Mikä kurssi?</strong> Käyttöliittymä tarvitsee yhden kurssin tiedot, ei aina koko kurssilistaa.</li>
+<li><strong>Mikä oppitunti ja millä kielellä?</strong> Sama oppitunti voi olla olemassa suomeksi ja englanniksi, ja käyttäjä on valinnut toisen niistä.</li>
+<li><strong>Mitä opiskelija on jo suorittanut?</strong> Edistymisen täytyy säilyä, vaikka selain suljettaisiin tai palvelin käynnistettäisiin uudelleen.</li>
+</ol>
+<p>Tässä luennossa rakennamme näihin vastaavat REST-päätepisteet. Samalla opimme, miten tiedostoon kirjoitetaan turvallisesti, miten virhetilanteet hoidetaan selkeillä HTTP-tilakoodeilla ja miten koko kokonaisuus varmistetaan automaattisilla <code>pytest</code>-testeillä.</p>
+<hr />
+<h2>2. REST-ajattelu: resurssit, polut ja metodit</h2>
+<p>REST (<em>Representational State Transfer</em>) on tapa suunnitella rajapintoja niin, että jokainen osoite eli <strong>päätepiste</strong> (<em>endpoint</em>) edustaa jotain <strong>resurssia</strong>. Meidän sovelluksessamme tärkeimmät resurssit ovat:</p>
+<ol>
+<li><strong>Kurssi</strong> (<code>course</code>), esimerkiksi <code>fast-english-b1-c2</code>.</li>
+<li><strong>Oppitunti</strong> (<code>lesson</code>), esimerkiksi <code>01-01</code>.</li>
+<li><strong>Edistyminen</strong> (<code>progress</code>), eli tieto siitä, mitkä oppitunnit käyttäjä on suorittanut.</li>
+</ol>
+<p>RESTissä itse osoite kertoo, <em>mitä</em> resurssia käsitellään, ja HTTP-metodi kertoo, <em>mitä sille tehdään</em>. Tämä on tärkeä ero moniin vanhempiin rajapintoihin verrattuna: emme kirjoita osoitteeseen verbejä kuten <code>/getCourse</code> tai <code>/deleteLesson</code>, vaan käytämme oikeita HTTP-metodeja.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metodi</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Esimerkki meidän sovelluksessamme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">Lukee tai hakee tietoa</td>
+<td style="text-align: left;"><code>GET /api/courses/fast-english-b1-c2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">Luo uuden asian tai käynnistää toiminnon</td>
+<td style="text-align: left;"><code>POST /api/progress/fast-english-b1-c2/01-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PUT</code></td>
+<td style="text-align: left;">Korvaa olemassa olevan kokonaisuuden</td>
+<td style="text-align: left;">Ei vielä käytössä MVP:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PATCH</code></td>
+<td style="text-align: left;">Päivittää osan olemassa olevasta</td>
+<td style="text-align: left;">Ei vielä käytössä MVP:ssä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">Poistaa asian</td>
+<td style="text-align: left;"><code>DELETE /api/progress/fast-english-b1-c2/01-01</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Idempotenssi (<em>Idempotency</em>) – miksi sama pyyntö voidaan tehdä kahdesti?</h3>
+<p><strong>Idempotenssi</strong> tarkoittaa, että saman pyynnön lähettäminen useita kertoja johtaa samaan lopputilaan kuin sen lähettäminen kerran. Tämä on tärkeää erityisesti verkkoyhteyksien katkeillessa: jos selain ei saa vastausta ja käyttäjä painaa painiketta uudelleen, palvelimen täytyy kestää toistettu pyyntö.</p>
+<p><code>GET</code> ja <code>DELETE</code> ovat tyypillisesti idempotentteja. Myös meidän <code>POST /api/progress/...</code>-reittimme on toteutettu niin, että saman oppitunnin merkitseminen kahdesti ei lisää sitä listaan kahteen kertaan. <code>POST</code> ei kuitenkaan ole HTTP-standardin mukaan automaattisesti idempotentti, vaan meidän täytyy itse huolehtia siitä koodissa.</p>
+<h3>Tilattomuus (<em>Statelessness</em>)</h3>
+<p>REST-pyyntöjen tulisi olla <strong>tilattomia</strong>: jokaisen pyynnön täytyy sisältää kaikki tieto, jonka palvelin tarvitsee sen käsittelemiseen. Palvelin ei siis oleta, että edellinen pyyntö oli juuri sama käyttäjä tai sama kurssi. Tämä tekee rajapinnasta helpommin skaalautuvan ja testattavan.</p>
+<p>Käytännössä meidän täytyy siksi kertoa jokaisessa pyynnössä sekä <code>course_id</code> että <code>lesson_id</code>. Emme voi luottaa siihen, että palvelin muistaisi edellisen pyynnön tiedot.</p>
+<hr />
+<h2>3. Polkuparametrit ja kyselyparametrit (<em>Path vs. Query Parameters</em>)</h2>
+<p>Kun käyttöliittymä haluaa avata tietyn oppitunnin tietyllä kielellä, se lähettää FastAPI-palvelimelle pyynnön, joka sisältää sekä <strong>polkuparametreja</strong> että <strong>kyselyparametreja</strong>.</p>
+<p>Kuvitellaan osoite:</p>
+<p><code>GET http://localhost:8000/api/courses/fast-english-b1-c2/lessons/01-01?lang=fi</code></p>
+<p>Tässä osoitteessa on kaksi eri mekanismia, joilla tietoa välitetään palvelimelle:</p>
+<ol>
+<li><strong>Polkuparametrit (<em>Path Parameters</em>):</strong> Osa itse URL-polkua, kuten <code>fast-english-b1-c2</code> ja <code>01-01</code>. Ne yksilöivät, <em>mikä</em> resurssi halutaan käsitellä. Jos kurssia tai oppituntia ei löydy, palvelimen on luontevaa palauttaa <code>404 Not Found</code>.</li>
+<li><strong>Kyselyparametrit (<em>Query Parameters</em>):</strong> Alkaa osoitteessa <code>?</code>-merkillä, kuten <code>?lang=fi</code> tai <code>?lang=en</code>. Kyselyparametri toimii tyypillisesti valintana, suodattimena tai lisäasetuksena. Se ei yksilöi resurssia, vaan kertoo, <em>missä muodossa</em> tai <em>millä kielellä</em> resurssi halutaan.</li>
+</ol>
+<p>Alla oleva taulukko näyttää saman osoitteen osat selkeästi:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Osoitteen osa</th>
+<th style="text-align: left;">Arvo</th>
+<th style="text-align: left;">Rooli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Perusosoite</td>
+<td style="text-align: left;"><code>http://localhost:8000</code></td>
+<td style="text-align: left;">Palvelimen osoite ja portti</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polku</td>
+<td style="text-align: left;"><code>/api/courses/fast-english-b1-c2/lessons/01-01</code></td>
+<td style="text-align: left;">Kertoo, mitä resurssia haetaan</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polkuparametri 1</td>
+<td style="text-align: left;"><code>fast-english-b1-c2</code></td>
+<td style="text-align: left;">Kurssin tunniste</td>
+</tr>
+<tr>
+<td style="text-align: left;">Polkuparametri 2</td>
+<td style="text-align: left;"><code>01-01</code></td>
+<td style="text-align: left;">Oppitunnin tunniste</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kyselyparametri</td>
+<td style="text-align: left;"><code>?lang=fi</code></td>
+<td style="text-align: left;">Valittu opetuskieli</td>
+</tr>
+</tbody>
+</table>
+<h3>Miksi kieli on kyselyparametri eikä polkuparametri?</h3>
+<p>Kieli ei ole itsenäinen resurssi vaan ominaisuus, joka kertoo <em>mikä versio</em> oppitunnista halutaan. Siksi se sopii hyvin kyselyparametriksi. Jos kieli olisi polkuparametri, osoite näyttäisi esimerkiksi tältä:</p>
+<p><code>GET /api/courses/fast-english-b1-c2/lessons/fi/01-01</code></p>
+<p>Tämä olisi mahdollista, mutta se tekisi polusta vaikeammin luettavan ja loisi turhaa hierarkiaa, jota meidän ei tarvitse ylläpitää. Kyselyparametri <code>?lang=fi</code> on selkeämpi ja helpompi laajentaa myöhemmin esimerkiksi parametriin <code>?lang=fi&amp;version=2</code>.</p>
+<h3>Miten FastAPI ottaa parametrit vastaan?</h3>
+<p>FastAPI päättelee parametrien tyypin funktion allekirjoituksesta. Polkuparametrit kirjoitetaan aaltosulkeisiin reittidekoraattoriin, ja funktion parametrien nimet vastaavat niitä. Kyselyparametriksi riittää tavallinen funktion parametri, jonka oletusarvo on <code>None</code> tai jokin muu arvo.</p>
+<pre><code># Tuodaan FastAPI:n työkalut: FastAPI-sovellus, virheenkäsittely ja Query-parametri
+from fastapi import FastAPI, HTTPException, Query
+
+# Tuodaan Optional, jotta lang-parametri voi olla myös antamatta
+from typing import Optional
+
+# Reitti, jossa on kaksi polkuparametria ja yksi valinnainen kyselyparametri
+@app.get("/api/courses/{course_id}/lessons/{lesson_id}")
+def get_lesson(
+    course_id: str,
+    lesson_id: str,
+    lang: Optional[str] = Query(default=None, description="Opetuskieli, esim. 'fi' tai 'en'"),
+):
+    # Tässä kohdassa haettaisiin kurssi ja oppitunti; käsittelemme sen seuraavassa luvussa
+    return {"course_id": course_id, "lesson_id": lesson_id, "lang": lang}
+</code></pre>
+<p>Kun käyttäjä kutsuu osoitetta <code>?lang=fi</code>, FastAPI asettaa <code>lang</code>-muuttujan arvoksi <code>"fi"</code>. Jos parametria ei anneta, arvoksi tulee <code>None</code>, ja voimme itse päättää, käytetäänkö kurssin oletuskieltä.</p>
+<h3>Oletuskieli tulee kurssin tiedoista</h3>
+<p>Kova koodaus <code>lang = "fi"</code> olisi huono ratkaisu, koska tulevaisuudessa jokin kurssi voi olla oletuksena englanniksi. Siksi luemme oletuskielen kurssin <code>course.json</code>-tiedostosta:</p>
+<pre><code># Valitaan pyydetty kieli tai kurssin oma oletuskieli
+selected_lang = lang or course_data.get("default_language", "fi")
+</code></pre>
+<p>Tässä <code>lang or ...</code> tarkoittaa: jos <code>lang</code> on tyhjä (<code>None</code>), käytetään oikealla puolella olevaa arvoa. <code>course_data.get("default_language", "fi")</code> puolestaan palauttaa kurssin oletuskielen tai <code>"fi"</code>, jos kenttä puuttuu kokonaan.</p>
+<h3>Pyynnön kulku kaaviona</h3>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    "Frontend (Next.js)" --&gt;|"GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi"| "FastAPI Backend"
+    "FastAPI Backend" --&gt;|"Etsii kurssin course.json-tiedostosta"| "Kurssin tiedot"
+    "FastAPI Backend" --&gt;|"Etsii oppitunnin ja kieliversion"| "Oppitunnin JSON-tiedosto"
+    "FastAPI Backend" --&gt;|"200 OK + JSON"| "Frontend (Next.js)"
+    "FastAPI Backend" --&gt;|"404 Not Found, jos kurssia, oppituntia tai kieltä ei löydy"| "Frontend (Next.js)"
+</code></pre></div>
+<hr />
+<h2>4. Tiedoston lukeminen ja JSON-datan tarkistaminen</h2>
+<h3>Miksi tiedostopolkuja ei kirjoiteta käsin?</h3>
+<p>Windows käyttää poluissa kenoviivaa (<code>\</code>), kun taas Linux ja macOS käyttävät kauttaviivaa (<code>/</code>). Jos kirjoittaisimme koodiin kiinteän polun <code>"F:\\00-learning-platform-app\\content-modules"</code>, sovellus toimisi vain yhdellä tietokoneella ja yhdessä kansiossa.</p>
+<p>Pythonin <code>pathlib.Path</code> ratkaisee ongelman. Se rakentaa polut käyttöjärjestelmän sääntöjen mukaan ja sallii polun osien yhdistämisen <code>/</code>-operaattorilla.</p>
+<pre><code># Tuodaan Path-työkalu tiedostopolkujen käsittelyyn
+from pathlib import Path
+
+# Selvitetään backend/main.py-tiedoston sijainti ja noustaan projektin juureen
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Määritellään kurssipakettien ja edistymistiedoston polut
+CONTENT_DIR = BASE_DIR / "content-modules"
+DATA_DIR = BASE_DIR / "data"
+PROGRESS_FILE = DATA_DIR / "progress.json"
+</code></pre>
+<p>Tässä <code>Path(__file__)</code> tarkoittaa tämänhetkisen Python-tiedoston polkua. <code>.resolve()</code> muuttaa sen absoluuttiseksi poluksi, ja <code>.parent.parent</code> nousee kaksi kansiota ylöspäin: <code>backend/</code>-kansiosta projektin juureen.</p>
+<h3>Yhteinen apufunktio JSON-tiedoston lukemiseen</h3>
+<p>Kurssin ja oppitunnin lukeminen toistuu useassa reitissä. Siksi kirjoitimme yhden apufunktion, joka hoitaa sekä tiedoston olemassaolon tarkistamisen että JSONin purkamisen.</p>
+<pre><code># Tuodaan json-kirjasto JSON-tekstin muuttamiseen Pythonin sanakirjaksi
+import json
+
+# Tuodaan HTTPException, jolla voimme palauttaa selkeän 404-virheen
+from fastapi import HTTPException
+
+def read_json_file(file_path: Path, not_found_message: str) -&gt; dict:
+    # Jos tiedostoa ei ole olemassa, palvelin vastaa 404 Not Found
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail=not_found_message)
+
+    # Avataan tiedosto UTF-8-merkistöllä, jotta ääkköset säilyvät oikein
+    with open(file_path, "r", encoding="utf-8") as file:
+        # json.load muuttaa JSON-tekstin Pythonin sanakirjaksi
+        return json.load(file)
+</code></pre>
+<p>Funktio palauttaa aina Pythonin sanakirjan (<code>dict</code>). Se ei siis vielä tarkista, onko datan rakenne oikeanlainen. Seuraava kerros hoitaa sen.</p>
+<h3>Pydantic tarkistaa rakenteen</h3>
+<p>Pelkkä JSONin lukeminen ei riitä. Tiedostossa voi olla kirjoitusvirhe, puuttuva kenttä tai väärä tietotyyppi. Pydantic toimii tässä <strong>ovivahtina</strong>: se vertaa sanakirjaa ennalta määriteltyyn malliin.</p>
+<pre><code># Tuodaan kurssin ja oppitunnin tietomallit schemas.py-tiedostosta
+from schemas import CourseManifest, LessonDetail
+
+# Tarkistetaan kurssin rakenne ja muunnetaan se CourseManifest-olioksi
+validated_course = CourseManifest(**raw_data)
+
+# Tarkistetaan oppitunnin rakenne ja muunnetaan se LessonDetail-olioksi
+lesson = LessonDetail(**lesson_data)
+</code></pre>
+<p>Jos tieto on kunnossa, lopputulos on tavallinen Python-olio, jota FastAPI osaa sarjoittaa JSON-vastaukseksi. Jos tieto on viallista, Pydantic nostaa validointivirheen. FastAPI muuttaa sen automaattisesti <code>422 Unprocessable Entity</code> -vastaukseksi silloin, kun virhe tulee pyynnön mukana tulleesta datasta. Tiedostosta luetun datan osalta virhe voi kuitenkin näkyä palvelimen virheenä, joten tuotantosovelluksessa myös tiedostodatan virheet olisi hyvä käsitellä erikseen.</p>
+<h3>404 vai 422?</h3>
+<p>Näiden kahden ero on tärkeä:</p>
+<ol>
+<li><code>404 Not Found</code> tarkoittaa, että pyydettyä <strong>resurssia ei ole olemassa</strong>. Esimerkiksi kurssia <code>olematon-kurssi</code> tai oppituntia <code>99-99</code> ei löydy.</li>
+<li><code>422 Unprocessable Entity</code> tarkoittaa, että resurssi voi olla olemassa, mutta pyynnön <strong>muoto on väärä</strong>. Esimerkiksi <code>estimated_minutes</code>-kenttään on syötetty tekstiä numeron sijaan.</li>
+</ol>
+<p>Meidän <code>read_json_file</code>-funktiomme nostaa 404-virheen, kun tiedostoa ei löydy. Pydantic puolestaan huolehtii rakennevirheistä.</p>
+<hr />
+<h2>5. Edistymisen tallentaminen tiedostoon <code>progress.json</code></h2>
+<h3>Miksi tieto tallennetaan levylle?</h3>
+<p>Kuvitellaan, että opiskelija merkitsee oppitunnin suoritetuksi. Jos tieto jäisi vain Pythonin muuttujaan muistiin, se katoaisi heti, kun palvelin käynnistetään uudelleen tai selain päivitetään. Käyttäjä menettäisi edistymisensä, mikä olisi erittäin huono käyttökokemus.</p>
+<p>Siksi tallennamme edistymisen tiedostoon <code>data/progress.json</code>. Tiedosto on yksinkertainen, ihmisen luettava ja helppo varmuuskopioida. Se riittää hyvin MVP-vaiheeseen. Myöhemmin, kun käyttäjiä on useita, siirrymme tietokantaan, kuten SQLiteen tai PostgreSQL:ään.</p>
+<h3><code>progress.json</code>-tiedoston rakenne</h3>
+<p>Tiedosto näyttää suunnilleen tältä:</p>
+<pre><code>{
+  "preferences": {
+    "ui_language": "fi",
+    "theme": "light"
+  },
+  "courses": {
+    "fast-english-b1-c2": {
+      "preferred_course_language": "fi",
+      "completed_lessons": ["01-01"],
+      "last_accessed_lesson": "01-01"
+    }
+  }
+}
+</code></pre>
+<p>JSON ei salli kommentteja, joten kenttien merkitys selitetään tässä tekstissä:</p>
+<ol>
+<li><code>preferences</code> sisältää käyttöliittymän yleiset asetukset, kuten kielen ja teeman.</li>
+<li><code>courses</code> on sanakirja, jonka avaimena on kurssin tunniste.</li>
+<li><code>preferred_course_language</code> kertoo, millä kielellä käyttäjä haluaa opiskella kyseistä kurssia.</li>
+<li><code>completed_lessons</code> on lista suoritettujen oppituntien tunnisteista.</li>
+<li><code>last_accessed_lesson</code> kertoo viimeksi avatun oppitunnin, jota voidaan käyttää "Jatka siitä mihin jäit" -toiminnossa.</li>
+</ol>
+<h3>Kolmivaiheinen kirjoitusprosessi</h3>
+<p>Tiedoston muokkaaminen Pythonilla etenee aina kolmessa vaiheessa:</p>
+<ol>
+<li><strong>Lue</strong> olemassa oleva tiedosto ja muunna se Python-sanakirjaksi (<code>json.load</code>).</li>
+<li><strong>Muuta</strong> haluttua kohtaa sanakirjassa, esimerkiksi lisää tai poista oppitunnin tunniste.</li>
+<li><strong>Kirjoita</strong> päivitetty sanakirja takaisin tiedostoon (<code>json.dump</code>).</li>
+</ol>
+<p>Tämä kannattaa tehdä apufunktioiden kautta, jotta sama logiikka ei toistu jokaisessa reitissä.</p>
+<pre><code># Luetaan edistymistiedosto tai palautetaan tyhjä pohjarakenne, jos tiedostoa ei vielä ole
+def read_progress_data() -&gt; dict:
+    # Varmistetaan, että data-kansio on olemassa
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Jos tiedostoa ei ole, palautetaan turvallinen oletusrakenne
+    if not PROGRESS_FILE.exists():
+        return {
+            "preferences": {"ui_language": "fi", "theme": "light"},
+            "courses": {},
+        }
+
+    # Luetaan olemassa oleva tiedosto UTF-8-merkistöllä
+    with open(PROGRESS_FILE, "r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    # Varmistetaan, että courses-avain on olemassa, vaikka tiedosto olisi puutteellinen
+    data.setdefault("courses", {})
+    return data
+
+# Tallennetaan päivitetty edistymisrakenne pysyvästi levylle
+def write_progress_data(progress_data: dict) -&gt; None:
+    # Varmistetaan, että data-kansio on olemassa myös kirjoitusvaiheessa
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Kirjoitetaan JSON ihmiselle luettavassa muodossa (indent=2)
+    with open(PROGRESS_FILE, "w", encoding="utf-8") as file:
+        json.dump(progress_data, file, ensure_ascii=False, indent=2)
+</code></pre>
+<p>Tässä <code>ensure_ascii=False</code> säilyttää ääkköset oikeina merkkeinä sen sijaan, että ne muutettaisiin <code>\u00e4</code>-muotoon. <code>indent=2</code> tekee tiedostosta helposti luettavan.</p>
+<h3>Oppitunnin merkitseminen suoritetuksi (<code>POST</code>)</h3>
+<p>Kun käyttäjä painaa "Merkitse suoritetuksi" -painiketta, selain lähettää <code>POST</code>-pyynnön. Palvelin lukee nykyisen tilan, lisää oppitunnin listaan vain jos se ei ole siellä jo, päivittää viimeksi käsitellyn oppitunnin ja kirjoittaa tiedoston uudelleen.</p>
+<pre><code># Merkitsee oppitunnin suoritetuksi ja tallentaa muutoksen progress.json-tiedostoon
+@app.post("/api/progress/{course_id}/{lesson_id}")
+def mark_lesson_completed(course_id: str, lesson_id: str):
+    # Haetaan kurssin perustiedot, jotta tiedämme oppituntien kokonaismäärän
+    manifest_path = CONTENT_DIR / course_id / "course.json"
+    course_data = read_json_file(manifest_path, f"Kurssia '{course_id}' ei löytynyt.")
+
+    # Varmistetaan, että oppitunti on olemassa kurssissa ennen tallennusta
+    if find_lesson_reference(course_data, lesson_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Oppituntia '{lesson_id}' ei löytynyt kurssista '{course_id}'.",
+        )
+
+    total_lessons = count_course_lessons(course_data)
+
+    # Luetaan edistymistiedosto ja haetaan tai luodaan kurssin oma tietue
+    progress_store = read_progress_data()
+    course_entry = progress_store["courses"].setdefault(
+        course_id,
+        {
+            "preferred_course_language": course_data.get("default_language", "fi"),
+            "completed_lessons": [],
+            "last_accessed_lesson": None,
+        },
+    )
+
+    # Lisätään oppitunti vain, jos se ei ole jo listassa (idempotenssi)
+    if lesson_id not in course_entry["completed_lessons"]:
+        course_entry["completed_lessons"].append(lesson_id)
+
+    # Päivitetään viimeksi käsitelty oppitunti
+    course_entry["last_accessed_lesson"] = lesson_id
+
+    # Tallennetaan päivitetty tila levylle
+    write_progress_data(progress_store)
+
+    # Palautetaan käyttöliittymälle päivitetty edistyminen
+    completed = course_entry["completed_lessons"]
+    return {
+        "preferred_course_language": course_entry.get(
+            "preferred_course_language", course_data.get("default_language", "fi")
+        ),
+        "completed_lessons": completed,
+        "last_accessed_lesson": course_entry.get("last_accessed_lesson"),
+        "completion_percentage": calculate_completion_percentage(
+            len(completed), total_lessons
+        ),
+    }
+</code></pre>
+<p><code>setdefault</code> on kätevä sanakirjan metodi: se palauttaa olemassa olevan arvon, jos avain löytyy, ja muuten luo uuden oletusarvon. Näin vältämme pitkän <code>if course_id in ...</code> -tarkistuksen.</p>
+<p>Edellisessä esimerkissä vastaus on havainnollisuuden vuoksi kirjoitettu tavallisena sanakirjana. Varsinaisessa <code>main.py</code>-tiedostossa vastaus paketoidaan <code>CourseProgress</code>-Pydantic-malliin ja reitille annetaan <code>response_model=CourseProgress</code>. Silloin FastAPI tarkistaa myös lähtevän vastauksen rakenteen ennen sen lähettämistä selaimelle.</p>
+<h3>Miksi oppitunnin olemassaolo tarkistetaan myös <code>POST</code>- ja <code>DELETE</code>-pyynnöissä?</h3>
+<p>Pelkkä kurssin olemassaolon tarkistaminen ei riitä. Ilman oppituntitarkistusta asiakas voisi merkitä suoritetuksi mielivaltaisen tunnisteen, esimerkiksi <code>99-99</code>, vaikka sellaista oppituntia ei olisi kurssissa lainkaan. Seurauksena <code>progress.json</code>-tiedostoon kertyisi roskaa ja suoritusprosentti näyttäisi virheelliseltä.</p>
+<p>Sama resurssi on käyttäydyttävä johdonmukaisesti kaikissa päätepisteissä: jos <code>GET /lessons/99-99</code> palauttaa <code>404</code>, myös <code>POST</code>- ja <code>DELETE</code>-pyyntöjen on palautettava <code>404</code>. Tarkistus tehdään yhteisellä apufunktiolla, joka etsii oppituntiviitteen <code>course.json</code>-manifestista:</p>
+<pre><code># Apufunktio, joka etsii oppituntiviitteen kurssin moduuleista
+def find_lesson_reference(course_data: dict, lesson_id: str) -&gt; Optional[dict]:
+    for module in course_data.get("modules", []):
+        for lesson in module.get("lessons", []):
+            if lesson.get("lesson_id") == lesson_id:
+                return lesson
+    return None
+</code></pre>
+<p>Näin sama tarkistuslogiikka on yhdessä paikassa, ja <code>GET</code>-, <code>POST</code>- ja <code>DELETE</code>-reitit käyttävät sitä johdonmukaisesti.</p>
+<h3>Suoritusmerkinnän poistaminen (<code>DELETE</code>)</h3>
+<p>Peruuttaminen on lähes sama prosessi, mutta listasta poistetaan oppitunti sen sijaan, että se lisättäisiin. Tässä on tärkeää, että <code>remove</code>-kutsua ei tehdä sokeasti, koska se nostaisi virheen, jos oppitunti ei ole listassa.</p>
+<pre><code># Poistaa oppitunnin suoritusmerkinnän ja tallentaa päivitetyn tilan
+@app.delete("/api/progress/{course_id}/{lesson_id}")
+def unmark_lesson_completed(course_id: str, lesson_id: str):
+    # Haetaan kurssin tiedot ja oppituntien kokonaismäärä
+    manifest_path = CONTENT_DIR / course_id / "course.json"
+    course_data = read_json_file(manifest_path, f"Kurssia '{course_id}' ei löytynyt.")
+
+    # Varmistetaan, että oppitunti on olemassa kurssissa ennen poistoa
+    if find_lesson_reference(course_data, lesson_id) is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Oppituntia '{lesson_id}' ei löytynyt kurssista '{course_id}'.",
+        )
+
+    total_lessons = count_course_lessons(course_data)
+
+    # Luetaan edistymistiedosto ja haetaan kurssin tietue
+    progress_store = read_progress_data()
+    course_entry = progress_store["courses"].setdefault(
+        course_id,
+        {
+            "preferred_course_language": course_data.get("default_language", "fi"),
+            "completed_lessons": [],
+            "last_accessed_lesson": None,
+        },
+    )
+
+    # Poistetaan oppitunti vain, jos se löytyy listasta
+    if lesson_id in course_entry["completed_lessons"]:
+        course_entry["completed_lessons"].remove(lesson_id)
+
+    # Tallennetaan päivitetty tila levylle
+    write_progress_data(progress_store)
+
+    # Palautetaan päivitetty edistyminen
+    completed = course_entry["completed_lessons"]
+    return {
+        "preferred_course_language": course_entry.get(
+            "preferred_course_language", course_data.get("default_language", "fi")
+        ),
+        "completed_lessons": completed,
+        "last_accessed_lesson": course_entry.get("last_accessed_lesson"),
+        "completion_percentage": calculate_completion_percentage(
+            len(completed), total_lessons
+        ),
+    }
+</code></pre>
+<h3>Tiedostopohjaisen tallennuksen rajat</h3>
+<p>Tiedostopohjainen ratkaisu on MVP:ssä riittävä, mutta siinä on tunnettuja rajoituksia:</p>
+<ol>
+<li><strong>Samanaikaiset pyynnöt:</strong> Jos kaksi käyttäjää kirjoittaa tiedostoa samaan aikaan, toisen muutos voi ylikirjoittaa toisen. Tämä ei ole vielä ongelma yhden käyttäjän paikallisessa sovelluksessa.</li>
+<li><strong>Ei transaktioita:</strong> Jos kirjoitus katkeaa kesken, tiedosto voi jäädä vialliseen tilaan. Tuotannossa tarvitaan tietokanta ja transaktiot.</li>
+<li><strong>Ei käyttäjäkohtaista erottelua:</strong> Kaikki edistyminen on samassa tiedostossa. Monen käyttäjän tilanteessa tarvitaan käyttäjätunnukset ja tietokanta.</li>
+</ol>
+<p>Nämä ovat tiedossa olevia rajoituksia, eivät virheitä. Ne on hyvä tiedostaa jo nyt, jotta osaamme suunnitella seuraavan version oikein.</p>
+<hr />
+<h2>6. Suoritusprosentin laskeminen</h2>
+<p>Käyttöliittymä tarvitsee prosenttiluvun, jotta se voi näyttää edistymispalkin. Prosentti lasketaan jakamalla suoritettujen oppituntien määrä kaikkien oppituntien määrällä ja kertomalla sadalla.</p>
+<pre><code># Laskee kurssin kaikkien oppituntien yhteismäärän
+def count_course_lessons(course_data: dict) -&gt; int:
+    total = 0
+    # Käydään läpi jokainen moduuli ja lasketaan sen oppitunnit
+    for module in course_data.get("modules", []):
+        total += len(module.get("lessons", []))
+    return total
+
+# Laskee suoritusprosentin turvallisesti ilman nollalla jakoa
+def calculate_completion_percentage(completed_count: int, total_count: int) -&gt; float:
+    # Jos oppitunteja ei ole, palautetaan 0.0 eikä yritetä jakaa nollalla
+    if total_count &lt;= 0:
+        return 0.0
+
+    # Pyöristetään yhden desimaalin tarkkuudelle, esimerkiksi 33.3
+    return round((completed_count / total_count) * 100, 1)
+</code></pre>
+<p>Esimerkkejä:</p>
+<ol>
+<li>Jos kurssilla on 10 oppituntia ja 5 on suoritettu, prosentti on <code>50.0</code>.</li>
+<li>Jos kurssilla on 10 oppituntia ja 0 on suoritettu, prosentti on <code>0.0</code>.</li>
+<li>Jos kurssilla on 0 oppituntia, prosentti on <code>0.0</code> eikä ohjelma kaadu.</li>
+</ol>
+<h3>Miksi prosenttia ei tallenneta tiedostoon?</h3>
+<p>Prosentti on <strong>johdettu arvo</strong> (<em>derived value</em>). Se voidaan aina laskea uudelleen suoritettujen oppituntien listasta ja oppituntien kokonaismäärästä. Jos tallentaisimme sen erikseen, syntyisi riski, että lista ja prosentti ovat keskenään ristiriidassa. Yksi totuuden lähde (<em>Single Source of Truth</em>) on turvallisempi.</p>
+<hr />
+<h2>7. Virhetilanteet ja HTTP-tilakoodit</h2>
+<p>Hyvä rajapinta kertoo selkeästi, onnistuiko pyyntö vai menikö jokin pieleen. Pelkkä tyhjä vastaus tai tekstimuotoinen virheilmoitus ei riitä, koska käyttöliittymä tarvitsee koneluettavan tilakoodin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tilakoodi</th>
+<th style="text-align: left;">Merkitys</th>
+<th style="text-align: left;">Milloin meillä?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>200 OK</code></td>
+<td style="text-align: left;">Pyyntö onnistui</td>
+<td style="text-align: left;">Kurssi, oppitunti tai edistyminen löytyi ja palautettiin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>201 Created</code></td>
+<td style="text-align: left;">Uusi resurssi luotiin</td>
+<td style="text-align: left;">Emme käytä vielä, koska edistyminen on yksi tiedosto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>400 Bad Request</code></td>
+<td style="text-align: left;">Pyyntö on muodollisesti väärä</td>
+<td style="text-align: left;">Emme käytä vielä; FastAPI hoitaa usein tämän 422:lla</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>404 Not Found</code></td>
+<td style="text-align: left;">Resurssia ei löydy</td>
+<td style="text-align: left;">Kurssia, oppituntia tai kieliversiota ei ole</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>422 Unprocessable Entity</code></td>
+<td style="text-align: left;">Data ei vastaa skeemaa</td>
+<td style="text-align: left;">Pydantic hylkää virheellisen datan</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>500 Internal Server Error</code></td>
+<td style="text-align: left;">Palvelimella tapahtui odottamaton virhe</td>
+<td style="text-align: left;">Esimerkiksi käsittelemätön poikkeus</td>
+</tr>
+</tbody>
+</table>
+<p>FastAPI:ssa virhe nostetaan <code>HTTPException</code>-luokalla:</p>
+<pre><code># Tuodaan HTTPException virhetilanteiden palauttamiseen
+from fastapi import HTTPException
+
+# Jos oppituntia ei löydy, palautetaan 404 ja selkeä suomenkielinen viesti
+if not found_lesson:
+    raise HTTPException(
+        status_code=404,
+        detail=f"Oppituntia '{lesson_id}' ei löytynyt kurssista '{course_id}'.",
+    )
+</code></pre>
+<p>Tässä <code>detail</code>-kenttä näkyy sekä Swagger UI:ssa että JSON-vastauksessa. Selkeä viesti auttaa sekä kehittäjää että käyttöliittymää.</p>
+<h3>Miksi virheellinen kieli palauttaa 404:n?</h3>
+<p>Jos oppitunti on olemassa suomeksi mutta ei englanniksi, pyydettyä <strong>kieliversiota</strong> ei ole olemassa. Siksi <code>404 Not Found</code> on perusteltu. Toinen vaihtoehto olisi palauttaa oletuskieli, mutta se olisi käyttäjän kannalta harhaanjohtavaa: hän pyysi englantia ja saisi suomea ilman selvää ilmoitusta.</p>
+<hr />
+<h2>8. Automaattinen testaus <code>pytest</code>-kirjastolla</h2>
+<h3>Miksi testaamme?</h3>
+<p>Kun sovellus kasvaa, jokaisen reitin testaaminen käsin selaimessa käy hitaaksi ja virhealttiiksi. Automaattiset testit antavat kolme tärkeää hyötyä:</p>
+<ol>
+<li><strong>Nopeus:</strong> Kaikki testit ajetaan yhdellä komennolla sekunneissa.</li>
+<li><strong>Regressiosuoja:</strong> Jos muokkaat myöhemmin <code>main.py</code>- tai <code>schemas.py</code>-tiedostoa, testit kertovat heti, jos jokin aiemmin toiminut ominaisuus rikkoutui.</li>
+<li><strong>Dokumentaatio:</strong> Testit näyttävät konkreettisesti, miten rajapintaa on tarkoitus käyttää.</li>
+</ol>
+<h3><code>TestClient</code> – palvelin ilman erillistä käynnistystä</h3>
+<p>FastAPI tarjoaa <code>TestClient</code>-luokan, jolla voit lähettää <code>GET</code>-, <code>POST</code>- ja <code>DELETE</code>-pyyntöjä suoraan Python-testifunktiosta. Erillistä <code>uvicorn</code>-palvelinta ei tarvitse käynnistää.</p>
+<pre><code># Tuodaan TestClient, joka jäljittelee selaimen tekemiä HTTP-pyyntöjä
+from fastapi.testclient import TestClient
+
+# Tuodaan testattava sovellus
+from main import app
+
+# Luodaan testiasiakas kerran koko testitiedostoa varten
+client = TestClient(app)
+</code></pre>
+<h3>Testin rakenne: järjestä, toimi, varmista</h3>
+<p>Hyvä testi noudattaa yleensä kolmea vaihetta, jotka tunnetaan nimellä <strong>AAA</strong> (<em>Arrange, Act, Assert</em>):</p>
+<ol>
+<li><strong>Arrange:</strong> Valmistellaan testidata ja tarvittavat muuttujat.</li>
+<li><strong>Act:</strong> Suoritetaan testattava toiminto, esimerkiksi HTTP-pyyntö.</li>
+<li><strong>Assert:</strong> Varmistetaan, että lopputulos on odotetunlainen.</li>
+</ol>
+<p>Alla on esimerkki terveystarkistuksen testistä:</p>
+<pre><code># Testaa, että /api/health palauttaa 200 OK ja oikean tilan
+def test_health_endpoint():
+    # Act: lähetetään GET-pyyntö terveystarkistukseen
+    response = client.get("/api/health")
+
+    # Assert: tarkistetaan tilakoodi ja vastauksen sisältö
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+</code></pre>
+<h3>Projektin testisarja</h3>
+<p>Backendin testisarja koostuu neljästä tiedostosta ja kattaa tällä hetkellä 52 testiä. <code>test_api.py</code> sisältää 21 rajapintatestiä, <code>test_storage.py</code> 17 tallennus- ja validointitestiä, <code>test_migrate_progress.py</code> 6 migraatiokomennon testiä ja <code>test_postgres.py</code> 8 PostgreSQL-integraatiotestiä.</p>
+<p>Testit on jaettu aihealueisiin:</p>
+<ol>
+<li>Terveystarkistus, kurssilista ja CORS-asetus.</li>
+<li>Yksittäisen kurssin ja oppitunnin haku kielivalinnalla.</li>
+<li>Sisältötiedostojen Pydantic-validointi.</li>
+<li>Virhetilanteet: olematon kurssi, olematon oppitunti, tuntematon kieli sekä olemattomalle kurssille tai oppitunnille merkitty edistyminen.</li>
+<li>Edistymisen alkutila, tallennus, idempotenssi ja poisto.</li>
+<li>Prosenttilaskennan rajatapaukset.</li>
+<li>SQLite- ja JSON-tallennus, automaattinen JSON-tuonti ja varatie.</li>
+<li>JSON-datan validointi, UTF-8 BOM ja migraatiokomennon virhekoodit.</li>
+</ol>
+<p>Esimerkki kielivalinnan testistä:</p>
+<pre><code># Testaa yksittäisen oppitunnin hakua suomeksi ja englanniksi
+def test_get_lesson_with_language_query():
+    # Haetaan oppitunti suomeksi
+    response_fi = client.get("/api/courses/fast-english-b1-c2/lessons/01-01?lang=fi")
+    assert response_fi.status_code == 200
+    assert response_fi.json()["language"] == "fi"
+
+    # Haetaan sama oppitunti englanniksi
+    response_en = client.get("/api/courses/fast-english-b1-c2/lessons/01-01?lang=en")
+    assert response_en.status_code == 200
+    assert response_en.json()["language"] == "en"
+</code></pre>
+<p>Tässä testataan samalla kaksi asiaa: että reitti löytää oikean tiedoston ja että kieliparametri todella vaikuttaa vastaukseen. Pelkkä <code>200 OK</code> ei riittäisi, koska väärän kielinen vastaus olisi silti 200.</p>
+<h3>Testien ajaminen</h3>
+<p>Testit ajetaan projektin juuresta komennolla:</p>
+<pre><code>python -m pytest backend/tests -q
+</code></pre>
+<p><code>-q</code> tarkoittaa <em>quiet</em>-tilaa, joka näyttää vain yhteenvedon. Jos haluat nähdä jokaisen testin nimen, jätä <code>-q</code> pois.</p>
+<h3>Testien eristäminen (<code>tmp_path</code>)</h3>
+<p>Testit eivät saa muuttaa oikeaa <code>data/progress.json</code>-tiedostoa, koska muuten testiajo sotkisi kehitysympäristön tilan. Tämä ratkaistiin pytestin <code>tmp_path</code>-fixturella ja <code>monkeypatch</code>-työkalulla: jokainen edistymistä käsittelevä testi saa oman väliaikaisen tiedostonsa.</p>
+<pre><code># Fixture, joka antaa testille oman väliaikaisen progress.json-tiedoston
+@pytest.fixture
+def isolated_progress(tmp_path, monkeypatch):
+    # Luodaan väliaikainen polku testin omaan hakemistoon
+    progress_file = tmp_path / "progress.json"
+
+    # Korvataan main-moduulin globaalit polut vain tämän testin ajaksi
+    monkeypatch.setattr(main, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(main, "PROGRESS_FILE", progress_file)
+
+    return progress_file
+</code></pre>
+<p>Näin testit ovat toisistaan riippumattomia ja ne voidaan ajaa missä tahansa järjestyksessä. Sama periaate toimii myös CI-putkessa, jossa testit ajetaan puhtaassa ympäristössä.</p>
+<h3>Testisarjan nykytila ja seuraavat laajennukset</h3>
+<p>Tässä vaiheessa toteutetut testit kattavat:</p>
+<ol>
+<li><code>GET /api/progress/{course_id}</code> palauttaa oikean alkutilan.</li>
+<li>Prosenttilaskenta toimii tapauksissa 0 %, 50 % ja 100 % sekä 0/0.</li>
+<li>Olemattoman kurssin, oppitunnin ja kieliversion 404-vastaukset.</li>
+<li>Olemattomalle kurssille tai oppitunnille merkitty edistyminen palauttaa 404:n eikä tallenna mitään.</li>
+<li>Olemattoman oppitunnin poisto palauttaa 404:n.</li>
+<li>Sama <code>POST</code> kahdesti ei lisää oppituntia listaan kahteen kertaan.</li>
+<li><code>DELETE</code> palauttaa prosentin nollaan.</li>
+</ol>
+<p>Seuraavaksi testejä kannattaa laajentaa frontendin suuntaan: selaimen ja backendin välinen CORS, oikean HTTP-pyynnön otsakkeet sekä käyttöliittymän toiminnalliset polut. Ne toteutetaan myöhemmin Playwrightilla ja manuaalisilla testitapauksilla.</p>
+<hr />
+<h2>9. CORS – Miten selain saa luvan puhua backendille?</h2>
+<p>Selaimissa on tietoturvasääntö nimeltä <strong>Same-Origin Policy</strong>. Se estää oletuksena sitä, että yhdestä osoitteesta ladattu sivu tekisi pyyntöjä toiseen osoitteeseen. Meidän tapauksessamme frontend pyörii osoitteessa <code>http://localhost:3000</code> ja backend osoitteessa <code>http://localhost:8000</code>. Koska portti on eri, selain pitää niitä eri alkuperinä (<em>origin</em>).</p>
+<p><strong>CORS</strong> (<em>Cross-Origin Resource Sharing</em>) on mekanismi, jolla backend voi antaa selaimelle luvan tehdä pyyntöjä toisesta alkuperästä. FastAPI:ssa tämä tehdään <code>CORSMiddleware</code>-väliohjelmistolla.</p>
+<pre><code># Tuodaan CORS-väliohjelmisto
+from fastapi.middleware.cors import CORSMiddleware
+
+# Sallitaan pyynnöt paikallisesta frontendista ja backendista
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://localhost:8000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+</code></pre>
+<p>Tässä <code>allow_origins</code> on lista sallituista alkuperistä. <code>allow_methods=["*"]</code> sallii kaikki HTTP-metodit ja <code>allow_headers=["*"]</code> kaikki otsakkeet. Tuotannossa lista kannattaa rajata tarkasti oikeisiin domaineihin, jotta turvallisuus ei vaarannu.</p>
+<p>Ennen varsinaista pyyntöä selain voi lähettää <strong>preflight</strong>-pyynnön (<code>OPTIONS</code>), jolla se kysyy palvelimelta, onko pyyntö sallittu. <code>CORSMiddleware</code> vastaa tähän automaattisesti.</p>
+<hr />
+<h2>10. Koko pyynnön kulku käytännössä</h2>
+<p>Alla oleva sekvenssikaavio näyttää, mitä tapahtuu, kun käyttäjä avaa oppitunnin ja merkitsee sen suoritetuksi.</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant FE as "Selain (Next.js)"
+    participant API as "FastAPI Backend"
+    participant FS as "JSON-tiedostot"
+
+    FE-&gt;&gt;API: "GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi"
+    API-&gt;&gt;FS: "Lue course.json ja oppitunnin JSON"
+    FS--&gt;&gt;API: "Raakadata"
+    API--&gt;&gt;FE: "200 OK + validoitu LessonDetail"
+
+    FE-&gt;&gt;API: "POST /api/progress/fast-english-b1-c2/01-01"
+    API-&gt;&gt;FS: "Lue progress.json"
+    API-&gt;&gt;FS: "Kirjoita päivitetty progress.json"
+    API--&gt;&gt;FE: "200 OK + päivitetty edistyminen"
+</code></pre></div>
+<p>Kaaviosta näkee hyvin, että jokainen pyyntö on itsenäinen. Palvelin ei muista edellistä pyyntöä, vaan lukee tarvittavat tiedot aina uudelleen tiedostosta.</p>
+<hr />
+<h2>11. Yhteenveto</h2>
+<p>Tässä luennossa opimme seuraavat asiat:</p>
+<ol>
+<li>REST-rajapinnassa osoite kertoo resurssin ja HTTP-metodi kertoo toiminnon.</li>
+<li>Polkuparametrit yksilöivät resurssin, kun taas kyselyparametrit valitsevat esimerkiksi kielen.</li>
+<li>JSON-tiedostot luetaan <code>Path</code>-työkalulla ja UTF-8-merkistöllä, ja Pydantic tarkistaa niiden rakenteen.</li>
+<li>Edistyminen tallennetaan tiedostoon kolmivaiheisella mallilla: lue, muuta, kirjoita.</li>
+<li>Prosentti lasketaan aina suoritettujen oppituntien listasta, jotta tieto pysyy yhtenäisenä.</li>
+<li>Virhetilanteet hoidetaan selkeillä HTTP-tilakoodeilla ja <code>HTTPException</code>-luokalla.</li>
+<li><code>pytest</code> ja <code>TestClient</code> mahdollistavat nopeat ja toistettavat automaattitestit.</li>
+<li>CORS antaa selaimelle luvan keskustella eri portissa pyörivän backendin kanssa.</li>
+</ol>
+<hr />
+<h2>12. Kertauskysymykset ja mallivastaukset</h2>
+<h3>Kysymys 1: Mikä ero on osoitteen <code>GET /api/courses/fast-english-b1-c2/lessons/01-01?lang=fi</code> osilla <code>01-01</code> ja <code>?lang=fi</code>?</h3>
+<p><strong>Mallivastaus:</strong> <code>01-01</code> on polkuparametri, joka yksilöi haettavan oppitunnin. Ilman sitä palvelin ei tietäisi, mitä oppituntia pyyntö koskee. <code>?lang=fi</code> on kyselyparametri, joka kertoo, missä muodossa tai millä kielellä oppitunti halutaan. Kieli ei siis yksilöi resurssia vaan valitsee sen esitysmuodon. Siksi oppitunti voi olla olemassa sekä suomeksi että englanniksi samalla <code>lesson_id</code>-tunnisteella.</p>
+<h3>Kysymys 2: Miksi suorituksen merkitsemiseen käytetään <code>POST</code>-metodia ja merkinnän poistamiseen <code>DELETE</code>-metodia?</h3>
+<p><strong>Mallivastaus:</strong> <code>POST</code> sopii toimintoon, joka luo uuden merkinnän tai käynnistää muutoksen palvelimella. Meidän tapauksessamme se lisää oppitunnin suoritettujen listaan. <code>DELETE</code> puolestaan poistaa olemassa olevan merkinnän. Metodien valinta tekee rajapinnasta ymmärrettävän: pelkästä osoitteesta näkee jo, ollaanko lisäämässä vai poistamassa. Samalla HTTP-välimuistit ja työkalut osaavat käsitellä pyyntöjä oikein.</p>
+<h3>Kysymys 3: Mitä tapahtuu, jos käyttäjä pyytää oppituntia, jota ei ole olemassa?</h3>
+<p><strong>Mallivastaus:</strong> Palvelin etsii oppituntia kurssin <code>course.json</code>-tiedoston moduuleista. Jos <code>lesson_id</code> ei löydy, koodi nostaa <code>HTTPException</code>-virheen tilakoodilla <code>404 Not Found</code> ja selkeällä viestillä. Käyttöliittymä voi näyttää käyttäjälle esimerkiksi tekstin "Oppituntia ei löytynyt" ja tarjota paluupainiketta kurssin etusivulle. 404 on oikea valinta siksi, että pyydettyä resurssia ei yksinkertaisesti ole olemassa.</p>
+<h3>Kysymys 4: Miksi <code>progress.json</code> tallennetaan levylle eikä pidetä vain Python-muuttujassa?</h3>
+<p><strong>Mallivastaus:</strong> Python-muuttujat elävät vain niin kauan kuin palvelinprosessi on käynnissä. Jos palvelin sammutetaan, käynnistetään uudelleen tai kaatuu, muistissa oleva tieto katoaa. Levylle tallennettu tiedosto säilyttää tiedon näiden tilanteiden yli. Lisäksi tiedosto on helppo varmuuskopioida ja tarkistaa käsin kehityksen aikana. Tuotantoversiossa tiedosto korvataan tietokannalla, mutta periaate on sama: tieto täytyy tallentaa pysyvään paikkaan.</p>
+<h3>Kysymys 5: Miksi sama <code>POST</code>-pyyntö voidaan lähettää kahdesti ilman, että oppitunti näkyy listassa kahteen kertaan?</h3>
+<p><strong>Mallivastaus:</strong> Koska <code>mark_lesson_completed</code>-funktiossa on tarkistus <code>if lesson_id not in course_entry["completed_lessons"]</code>. Vasta sen jälkeen oppitunti lisätään listaan. Tämä tekee toiminnosta idempotentin: ensimmäinen pyyntö lisää merkinnän ja toinen pyyntö ei tee mitään muutosta. Idempotenssi on tärkeää esimerkiksi silloin, kun verkkoyhteys katkeaa ja käyttäjä painaa painiketta uudelleen.</p>
+<h3>Kysymys 6: Miten suoritusprosentti lasketaan, ja miksi sitä ei tallenneta tiedostoon?</h3>
+<p><strong>Mallivastaus:</strong> Prosentti lasketaan jakamalla suoritettujen oppituntien määrä kaikkien oppituntien määrällä ja kertomalla tulos sadalla. Tulos pyöristetään yhden desimaalin tarkkuudelle. Ennen jakoa tarkistetaan, ettei oppituntien kokonaismäärä ole nolla, jotta vältetään nollalla jakaminen. Prosenttia ei tallenneta, koska se on johdettu arvo: se voidaan aina laskea uudelleen listasta. Jos tallentaisimme sekä listan että prosentin, ne voisivat mennä epätahtiin, ja sovelluksessa olisi kaksi ristiriitaista totuutta.</p>
+<h3>Kysymys 7: Mitä eroa on tilakoodeilla <code>404</code> ja <code>422</code>?</h3>
+<p><strong>Mallivastaus:</strong> <code>404 Not Found</code> tarkoittaa, että pyydettyä resurssia ei ole olemassa, esimerkiksi kurssia tai oppituntia ei löydy. <code>422 Unprocessable Entity</code> tarkoittaa, että pyyntö on muodollisesti ymmärrettävä mutta sen sisältämä data ei vastaa odotettua rakennetta tai tyyppiä. Esimerkiksi jos oppitunnin kestoksi annetaan teksti <code>"kolmekymmentä"</code> numeron <code>30</code> sijaan, Pydantic hylkää datan ja FastAPI palauttaa 422:n.</p>
+<h3>Kysymys 8: Mitä <code>TestClient</code> tekee, ja miksi se on hyödyllinen?</h3>
+<p><strong>Mallivastaus:</strong> <code>TestClient</code> on FastAPI:n tarjoama työkalu, joka lähettää HTTP-pyyntöjä suoraan sovellukselle ilman erillistä <code>uvicorn</code>-palvelinta. Se mahdollistaa nopeat automaattitestit, joissa voidaan tarkistaa tilakoodi ja vastauksen JSON-sisältö. Koska palvelinta ei tarvitse käynnistää käsin, testit voidaan ajaa helposti myös CI-putkessa. <code>TestClient</code> ei kuitenkaan korvaa täysin oikeaa selainta: se ei testaa esimerkiksi CORS-käyttäytymistä samalla tavalla kuin oikea selain.</p>
+<h3>Kysymys 9: Miksi CORS-asetukset tarvitaan, jos sekä frontend että backend pyörivät omalla koneella?</h3>
+<p><strong>Mallivastaus:</strong> Selain ei katso vain koneen osoitetta vaan koko alkuperää, johon kuuluvat protokolla, verkkotunnus ja portti. <code>http://localhost:3000</code> ja <code>http://localhost:8000</code> ovat eri alkuperä, koska portti on eri. Same-Origin Policy estäisi siksi frontendin pyynnöt backendiin ilman CORS-lupaa. <code>CORSMiddleware</code> kertoo selaimelle, että kyseiset alkuperät ovat sallittuja. Ilman tätä selain estäisi pyynnön, vaikka backend muuten toimisi oikein.</p>
+<h3>Kysymys 10: Mitä rajoituksia tiedostopohjaisella edistymisen tallennuksella on?</h3>
+<p><strong>Mallivastaus:</strong> Tiedostopohjainen tallennus ei tue kunnolla samanaikaisia kirjoituksia, joten kahden käyttäjän yhtäaikaiset muutokset voivat ylikirjoittaa toisensa. Siinä ei ole transaktioita, joten keskeytynyt kirjoitus voi jättää tiedoston vialliseen tilaan. Lisäksi kaikki käyttäjät jakavat saman tiedoston, eikä käyttäjäkohtaista erottelua ole. Nämä eivät ole MVP:ssä kriittisiä, koska sovellusta käytetään paikallisesti yhdellä käyttäjällä, mutta ne on tiedostettava ennen monen käyttäjän versiota. Ratkaisu on siirtyminen tietokantaan, esimerkiksi SQLiteen tai PostgreSQL:ään.</p>
+<h3>Kysymys 11: Miksi oppitunnin hakeminen väärällä kielellä palauttaa 404:n eikä oletuskieltä?</h3>
+<p><strong>Mallivastaus:</strong> Koska käyttäjä pyysi nimenomaan tiettyä kieliversiota. Jos palvelin palauttaisi hiljaisesti toisen kielen, käyttöliittymä näyttäisi vääränkielistä sisältöä ilman, että käyttäjä ymmärtäisi miksi. 404 kertoo selkeästi, että pyydettyä kieliversiota ei ole olemassa. Käyttöliittymä voi tämän perusteella näyttää viestin ja tarjota käytettävissä olevat kielet. Tämä on rehellisempi ja helpommin debugattava ratkaisu.</p>
+<h3>Kysymys 12: Mitä testejä seuraavaksi kannattaa lisätä?</h3>
+<p><strong>Mallivastaus:</strong> Seuraavaksi kannattaa testata <code>GET /api/progress/{course_id}</code> -reitti, prosenttilaskennan rajatapaukset (0 %, 50 % ja 100 %), olemattoman kurssin 404-vastaus, väärän kieliparametrin käsittely sekä se, että sama <code>POST</code> kahdesti ei lisää oppituntia kahteen kertaan. Lisäksi testit kannattaa eristää niin, etteivät ne muuta oikeaa <code>data/progress.json</code>-tiedostoa. Nämä testit kasvattavat regressiosuojaa ja tekevät seuraavasta refaktoroinnista turvallisempaa.</p>
+<hr />
+<h2>13. Seuraava askel</h2>
+<p>Backendin lukemisen ja kirjoittamisen perusta on nyt kasassa. Seuraavaksi siirrymme kohti käyttöliittymää: miten Next.js hakee kurssin ja oppitunnin tiedot backendistä, miten React renderöi lohkot ja miten käyttäjä voi merkitä oppitunnin suoritetuksi. Sitä ennen on hyvä pitää pieni tarkastuspiste ja varmistaa, että tämän luennon käsitteet ovat hallussa.</p>
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">← 2.1b Toteutussuunnitelma (Backend v0.1.0)</a></span>
+      <span><a class="next" href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Toteutussuunnitelma (Moduuli 2.2) →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>

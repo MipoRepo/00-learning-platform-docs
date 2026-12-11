@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Testaus ja julkaisu (Testing, QA & Deployment) — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1150px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{max-width:1150px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{max-width:1150px;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../index.html"><img src="../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../index.html">Etusivu</a>
+      <a href="../01-vaatimusmaarittely/index.html">1. Vaatimusmäärittely</a>
+      <a href="../02-projektisuunnitelma/index.html">2. Projektisuunnitelma</a>
+      <a href="../03-arkkitehtuuri/index.html">3. Arkkitehtuuri</a>
+      <a href="../04-kayttoliittyma-ux/index.html">4. Käyttöliittymä ja UX</a>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">5. Testaus ja julkaisu</a>
+      <a href="../06-opiskelu-ja-luennot/index.html">6. Toteutus</a>
+      <a href="../07-kaytto-ja-asennus/index.html">7. Käyttö ja asennus</a>
+      <a href="../08-admin-hallinta/index.html">8. Admin hallinta</a>
+    </nav>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>5. Testaus ja julkaisu</h3>
+      <a href="../05-testaus-ja-julkaisu/index.html" class="active">Yleiskatsaus</a>
+      <a href="../05-testaus-ja-julkaisu/testitapaukset.html">Testitapaukset</a>
+      <a href="../05-testaus-ja-julkaisu/julkaisu.html">Julkaisuohje ja rollback</a>
+      <a href="../05-testaus-ja-julkaisu/pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaali</a>
+  </aside>
+  <article class="card">
+<h1>5. Testaus ja julkaisu (<em>Testing, QA &amp; Deployment</em>)</h1>
+<p>Tämä osio määrittelee universaalin oppimisalustan (<code>00-learning-platform-app</code>) laadunvarmistusstrategian, testaustyökalujen oppimispolun sekä tavan, jolla koodia hallitaan ja julkaistaan vaiheittain.</p>
+<hr />
+<h2>1. Testausstrategia ja työkalujen oppimispolku</h2>
+<p>Ohjelmistotuotannossa testaus varmistaa, että sovellus täyttää vaatimukset ja että uudet muutokset eivät riko aiemmin toimivia ominaisuuksia (<em>Regression Testing</em>). Testausosaaminen kasvaa projektin mukana vaiheittain:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Vaihe</th>
+<th style="text-align: left;">Testaustaso ja työkalut</th>
+<th style="text-align: left;">Tavoite ja käyttökohde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Vaihe 1 (MVP)</strong></td>
+<td style="text-align: left;"><strong>Manuaalinen testaus + Python <code>pytest</code></strong></td>
+<td style="text-align: left;">Käyttöliittymän toiminnan läpikäynti selaimessa sekä automaattiset yksikkö- ja skeematestit (<code>pytest</code>), joilla varmistetaan että kurssi-JSON-tiedostot ja edistymislaskenta toimivat virheettä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vaihe 2 (Jatkokehitys)</strong></td>
+<td style="text-align: left;"><strong>Postman, Playwright &amp; Robot Framework</strong></td>
+<td style="text-align: left;"><strong>Postman:</strong> REST API -rajapintojen manuaalinen ja automatisoitu testaus.<br><strong>Playwright:</strong> Moderni selainautomaatio (E2E-testit, esim. kurssin avaus ja suorituksen kuittaus).<br><strong>Robot Framework:</strong> Avainsanapohjainen (<em>Keyword-Driven</em>) testiautomaatio (erittäin laajasti käytössä suomalaisissa ICT-yrityksissä).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Datan ja AI-generoidun sisällön laadunvarmistus (<em>Schema Validation</em>)</h2>
+<p>Koska kurssisisällöt tuotetaan tekoälyagenteilla (kuten Claude Code) lohkopohjaisena JSON-rakenteena, järjestelmään rakennetaan automaattinen <strong>skeematarkistus</strong> (<em>Pydantic + pytest</em>):
+* Tarkistaa ennen kurssin lataamista, että <code>course.json</code> ja kaikki oppituntitiedostot sisältävät vaaditut kentät (<code>lesson_id</code>, <code>blocks</code>, kieliversiot).
+* Varmistaa, että kaikkiin kuva- ja videolohkoihin viitatut mediatiedostot löytyvät oikeista poluista eikä rikkinäisiä linkkejä synny.</p>
+<hr />
+<h2>3. Versionhallinta ja julkaisupolku (<em>Git &amp; Deployment Pipeline</em>)</h2>
+<p>Projekti noudattaa nykyaikaista DevOps-kehityspolkua heti alusta alkaen:</p>
+<ol>
+<li><strong>Vaihe 1 – Paikallinen kehitys &amp; GitHub (Heti alusta alkaen):</strong></li>
+<li>Sekä dokumentaatiorepositorio (<code>00-learning-platform-docs</code>) että sovellusrepositorio (<code>00-learning-platform-app</code>) viedään <strong>GitHubiin</strong> heti projektin alussa.</li>
+<li>Sovellus ajetaan paikallisesti kehittäjän työasemalla (<code>localhost</code>).</li>
+<li><strong>Vaihe 2 – Automaattinen CI-testausputki (<em>Continuous Integration</em>):</strong></li>
+<li>Rakennetaan <strong>GitHub Actions</strong> -automaatioputki (ja opiskellaan rinnalla <strong>GitLab CI/CD</strong> -periaatteet), joka ajaa <code>pytest</code>- ja <code>Playwright</code>-testit automaattisesti aina, kun koodia viedään repositorioon (<code>git push</code>).</li>
+<li><strong>Vaihe 3 – Pilvi-SaaS &amp; Mobiilijulkaisu <em>(Suuntaviiva, tarkennetaan myöhemmin)</em>:</strong></li>
+<li>Kun sovellus ja tekninen osaaminen ovat valmiita, sovellus viedään maksuttomaan tai erittäin edulliseen pilviympäristöön (<em>Free Tier</em>, esim. Vercel + Supabase/Render) ja laajennetaan mobiilisovellukseksi.</li>
+</ol>
+<hr />
+<h2>4. Laadunvarmistuksen tulokset (F6)</h2>
+<p>F6-vaiheessa 1.12.2026 toteutettiin frontendin laadunvarmistus. Testit ajettiin Edge-selaimella CDP-ohjauksella tuotantoversiota vasten (<code>http://localhost:3000</code>, backend <code>http://localhost:8100</code>).</p>
+<h3>4.1 Toiminnalliset testit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarkistus</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01…TC-07</td>
+<td style="text-align: left;">🟢 7/7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Näyttöleveydet 375 / 768 / 1024 / 1440 px</td>
+<td style="text-align: left;">🟢 Ei vaakavieritystä, oikea navigaatiorakenne</td>
+</tr>
+<tr>
+<td style="text-align: left;">Selainkonsoli</td>
+<td style="text-align: left;">🟢 Ei virheitä eikä varoituksia</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Lighthouse</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sivu</th>
+<th style="text-align: left;">Suorituskyky</th>
+<th style="text-align: left;">Saavutettavuus</th>
+<th style="text-align: left;">Hyvät käytännöt</th>
+<th style="text-align: left;">SEO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kurssikirjasto (<code>/</code>)</td>
+<td style="text-align: left;">97</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oppitunti (<code>?lang=en</code>)</td>
+<td style="text-align: left;">98</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Korjatut havainnot</h3>
+<p>Lighthouse nosti esiin puuttuvan faviconin ja saavutettavan nimen epäsuhdan (<em>label-content-name-mismatch</em>). Korjaukset:</p>
+<ol>
+<li><code>frontend/app/icon.svg</code> lisättiin faviconiksi.</li>
+<li>Kielipainikkeiden saavutettava nimi vastaa nyt näkyvää tekstiä (<code>FI</code> / <code>EN</code>); ryhmän otsikko <code>Kieli</code> antaa kontekstin.</li>
+<li>Kurssikortin ylimääräinen <code>aria-label</code> poistettiin, jotta näkyvä teksti muodostaa saavutettavan nimen.</li>
+<li>Oppitunnin sisältö sai <code>lang</code>-attribuutin, joten ruudunlukija ääntää vieraan kielen oikein.</li>
+</ol>
+<p>Korjausten jälkeen molemmat sivut saivat saavutettavuudesta ja hyvistä käytännöistä täydet 100 pistettä.</p>
+<hr />
+<h2>5. E2E-testauksen tulokset (F7)</h2>
+<p>F7-vaiheessa 2.12.2026 F6:n manuaaliset testitapaukset automatisoitiin Playwrightilla. Testit ajettiin Chromium-selaimella Playwrightin käynnistämää kehitysversiota vasten (<code>http://localhost:3000</code>, backend <code>http://localhost:8100</code>).</p>
+<h3>5.1 Testitulokset</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarkistus</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC-01…TC-07 + E2E-08…E2E-09</td>
+<td style="text-align: left;">🟢 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kaksi peräkkäistä ajoa</td>
+<td style="text-align: left;">🟢 9/9 molemmilla kerroilla</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ajon kesto</td>
+<td style="text-align: left;">Noin 10 sekuntia</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backendin <code>pytest</code>-testit</td>
+<td style="text-align: left;">🟢 16/16</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>npm run lint</code> / <code>typecheck</code> / <code>build</code></td>
+<td style="text-align: left;">🟢 Kaikki läpi</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Testidatan eristäminen</h3>
+<p>Backendin datahakemisto luetaan nyt <code>LEARNING_PLATFORM_DATA_DIR</code>-ympäristömuuttujasta. Playwright asettaa sen arvoon <code>.e2e-data/</code>, joten testit eivät koske oikeaan <code>data/progress.json</code>-tiedostoon. Tiedoston SHA-256 säilyi testiajojen jälkeen arvossa <code>C727E61B…</code>.</p>
+<h3>5.3 Havainnot ja korjaukset</h3>
+<ol>
+<li>Moduulivälilehden ja murupolun linkeillä oli sama saavutettava nimi. Testi rajattiin <code>navigation</code>-roolin ja nimen <code>Moduulit</code> alle, jolloin strict mode -törmäys poistui.</li>
+<li>Moduulin oikea otsikko on <code>1. Lauseen perusrakenteet ja sanajärjestys</code>, ei lyhyt <code>Perusrakenteet</code>. Testit käyttävät nyt säännöllistä lauseketta, joka kestää otsikon tarkennukset.</li>
+<li>Teematesti ei oleta vaaleaa lähtötilaa, koska käyttöjärjestelmä voi pyytää tummaa teemaa. Testi vertaa tilaa ennen ja jälkeen klikkauksen.</li>
+</ol>
+<h3>5.4 CI-putki</h3>
+<p>Sovellusrepositorioon lisättiin GitHub Actions -putki, joka asentaa Python- ja Node-riippuvuudet, Playwright-selaimen ja ajaa testit jokaisesta <code>main</code>-haaran pushista ja pull requestista. HTML-raportti ladataan artefaktina myös epäonnistuneesta ajosta. F8-vaiheessa erillinen <code>e2e.yml</code> yhdistettiin koottuun <code>ci.yml</code>-työnkulkuun.</p>
+<hr />
+<h2>6. CI-putken tulokset (F8)</h2>
+<p>F8-vaiheessa 2.12.2026 kaikki tarkistukset koottiin yhteen työnkulkuun <code>.github/workflows/ci.yml</code>. Putki jakautuu viiteen jobiin, joista neljä tekee varsinaisen työn ja viides kokoaa tuloksen.</p>
+<h3>6.1 Putken rakenne</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Sisältö</th>
+<th style="text-align: left;">Raportti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Backend tests</code></td>
+<td style="text-align: left;"><code>pytest</code> 52 testiä (44 + 8 PostgreSQL), Docker-build ja savutesti</td>
+<td style="text-align: left;"><code>pytest-report</code>, <code>pytest-postgres-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Frontend checks</code></td>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>E2E tests</code></td>
+<td style="text-align: left;">Playwright 9 testiä, Chromium</td>
+<td style="text-align: left;"><code>playwright-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>API tests (Newman)</code></td>
+<td style="text-align: left;">Postman-kokoelma, 14 pyyntöä</td>
+<td style="text-align: left;"><code>newman-report</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CI success</code></td>
+<td style="text-align: left;">Koontijob, <code>if: always()</code></td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+<p><code>E2E tests</code> ja <code>API tests (Newman)</code> käynnistyvät vasta, kun backend- ja frontend-jobit ovat valmiit. Jos perustarkistus epäonnistuu, raskaat testit jäävät väliin ja CI-minuutteja säästyy. <code>CI success</code> on ainoa tarkistus, joka tarvitsee merkitä pakolliseksi branch protection -säännössä.</p>
+<h3>6.2 Ajojen tulokset</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Commit</th>
+<th style="text-align: left;">Ajo</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>71e0869</code></td>
+<td style="text-align: left;"><code>46896317712</code></td>
+<td style="text-align: left;">✅ Backend + frontend</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>6345346</code></td>
+<td style="text-align: left;"><code>46903579708</code></td>
+<td style="text-align: left;">✅ Backend + frontend + E2E</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bcc6627</code></td>
+<td style="text-align: left;"><code>46906377298</code></td>
+<td style="text-align: left;">✅ Kaikki neljä jobia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c875166</code></td>
+<td style="text-align: left;"><code>46906996943</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>5e6086b</code></td>
+<td style="text-align: left;"><code>47044624597</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, 19 pytest-testiä</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>f59ea28</code></td>
+<td style="text-align: left;"><code>47047025616</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, 27 pytest-testiä, F9.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bc1efd4</code></td>
+<td style="text-align: left;"><code>47048781911</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, 42 pytest-testiä, F9.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>d0074c2</code></td>
+<td style="text-align: left;"><code>47049917845</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, 52 pytest-testiä ja PostgreSQL-vaihe, F9.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>22d49a5</code></td>
+<td style="text-align: left;"><code>47242860595</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, Docker-build ja savutesti, F9.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>b292f49</code></td>
+<td style="text-align: left;"><code>47244886601</code></td>
+<td style="text-align: left;">✅ Kaikki viisi jobia, julkaisu- ja rollback-ohje, F9.5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ef47745</code></td>
+<td style="text-align: left;"><code>46908340667</code></td>
+<td style="text-align: left;">❌ Tahallinen vika: <code>CI success</code> esti</td>
+</tr>
+</tbody>
+</table>
+<p>Viimeisessä ajossa <code>ef47745</code> backend-testi rikottiin tarkoituksella. Frontend oli vihreä, E2E- ja API-jobit jäivät väliin ja <code>CI success</code> epäonnistui. Näin varmistettiin, ettei portti ole pelkkä nimi vaan oikeasti estää rikkinäisen muutoksen. Testihaara poistettiin ajon jälkeen.</p>
+<h3>6.3 API-testit</h3>
+<p>Postman-kokoelma sisältää 14 pyyntöä ja 52 testiä. Kokoelma kattaa health-tarkistuksen, kurssien ja oppituntien haun, kieliversiot, edistymisen tallennuksen, idempotenssin, poiston ja 404-virhepolut. Jokainen <code>POST</code>-testi seuraa <code>DELETE</code>-testillä, joten ajo voidaan toistaa ilman siivousta.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ajo</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Paikallinen ajo 1</td>
+<td style="text-align: left;">✅ 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paikallinen ajo 2</td>
+<td style="text-align: left;">✅ 14/14</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI-ajo</td>
+<td style="text-align: left;">✅ 14/14, JUnit-raportti syntyi</td>
+</tr>
+</tbody>
+</table>
+<h3>6.4 Testidatan eristäminen</h3>
+<p>Backend lukee datahakemiston <code>LEARNING_PLATFORM_DATA_DIR</code>-ympäristömuuttujasta. E2E-testit käyttävät <code>.e2e-data/</code>-hakemistoa ja Newman-ajo <code>.postman-data/</code>-hakemistoa. Oikean <code>data/progress.json</code>-tiedoston SHA-256 säilyi koko F8-vaiheen ajan arvossa <code>C727E61B…</code>.</p>
+<h3>6.5 Julkaisuvalmius</h3>
+<p>CORS-asetus luetaan nyt ympäristömuuttujasta <code>LEARNING_PLATFORM_CORS_ORIGINS</code>. Oletusarvo säilyttää paikallisen kehityksen (<code>http://localhost:3000</code> ja <code>http://localhost:8000</code>), ja pilvijulkaisussa arvoksi annetaan frontendin julkinen osoite. Muutos ei vaadi koodin muokkaamista julkaisun yhteydessä.</p>
+<p>Julkaisun tarkistuslista:</p>
+<ol>
+<li>Frontend julkaistaan ilmaiseen palveluun ja sille asetetaan <code>NEXT_PUBLIC_API_BASE_URL</code>.</li>
+<li>Backend julkaistaan ilmaiseen palveluun ja sille asetetaan <code>LEARNING_PLATFORM_CORS_ORIGINS</code> sekä tarvittaessa <code>LEARNING_PLATFORM_DATA_DIR</code>.</li>
+<li>Julkaisun jälkeen ajetaan savutesti <code>GET /api/health</code>-reittiä vasten.</li>
+<li>Jos savutesti epäonnistuu, palataan edelliseen julkaisuun.</li>
+<li><code>main</code>-haaran branch protection -sääntö otetaan käyttöön ja pakolliseksi tarkistukseksi valitaan <code>CI success</code>.</li>
+</ol>
+<p>Branch protection -sääntöä ei voitu asettaa komentoriviltä, koska <code>gh</code> ei ollut kirjautunut. Se jää manuaaliseksi vaiheeksi GitHubin asetuksissa.</p>
+<p>F9.5 kirjoitti julkaisun yksityiskohtaiset vaiheet, ympäristömuuttujat, versiointikäytännön ja rollback-ohjeen tiedostoon <a href="julkaisu.html">Julkaisuohje ja rollback</a>. Klikkauskohtaiset toimenpiteet ovat <a href="pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaalissa</a>.</p>
+<h3>6.6 Tunnetut rajoitukset</h3>
+<p>Ilmaisten palvelujen backend sammuu käyttämättömyyden jälkeen, joten ensimmäinen pyyntö voi kestää kymmeniä sekunteja. Paikallinen JSON-tallennus ei ole pysyvä useassa instanssissa eikä välttämättä säily uudelleenjulkaisun yli. Pilvijulkaisu on siksi demo, ei tuotantopalvelu. F9.1 lisäsi SQLite- ja PostgreSQL-tallennuksen, F9.2 validoidun JSON-migraation, F9.3 PostgreSQL-integraatiotestit CI:hen ja F9.4 Docker-paketoinnin sekä savutestin. Pilvitietokannan käyttöönotto ja varsinainen julkaisu kuuluvat vaiheisiin F9.5–F9.6.</p>
+<h3>6.7 Tallennuskerroksen, migraation ja PostgreSQL:n testit (F9.1–F9.3)</h3>
+<p>F9.1 erotti tallennuksen rajapintalogiikasta. <code>backend/storage.py</code> sisältää <code>ProgressRepository</code>-rajapinnan ja kolme toteutusta: SQLite, PostgreSQL ja JSON. <code>main.py</code> avaa tallennuksen vasta ensimmäisellä pyynnöllä, joten testit voivat vaihtaa datahakemiston turvallisesti.</p>
+<p>Automaattinen JSON-tuonti varmistaa, ettei käyttäjän aiempi edistyminen katoa tallennustavan vaihdossa. Tuonti tapahtuu vain, jos tietokanta on tyhjä ja <code>storage_meta</code>-taulussa ei ole merkintää <code>json_import_completed</code>.</p>
+<p>F9.2 lisäsi <code>backend/migrate_progress.py</code>-komentotyökalun. Se validoi JSON-datan Pydantic-mallilla ennen tietokantayhteyden avaamista, tukee <code>--dry-run</code>-tilaa ja on idempotentti. Rikkinäinen JSON palauttaa virhekoodin <code>1</code> eikä kirjoita tietokantaan mitään. UTF-8 BOM hyväksytään, koska Windows-työkalut voivat lisätä sen tiedoston alkuun.</p>
+<p>JSON-varatie testataan myös API-tasolla: <code>LEARNING_PLATFORM_STORAGE=json</code> ohjaa edistymisen <code>data/progress.json</code>-tiedostoon, ei luo SQLite-tietokantaa ja raportoi health-vastauksessa tallennustavan <code>json</code>.</p>
+<p>F9.3 lisäsi <code>psycopg</code>-ajurin ja <code>normalize_database_url</code>-apufunktion, joka muuntaa pilvipalvelun <code>postgresql://</code>-osoitteen muotoon <code>postgresql+psycopg://</code>. <code>backend/tests/test_postgres.py</code> sisältää kahdeksan integraatiotestiä, jotka ohitetaan ilman <code>LEARNING_PLATFORM_TEST_DATABASE_URL</code>-muuttujaa. CI:n backend-job käynnistää <code>postgres:16</code>-palvelucontainerin ja ajaa testit oikeaa PostgreSQL:ää vasten.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarkistus</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: left;">✅ 52 testiä: 21 API, 17 tallennus, 6 migraatio, 8 PostgreSQL</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paikallinen ajo ilman testitietokantaa</td>
+<td style="text-align: left;">✅ 44/44, 8 ohitettua</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;">✅ 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman</td>
+<td style="text-align: left;">✅ 52/52 assertiota</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">✅ Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.json</code> SHA-256</td>
+<td style="text-align: left;">✅ <code>C727E61B…4517A4</code>, ei muutosta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.db</code> versionhallinnassa</td>
+<td style="text-align: left;">✅ Ei ole</td>
+</tr>
+</tbody>
+</table>
+<p>Testit kattavat SQLite-tuonnin, tuonnin idempotenssin, merkinnän ja poiston, tuntemattoman kurssin oletusarvot, JSON-varatien, virheellisen tallennustavan, rikkinäisen JSONin, väärän rakenteen, BOM-merkinnän, migraatiokomennon virhekoodit ja PostgreSQL:n vastaavat operaatiot.</p>
+<h3>6.8 Docker-paketointi ja savutesti (F9.4)</h3>
+<p>F9.4 paketoi backendin ajokelpoiseksi Docker-kuvaksi ja lisäsi julkaisun jälkeisen savutestin. <code>Dockerfile</code> käyttää <code>python:3.11-slim</code>-pohjakuvaa, asentaa riippuvuudet <code>backend/requirements.txt</code>-tiedostosta ja kopioi <code>backend/</code>- sekä <code>content-modules/</code>-hakemistot. Kontti ei aja juurikäyttäjänä, kuuntelee ympäristömuuttujan <code>PORT</code> osoittamaa porttia ja käyttää terveystarkistuksessaan <code>/api/health</code>-reittiä.</p>
+<p><code>render.yaml</code> sisältää Renderin blueprintin, joka käyttää samaa Dockerfileä. Tietokantayhteys ja CORS-osoite kysytään palvelua luotaessa (<code>sync: false</code>), joten salaisuudet eivät päädy repositorioon. <code>.env.example</code> dokumentoi kaikki backendin ympäristömuuttujat ja <code>.dockerignore</code> pitää build-kontekstin pienenä. Sama kuva toimii myös AWS:ssä ja Azuressa.</p>
+<p><code>scripts/smoke_test.py</code> tarkistaa health-, kurssilista- ja edistymisreitit pelkällä Pythonin standardikirjastolla. Se ei kirjoita dataa, joten sen voi ajaa myös julkaistua ympäristöä vasten. <code>--wait</code>-valitsimella voidaan odottaa ilmaisten pilvipalvelujen hidasta käynnistymistä. Skripti palauttaa virhekoodin <code>1</code>, jos jokin tarkistus epäonnistuu.</p>
+<p>CI:n backend-job rakentaa Docker-kuvan, käynnistää kontin ja ajaa savutestin oikeaa konttia vasten. Näin paketointi ja julkaisukonfiguraatio testataan jokaisessa pushissa, vaikka paikallisella työasemalla ei olisi Dockeria.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tarkistus</th>
+<th style="text-align: left;">Tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pytest</code></td>
+<td style="text-align: left;">✅ 44/44, 8 ohitettua ilman testitietokantaa</td>
+</tr>
+<tr>
+<td style="text-align: left;">E2E</td>
+<td style="text-align: left;">✅ 9/9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Newman</td>
+<td style="text-align: left;">✅ 52/52 assertiota</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lint</code>, <code>typecheck</code>, <code>build</code></td>
+<td style="text-align: left;">✅ Läpi</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutesti paikallista backendia vasten</td>
+<td style="text-align: left;">✅ Health, kurssilista ja edistyminen OK</td>
+</tr>
+<tr>
+<td style="text-align: left;">Savutestin virhepolku</td>
+<td style="text-align: left;">✅ Virhekoodi <code>1</code>, kun backend ei vastaa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>actionlint</code></td>
+<td style="text-align: left;">✅ <code>.github/workflows/ci.yml</code> hyväksyttiin</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data/progress.json</code> SHA-256</td>
+<td style="text-align: left;">✅ <code>C727E61B…4517A4</code>, ei muutosta</td>
+</tr>
+<tr>
+<td style="text-align: left;">Docker-build ja kontin savutesti</td>
+<td style="text-align: left;">✅ CI-ajossa <code>47242860595</code>, commit <code>22d49a5</code>, 5/5 jobia</td>
+</tr>
+</tbody>
+</table>
+<p>Paikallisella työasemalla ei ollut Dockeria, joten Docker-build ja kontin savutesti validoitiin CI:ssä. GitHub Actions -palvelussa oli samaan aikaan hetkellinen häiriö, minkä vuoksi ensimmäiset ajot peruuntuivat; lopullinen vihreä ajo tehtiin häiriön väistyttyä.</p>
+<hr />
+<h2>7. Dokumentaation osat</h2>
+<ul>
+<li><strong><a href="testitapaukset.html">Testitapaukset (Test Cases)</a>:</strong> Yksilöidyt testitapaukset (<code>TC-01</code>…<code>TC-17</code> ja <code>E2E-08</code>…<code>E2E-09</code>), joilla jokainen Versio 1.0 (MVP) -vaatimus hyväksytään.</li>
+<li><strong><a href="julkaisu.html">Julkaisuohje ja rollback</a>:</strong> Julkaisun vaiheet vaihtoehdoille A (Vercel + Render + Supabase), B (AWS) ja C (Azure), ympäristömuuttujat, versiointi, savutesti ja rollback-ohje.</li>
+<li><strong><a href="pilvijulkaisun-manuaali.html">Pilvijulkaisun manuaali</a>:</strong> Klikkauskohtaiset ohjeet Supabasen, Renderin, Vercelin, AWS:n ja Azuren käyttöön sekä julkaisun kirjaamiseen.</li>
+</ul>
+    <div class="prevnext">
+      <span><a href="../04-kayttoliittyma-ux/rautalankamallit.html">← Wireframes</a></span>
+      <span><a class="next" href="../05-testaus-ja-julkaisu/testitapaukset.html">Testitapaukset →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>
