@@ -1,0 +1,248 @@
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 Implementation of Course and Exam Creation — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:96%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
+  .side-group{margin-top:2px}
+  .side-parent{display:flex;align-items:center;gap:0}
+  .side-parent>a{flex:1;font-weight:700}
+  .side-toggle{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 5px;font-size:11px;line-height:1;border-radius:6px}
+  .side-toggle:hover{background:var(--bg);color:var(--ink)}
+  .side-chevron{display:inline-block;transition:transform .15s ease}
+  .side-group.open .side-chevron{transform:rotate(90deg)}
+  .side-sub{margin-left:12px;padding-left:8px;border-left:1px solid var(--line)}
+  .js .side-group:not(.open) .side-sub{display:none}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static;max-height:none;overflow-y:visible} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <div class="side-group" data-group="01-perusteet-ja-tyokalut">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="1.0 Basics and Tools"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/00-esittely.html">1.0 Basics and Tools</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+          <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="02-backend-ja-api">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="2.0 Backend and REST API"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/00-esittely.html">2.0 Backend and REST API</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="03-frontend-react-nextjs">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="3.0 Frontend (Next.js, React & TypeScript)"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/00-esittely.html">3.0 Frontend (Next.js, React & TypeScript)</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="04-devops-ja-ai-agentit">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="4.0 DevOps, Test Automation and AI"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/00-esittely.html">4.0 DevOps, Test Automation and AI</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html">4.6 Languages and Translating the Site</a>
+        </div>
+      </div>
+      <div class="side-group open" data-group="05-kaytannon-toteutus-ja-ai">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="true" aria-label="5.0 Course and Exam Creation: Features in a Local Demo Environment"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/00-esittely.html">5.0 Course and Exam Creation: Features in a Local Demo Environment</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/01-teknologiat-ja-toteutus.html">5.1 Technologies of Course and Exam Creation</a>
+          <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.html" class="active">5.2 Implementation of Course and Exam Creation</a>
+        </div>
+      </div>
+    </aside>
+  <article class="card">
+<h1>5.2 Implementation of Course and Exam Creation</h1>
+<p>This lecture walks through, step by step, <strong>what was coded for course and exam creation and in which order</strong>. Each step states the goal, the code that was produced (file and core idea) and how completion can be seen. Concepts are explained where they appear — the lecture is written for a reader who has not built a persistent editor before.</p>
+
+<h2>1. Starting point: demos without persistence</h2>
+<p>Before this work, the course- and exam-creation editors were demo-grade: blocks lived only in React state, the <em>Save draft</em> button only set a note text, and <em>Publish</em> was disabled. The backend could only read finished JSON course packages (<code>content-modules/</code>) and store learner progress; there was no write interface for content at all.</p>
+<p><strong>Goal:</strong> the chain <em>editor → backend → files → learner view</em> works locally so that work done in the editor persists, survives a restart and appears in the learner view after publishing. AI stays outside this work except for the separately planned local demo bridge (step 8).</p>
+
+<h2>2. Step 1: schemas first</h2>
+<p><strong>Idea.</strong> The schema is the contract between all layers: the editor produces a shape, the API validates it, files store it and the learner view reads it. When the contract changes, every party changes — so the schema is written first.</p>
+<ul>
+<li><code>backend/schemas.py</code>: <code>ContentBlock</code> gained optional formatting fields (<code>color</code>, <code>bg</code>, <code>font_family</code>, <code>font_size</code>, <code>align</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>items</code>, <code>url</code>, <code>alt</code>, <code>indent</code>).</li>
+<li><code>CourseManifest</code> gained <code>status</code> (draft/review/approved/published), <code>doc_bg</code> (document background) and <code>sources</code> (source references).</li>
+<li>Exams got their own models, <code>ExamItem</code> and <code>ExamDocument</code> (fields including <code>options</code>, <code>answer</code>, <code>explanation</code>).</li>
+<li><strong>Rule:</strong> all new fields are optional, so existing course packages keep validating unchanged — no regression is introduced.</li>
+</ul>
+<p><strong>Completion can be seen</strong> by starting the backend: <code>GET /api/courses</code> still returns the existing course even though the schema gained fields.</p>
+
+<h2>3. Step 2: DraftStore — file-based storage</h2>
+<p><strong>Idea.</strong> Drafts live in a <code>content-drafts/</code> folder in the same package structure as published courses (<code>course.json</code> plus per-language lesson files). Publishing is a separate step: the whole package is validated and only then copied to <code>content-modules/</code>, where the learner view reads it. Unfinished work therefore never becomes visible to learners.</p>
+<ul>
+<li><strong>Safety:</strong> course, module and lesson identifiers are validated with slug rules (letters, numbers and hyphens only) — an identifier cannot escape the folder tree (<code>../</code> traversal is blocked).</li>
+<li><strong>Atomic writes:</strong> data is written to a temp file first and swapped into place with a single <code>replace</code>. An interrupted save cannot corrupt the existing file.</li>
+<li><strong>Copy-on-write:</strong> opening a published course for editing first copies the package to a draft. The published original stays untouched until a new version is published.</li>
+<li><strong>Publishing:</strong> every referenced lesson file is loaded and validated; only then is the package copied (through a staging folder, so the target never holds a half-copied package) and its status set to <code>published</code>.</li>
+</ul>
+<pre><code>def _atomic_write_json(path, data):
+    tmp = path.with_suffix(path.suffix + f".tmp-{uuid4().hex[:8]}")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    tmp.replace(path)</code></pre>
+
+<h2>4. Step 3: API endpoints</h2>
+<p><strong>Idea.</strong> The editor does not write files itself — it talks to the backend with ordinary HTTP requests. A new router, <code>backend/authoring_api.py</code>, groups all storage endpoints, and it is connected to the app with one line (<code>app.include_router(...)</code>).</p>
+<table>
+<thead>
+<tr><th>Endpoint</th><th>Task</th><th>Success</th></tr>
+</thead>
+<tbody>
+<tr><td><code>GET /api/authoring/courses</code></td><td>Lists drafts and published courses with statuses</td><td>200 + list</td></tr>
+<tr><td><code>POST /api/authoring/courses</code></td><td>Creates a new course draft from a manifest</td><td>201</td></tr>
+<tr><td><code>GET /api/authoring/courses/{id}</code></td><td>Fetches the manifest (copy-on-write when needed)</td><td>200</td></tr>
+<tr><td><code>PUT /api/authoring/courses/{id}</code></td><td>Saves the manifest (titles, descriptions, status, sources, doc_bg)</td><td>200</td></tr>
+<tr><td><code>GET/PUT …/lessons/{id}?lang=fi</code></td><td>Fetches/saves one language version of a lesson with its blocks</td><td>200</td></tr>
+<tr><td><code>POST …/modules</code>, <code>POST …/lessons</code></td><td>Adds a module or a lesson to the structure</td><td>201</td></tr>
+<tr><td><code>DELETE …/lessons/{id}</code>, <code>DELETE …/modules/{id}</code></td><td>Removes a structure part and its files from the draft</td><td>200</td></tr>
+<tr><td><code>POST …/lessons/{id}/copy-language</code></td><td>Copies a lesson to another language for editing</td><td>200</td></tr>
+<tr><td><code>POST …/review</code>, <code>…/approve</code>, <code>…/publish</code></td><td>Status transitions and publishing</td><td>200</td></tr>
+<tr><td><code>GET/PUT /api/authoring/exams/{id}</code>, <code>POST …/publish</code></td><td>Exam document storage and file export</td><td>200</td></tr>
+</tbody>
+</table>
+<p><strong>Error responses</strong> are conventional: unknown resource 404, identifier already exists 409, schema or identifier error 422. The editor shows the error as text in its note field instead of crashing.</p>
+
+<h2>5. Step 4: frontend types, API functions and the mapping layer</h2>
+<ul>
+<li><code>frontend/lib/types.ts</code> mirrors the backend schemas as types (ContentBlock's new fields, CourseManifest's status/doc_bg/sources, ExamItem/ExamDocument).</li>
+<li><code>frontend/lib/api.ts</code> gained authoring functions (listing, fetching, saving, structure operations, status transitions, publishing, AI requests) on top of its existing <code>fetchJson</code> helper — one error type (<code>ApiError</code> with its status field) serves their handling too.</li>
+<li><strong>The mapping layer:</strong> the editor's block (<code>DocBlock</code>, numeric id, camelCase fields: <code>fontFamily</code>) and the backend's block (<code>ContentBlock</code>, string id <code>b1…bN</code>, snake_case: <code>font_family</code>) differ. Two small conversion functions (<code>contentBlockToDocBlock</code> / <code>docBlockToContentBlock</code>) translate between them, so the rest of the code never notices the difference.</li>
+</ul>
+
+<h2>6. Step 5: editor state, loading and saving</h2>
+<p><strong>Loading.</strong> Depending on the entry point (main page / management page), the editor loads the course list and picks the first course: the topic view is derived from the manifest (modules → topics, lessons → sections), and the first lesson is loaded with its blocks. If the backend does not answer, the demo data stays in use — the UI does not break, but saving reports the error.</p>
+<p><strong>Saving.</strong> <em>Save draft</em> sends the manifest first (titles, descriptions, status, sources and the document background colour), then the current lesson's blocks in converted form. <em>Send for review</em> saves and switches the status to <code>review</code>; <em>Approve</em> sets <code>approved</code>; only then does <em>Publish</em> activate and call the publish endpoint. Every step updates the visible state from the server response.</p>
+<p><strong>Topic and section structure.</strong> <em>+ Topic</em> creates a new module through the API, <em>+ Section</em> a new lesson in the selected module; the selected section and topic can be deleted with their own buttons. Structure changes refresh both the UI tree and the server manifest from the same response.</p>
+
+<h2>7. Step 6: block editing and tools</h2>
+<ul>
+<li><strong>History first (undo/redo):</strong> every block change goes through one <code>commitBlocks</code> function that pushes the previous state onto the undo stack. One central place = every edit is undoable.</li>
+<li><strong>Block operations:</strong> add (all block kinds), delete, duplicate, move up/down and convert type — all for the selected block from the tools panel.</li>
+<li><strong>Text editing:</strong> the selected block's text is edited in a textarea; formatting buttons wrap the selection with markdown-lite markers (<code>**</code>, <code>*</code>, <code>~~</code>, backticks, links). Block-level emphasis (bold, italic, underline), alignment, size and indent are separate buttons.</li>
+<li><strong>The tools panel as a whole:</strong> font family and size, heading levels, indent, colours (font colour, font background, document background) through the colour-field picker, colour themes from a dropdown, clear formatting and the history buttons. Actual text formatting (emphasis, lists, table editing) is supported by a shared <code>FormattedText</code> renderer used by both the editor and the learner view.</li>
+</ul>
+
+<h2>8. Step 7: colours and fonts in the editors</h2>
+<ul>
+<li><strong>The HSV colour field:</strong> the <code>SpectrumPicker</code> component combines a saturation/brightness field with a hue bar; pointer events (with pointer capture) and arrow keys update one hex value that the dialog manages otherwise.</li>
+<li><strong>Three targets, one dialog:</strong> the <code>colorTarget</code> state (text/bg/doc) decides which field the choice is written to from the Apply button — font colour to the block, font background as its highlight, or the document background for the whole document.</li>
+<li><strong>Automatic font discovery:</strong> on mount, the editor loads locally installed fonts (the Local Font Access API, where supported) and previously added Google fonts; the menu fills itself. <em>Add font</em> loads a new family from Google Fonts, remembers it for later sessions and selects it.</li>
+</ul>
+
+<h2>9. Step 8: AI connection (OpenRouter + Claude Code bridge)</h2>
+<p><strong>Backend generation.</strong> The <code>ai_generation</code> module calls OpenRouter's chat endpoint (environment variables <code>OPENROUTER_API_KEY</code> and <code>OPENROUTER_MODEL</code>). The prompt demands JSON only; the response is parsed and validated with the same Pydantic schemas as manual content, with one repair retry carrying the validation error. A successful generation lands in the draft store — until publishing it is an ordinary draft.</p>
+<p><strong>The request flow.</strong> The editor's AI tab first creates a request (<code>POST /api/authoring/ai-requests</code>), after which <code>…/generate</code> runs the generation. Without a key the endpoint answers 503 and the UI points to the local Claude Code bridge: a session fulfils the draft directly and marks the request done (<code>…/complete</code>). Both routes end in the same review step — the only difference is who produced the draft.</p>
+<p><strong>Exams the same way.</strong> Exam AI sends a similar request of kind <code>exam</code>: generation produces an <code>ExamDocument</code> draft (questions, options, answer key and explanations), which — validated — opens in the editor for review.</p>
+
+<h2>10. Step 9: exams on the same foundation</h2>
+<p>The exam editor shares the course editor's structures: the same block operations and tools, but storage is a single document (<code>ExamDocument</code>) instead of a course package. Per-item fields (options, correct answer, explanation) appear in the tools panel when the selected block is a question, gap-fill or open type. Review, approval and publishing work through the same status transitions; a published exam is one JSON file under <code>content-modules/exams/</code>. The learner's exam-taking view is not part of this step.</p>
+
+<h2>11. Step 10: testing and verification</h2>
+<ul>
+<li><strong>Backend (pytest):</strong> the new <code>test_authoring.py</code> covers the whole chain — create a course, add a module and lesson, save, verify an unpublished course does not appear in the learner view, run the status transitions (review → approve → publish) and confirm the published package is visible in the reading path; additionally, rejection of an invalid block (422), blocked path traversal, exam document storage and publishing, and AI generation with a mocked LLM response plus 503 without a key.</li>
+<li><strong>Frontend:</strong> <code>npm run typecheck</code> passes cleanly; the dev server compiles both editor pages without errors.</li>
+<li><strong>Manual E2E chain:</strong> create a course in the editor → edit FI lessons with the tools → save the draft → restart the backend (the draft survives) → send for review → approve → publish → open the learner view and check the formatting → mark progress. The same for an exam document.</li>
+</ul>
+<p><strong>The general lesson:</strong> every step was finished and verified before the next — schema first, then storage and its tests, only then the UI on top. Errors are cheapest where they originate.</p>
+
+<h2>12. Exercise and sign-off</h2>
+<p><strong>Exercise.</strong> Build a minimal version yourself: (1) add one optional field to both schemas (backend and frontend types), (2) create a test course with plain API calls (for example curl or Postman), (3) publish it and open the learner view. Write down in which files you made changes and why exactly there.</p>
+<p><strong>Sign-off.</strong> Write <code>jatka</code> ("continue") when the exercise is done. The module is complete — course and exam creation implementation has been walked through step by step for a beginner.</p>
+
+    <div class="prevnext">
+      <span><a href="01-teknologiat-ja-toteutus.html">← 5.1 Technologies of Course and Exam Creation</a></span>
+      <span><a class="next" href="../../07-kaytto-ja-asennus/index.html">Overview →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+<script>
+(function(){document.documentElement.classList.add('js');var KEY='knowvera-side-groups';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}document.querySelectorAll('.side-group').forEach(function(g){var id=g.getAttribute('data-group');var open=g.classList.contains('open')||saved[id]===true;if(g.querySelector('a.active'))open=true;g.classList.toggle('open',open);function setOpen(v){g.classList.toggle('open',v);var b=g.querySelector('.side-toggle');if(b)b.setAttribute('aria-expanded',v?'true':'false');saved[id]=v;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}var btn=g.querySelector('.side-toggle');if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.addEventListener('click',function(){setOpen(!g.classList.contains('open'))});}var link=g.querySelector('.side-parent>a');if(link)link.addEventListener('click',function(e){if(!g.classList.contains('open')){e.preventDefault();setOpen(true);}});});})();
+</script>
+</body>
+</html>
