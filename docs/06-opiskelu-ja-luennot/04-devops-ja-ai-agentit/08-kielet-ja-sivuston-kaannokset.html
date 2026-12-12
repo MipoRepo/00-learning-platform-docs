@@ -123,6 +123,8 @@
 <p>Suhteellinen polku lasketaan aina <em>sivun omasta sijainnista</em>, ei sivuston juuresta. Kun sivu siirtyy tai sen peili on syvemmällä puussa, jokainen <code>../</code> on laskettava uudelleen.</p>
 </div>
 
+<p><strong>Käyttö.</strong> Kun lisäät sivustolle uuden sivun, luo se ensin suomenkieliseen puuhun, kopioi sen rakenne englanninkieliseen puuhun <em>samalle polulle</em>, säädä suhteellisten polkujen syvyys EN-sivulla, aseta kielivalitsin oikeaan muotoon ja käännä sisältö. Tarkista lopuksi kohdan 7 lista molemmista kielipuista ennen kuin commitoit.</p>
+
 <h2>3. Kielivalitsin (<em>language toggle</em>)</h2>
 <p>Jokaisen sivun yläpalkissa on pieni kaksiosainen kielivalitsin. Sen säännöt ovat yksinkertaiset:</p>
 <ul>
@@ -139,8 +141,24 @@
 &lt;span class="active"&gt;EN&lt;/span&gt;&lt;/div&gt;</code></pre>
 <p>Huomaa myös sivun <code>&lt;html lang="fi"&gt;</code> -attribuutti: sen on oltava oikea jokaisella sivulla, sillä ruudunlukijat ja hakukoneet käyttävät sitä. Peilisivusto kannattaa siis aina myös tarkistaa sen varalta, ettei kielitunniste jää vahingossa lähdekieliseksi.</p>
 
-<h2>4. Konekäännös pohjana, ihminen korjaa päälle</h2>
-<p>Tämän sivuston englanninkielinen peili tuotettiin konekäännöksellä (Argos Translate, suomi → englanti), joka kääntää tekstiä offline-tilassa ilman ulkoisia palveluita. Konekäännös on hyvä pohja rakenteelle ja leipätekstille, mutta se ei korjaa seuraavia asioita automaattisesti:</p>
+<h2>4. Konekäännös: Argos Translate — kuvaus ja käyttö</h2>
+<p><strong>Kuvaus.</strong> Argos Translate on avoimen lähdekoodin ja offline-tilassa toimiva konekäännöskirjasto Pythonille. Käännös tehdään neuroverkkopohjaisilla malleilla (OpenNMT-perhe, ajossa CTranslate2), ja jokainen kielipari — tässä suomi → englanti — on erillinen ladattava mallipaketti. Tekstiä ei lähetetä mihinkään ulkoiseen palveluun: koko käännös tapahtuu sillä koneella, jolla kirjastoa ajetaan. Dokumentaatiosivustolle tämä sopii, koska käännettävä aineisto on omaa eikä käännöstä tarvitse tehdä reaaliajassa.</p>
+<p><strong>Käyttö.</strong> Kirjasto asennetaan pipillä, ja kieliparin malli ladataan ja asennetaan kerran:</p>
+<pre><code>pip install argostranslate
+
+import argostranslate.package
+import argostranslate.translate
+
+argostranslate.package.update_package_index()
+available = argostranslate.package.get_available_packages()
+package = next(filter(
+    lambda x: x.from_code == "fi" and x.to_code == "en", available))
+argostranslate.package.install_from_path(package.download())
+
+print(argostranslate.translate.translate("Hei maailma", "fi", "en"))
+# Hello world</code></pre>
+<p>Asennuksen jälkeen kääntäminen on yksi funktiokutsu: <code>argostranslate.translate.translate(teksti, "fi", "en")</code>. Sivustokäytössä toimitaan teksti kerrallaan: sivun näkyvä teksti (otsikot, leipäteksti, painikkeet) poimitaan, käännetään ja kirjoitetaan takaisin samaan HTML-rakenteeseen, jolloin tagit, tunnisteet ja linkit pysyvät koskemattomina. Tämän sivun englanninkielinen peili tuotettiin juuri näin.</p>
+<p>Konekäännös on kuitenkin vain pohja. Se ei korjaa automaattisesti seuraavia asioita:</p>
 <ul>
 <li><strong>Upotetut demot ja käyttöliittymätekstit.</strong> Sivuihin upotettu interaktiivinen demo (esim. backend-hallintapaneeli iframe-kehyksessä) ja sen JavaScriptin tuottamat tekstit eivät kulje tavallisen sivukäännöksen mukana. Ne on käännettävä ja tarkistettava erikseen.</li>
 <li><strong>Omat nimet ja termit.</strong> Konekäännös voi "kääntää" myös sellaisia sanoja, joita ei ole tarkoitus kääntää — esimerkiksi sivuston nimi Knowvera on jossain automaatiossa päätynyt muotoon "Knowledge". Tuotemerkki, tiedostonimet ja kooditermit on tarkistettava aina käsin.</li>

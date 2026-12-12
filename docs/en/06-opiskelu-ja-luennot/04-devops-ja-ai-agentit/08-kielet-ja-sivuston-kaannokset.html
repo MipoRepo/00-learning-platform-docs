@@ -123,6 +123,8 @@
 <p>A relative path is always calculated from <em>the page's own location</em>, not from the site root. When a page moves — or its mirror sits deeper in the tree — every <code>../</code> must be recalculated.</p>
 </div>
 
+<p><strong>Usage.</strong> When you add a new page to the site, create it first in the Finnish tree, copy its structure into the English tree at <em>the same path</em>, adjust the relative-path depth on the EN page, set the language toggle to the correct form, and translate the content. Finally, run the section 7 checklist on both language trees before committing.</p>
+
 <h2>3. The language toggle</h2>
 <p>Every page has a small two-part language toggle in the top bar. Its rules are simple:</p>
 <ul>
@@ -139,8 +141,24 @@
 &lt;span class="active"&gt;EN&lt;/span&gt;&lt;/div&gt;</code></pre>
 <p>Also note the page's <code>&lt;html lang="en"&gt;</code> attribute: it must be correct on every page, because screen readers and search engines rely on it. A mirror site should therefore always be checked for language identifiers accidentally left in the source language.</p>
 
-<h2>4. Machine translation as a base, a human fixes on top</h2>
-<p>This site's English mirror was produced with machine translation (Argos Translate, Finnish → English), which translates text offline without external services. Machine translation is a good base for structure and body text, but it does not automatically fix the following:</p>
+<h2>4. Machine translation: Argos Translate — description and usage</h2>
+<p><strong>Description.</strong> Argos Translate is an open-source, offline machine translation library for Python. Translation is done with neural network models (OpenNMT family, run via CTranslate2 inference), and each language pair — here Finnish → English — is a separate downloadable model package. No text is sent to any external service: the whole translation happens on the machine running the library. This suits a documentation site because the material is your own and translation does not need to happen in real time.</p>
+<p><strong>Usage.</strong> Install the library with pip, and download and install the language-pair model once:</p>
+<pre><code>pip install argostranslate
+
+import argostranslate.package
+import argostranslate.translate
+
+argostranslate.package.update_package_index()
+available = argostranslate.package.get_available_packages()
+package = next(filter(
+    lambda x: x.from_code == "fi" and x.to_code == "en", available))
+argostranslate.package.install_from_path(package.download())
+
+print(argostranslate.translate.translate("Hei maailma", "fi", "en"))
+# Hello world</code></pre>
+<p>After installation, translating is a single function call: <code>argostranslate.translate.translate(text, "fi", "en")</code>. In site use, work text by text: the page's visible text (headings, body text, buttons) is extracted, translated and written back into the same HTML structure, leaving tags, identifiers and links untouched. The Finnish counterpart of this page was produced exactly this way.</p>
+<p>Machine translation is only a base, though. It does not automatically fix the following:</p>
 <ul>
 <li><strong>Embedded demos and UI texts.</strong> An interactive demo embedded in a page (for example the backend admin panel in an iframe frame) and the strings produced by its JavaScript do not travel along with ordinary page translation. They must be translated and checked separately.</li>
 <li><strong>Proper names and terms.</strong> Machine translation may also "translate" words that should not be translated — for example, the site name Knowvera has ended up as "Knowledge" in some automation. Brand names, file names and code terms must always be checked by hand.</li>
