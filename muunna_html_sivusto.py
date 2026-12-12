@@ -103,7 +103,7 @@ CSS = """
   *{box-sizing:border-box}
   body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
   header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
-  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar{width:96%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .topbar img{height:42px;width:auto}
   nav.sections{display:flex;gap:4px;flex-wrap:wrap}
   nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
