@@ -52,6 +52,7 @@ NAV = [
     ]),
     ("6. Toteutus", [
         ("Yleiskatsaus", "06-opiskelu-ja-luennot/index.md"),
+        ("1.0 Perusteet ja työkalut", "06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/00-esittely.md"),
         ("1.1 Git, GitHub & Terminaali", "06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.md"),
         ("1.2 JSON & REST API", "06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.md"),
         ("2.1 Python-ympäristö, FastAPI & Pydantic", "06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-puuttuva-luento.md"),
@@ -77,11 +78,13 @@ TOTEUTUS_EXTRA = [
     ("2.1b Toteutussuunnitelma (Backend v0.1.0)", "06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.md"),
     ("2.2 REST-päätepisteet, tiedostonkäsittely & pytest", "06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.md"),
     ("2.2b Toteutussuunnitelma (Moduuli 2.2)", "06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.md"),
+    ("3.0 Frontend (Next.js, React & TypeScript)", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/00-esittely.md"),
     ("3.1 JavaScript & TypeScript", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.md"),
     ("3.2 React-komponentit & tila", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.md"),
     ("3.3 Next.js & reititys", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.md"),
     ("3.4 CSS & Tailwind CSS", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.md"),
     ("3.5 Toteutussuunnitelma (Frontend)", "06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.md"),
+    ("4.0 DevOps, testiautomaatio ja AI", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/00-esittely.md"),
     ("4.1 AI-skeemat & agentit", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.md"),
     ("4.2 API-testaus: Postman", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.md"),
     ("4.3 E2E-testaus: Playwright", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.md"),
@@ -97,8 +100,8 @@ TOTEUTUS_EXTRA = [
 ]
 for i, (title, path) in enumerate(NAV):
     if title == "6. Toteutus":
-        NAV[i] = (title, path + [("2.1 Python-ympäristö, FastAPI & Pydantic", "06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.md")] + TOTEUTUS_EXTRA)
-        NAV[i][1].pop(3)  # poista yllä oleva virheellinen väliaikainen rivi (korvataan oikealla yllä)
+        NAV[i] = (title, path + [("2.0 Backend ja REST API", "06-opiskelu-ja-luennot/02-backend-ja-api/00-esittely.md"), ("2.1 Python-ympäristö, FastAPI & Pydantic", "06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.md")] + TOTEUTUS_EXTRA)
+        NAV[i][1].pop(4)  # poista yllä oleva virheellinen väliaikainen rivi (korvataan oikealla yllä)
         break
 
 CSS = """
@@ -114,6 +117,15 @@ CSS = """
   nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
   .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
   aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
+  .side-group{margin-top:2px}
+  .side-parent{display:flex;align-items:center;gap:0}
+  .side-parent>a{flex:1}
+  .side-toggle{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 5px;font-size:11px;line-height:1;border-radius:6px}
+  .side-toggle:hover{background:var(--bg);color:var(--ink)}
+  .side-chevron{display:inline-block;transition:transform .15s ease}
+  .side-group.open .side-chevron{transform:rotate(90deg)}
+  .side-sub{margin-left:12px;padding-left:8px;border-left:1px solid var(--line)}
+  .js .side-group:not(.open) .side-sub{display:none}
   aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
   aside.side a:hover{background:var(--bg)}
@@ -149,6 +161,12 @@ CSS = """
 MERMAID_JS = """
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>if (window.mermaid) { mermaid.initialize({ startOnLoad: true }); }</script>
+"""
+
+SIDE_GROUPS_JS = """
+<script>
+(function(){document.documentElement.classList.add('js');var KEY='knowvera-side-groups';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}document.querySelectorAll('.side-group').forEach(function(g){var id=g.getAttribute('data-group');var open=g.classList.contains('open')||saved[id]===true;if(g.querySelector('a.active'))open=true;g.classList.toggle('open',open);var btn=g.querySelector('.side-toggle');if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.addEventListener('click',function(){var now=g.classList.toggle('open');btn.setAttribute('aria-expanded',now?'true':'false');saved[id]=now;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});}});})();
+</script>
 """
 
 
@@ -211,12 +229,52 @@ def render_page(md_rel: str, md_text: str) -> str:
         tabs.append(f'      <a href="{href}"{active}>{label}</a>')
     tabs_html = "\n".join(tabs)
 
-    side_links = []
-    for label, path in section_pages:
+    def _side_link(label, path):
         active = ' class="active"' if path == md_rel else ""
-        heading = label if path != section_pages[0][1] else (section_title or label)
-        side_links.append(f'      <a href="{prefix + html_path(path)}"{active}>{label}</a>')
-    side_html = "\n".join(side_links)
+        return f'      <a href="{prefix + html_path(path)}"{active}>{label}</a>'
+
+    if section_title == "6. Toteutus":
+        # Ryhmittele moduuleittain: Yleiskatsaus erillään, moduulit 01-05 kokoontaittuvina ryhminä X.0-ylätasolla.
+        side_parts = []
+        groups = []
+        for label, path in section_pages:
+            parts = path.split("/")
+            if parts[-1] == "index.md":
+                side_parts.append(_side_link(label, path))
+                continue
+            folder = parts[1] if len(parts) > 1 else ""
+            if not groups or groups[-1][0] != folder:
+                groups.append((folder, []))
+            groups[-1][1].append((label, path))
+        for folder, items in groups:
+            parent = next((it for it in items if it[1].endswith("00-esittely.md")), None)
+            if parent is None:
+                for label, path in items:
+                    side_parts.append(_side_link(label, path))
+                continue
+            is_open = any(path == md_rel for _lb, path in items)
+            open_cls = " open" if is_open else ""
+            expanded = "true" if is_open else "false"
+            side_parts.append(f'      <div class="side-group{open_cls}" data-group="{folder}">')
+            p_active = ' class="active"' if parent[1] == md_rel else ""
+            side_parts.append(
+                f'        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="{expanded}" aria-label="{parent[0]}"><span class="side-chevron" aria-hidden="true">▸</span></button>'
+                f'<a href="{prefix + html_path(parent[1])}"{p_active}>{parent[0]}</a></div>'
+            )
+            side_parts.append('        <div class="side-sub">')
+            for label, path in items:
+                if path == parent[1]:
+                    continue
+                active = ' class="active"' if path == md_rel else ""
+                side_parts.append(f'          <a href="{prefix + html_path(path)}"{active}>{label}</a>')
+            side_parts.append('        </div>')
+            side_parts.append('      </div>')
+        side_html = "\n".join(side_parts)
+    else:
+        side_links = []
+        for label, path in section_pages:
+            side_links.append(_side_link(label, path))
+        side_html = "\n".join(side_links)
     side_title = section_title or "Sivusto"
 
     flat = flat_pages()
@@ -232,6 +290,7 @@ def render_page(md_rel: str, md_text: str) -> str:
 
     body = convert(md_text)
     mermaid_js = MERMAID_JS if 'class="mermaid"' in body else ""
+    side_js = SIDE_GROUPS_JS if section_title == "6. Toteutus" else ""
     return f"""<!doctype html>
 <html lang="fi">
 <head>
@@ -265,7 +324,7 @@ def render_page(md_rel: str, md_text: str) -> str:
 <footer>
   <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
 </footer>
-{mermaid_js}</body>
+{mermaid_js}{side_js}</body>
 </html>
 """
 

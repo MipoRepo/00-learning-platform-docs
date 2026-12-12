@@ -17,6 +17,15 @@
   nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
   .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
   aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
+  .side-group{margin-top:2px}
+  .side-parent{display:flex;align-items:center;gap:0}
+  .side-parent>a{flex:1}
+  .side-toggle{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 5px;font-size:11px;line-height:1;border-radius:6px}
+  .side-toggle:hover{background:var(--bg);color:var(--ink)}
+  .side-chevron{display:inline-block;transition:transform .15s ease}
+  .side-group.open .side-chevron{transform:rotate(90deg)}
+  .side-sub{margin-left:12px;padding-left:8px;border-left:1px solid var(--line)}
+  .js .side-group:not(.open) .side-sub{display:none}
   aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
   aside.side a:hover{background:var(--bg)}
@@ -76,30 +85,54 @@
   <aside class="side" aria-label="Osion sivut">
     <h3>6. Implementation</h3>
       <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
-      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
-      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
-      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
-      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
-      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
-      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
-      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html" class="active">3.1 JavaScript & TypeScript</a>
-      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
-      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
-      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
-      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
-      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html">4.6 Languages and Translating the Site</a>
-      <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/00-esittely.html">5.0 Course and Exam Creation: Features in a Local Demo Environment</a>
-      <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/01-teknologiat-ja-toteutus.html">5.1 Technologies of Course and Exam Creation</a>
-      <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.html">5.2 Implementation of Course and Exam Creation</a>
-  </aside>
+      <div class="side-group" data-group="01-perusteet-ja-tyokalut">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="1.0 Basics and Tools"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/00-esittely.html">1.0 Basics and Tools</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+          <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="02-backend-ja-api">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="2.0 Backend and REST API"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/00-esittely.html">2.0 Backend and REST API</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+          <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+        </div>
+      </div>
+      <div class="side-group open" data-group="03-frontend-react-nextjs">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="true" aria-label="3.0 Frontend (Next.js, React & TypeScript)"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/00-esittely.html">3.0 Frontend (Next.js, React & TypeScript)</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html" class="active">3.1 JavaScript & TypeScript</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+          <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="04-devops-ja-ai-agentit">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="4.0 DevOps, Test Automation and AI"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/00-esittely.html">4.0 DevOps, Test Automation and AI</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+          <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html">4.6 Languages and Translating the Site</a>
+        </div>
+      </div>
+      <div class="side-group" data-group="05-kaytannon-toteutus-ja-ai">
+        <div class="side-parent"><button type="button" class="side-toggle" aria-expanded="false" aria-label="5.0 Course and Exam Creation: Features in a Local Demo Environment"><span class="side-chevron" aria-hidden="true">▸</span></button><a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/00-esittely.html">5.0 Course and Exam Creation: Features in a Local Demo Environment</a></div>
+        <div class="side-sub">
+          <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/01-teknologiat-ja-toteutus.html">5.1 Technologies of Course and Exam Creation</a>
+          <a href="../../06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.html">5.2 Implementation of Course and Exam Creation</a>
+        </div>
+      </div>
+    </aside>
   <article class="card">
 <h1>Lecture 3.1: JavaScript &amp; TypeScript</h1>
 <ul>
@@ -1137,7 +1170,7 @@ function LessonCard({ lesson, isCompleted, onComplete }: LessonCardProps) {
 <li>You know why the React uses unchanged updates.</li>
 </ol>
     <div class="prevnext">
-      <span><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">- Implementation plan (Module 2.2)</a></span>
+      <span><a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/00-esittely.html">← 2.0 Backend and REST API</a></span>
       <span><a class="next" href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & Status →</a></span>
     </div>
   </article>
@@ -1145,5 +1178,8 @@ function LessonCard({ lesson, isCompleted, onComplete }: LessonCardProps) {
 <footer>
   <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
 </footer>
+<script>
+(function(){document.documentElement.classList.add('js');var KEY='knowvera-side-groups';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}document.querySelectorAll('.side-group').forEach(function(g){var id=g.getAttribute('data-group');var open=g.classList.contains('open')||saved[id]===true;if(g.querySelector('a.active'))open=true;g.classList.toggle('open',open);var btn=g.querySelector('.side-toggle');if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.addEventListener('click',function(){var now=g.classList.toggle('open');btn.setAttribute('aria-expanded',now?'true':'false');saved[id]=now;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});}});})();
+</script>
 </body>
 </html>
