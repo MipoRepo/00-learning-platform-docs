@@ -16,7 +16,7 @@
   nav.sections a:hover{color:var(--ink);background:var(--bg)}
   nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
   .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
-  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
   aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
   aside.side a:hover{background:var(--bg)}
@@ -46,7 +46,7 @@
   .prevnext a{flex:1;text-decoration:none}
   .prevnext .next{text-align:right}
   footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
-  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static;max-height:none;overflow-y:visible} article.card{padding:22px 18px}}
 
   .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
   .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
