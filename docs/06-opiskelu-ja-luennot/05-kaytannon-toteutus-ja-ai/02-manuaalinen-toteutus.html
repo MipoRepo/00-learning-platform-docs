@@ -102,45 +102,102 @@
   </aside>
   <article class="card">
 <h1>5.2 Kurssin- ja kokeenluonnin toteutus</h1>
-<p>Edellinen luento (5.1) opetti teknologiat sellaisina kuin ne toteutettiin automaation tuella. Tämä luento näyttää vastapainon: miten samat lopputulokset syntyvät <strong>manuaalisesti käsin</strong> — ilman agenttia ja automaatiota. Tarkoitus ei ole mollata käsin tekemistä, vaan ymmärtää, mitä automaatio oikeasti tekee ja missä sen hyöty syntyy.</p>
+<p>Tämä luento käy askel askeleelta läpi, <strong>mitä kurssin- ja kokeenluonnissa koodattiin ja missä järjestyksessä</strong>. Jokainen vaihe kertoo tavoitteen, syntyneen koodin (tiedosto ja keskeinen idea) ja miten valmistumisen näkee. Käsitteet selitetään kohdallaan — luento on tarkoitettu lukijalle, joka ei ole aiemmin rakentanut tallentavaa editoria.</p>
 
-<h2>1. Värivalitsin käsin</h2>
-<p>Manuaalisesti värin valinta onnistuu muutamassa minuutissa, mutta joustavuus jää ohueksi: selaimen oma <code>&lt;input type="color"&gt;</code> antaa käyttöjärjestelmän valitsimen ja minkä tahansa värin hex-muodossa, mutta ei sävypalkkia, ei kohdevalintaa (fontti/tausta/asiakirja) eikä teemoja. Tarkka sävy valitaan kokeilemalla tai poimimalla väri erillisellä työkalulla (esimerkiksi GIMP:n väripoiminta) ja kirjoittamalla hex-arvo kenttään. Toistuvat valinnat tallennetaan muistiinpanona; jokainen uusi väri on oma käsityönsä.</p>
+<h2>1. Lähtötilanne: demot ilman tallennusta</h2>
+<p>Ennen työtä kurssin- ja kokeenluonnin editorit olivat demotasoja: lohkot elivät vain React-muistissa, <em>Tallenna luonnos</em> -painike asetti vain huomiotekstin ja <em>Julkaise</em> oli disabloitu. Backend osasi vain lukea valmiita JSON-kurssipaketteja (<code>content-modules/</code>) ja tallentaa oppijan edistymistä; sisällön kirjoittamiseen ei ollut yhtään päätepistettä.</p>
+<p><strong>Tavoite:</strong> ketju <em>editori → backend → tiedostot → oppijanäkymä</em> toimii paikallisesti niin, että editorissa tehty työ tallentuu, säilyy uudelleenkäynnistyksen yli ja näkyy oppijanäkymässä julkaisun jälkeen. AI jää tämän työn ulkopuolelle lukuun ottamatta erikseen suunniteltua paikallista demo-siltaa (vaihe 8).</p>
 
-<h2>2. Kurssisisällön tuottaminen käsin</h2>
-<p>Manuaalinen tapa on editori ja tiedostot: kirjoita <code>course.json</code> ja oppituntien JSON-tiedostot suoraan tekstieditorilla, kopioi kansiot <code>content-modules</code>:iin ja käynnistä backend uudelleen. JSON-virheet (puuttuva pilkku, väärä lainaus) löytyvät vasta, kun palvelin tai selain ilmoittaa niistä; ubicumque rakennevirhe korjataan käsin ja tiedosto tallennetaan uudelleen. Kokeet ja oppitunnit ovat rakenteeltaan samanlaisia, joten käsin tehden jokainen koe on oma tiedostonsa ja jokainen julkaisu oma kopiointinsa — hitautta ja kopiointivirheitä molempia. Automaation (DraftStore + validointi) arvo on juuri tässä: rakennevirheet näkyvät tallennushetkellä, ei vasta julkaisussa.</p>
+<h2>2. Vaihe 1: Skeemat ensin</h2>
+<p><strong>Idea.</strong> Skeema on sopimus kaikkien kerrosten välillä: editori tuottaa tiettyä muotoa, API validoi sen, tiedostot säilövät sen ja oppijanäkymä lukee sen. Kun sopimus muuttuu, muuttuvat kaikki osapuolet — siksi skeema kirjoitetaan ensin.</p>
+<ul>
+<li><code>backend/schemas.py</code>: <code>ContentBlock</code> sai valinnaiset muotoilukentät (<code>color</code>, <code>bg</code>, <code>font_family</code>, <code>font_size</code>, <code>align</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>items</code>, <code>url</code>, <code>alt</code>, <code>indent</code>).</li>
+<li><code>CourseManifest</code> sai kentät <code>status</code> (draft/review/approved/published), <code>doc_bg</code> (asiakirjan tausta) ja <code>sources</code> (lähdeviitteet).</li>
+<li>Kokeille luotiin omat mallit <code>ExamItem</code> ja <code>ExamDocument</code> (kentät mm. <code>options</code>, <code>answer</code>, <code>explanation</code>).</li>
+<li><strong>Sääntö:</strong> kaikki uudet kentät ovat valinnaisia, joten vanhat kurssipaketit validoituvat muuttumattomina — regressiota ei synny.</li>
+</ul>
+<p><strong>Valmistumisen näkee</strong> käynnistämällä backendin: <code>GET /api/courses</code> palauttaa edelleen olemassa olevan kurssin, vaikka skeemaan tuli uusia kenttiä.</p>
 
-<h2>3. AI-sisältö käsin</h2>
-<p>Ilman agenttia ja rajapintaa AI-luonnos syntyy verkkokäyttöliittymässä: kirjoita prompti ChatGPT:hin, Geminiin tai vastaavaan, kopioi vastaus (joka usein tulee markdown-muodossa koodiaidoilla), siisti JSON-muotoon tekstieditorissa, liitä tiedostoon ja korjaa validointivirheet yksi kerrallaan. Ilmaistasojen käyttöä rajoittavat viesti- ja merkkikiintiöt, ja pitkien kokonaisuuksien (koko kurssi tai koe) tuottaminen vaatii useita kierroksia, joissa pitkien vastausten katkeaminen ja muodon vaihtelevuus syövät aikaa. Ihminen tarkistaa lopputuloksen joka tapauksessa — manuaalitapa ei poista tarkistustyötä, se vain lisää kopiointi- ja muotoilutyön sen päälle.</p>
+<h2>3. Vaihe 2: DraftStore — tiedostopohjainen tallennus</h2>
+<p><strong>Idea.</strong> Luonnokset elävät kansiossa <code>content-drafts/</code> samassa pakettirakenteessa kuin julkaistut kurssit (<code>course.json</code> + kielikohtaiset oppituntitiedostot). Julkaiseminen on erillinen vaihe: koko paketti validoidaan ja kopioidaan vasta sitten <code>content-modules/</code>:iin, josta oppijanäkymä sen lukee. Näin keskeneräinen työ ei koskaan näy oppijoille.</p>
+<ul>
+<li><strong>Turvallisuus:</strong> kurssi-, moduuli- ja oppitunnitunnisteet validoidaan slug-säännöllä (vain kirjaimet, numerot ja tavuviivat) — näin tunniste ei voi paeta kansiorakenteesta (<code>../</code>-karkaukset estyvät).</li>
+<li><strong>Atominen kirjoitus:</strong> tieto kirjoitetaan ensin väliaikaistiedostoon ja vaihdetaan paikalleen yhdellä <code>replace</code>-operaatiolla. Kesken jäänyt tallennus ei riko olemassa olevaa tiedostoa.</li>
+<li><strong>Copy-on-write:</strong> julkaistun kurssin avaaminen muokkausta varten kopioi paketin ensin luonnokseksi. Alkuperäinen julkaisu säilyy, kunnes uusi versio julkaistaan.</li>
+<li><strong>Julkaisu:</strong> jokainen viitattu oppituntitiedosto ladataan ja validoidaan; vasta sitten paketti kopioidaan (väliaikaishakemiston kautta, jotta kohteessa ei ole välitilassa olevaa puolikasta kopioita) ja sen tila asetetaan <code>published</code>.</li>
+</ul>
+<pre><code>def _atomic_write_json(path, data):
+    tmp = path.with_suffix(path.suffix + f".tmp-{uuid4().hex[:8]}")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    tmp.replace(path)</code></pre>
 
-<h2>4. Fontit käsin</h2>
-<p>Fonttilistan kokoaminen käsin tarkoittaa käyttöjärjestelmän fonttikansion selaamista (Windowsissa <code>C:\Windows\Fonts</code>) ja nimien kopioimista luetteloon. Google-fontin lisääminen on linkin kopioimista fonts.google.com-sivulta sivun HTML:ään ja fonttinimen lisäämistä valikkoon — ja se on tehtävä uudelleen jokaiseen tiedostoon, jossa fonttia käytetään. Automaattinen tunnistus käytännössä poistaa juuri tämän manuaalisen luetteloinnin.</p>
-
-<h2>5. Docs-sivuston muokkaukset käsin</h2>
-<p>Staattisen sivuston korjaus (esimerkiksi sivupalkin vieritys) on yhdessä tiedostossa pieni CSS-rivi — mutta dokumentaatiossa on yli sata sivua, joissa jokaisessa on oma kopio tyylistä. Käsin se tarkoittaa editorin find/replace-toimintoa tiedosto kerrallaan ja yhä uudelleen tarkistamista, ettei yksikään sivu jäänyt päivittämättä; kielipeilin kohdalla jokaisen polun syvyys pitää vieläpä laskea uudelleen. Tässä luvussa tehty työ oli nimenomaan tämän korvaamista yhdellä skriptillä, jokabutton päivittää kaikki sivut ja varmistaa linkkien toiminnan automaattisesti.</p>
-
-<h2>6. PDF käsin</h2>
-<p>Manuaalinen PDF syntyy tekstinkäsittelyohjelmalla (esimerkiksi LibreOffice Writer): muotoile otsikot, taulukot ja sivunumerot käsin ja vie tiedosto PDF-muotoon. Jokainen sisältömuutos tarkoittaa dokumentin avaamista, muokkaamista ja uudelleenvientiä — ja lopputulos voi poiketa aiemmasta versiosta huomaamattomasti. Generoitu PDF (skripti + teksti) on sen sijaan toistettava: sama syöte tuottaa aina saman dokumentin.</p>
-
-<h2>7. Yhteenveto: mitä automaatio muuttaa</h2>
+<h2>4. Vaihe 3: API-päätteet</h2>
+<p><strong>Idea.</strong> Editori ei kirjoita tiedostoja itse — se puhuu backendin kanssa tavallisina HTTP-pyyntöinä. Uusi reititin <code>backend/authoring_api.py</code> kokoaa kaikki säilytyspäätteet yhteen, ja se kytketään sovellukseen yhdellä rivillä (<code>app.include_router(...)</code>).</p>
 <table>
 <thead>
-<tr><th>Työ</th><th>Automaattisesti (agentti/skripti)</th><th>Manuaalisesti käsin</th><th>Suurin ero</th></tr>
+<tr><th>Pääte</th><th>Tehtävä</th><th>Onnistuminen</th></tr>
 </thead>
 <tbody>
-<tr><td>Värinvalinta</td><td>HSV-kenttä ja sävypalkki raahaamalla, teemat yhdellä valinnalla</td><td><code>input type=color</code> tai GIMP-poiminta + hex-kopiointi</td><td>Toistettavuus ja kohdevalinnat (fontti/tausta/asiakirja)</td></tr>
-<tr><td>Sisällönhallinta</td><td>DraftStore validoi tallennuksessa, julkaisu kopioi atomisesti</td><td>JSON-tiedostot editorissa, kansioiden kopiointi käsin</td><td>Virheet näkyvät tallennushetkellä, ei julkaisussa</td></tr>
-<tr><td>AI-luonnos</td><td>Rajapinta- tai agenttisilta tuottaa rakenteen suoraan luonnokseksi</td><td>Prompti webkäyttöliittymään, vastauksen siivous ja liittäminen</td><td>Muotoilutyö ja ilmaistasojen kiintiöt</td></tr>
-<tr><td>Fontit</td><td>Automaattitunnistus + Google Fonts -lataus yhdellä painalluksella</td><td>Fonttikansion selailu ja linkkien kopiointi tiedostoittain</td><td>Luetteloinnin vaiva kertautuu sivujen määrän mukana</td></tr>
-<tr><td>Sivuston korjaukset</td><td>Yksi skripti päivittää kaikki sivut ja tarkistaa linkit</td><td>Find/replace tiedosto kerrallaan, polkujen käsin laskeminen</td><td>Yhdenkin sivun unohtaminen rikkoo peilin</td></tr>
-<tr><td>PDF-dokumentit</td><td>Toistettava generointi tekstistä</td><td>Muotoilu tekstinkäsittelyohjelmassa, uudelleenvienti muutoksissa</td><td>Sisällön ja muodon erottaminen</td></tr>
+<tr><td><code>GET /api/authoring/courses</code></td><td>Listaa luonnokset ja julkaistut kurssit tiloineen</td><td>200 + lista</td></tr>
+<tr><td><code>POST /api/authoring/courses</code></td><td>Luo uuden kurssiluonnoksen manifestista</td><td>201</td></tr>
+<tr><td><code>GET /api/authoring/courses/{id}</code></td><td>Hakee manifestin (copy-on-write tarvittaessa)</td><td>200</td></tr>
+<tr><td><code>PUT /api/authoring/courses/{id}</code></td><td>Tallentaa manifestin (otsikot, kuvaukset, tila, lähteet, doc_bg)</td><td>200</td></tr>
+<tr><td><code>GET/PUT …/lessons/{id}?lang=fi</code></td><td>Hakee/tallentaa yhden kieliversion oppitunnin lohkoineen</td><td>200</td></tr>
+<tr><td><code>POST …/modules</code>, <code>POST …/lessons</code></td><td>Lisää moduulin tai oppitunnin rakenteeseen</td><td>201</td></tr>
+<tr><td><code>DELETE …/lessons/{id}</code>, <code>DELETE …/modules/{id}</code></td><td>Poistaa rakenteen osan ja sen tiedostot luonnoksesta</td><td>200</td></tr>
+<tr><td><code>POST …/lessons/{id}/copy-language</code></td><td>Kopioi oppitunnin toiselle kielelle muokattavaksi</td><td>200</td></tr>
+<tr><td><code>POST …/review</code>, <code>…/approve</code>, <code>…/publish</code></td><td>Tilansiirrot ja julkaisu</td><td>200</td></tr>
+<tr><td><code>GET/PUT /api/authoring/exams/{id}</code>, <code>POST …/publish</code></td><td>Koeasiakirjan tallennus ja tiedostovienti</td><td>200</td></tr>
 </tbody>
 </table>
-<p>Oppi on sama kuin koko toteutus-osiossa: <strong>automaatio ei korvaa ymmärrystä, se moninkertaistaa sen</strong>. Käsin tekeminen opettaa, mitä koneen sisällä tapahtuu; automaatio tekee siitä nopeaa, toistettavaa ja tarkistettavaa.</p>
+<p><strong>Virhevastaukset</strong> ovat vakiintuneita: tuntematon resurssi 404, tunniste jo olemassa 409, skeema- tai tunnistevirhe 422. Editori näyttää virheen tekstinä huomiokentässä, ei kaadu.</p>
 
-<h2>8. Harjoitus ja kuittaus</h2>
-<p><strong>Harjoitus.</strong> Valitse yksi taulukon riveistä ja tee sama työ kahdesti: ensin manuaalisesti (esim. pieni JSON-tiedosto ja sen validointi komentoriviltä), sitten projektin työkaluilla. Mittaa aika ja kirjaa, missä kohdin manuaalityö opetti jotain, mitä automaatio ei opettanut.</p>
-<p><strong>Kuittaus.</strong> Kirjoita <code>jatka</code>, kun harjoitus on tehty. Moduuli on valmis — käytännön toteutuksen opit ovat nyt osa toteutus-osion kokonaisuutta.</p>
+<h2>5. Vaihe 4: Frontend-tyypit, API-funktiot ja muunnoskerros</h2>
+<ul>
+<li><code>frontend/lib/types.ts</code> peilaa backend-skeemat tyyppeinä (ContentBlockin uudet kentät, CourseManifestin status/doc_bg/sources, ExamItem/ExamDocument).</li>
+<li><code>frontend/lib/api.ts</code> sai authoring-funktiot (listaus, haku, tallennus, rakenneoperaatiot, tilansiirrot, julkaisu, AI-pyynnöt) olemassa olevan <code>fetchJson</code>-apurinsa päälle — yksi virhetyyppi (<code>ApiError</code> ja sen statuskenttä) palvelee myös niiden käsittelyä.</li>
+<li><strong>Muunnoskerros:</strong> editorin lohko (<code>DocBlock</code>, numeerinen id, camelCase-kentät: <code>fontFamily</code>) ja backendin lohko (<code>ContentBlock</code>, merkkijono-id <code>b1…bN</code>, snake_case: <code>font_family</code>) eroavat toisistaan. Kaksi pientä muunnosfunktiota (<code>contentBlockToDocBlock</code> / <code>docBlockToContentBlock</code>) kääntää rakenteet suuntaansa, jolloin muu koodi ei välitä erosta.</li>
+</ul>
+
+<h2>6. Vaihe 5: Editorin tila, lataus ja tallennus</h2>
+<p><strong>Lataus.</strong> Sijainnista riippuen (pääsivu / hallintasivu) editori lataa kurssilistan ja valitsee ensimmäisen kurssin: manifestista johdetaan aihepuun näkymä (moduulit → aiheet, oppitunnit → osiot), ja ensimmäinen oppitunti ladataan lohkoineen. Jos backend ei vastaa, demo-data jää käyttöön — käyttöliittymä ei rikkoudu, mutta tallennus ilmoittaa virheestä.</p>
+<p><strong>Tallennus.</strong> <em>Tallenna luonnos</em> lähettää ensin manifestin (otsikot, kuvaukset, tila, lähteet ja asiakirjan taustavärin) ja sitten nykyisen oppitunnin lohkot muunnetussa muodossa. <em>Lähetä tarkistukseen</em> tallentaa ja vaihtaa tilan <code>review</code>:ksi; <em>Hyväksy</em> asettaa tilan <code>approved</code>; vasta sitten <em>Julkaise</em> aktivoituu ja kutsuu julkaisupäätettä. Jokainen vaihe päivittää näkyvän tilan palvelimen vastauksen perusteella.</p>
+<p><strong>Aihe- ja osiorakenne.</strong> <em>+ Aihe</em> luo uuden moduulin API:n kautta, <em>+ Osio</em> uuden oppitunnin valittuun moduuliin; valitun osion ja aiheen voi poistaa omilla painikkeillaan. Rakennemuutokset päivittävät sekä käyttöliittymän puun että palvelimen manifestin samalla vastauksella.</p>
+
+<h2>7. Vaihe 6: Lohkojen muokkaus ja työkalut</h2>
+<ul>
+<li><strong>Historia ensin (kumoa/tehdä uudelleen):</strong> jokainen lohkomuutos kulkee yhden <code>commitBlocks</code>-funktion kautta, joka työntää edellisen tilan kumouspinoon. Yksi keskeinen paikka = kaikki muokkaukset ovat kumottavissa.</li>
+<li><strong>Lohko-operaatiot:</strong> lisää (kaikki lohkotyypit), poista, kopioi, siirrä ylös/alas ja muunna tyyppiä — kaikki valitulle lohkolle työkalupaneelista.</li>
+<li><strong>Tekstin muokkaus:</strong> valitun lohkon tekstiä muokataan tekstialueella; muotoilunapit kääriivät valinnan markdown-lite-merkeillä (<code>**</code>, <code>*</code>, <code>~~</code>, <code>`</code>, linkki). Lohkotason tehosteet (lihavointi, kursiivi, alleviivaus) ja kohdistus/kokotyylit ovat erillisiä painikkeita.</li>
+<li><strong>Työkalupaneeli kokonaisuutena:</strong> fonttiperhe ja -koko, otsikkotaso, sisennys, värit (fontti, fontin tausta, asiakirjan tausta) värikenttävalitsimella, väriteemat pudotusvalikosta, tyylin tyhjennys ja historian painikkeet. Tekstin varsinaista muotoilua (tehosteita, listoja, taulukon muokkausta) tukee yhteinen <code>FormattedText</code>-renderöijä, jota käyttävät sekä editori että oppijanäkymä.</li>
+</ul>
+
+<h2>8. Vaihe 7: Värit ja fontit editoreissa</h2>
+<ul>
+<li><strong>HSV-värikenttä:</strong> <code>SpectrumPicker</code>-komponentti yhdistää kylläisyys/kirkkaus-kentän ja sävypalkin; osoitintapahtumat (pointer capture) ja nuolinäppäimet päivittävät yhtä hex-arvoa, jota dialogi muuten hallitsee.</li>
+<li><strong>Kolme kohdetta, yksi dialogi:</strong> tila <code>colorTarget</code> (text/bg/doc) määrää, mihin kenttään valinta kirjoitetaan Käytä-painikkeesta — fontin väri lohkoon, fontin tausta korostukseksi tai asiakirjan tausta koko dokumentille.</li>
+<li><strong>Fonttien automaattitunnistus:</strong> editori lataa mount-vaiheessa paikalliset fontit (Local Font Access API, jossa tuettu) ja aiemmin lisätyt Google-fontit; valikko täydentyy itsestään. <em>Lisää fontti</em> -toiminto lataa uuden perheen Google Fontsista, muistaa sen jatkokäyttöön ja valitsee sen käyttöön.</li>
+</ul>
+
+<h2>9. Vaihe 8: AI-kytkentä (OpenRouter + Claude Code -silta)</h2>
+<p><strong>Backendin generointi.</strong> Moduuli <code>ai_generation.py</code> kutsuu OpenRouterin chat-päätettä (ympäristömuuttujat <code>OPENROUTER_API_KEY</code> ja <code>OPENROUTER_MODEL</code>). Prompti vaatii vastaukseksi pelkkää JSONia; vastaus jäsennetään ja validoidaan samoilla Pydantic-skeemoilla kuin manuaalinenkin sisältö, ja virheestä yritetään kerran uudelleen korjaavalla seurantaohjeella. Onnistunut generointi tallentuu luonnokseen — julkaisuun asti se on täysin tavallinen luonnos.</p>
+<p><strong>Pyyntövirta.</strong> Editorin AI-välilehti luo ensin pyynnön (<code>POST /api/authoring/ai-requests</code>), minkä jälkeen <code>…/generate</code> ajaa generoinnin. Ilman avainta pääte vastaa 503:lla ja käyttöliittymä ohjaa paikallisen Claude Code -sillan käyttöön: istunto täyttää luonnoksen suoraan ja merkitsee pyynnön valmiiksi (<code>…/complete</code>). Molemmat reitit päätyvät samaan tarkistusvaiheeseen — ero on vain siinä, kuka luonnoksen tuotti.</p>
+<p><strong>Kokeet samaa reittiä.</strong> Koe-AI lähettää samanlaisen pyynnön tyypin <code>exam</code>: generointi tuottaa <code>ExamDocument</code>-luonnoksen (kysymykset, vaihtoehdot, oikea vastaus perusteluineen), joka validoituna avautuu editoriin tarkistettavaksi.</p>
+
+<h2>10. Vaihe 9: Kokeet samalla pohjalla</h2>
+<p>Kokeen editori jakaa kurssieditorin rakenteet: samat lohko-operaatiot ja työkalut, mutta tallennus on yksittäinen asiakirja (<code>ExamDocument</code>) kurssipaketin sijaan. Tehtäväkohtaiset kentät (vaihtoehdot, oikea vastaus, perustelu) näkyvät työkalupaneelissa, kun valittu lohko on kysymys-, aukko- tai avointyyppinen. Tarkistus, hyväksyntä ja julkaisu toimivat samoin tilansiirroin; julkaistu koe on yksi JSON-tiedosto <code>content-modules/exams/</code>:ssa. Oppijan kokeen suoritusnäkymä ei kuulu tähän vaiheeseen.</p>
+
+<h2>11. Vaihe 10: Testaus ja vahvistus</h2>
+<ul>
+<li><strong>Backend (pytest):</strong> uusi <code>test_authoring.py</code> kattaa koko ketjun — luo kurssi, lisää moduuli ja oppitunti, tallenna, tarkista että julkaisematon kurssi ei näy oppijanäkymässä, siirrä tilat (review → approve → publish) ja varmista että julkaistu paketti näkyy lukupolussa; lisäksi virheellisen lohkon hylkääminen (422), polkukarkauksen esto, koeasiakirjan tallennus ja julkaisu sekä AI-generointi mockatulla LLM-vastauksella ja 503 ilman avainta.</li>
+<li><strong>Frontend:</strong> <code>npm run typecheck</code> puhtaasti läpi; dev-serveri kääntää molemmat editorisivut ilman virheitä.</li>
+<li><strong>Manuaalinen E2E-ketju:</strong> luo kurssi editorissa → muokkaa FI-oppitunteja työkaluilla → tallenna luonnos → käynnistä backend uudelleen (luonnos säilyy tiedostossa) → tarkistukseen → hyväksy → julkaise → avaa oppijanäkymä ja varmista muotoilun näkyminen → merkitse edistyminen. Sama koeasiakirjalla.</li>
+</ul>
+<p><strong>Yleinen oppi:</strong> jokainen vaihe vietiin loppuun ja varmistettiin ennen seuraavaa — ensin skeema, sitten tallennus ja sen testit, vasta sitten käyttöliittymä niiden päälle. Virheet löytyvät halvimmalla siellä, missä ne syntyvät.</p>
+
+<h2>12. Harjoitus ja kuittaus</h2>
+<p><strong>Harjoitus.</strong> Tee miniversio itse: (1) lisää yksi valinnainen kenttä molempiin skeemoihin (backend ja frontend-tyypit), (2) luo testikurssi pelkillä API-kutsuilla (esim. curl tai Postman), (3) julkaise se ja avaa oppijanäkymä. Kirjaa ylös, Missä tiedostoissa teit muutoksia ja miksi juuri niissä.</p>
+<p><strong>Kuittaus.</strong> Kirjoita <code>jatka</code>, kun harjoitus on tehty. Moduuli on valmis — kurssin- ja kokeenluonnin toteutus on käyty läpi aloittelijalle vaihe vaiheelta.</p>
 
     <div class="prevnext">
       <span><a href="01-teknologiat-ja-toteutus.html">← 5.1 Kurssin- ja kokeenluonnin teknologiat</a></span>

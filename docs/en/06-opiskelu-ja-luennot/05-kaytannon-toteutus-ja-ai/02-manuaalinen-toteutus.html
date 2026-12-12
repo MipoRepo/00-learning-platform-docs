@@ -102,45 +102,102 @@
   </aside>
   <article class="card">
 <h1>5.2 Implementation of Course and Exam Creation</h1>
-<p>The previous lecture (5.1) taught the technologies as implemented with automation support. This lecture shows the counterpoint: how the same outcomes are produced <strong>manually by hand</strong> — without an agent and without automation. The point is not to disparage hand work, but to understand what the automation actually does and where its benefit arises.</p>
+<p>This lecture walks through, step by step, <strong>what was coded for course and exam creation and in which order</strong>. Each step states the goal, the code that was produced (file and core idea) and how completion can be seen. Concepts are explained where they appear — the lecture is written for a reader who has not built a persistent editor before.</p>
 
-<h2>1. Colour picking by hand</h2>
-<p>Manually, colour selection succeeds in minutes but stays limited: the browser's own <code>&lt;input type="color"&gt;</code> gives the operating system's picker and any colour as hex, but no hue bar, no target selection (font/background/document) and no themes. An exact shade is chosen by trial or picked with a separate tool (such as GIMP's colour picker) and typed in as a hex value. Repeated selections are kept in notes; every new colour is its own piece of hand work.</p>
+<h2>1. Starting point: demos without persistence</h2>
+<p>Before this work, the course- and exam-creation editors were demo-grade: blocks lived only in React state, the <em>Save draft</em> button only set a note text, and <em>Publish</em> was disabled. The backend could only read finished JSON course packages (<code>content-modules/</code>) and store learner progress; there was no write interface for content at all.</p>
+<p><strong>Goal:</strong> the chain <em>editor → backend → files → learner view</em> works locally so that work done in the editor persists, survives a restart and appears in the learner view after publishing. AI stays outside this work except for the separately planned local demo bridge (step 8).</p>
 
-<h2>2. Producing course content by hand</h2>
-<p>The manual way is an editor and files: write <code>course.json</code> and lesson JSON files directly in a text editor, copy folders into <code>content-modules</code> and restart the backend. JSON errors (a missing comma, a wrong quote) surface only when the server or browser complains; the broken structure is fixed by hand and saved again. Exams and lessons have similar shapes, so doing it by hand, every exam is its own file and every publish its own copy operation — slowness and copy errors both. The value of automation (DraftStore + validation) is exactly here: structural errors appear at save time, not at publish time.</p>
+<h2>2. Step 1: schemas first</h2>
+<p><strong>Idea.</strong> The schema is the contract between all layers: the editor produces a shape, the API validates it, files store it and the learner view reads it. When the contract changes, every party changes — so the schema is written first.</p>
+<ul>
+<li><code>backend/schemas.py</code>: <code>ContentBlock</code> gained optional formatting fields (<code>color</code>, <code>bg</code>, <code>font_family</code>, <code>font_size</code>, <code>align</code>, <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>items</code>, <code>url</code>, <code>alt</code>, <code>indent</code>).</li>
+<li><code>CourseManifest</code> gained <code>status</code> (draft/review/approved/published), <code>doc_bg</code> (document background) and <code>sources</code> (source references).</li>
+<li>Exams got their own models, <code>ExamItem</code> and <code>ExamDocument</code> (fields including <code>options</code>, <code>answer</code>, <code>explanation</code>).</li>
+<li><strong>Rule:</strong> all new fields are optional, so existing course packages keep validating unchanged — no regression is introduced.</li>
+</ul>
+<p><strong>Completion can be seen</strong> by starting the backend: <code>GET /api/courses</code> still returns the existing course even though the schema gained fields.</p>
 
-<h2>3. AI content by hand</h2>
-<p>Without an agent and an API, an AI draft is born in a web UI: write a prompt in ChatGPT, Gemini or similar, copy the answer (which often arrives as Markdown with code fences), clean it into JSON in a text editor, paste it into a file and fix validation errors one by one. Free tiers limit message and character quotas, and producing long wholes (a whole course or exam) takes several rounds where truncated answers and varying formats eat time. A human reviews the result in every case — the manual way does not remove review work, it adds copy-and-format work on top of it.</p>
+<h2>3. Step 2: DraftStore — file-based storage</h2>
+<p><strong>Idea.</strong> Drafts live in a <code>content-drafts/</code> folder in the same package structure as published courses (<code>course.json</code> plus per-language lesson files). Publishing is a separate step: the whole package is validated and only then copied to <code>content-modules/</code>, where the learner view reads it. Unfinished work therefore never becomes visible to learners.</p>
+<ul>
+<li><strong>Safety:</strong> course, module and lesson identifiers are validated with slug rules (letters, numbers and hyphens only) — an identifier cannot escape the folder tree (<code>../</code> traversal is blocked).</li>
+<li><strong>Atomic writes:</strong> data is written to a temp file first and swapped into place with a single <code>replace</code>. An interrupted save cannot corrupt the existing file.</li>
+<li><strong>Copy-on-write:</strong> opening a published course for editing first copies the package to a draft. The published original stays untouched until a new version is published.</li>
+<li><strong>Publishing:</strong> every referenced lesson file is loaded and validated; only then is the package copied (through a staging folder, so the target never holds a half-copied package) and its status set to <code>published</code>.</li>
+</ul>
+<pre><code>def _atomic_write_json(path, data):
+    tmp = path.with_suffix(path.suffix + f".tmp-{uuid4().hex[:8]}")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    tmp.replace(path)</code></pre>
 
-<h2>4. Fonts by hand</h2>
-<p>Assembling a font list by hand means browsing the operating system's font folder (on Windows <code>C:\Windows\Fonts</code>) and copying names into a list. Adding a Google font means copying a link from fonts.google.com into the page HTML and adding the family name to the menu — and doing it again in every file that uses the font. Automatic discovery removes precisely this manual cataloguing.</p>
-
-<h2>5. Documentation edits by hand</h2>
-<p>A static-site fix (such as sidebar scrolling) is a small CSS line in one file — but the documentation has over a hundred pages, each with its own copy of the stylesheet. By hand that means find-and-replace in an editor, file by file, checking again and again that no page was left unupdated; on the language mirror, every path depth must also be recalculated by hand. The work in this session was precisely replacing that with one script that updates all pages and verifies links automatically.</p>
-
-<h2>6. PDFs by hand</h2>
-<p>A manual PDF is made with a word processor (such as LibreOffice Writer): format headings, tables and page numbers by hand and export as PDF. Every content change means reopening the document, editing and re-exporting — and the result can drift from the previous version unnoticed. A generated PDF (script + text), by contrast, is reproducible: the same input always produces the same document.</p>
-
-<h2>7. Summary: what automation changes</h2>
+<h2>4. Step 3: API endpoints</h2>
+<p><strong>Idea.</strong> The editor does not write files itself — it talks to the backend with ordinary HTTP requests. A new router, <code>backend/authoring_api.py</code>, groups all storage endpoints, and it is connected to the app with one line (<code>app.include_router(...)</code>).</p>
 <table>
 <thead>
-<tr><th>Task</th><th>Automatically (agent/script)</th><th>Manually by hand</th><th>Biggest difference</th></tr>
+<tr><th>Endpoint</th><th>Task</th><th>Success</th></tr>
 </thead>
 <tbody>
-<tr><td>Colour selection</td><td>HSV field and hue bar by dragging, themes in one click</td><td><code>input type=color</code> or GIMP picking + hex copy</td><td>Reproducibility and target selection (font/background/document)</td></tr>
-<tr><td>Content management</td><td>DraftStore validates at save time, publishing copies atomically</td><td>JSON files in an editor, folder copying by hand</td><td>Errors appear at save time, not at publish time</td></tr>
-<tr><td>AI draft</td><td>API or agent bridge produces the structure directly as a draft</td><td>Prompt in a web UI, cleaning and pasting the answer</td><td>Formatting work and free-tier quotas</td></tr>
-<tr><td>Fonts</td><td>Automatic discovery + Google Fonts loading at one click</td><td>Browsing the font folder and copying links file by file</td><td>Cataloguing effort multiplies with page count</td></tr>
-<tr><td>Site fixes</td><td>One script updates all pages and verifies links</td><td>Find-and-replace file by file, hand-computed paths</td><td>Forgetting one page breaks the mirror</td></tr>
-<tr><td>PDF documents</td><td>Reproducible generation from text</td><td>Formatting in a word processor, re-export on changes</td><td>Separation of content and form</td></tr>
+<tr><td><code>GET /api/authoring/courses</code></td><td>Lists drafts and published courses with statuses</td><td>200 + list</td></tr>
+<tr><td><code>POST /api/authoring/courses</code></td><td>Creates a new course draft from a manifest</td><td>201</td></tr>
+<tr><td><code>GET /api/authoring/courses/{id}</code></td><td>Fetches the manifest (copy-on-write when needed)</td><td>200</td></tr>
+<tr><td><code>PUT /api/authoring/courses/{id}</code></td><td>Saves the manifest (titles, descriptions, status, sources, doc_bg)</td><td>200</td></tr>
+<tr><td><code>GET/PUT …/lessons/{id}?lang=fi</code></td><td>Fetches/saves one language version of a lesson with its blocks</td><td>200</td></tr>
+<tr><td><code>POST …/modules</code>, <code>POST …/lessons</code></td><td>Adds a module or a lesson to the structure</td><td>201</td></tr>
+<tr><td><code>DELETE …/lessons/{id}</code>, <code>DELETE …/modules/{id}</code></td><td>Removes a structure part and its files from the draft</td><td>200</td></tr>
+<tr><td><code>POST …/lessons/{id}/copy-language</code></td><td>Copies a lesson to another language for editing</td><td>200</td></tr>
+<tr><td><code>POST …/review</code>, <code>…/approve</code>, <code>…/publish</code></td><td>Status transitions and publishing</td><td>200</td></tr>
+<tr><td><code>GET/PUT /api/authoring/exams/{id}</code>, <code>POST …/publish</code></td><td>Exam document storage and file export</td><td>200</td></tr>
 </tbody>
 </table>
-<p>The lesson is the same as throughout the Implementation section: <strong>automation does not replace understanding, it multiplies it</strong>. Doing it by hand teaches what happens inside the machine; automation makes it fast, reproducible and verifiable.</p>
+<p><strong>Error responses</strong> are conventional: unknown resource 404, identifier already exists 409, schema or identifier error 422. The editor shows the error as text in its note field instead of crashing.</p>
 
-<h2>8. Exercise and sign-off</h2>
-<p><strong>Exercise.</strong> Pick one row of the table and do the same work twice: first manually (for example, a small JSON file and its validation from the command line), then with the project's tools. Measure the time and note where the manual way taught you something the automation did not.</p>
-<p><strong>Sign-off.</strong> Write <code>jatka</code> ("continue") when the exercise is done. The module is complete — the hands-on lessons are now part of the Implementation section as a whole.</p>
+<h2>5. Step 4: frontend types, API functions and the mapping layer</h2>
+<ul>
+<li><code>frontend/lib/types.ts</code> mirrors the backend schemas as types (ContentBlock's new fields, CourseManifest's status/doc_bg/sources, ExamItem/ExamDocument).</li>
+<li><code>frontend/lib/api.ts</code> gained authoring functions (listing, fetching, saving, structure operations, status transitions, publishing, AI requests) on top of its existing <code>fetchJson</code> helper — one error type (<code>ApiError</code> with its status field) serves their handling too.</li>
+<li><strong>The mapping layer:</strong> the editor's block (<code>DocBlock</code>, numeric id, camelCase fields: <code>fontFamily</code>) and the backend's block (<code>ContentBlock</code>, string id <code>b1…bN</code>, snake_case: <code>font_family</code>) differ. Two small conversion functions (<code>contentBlockToDocBlock</code> / <code>docBlockToContentBlock</code>) translate between them, so the rest of the code never notices the difference.</li>
+</ul>
+
+<h2>6. Step 5: editor state, loading and saving</h2>
+<p><strong>Loading.</strong> Depending on the entry point (main page / management page), the editor loads the course list and picks the first course: the topic view is derived from the manifest (modules → topics, lessons → sections), and the first lesson is loaded with its blocks. If the backend does not answer, the demo data stays in use — the UI does not break, but saving reports the error.</p>
+<p><strong>Saving.</strong> <em>Save draft</em> sends the manifest first (titles, descriptions, status, sources and the document background colour), then the current lesson's blocks in converted form. <em>Send for review</em> saves and switches the status to <code>review</code>; <em>Approve</em> sets <code>approved</code>; only then does <em>Publish</em> activate and call the publish endpoint. Every step updates the visible state from the server response.</p>
+<p><strong>Topic and section structure.</strong> <em>+ Topic</em> creates a new module through the API, <em>+ Section</em> a new lesson in the selected module; the selected section and topic can be deleted with their own buttons. Structure changes refresh both the UI tree and the server manifest from the same response.</p>
+
+<h2>7. Step 6: block editing and tools</h2>
+<ul>
+<li><strong>History first (undo/redo):</strong> every block change goes through one <code>commitBlocks</code> function that pushes the previous state onto the undo stack. One central place = every edit is undoable.</li>
+<li><strong>Block operations:</strong> add (all block kinds), delete, duplicate, move up/down and convert type — all for the selected block from the tools panel.</li>
+<li><strong>Text editing:</strong> the selected block's text is edited in a textarea; formatting buttons wrap the selection with markdown-lite markers (<code>**</code>, <code>*</code>, <code>~~</code>, backticks, links). Block-level emphasis (bold, italic, underline), alignment, size and indent are separate buttons.</li>
+<li><strong>The tools panel as a whole:</strong> font family and size, heading levels, indent, colours (font colour, font background, document background) through the colour-field picker, colour themes from a dropdown, clear formatting and the history buttons. Actual text formatting (emphasis, lists, table editing) is supported by a shared <code>FormattedText</code> renderer used by both the editor and the learner view.</li>
+</ul>
+
+<h2>8. Step 7: colours and fonts in the editors</h2>
+<ul>
+<li><strong>The HSV colour field:</strong> the <code>SpectrumPicker</code> component combines a saturation/brightness field with a hue bar; pointer events (with pointer capture) and arrow keys update one hex value that the dialog manages otherwise.</li>
+<li><strong>Three targets, one dialog:</strong> the <code>colorTarget</code> state (text/bg/doc) decides which field the choice is written to from the Apply button — font colour to the block, font background as its highlight, or the document background for the whole document.</li>
+<li><strong>Automatic font discovery:</strong> on mount, the editor loads locally installed fonts (the Local Font Access API, where supported) and previously added Google fonts; the menu fills itself. <em>Add font</em> loads a new family from Google Fonts, remembers it for later sessions and selects it.</li>
+</ul>
+
+<h2>9. Step 8: AI connection (OpenRouter + Claude Code bridge)</h2>
+<p><strong>Backend generation.</strong> The <code>ai_generation</code> module calls OpenRouter's chat endpoint (environment variables <code>OPENROUTER_API_KEY</code> and <code>OPENROUTER_MODEL</code>). The prompt demands JSON only; the response is parsed and validated with the same Pydantic schemas as manual content, with one repair retry carrying the validation error. A successful generation lands in the draft store — until publishing it is an ordinary draft.</p>
+<p><strong>The request flow.</strong> The editor's AI tab first creates a request (<code>POST /api/authoring/ai-requests</code>), after which <code>…/generate</code> runs the generation. Without a key the endpoint answers 503 and the UI points to the local Claude Code bridge: a session fulfils the draft directly and marks the request done (<code>…/complete</code>). Both routes end in the same review step — the only difference is who produced the draft.</p>
+<p><strong>Exams the same way.</strong> Exam AI sends a similar request of kind <code>exam</code>: generation produces an <code>ExamDocument</code> draft (questions, options, answer key and explanations), which — validated — opens in the editor for review.</p>
+
+<h2>10. Step 9: exams on the same foundation</h2>
+<p>The exam editor shares the course editor's structures: the same block operations and tools, but storage is a single document (<code>ExamDocument</code>) instead of a course package. Per-item fields (options, correct answer, explanation) appear in the tools panel when the selected block is a question, gap-fill or open type. Review, approval and publishing work through the same status transitions; a published exam is one JSON file under <code>content-modules/exams/</code>. The learner's exam-taking view is not part of this step.</p>
+
+<h2>11. Step 10: testing and verification</h2>
+<ul>
+<li><strong>Backend (pytest):</strong> the new <code>test_authoring.py</code> covers the whole chain — create a course, add a module and lesson, save, verify an unpublished course does not appear in the learner view, run the status transitions (review → approve → publish) and confirm the published package is visible in the reading path; additionally, rejection of an invalid block (422), blocked path traversal, exam document storage and publishing, and AI generation with a mocked LLM response plus 503 without a key.</li>
+<li><strong>Frontend:</strong> <code>npm run typecheck</code> passes cleanly; the dev server compiles both editor pages without errors.</li>
+<li><strong>Manual E2E chain:</strong> create a course in the editor → edit FI lessons with the tools → save the draft → restart the backend (the draft survives) → send for review → approve → publish → open the learner view and check the formatting → mark progress. The same for an exam document.</li>
+</ul>
+<p><strong>The general lesson:</strong> every step was finished and verified before the next — schema first, then storage and its tests, only then the UI on top. Errors are cheapest where they originate.</p>
+
+<h2>12. Exercise and sign-off</h2>
+<p><strong>Exercise.</strong> Build a minimal version yourself: (1) add one optional field to both schemas (backend and frontend types), (2) create a test course with plain API calls (for example curl or Postman), (3) publish it and open the learner view. Write down in which files you made changes and why exactly there.</p>
+<p><strong>Sign-off.</strong> Write <code>jatka</code> ("continue") when the exercise is done. The module is complete — course and exam creation implementation has been walked through step by step for a beginner.</p>
 
     <div class="prevnext">
       <span><a href="01-teknologiat-ja-toteutus.html">← 5.1 Technologies of Course and Exam Creation</a></span>
