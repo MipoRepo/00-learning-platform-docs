@@ -142,7 +142,7 @@
 <p>Huomaa myös sivun <code>&lt;html lang="fi"&gt;</code> -attribuutti: sen on oltava oikea jokaisella sivulla, sillä ruudunlukijat ja hakukoneet käyttävät sitä. Peilisivusto kannattaa siis aina myös tarkistaa sen varalta, ettei kielitunniste jää vahingossa lähdekieliseksi.</p>
 
 <h2>4. Konekäännös: Argos Translate — kuvaus ja käyttö</h2>
-<p><strong>Kuvaus.</strong> Argos Translate on avoimen lähdekoodin ja offline-tilassa toimiva konekäännöskirjasto Pythonille. Käännös tehdään neuroverkkopohjaisilla malleilla (OpenNMT-perhe, ajossa CTranslate2), ja jokainen kielipari — tässä suomi → englanti — on erillinen ladattava mallipaketti. Tekstiä ei lähetetä mihinkään ulkoiseen palveluun: koko käännös tapahtuu sillä koneella, jolla kirjastoa ajetaan. Dokumentaatiosivustolle tämä sopii, koska käännettävä aineisto on omaa eikä käännöstä tarvitse tehdä reaaliajassa.</p>
+<p><strong>Kuvaus.</strong> <a href="https://github.com/argosopentech/argos-translate">Argos Translate</a> on avoimen lähdekoodin ja offline-tilassa toimiva konekäännöskirjasto Pythonille. Käännös tehdään neuroverkkopohjaisilla malleilla (OpenNMT-perhe, ajossa CTranslate2), ja jokainen kielipari — tässä suomi → englanti — on erillinen ladattava mallipaketti. Tekstiä ei lähetetä mihinkään ulkoiseen palveluun: koko käännös tapahtuu sillä koneella, jolla kirjastoa ajetaan. Dokumentaatiosivustolle tämä sopii, koska käännettävä aineisto on omaa eikä käännöstä tarvitse tehdä reaaliajassa.</p>
 <p><strong>Käyttö.</strong> Kirjasto asennetaan pipillä, ja kieliparin malli ladataan ja asennetaan kerran:</p>
 <pre><code>pip install argostranslate
 

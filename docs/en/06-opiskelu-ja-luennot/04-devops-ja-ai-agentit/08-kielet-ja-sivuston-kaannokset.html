@@ -142,7 +142,7 @@
 <p>Also note the page's <code>&lt;html lang="en"&gt;</code> attribute: it must be correct on every page, because screen readers and search engines rely on it. A mirror site should therefore always be checked for language identifiers accidentally left in the source language.</p>
 
 <h2>4. Machine translation: Argos Translate — description and usage</h2>
-<p><strong>Description.</strong> Argos Translate is an open-source, offline machine translation library for Python. Translation is done with neural network models (OpenNMT family, run via CTranslate2 inference), and each language pair — here Finnish → English — is a separate downloadable model package. No text is sent to any external service: the whole translation happens on the machine running the library. This suits a documentation site because the material is your own and translation does not need to happen in real time.</p>
+<p><strong>Description.</strong> <a href="https://github.com/argosopentech/argos-translate">Argos Translate</a> is an open-source, offline machine translation library for Python. Translation is done with neural network models (OpenNMT family, run via CTranslate2 inference), and each language pair — here Finnish → English — is a separate downloadable model package. No text is sent to any external service: the whole translation happens on the machine running the library. This suits a documentation site because the material is your own and translation does not need to happen in real time.</p>
 <p><strong>Usage.</strong> Install the library with pip, and download and install the language-pair model once:</p>
 <pre><code>pip install argostranslate
 
