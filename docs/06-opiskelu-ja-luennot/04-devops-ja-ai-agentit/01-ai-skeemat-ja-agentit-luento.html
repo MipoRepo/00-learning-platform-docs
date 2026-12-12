@@ -19,7 +19,7 @@
   aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
   .side-group{margin-top:2px}
   .side-parent{display:flex;align-items:center;gap:0}
-  .side-parent>a{flex:1}
+  .side-parent>a{flex:1;font-weight:700}
   .side-toggle{flex:none;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 5px;font-size:11px;line-height:1;border-radius:6px}
   .side-toggle:hover{background:var(--bg);color:var(--ink)}
   .side-chevron{display:inline-block;transition:transform .15s ease}
@@ -487,7 +487,7 @@ else:
   <p>Knowvera — oppimisalustan dokumentaatio. © 2026 Mikko Pohjola.</p>
 </footer>
 <script>
-(function(){document.documentElement.classList.add('js');var KEY='knowvera-side-groups';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}document.querySelectorAll('.side-group').forEach(function(g){var id=g.getAttribute('data-group');var open=g.classList.contains('open')||saved[id]===true;if(g.querySelector('a.active'))open=true;g.classList.toggle('open',open);var btn=g.querySelector('.side-toggle');if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.addEventListener('click',function(){var now=g.classList.toggle('open');btn.setAttribute('aria-expanded',now?'true':'false');saved[id]=now;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});}});})();
+(function(){document.documentElement.classList.add('js');var KEY='knowvera-side-groups';var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}document.querySelectorAll('.side-group').forEach(function(g){var id=g.getAttribute('data-group');var open=g.classList.contains('open')||saved[id]===true;if(g.querySelector('a.active'))open=true;g.classList.toggle('open',open);function setOpen(v){g.classList.toggle('open',v);var b=g.querySelector('.side-toggle');if(b)b.setAttribute('aria-expanded',v?'true':'false');saved[id]=v;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}var btn=g.querySelector('.side-toggle');if(btn){btn.setAttribute('aria-expanded',open?'true':'false');btn.addEventListener('click',function(){setOpen(!g.classList.contains('open'))});}var link=g.querySelector('.side-parent>a');if(link)link.addEventListener('click',function(e){if(!g.classList.contains('open')){e.preventDefault();setOpen(true);}});});})();
 </script>
 </body>
 </html>
