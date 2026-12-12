@@ -92,8 +92,8 @@ TOTEUTUS_EXTRA = [
     ("4.5c Toteutussuunnitelma (F9)", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md"),
     ("4.6 Kielet ja sivuston kääntäminen", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.md"),
     ("5.0 Kurssin- ja kokeenluonti: toiminnallisuudet paikallisessa demoympäristössä", "06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/00-esittely.md"),
-    ("5.1 Teknologiat ja toteutus", "06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/01-teknologiat-ja-toteutus.md"),
-    ("5.2 Manuaalinen toteutus", "06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.md"),
+    ("5.1 Kurssin- ja kokeenluonnin teknologiat", "06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/01-teknologiat-ja-toteutus.md"),
+    ("5.2 Kurssin- ja kokeenluonnin toteutus", "06-opiskelu-ja-luennot/05-kaytannon-toteutus-ja-ai/02-manuaalinen-toteutus.md"),
 ]
 for i, (title, path) in enumerate(NAV):
     if title == "6. Toteutus":
