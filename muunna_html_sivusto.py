@@ -90,6 +90,7 @@ TOTEUTUS_EXTRA = [
     ("4.5 GitHub Actions & GitLab CI/CD", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.md"),
     ("4.5b Toteutussuunnitelma (F8)", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.md"),
     ("4.5c Toteutussuunnitelma (F9)", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.md"),
+    ("4.6 Kielet ja sivuston kääntäminen", "06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.md"),
 ]
 for i, (title, path) in enumerate(NAV):
     if title == "6. Toteutus":

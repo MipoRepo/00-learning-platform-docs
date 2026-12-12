@@ -1,0 +1,206 @@
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.6 Languages and Translating the Site — Knowvera</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--primary:#2563eb;--primary-soft:#dbeafe;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+  .topbar{width:80%;max-width:none;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar img{height:42px;width:auto}
+  nav.sections{display:flex;gap:4px;flex-wrap:wrap}
+  nav.sections a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:8px}
+  nav.sections a:hover{color:var(--ink);background:var(--bg)}
+  nav.sections a.active{color:var(--primary);background:var(--primary-soft)}
+  .layout{width:100%;margin:0 auto;padding:22px 10px 40px 14px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+  aside.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:86px}
+  aside.side h3{margin:2px 4px 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  aside.side a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;line-height:1.4}
+  aside.side a:hover{background:var(--bg)}
+  aside.side a.active{background:var(--primary-soft);color:var(--primary);font-weight:700}
+  article.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 36px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  article.card h1{font-size:29px;margin:0 0 14px}
+  article.card h2{font-size:21px;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  article.card h3{font-size:16.5px;margin:20px 0 6px}
+  article.card p,article.card li{line-height:1.65}
+  article.card a{color:var(--primary)}
+  article.card img{max-width:100%;height:auto;border-radius:10px}
+  article.card table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  article.card th,article.card td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  article.card th{background:var(--primary-soft)}
+  article.card code{background:var(--primary-soft);padding:1px 6px;border-radius:6px;font-size:13px}
+  article.card pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow-x:auto}
+  article.card pre code{background:transparent;padding:0;color:inherit}
+  article.card blockquote{border-left:4px solid var(--primary);background:var(--primary-soft);margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+  .admonition{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--bg)}
+  .admonition p{margin:4px 0}
+  .admonition-title{font-weight:700;margin:0 0 4px}
+  .admonition.note{border-color:#93c5fd;background:#eff6ff}
+  .admonition.warning,.admonition.caution,.admonition.attention{border-color:#fdba74;background:#fff7ed}
+  .admonition.tip,.admonition.success{border-color:#86efac;background:#f0fdf4}
+  .admonition.danger,.admonition.error{border-color:#fca5a5;background:#fef2f2}
+  .prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .prevnext a{flex:1;text-decoration:none}
+  .prevnext .next{text-align:right}
+  footer{width:94%;margin:0 auto;padding:0 18px 34px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr} aside.side{position:static} article.card{padding:22px 18px}}
+
+  .lang-toggle{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:9px;padding:2px;margin-left:auto}
+  .lang-toggle a,.lang-toggle span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;color:var(--muted);text-decoration:none}
+  .lang-toggle span.active{background:var(--primary);color:#fff}
+  .lang-toggle a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="../../index.html"><img src="../../../assets/images/logo.png" alt="Knowvera"></a>
+    <nav class="sections" aria-label="Sivuston osiot">
+      <a href="../../index.html">Home</a>
+      <a href="../../01-vaatimusmaarittely/index.html">1. Definition of Requirements</a>
+      <a href="../../02-projektisuunnitelma/index.html">2. Project Plan</a>
+      <a href="../../03-arkkitehtuuri/index.html">3. Architecture</a>
+      <a href="../../04-kayttoliittyma-ux/index.html">4. Interface and UX</a>
+      <a href="../../05-testaus-ja-julkaisu/index.html">5. Testing and Publication</a>
+      <a href="../../06-opiskelu-ja-luennot/index.html" class="active">6. Implementation</a>
+      <a href="../../07-kaytto-ja-asennus/index.html">7. Operation and Installation</a>
+      <a href="../../08-admin-hallinta/index.html">8. Admin Management</a>
+    </nav>
+    <div class="lang-toggle"><a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html">FI</a><span class="active">EN</span></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" aria-label="Osion sivut">
+    <h3>6. Implementation</h3>
+      <a href="../../06-opiskelu-ja-luennot/index.html">Overview</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/01-git-ja-terminali-luento.html">1.1 Git, GitHub & Terminal</a>
+      <a href="../../06-opiskelu-ja-luennot/01-perusteet-ja-tyokalut/02-json-ja-rest-api-luento.html">1.2 JSON & REST API</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/01-python-fastapi-ja-pydantic-luento.html">2.1 Python Environment, FastAPI & Pydantic</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/02-toteutussuunnitelma-v01.html">2.1b Implementation plan (Backend v0.1.0)</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-rest-paatepisteet-ja-pytest-luento.html">2.2 REST Endpoints, File Processing & pytest</a>
+      <a href="../../06-opiskelu-ja-luennot/02-backend-ja-api/03-toteutussuunnitelma-m22.html">2.2b Implementation plan (Module 2.2)</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/01-javascript-ja-typescript-luento.html">3.1 JavaScript & TypeScript</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/02-react-komponentit-ja-tila-luento.html">3.2 React components & status</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/03-nextjs-reititys-luento.html">3.3 Next & routing</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/04-css-ja-tailwind-luento.html">3.4 CSS & Tailwind CSS</a>
+      <a href="../../06-opiskelu-ja-luennot/03-frontend-react-nextjs/05-toteutussuunnitelma-frontend.html">3.5 Frontend</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/01-ai-skeemat-ja-agentit-luento.html">4.1 Preindications & Agents</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/02-postman-api-testaus-luento.html">4.2 API testing: Postman</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/03-playwright-e2e-testaus-luento.html">4.3 E2E testing: Playwright</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-toteutussuunnitelma-f7.html">4.3b Implementation plan (F7)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/04-robot-framework-luento.html">4.4 Robot Framework & key word-based testing</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/05-cicd-putket-luento.html">4.5 GitHub Actions & GitLab CI / CD</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/06-toteutussuunnitelma-f8.html">4.5b Implementation plan (F8)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">4.5c Implementation plan (F9)</a>
+      <a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html" class="active">4.6 Languages and Translating the Site</a>
+  </aside>
+  <article class="card">
+<h1>Languages and Translating the Site</h1>
+<p>This is the teaching and implementation page for module 4.6. It teaches how a static documentation site is translated into another language so that the language versions stay linked to each other, and it explains step by step how this site's own Finnish–English language mirror was implemented — including the errors encountered along the way.</p>
+<p>This page itself is a practical example: this English page and its Finnish counterpart live in different language trees but at <em>the same path</em>, and the language toggle (FI/EN) in the top bar always points to the corresponding page in the other language.</p>
+
+<h2>1. Learning objectives</h2>
+<ul>
+<li>understand how a static HTML site is published and how a language mirror is built on top of it</li>
+<li>understand the depth logic of relative paths (href/src) and why a path copied into the language mirror breaks easily</li>
+<li>be able to build and check a language toggle (<code>lang-toggle</code>) in both directions</li>
+<li>know what machine translation does not fix automatically (embedded demos, JavaScript strings, proper names)</li>
+<li>be able to run the translation checklist before publishing</li>
+</ul>
+
+<h2>2. A static site and its language mirror</h2>
+<p>The documentation site is plain static HTML in the <code>docs/</code> folder. A GitHub Actions workflow (<code>.github/workflows/pages.yml</code>) publishes the <code>docs/</code> folder to the <code>gh-pages</code> branch whenever docs changes land on <code>main</code>, and GitHub Pages serves the site from that branch. There is no server or database: every page is a ready-made HTML file.</p>
+<p>A language mirror means the same site exists twice: in Finnish in <code>docs/</code> and in English in <code>docs/en/</code>. File paths are <strong>identical</strong> under the language tree — for example, this page is at <code>06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html</code> in both languages. Two practical consequences follow:</p>
+<ul>
+<li><strong>The language toggle can always point to the corresponding page</strong> by switching the path prefix; no per-language link tables are needed.</li>
+<li><strong>Relative paths change.</strong> An EN file sits one folder level deeper than its FI counterpart, so it needs one more <code>../</code> level to reach the same target. A path that works on the FI page breaks as-is on the EN page.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Remember</p>
+<p>A relative path is always calculated from <em>the page's own location</em>, not from the site root. When a page moves — or its mirror sits deeper in the tree — every <code>../</code> must be recalculated.</p>
+</div>
+
+<h2>3. The language toggle</h2>
+<p>Every page has a small two-part language toggle in the top bar. Its rules are simple:</p>
+<ul>
+<li>There is <strong>exactly one</strong> toggle per page.</li>
+<li>The active language is a plain <code>&lt;span class="active"&gt;</code> (not a link); the other language is a link to the corresponding page in the other language tree.</li>
+<li>The link's relative depth matches the page's location in its own language tree.</li>
+</ul>
+<p>On a Finnish page the toggle looks like this:</p>
+<pre><code>&lt;div class="lang-toggle"&gt;&lt;span class="active"&gt;FI&lt;/span&gt;
+&lt;a href="../../en/06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html"&gt;EN&lt;/a&gt;&lt;/div&gt;</code></pre>
+<p>On the English mirror page the direction is reversed and the path is one level deeper:</p>
+<pre><code>&lt;div class="lang-toggle"&gt;
+&lt;a href="../../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/08-kielet-ja-sivuston-kaannokset.html"&gt;FI&lt;/a&gt;
+&lt;span class="active"&gt;EN&lt;/span&gt;&lt;/div&gt;</code></pre>
+<p>Also note the page's <code>&lt;html lang="en"&gt;</code> attribute: it must be correct on every page, because screen readers and search engines rely on it. A mirror site should therefore always be checked for language identifiers accidentally left in the source language.</p>
+
+<h2>4. Machine translation as a base, a human fixes on top</h2>
+<p>This site's English mirror was produced with machine translation (Argos Translate, Finnish → English), which translates text offline without external services. Machine translation is a good base for structure and body text, but it does not automatically fix the following:</p>
+<ul>
+<li><strong>Embedded demos and UI texts.</strong> An interactive demo embedded in a page (for example the backend admin panel in an iframe frame) and the strings produced by its JavaScript do not travel along with ordinary page translation. They must be translated and checked separately.</li>
+<li><strong>Proper names and terms.</strong> Machine translation may also "translate" words that should not be translated — for example, the site name Knowvera has ended up as "Knowledge" in some automation. Brand names, file names and code terms must always be checked by hand.</li>
+<li><strong>Idioms and playful writing.</strong> Wordplay and established expressions easily go wrong in machine translation; reading the finished text aloud reveals them best.</li>
+</ul>
+<p>The practice is therefore two-stage: machine translation produces a first draft, after which a human reads and fixes the pages — especially the parts users see and that navigation depends on.</p>
+
+<h2>5. Implementation: how this site's language mirror was made</h2>
+<ol>
+<li><strong>Copy the page tree as a mirror.</strong> The Finnish site's file paths were copied into <code>docs/en/</code> as-is so that paths stay identical in both languages.</li>
+<li><strong>Fix path depths.</strong> Every relative <code>href</code> and <code>src</code> path on the EN pages was checked and given the missing <code>../</code> level whenever the target lies outside the language tree (for example the logo and content images in <code>docs/assets/</code>).</li>
+<li><strong>Translate the content.</strong> Pages were translated with Argos Translate (Finnish → English). Structure, identifiers and links stayed unchanged; only user-visible text changed.</li>
+<li><strong>Unify the language toggles.</strong> Exactly one toggle in the correct form was added to every page: the active language as a <code>span</code> element, the other language as a link to the corresponding page in the other language tree.</li>
+<li><strong>Go through demos and embeds by hand.</strong> The iframe demo (backend admin panel) was translated separately, including its JavaScript strings. At the same time, the demo's own inner top menu — which repeated the outer site's menu inside the embed — was removed.</li>
+<li><strong>Check.</strong> The checklist (section 7) was run: toggle counts, link and image resolution, Finnish leftovers in EN content, the <code>lang</code> attribute.</li>
+<li><strong>Publish.</strong> Changes were committed and pushed to <code>main</code>; the <code>pages.yml</code> workflow published the site to the <code>gh-pages</code> branch, from which GitHub Pages serves it.</li>
+</ol>
+
+<h2>6. Errors encountered and their root causes</h2>
+<p>Building the language mirror and later checks surfaced four recurring error types. All of them stem from the fact that the FI and EN pages are two instances of the same structure — the same change must be made to both, but never by mechanically copying.</p>
+<table>
+<thead>
+<tr><th>Symptom</th><th>Root cause</th><th>Fix and prevention</th></tr>
+</thead>
+<tbody>
+<tr><td>A second, extra <code>EN&nbsp;|&nbsp;EN</code> button group appeared next to the language toggle</td><td>The toggle insertion was also run on files that already had a correct EN toggle. A copy of the FI-page toggle remained, whose link pointed to the nonexistent <code>en/en/</code> path.</td><td>Removed the wrong copy from all 34 EN files. Prevention: run insertions idempotently (check first that no toggle exists) and verify the resulting counts.</td></tr>
+<tr><td>The top-bar logo and content images did not show on EN pages</td><td>Relative <code>img src</code> paths were copied unchanged from the FI pages although the EN file sits one level deeper. The path pointed to the nonexistent folder <code>docs/en/assets/</code>.</td><td>Added the missing <code>../</code> level to 55 image references in 51 files. Prevention: run a link and image check over the whole tree before publishing.</td></tr>
+<tr><td>The Admin Panel (web) demo showed a second top-level menu below the site's own menu</td><td>The embedded demo contained its own header element with logo and links that repeated the outer docs frame's side panel. Embedded, it produced two nearly identical menus back to back.</td><td>Removed the demo header (logo, navigation and language toggle); the DEMO badge was moved next to the heading. The demo's own tabs were kept — they are the demo's internal navigation, not a top-level menu.</td></tr>
+<tr><td>The EN demo panel was entirely in Finnish</td><td>Machine translation did not cover the embedded demo HTML and its JavaScript strings, and they had not been translated separately. The content remained an FI mirror with only the structure changed.</td><td>The demo file was fully translated by hand (texts, buttons and script messages), structure and identifiers unchanged. Prevention: embeds always belong on the translation checklist separately.</td></tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">The general lesson</p>
+<p>On a mirror site, every fix is made <em>twice</em>: once for the structure and once for the content. If you fix only one language version, the error lives on in the other — and conversely, if you copy the other version's structure as-is, its paths and toggles break. That is why running the checklist (section 7) on both language trees is part of every release, not a one-off effort.</p>
+</div>
+
+<h2>7. Checklist for a new translation</h2>
+<p>Before a new or corrected language mirror is published, check on every page:</p>
+<ul>
+<li><strong>Exactly one language toggle.</strong> Search for the string <code>lang-toggle</code> and make sure there is one toggle element (counting string occurrences is not enough — count <code>&lt;div class="lang-toggle"&gt;</code> elements).</li>
+<li><strong>The active language is a span, the other is a link.</strong> Neither direction's toggle may contain two links or two active markers.</li>
+<li><strong>All links and images resolve.</strong> Every <code>href</code> and <code>src</code> path must point to an existing file, calculated from the page's own location. One way: list all <code>img</code> references and check their targets against the tree.</li>
+<li><strong>No source-language leftovers on the EN page.</strong> Search the file for ä and ö letters and common Finnish words (for example "käyttäjä", "tilaus", "varmuuskopio"). Any hit in an EN file must be inspected.</li>
+<li><strong>Embeds do not repeat the outer menu.</strong> An iframe demo must not contain a second top-level navigation; the demo's own tabs are allowed because they belong to the demo's internal operation.</li>
+<li><strong>Language identifiers correct.</strong> <code>&lt;html lang="en"&gt;</code> on EN pages, <code>&lt;html lang="fi"&gt;</code> on FI pages, and the page title in its own language.</li>
+<li><strong>Proper names unchanged.</strong> Knowvera and other brand names, plus file paths, have not been translated or altered.</li>
+</ul>
+
+<h2>8. Exercise and sign-off</h2>
+<p><strong>Exercise.</strong> Pick one EN page and run the section 7 checks on it: count the language toggle elements, resolve all of the page's links and images, and search for source-language leftovers. Deliberately break a copy of the page (for example remove one <code>../</code> level from an image path and add a second toggle) and fix it using the checklist until the file is publishable again.</p>
+<p><strong>Sign-off.</strong> When the checks have been run and the corrected page is sound, sign off the module: return to this module and write <code>jatka</code>. The next module covers publishing and restoring the site in practice.</p>
+
+    <div class="prevnext">
+      <span><a href="../../06-opiskelu-ja-luennot/04-devops-ja-ai-agentit/07-toteutussuunnitelma-f9.html">← 4.5c Implementation plan (F9)</a></span>
+      <span><a class="next" href="../../07-kaytto-ja-asennus/index.html">Overview →</a></span>
+    </div>
+  </article>
+</div>
+<footer>
+  <p>Knowvera - Documentation of the learning platform. © 2026 Mikko Pohjola.</p>
+</footer>
+</body>
+</html>
